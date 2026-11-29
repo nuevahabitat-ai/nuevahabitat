@@ -312,10 +312,6 @@
       "source": "/api/cron-captador-pipeline",
       "destination": "/api/notify?__action=cron-captador-pipeline"
     },
-    {
-      "source": "/api/captador-events",
-      "destination": "/api/notify?__action=captador-events-ingest"
-    }
   ],
   "headers": [
     {

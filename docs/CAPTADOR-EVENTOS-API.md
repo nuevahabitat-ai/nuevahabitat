@@ -59,7 +59,8 @@ Máximo **100** eventos por petición. `idempotency_key` evita duplicados (recom
 
 | tipo | Cuándo emitir |
 |------|----------------|
-| `kelify_nuevo` | Nuevo particular en panel (sync José) |
+| `kelify_nuevo` | Nuevo particular Kelify (sync José/Javier) |
+| `telegram_nuevo` | Nuevo particular vía Telegram (alternativa explícita a kelify+channel telegram) |
 | `particular_actualizado` | Update Kelify existente |
 | `wa_propietario` | WA enviado a propietario |
 | `wa_comprador` | WA a comprador (línea 3005 o Javier2) |
