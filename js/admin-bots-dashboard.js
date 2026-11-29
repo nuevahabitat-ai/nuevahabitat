@@ -102,17 +102,16 @@
     document.head.appendChild(s);
   }
 
-  function ensureDashPanel() {
-    if (document.getElementById('dash-bots-panel')) return;
-    const stats = document.querySelector('#sec-dashboard .adm-stats');
-    if (!stats) return;
+  function ensureBotsMetricasPanel() {
+    const host = document.getElementById('bots-metricas-resumen');
+    if (!host || document.getElementById('dash-bots-panel')) return;
     const card = document.createElement('div');
-    card.className = 'adm-card dash-bots-panel';
+    card.className = 'dash-bots-panel';
     card.id = 'dash-bots-panel';
     card.innerHTML = `
-      <div class="adm-card-head">
+      <div class="adm-card-head" style="padding:0 0 .65rem;margin-bottom:.35rem">
         <div>
-          <h3>Equipo bots · Captador</h3>
+          <h3 style="margin:0;font-size:1rem">Equipo bots · resumen 7 días</h3>
           <p class="text-muted" style="font-size:.75rem;margin:.35rem 0 0;font-weight:400">José (:00 Kelify/Telegram) · Javier (:15, misma firma) · Alfredo (compradores)</p>
         </div>
         <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" id="dash-bots-refresh">↻</button>
@@ -120,7 +119,7 @@
       <div class="dash-bots-stats" id="dash-bots-stats"></div>
       <div class="dash-bots-feed" id="dash-bots-feed"><p class="text-muted" style="font-size:.78rem">Cargando actividad…</p></div>
       <div class="dash-bots-actions" id="dash-bots-actions"></div>`;
-    stats.parentNode.insertBefore(card, stats.nextSibling);
+    host.appendChild(card);
     document.getElementById('dash-bots-refresh')?.addEventListener('click', () => window.nhLoadBotsDashboard?.(true));
   }
 
@@ -173,7 +172,7 @@
     if (!el) return;
     el.innerHTML = `
       <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('seguimientos'); setTimeout(function(){ var f=document.getElementById('pf-fuente'); if(f){ f.value='kelify'; renderParticulares(); } }, 80);">Kelify (José)</button>
-      <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('bots')">Ver Bots</button>
+      <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="window._pendingBotsTab='actividad'; switchSection('bots');">Actividad VPS</button>
       <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="nhSyncCaptadorPipeline()">↻ Pipeline</button>`;
   }
 
@@ -220,7 +219,7 @@
 
   async function nhLoadBotsDashboard() {
     injectStyles();
-    ensureDashPanel();
+    ensureBotsMetricasPanel();
     renderBotActions();
     const sb = window.nhSupabase;
     if (!sb) return;
@@ -302,8 +301,5 @@
   window.seguimientoBotAgent = seguimientoBotAgent;
   window.nhBotBadgeHtml = botBadgeHtml;
   window.nhLoadBotsDashboard = nhLoadBotsDashboard;
-  document.addEventListener('DOMContentLoaded', () => {
-    injectStyles();
-    ensureDashPanel();
-  });
+  window.ensureBotsMetricasPanel = ensureBotsMetricasPanel;
 })();

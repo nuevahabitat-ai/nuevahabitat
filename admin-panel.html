@@ -99,6 +99,7 @@ select.adm-control{
 .adm-nav-item{display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem;font-size:.82rem;color:var(--muted);border-radius:6px;margin:.1rem .5rem;transition:all .2s;cursor:pointer}
 .adm-nav-item:hover{background:var(--surface2);color:var(--text)}
 .adm-nav-item.active{background:rgba(184,147,106,.15);color:var(--gold)}
+.adm-nav-item--sub{margin-left:.65rem;padding-left:1.35rem;font-size:.78rem}
 .adm-nav-item svg{flex-shrink:0}
 .adm-user{padding:1rem;border-top:1px solid var(--border);font-size:.78rem}
 .adm-user-name{font-weight:600;color:var(--text)}
@@ -640,10 +641,6 @@ select.adm-control{
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2  2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         Estadísticas
       </div>
-      <div class="adm-nav-item" data-sec="bots">
-        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
-        Bots
-      </div>
       <div class="adm-nav-item" data-sec="leads">
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0a3 3 0 11-6 0"/></svg>
         Nuevos leads
@@ -685,6 +682,19 @@ select.adm-control{
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
         Seguimientos
         <span class="nav-alarm-dot" id="nav-alarm-badge" style="display:none">0</span>
+      </div>
+      <div class="adm-nav-group" style="margin-top:.35rem;padding-left:.15rem">Bots</div>
+      <div class="adm-nav-item adm-nav-item--sub" data-sec="bots" data-bots-nav="metricas">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Métricas
+      </div>
+      <div class="adm-nav-item adm-nav-item--sub" data-sec="bots" data-bots-nav="actividad">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        Actividad VPS
+      </div>
+      <div class="adm-nav-item adm-nav-item--sub" data-sec="bots" data-bots-nav="integracion">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+        Cableado VPS
       </div>
       <div class="adm-nav-group" style="margin-top:.5rem">Alquileres</div>
       <div class="adm-nav-item" data-sec="alquiler-admin">
@@ -900,12 +910,15 @@ select.adm-control{
               <p class="text-muted" style="font-size:.82rem;margin:.35rem 0 0">José · Javier · Alfredo — KPIs, actividad VPS y cableado</p>
             </div>
           </div>
-          <div class="adm-subtabs" id="bots-subtabs">
-            <button type="button" class="adm-subtab active" data-bots-tab="estadisticas">Estadísticas</button>
+          <div class="adm-subtabs" id="bots-subtabs" hidden aria-hidden="true">
+            <button type="button" class="adm-subtab active" data-bots-tab="metricas">Métricas</button>
             <button type="button" class="adm-subtab" data-bots-tab="actividad">Actividad</button>
             <button type="button" class="adm-subtab" data-bots-tab="integracion">Cableado VPS</button>
           </div>
-          <div id="bots-panel-estadisticas" class="bots-panel"></div>
+          <div id="bots-panel-metricas" class="bots-panel">
+            <div id="bots-metricas-resumen"></div>
+            <div id="bots-metricas-kpis" style="margin-top:1.25rem;padding-top:1.1rem;border-top:1px solid var(--border)"></div>
+          </div>
           <div id="bots-panel-actividad" class="bots-panel" hidden></div>
           <div id="bots-panel-integracion" class="bots-panel" hidden></div>
         </div>
@@ -3261,7 +3274,10 @@ if (window.nhSupabase) initAdmin();
 /* ── Navigation ──────────────────────────────────────────────── */
 function setupNav(){
   document.querySelectorAll('.adm-nav-item[data-sec]').forEach(el=>{
-    el.addEventListener('click',()=>{ switchSection(el.dataset.sec); });
+    el.addEventListener('click',()=>{
+      if(el.dataset.botsNav) window._pendingBotsTab = el.dataset.botsNav;
+      switchSection(el.dataset.sec);
+    });
   });
 }
 
@@ -3326,7 +3342,13 @@ function switchSection(id){
   document.querySelectorAll('.adm-section').forEach(s=>s.classList.remove('active'));
   document.getElementById('sec-'+id).classList.add('active');
   document.querySelectorAll('.adm-nav-item').forEach(n=>n.classList.remove('active'));
-  document.querySelector(`.adm-nav-item[data-sec="${id}"]`)?.classList.add('active');
+  if (id === 'bots') {
+    const tab = window._pendingBotsTab || 'metricas';
+    document.querySelector(`.adm-nav-item[data-sec="bots"][data-bots-nav="${tab}"]`)?.classList.add('active')
+      || document.querySelector('.adm-nav-item[data-sec="bots"]')?.classList.add('active');
+  } else {
+    document.querySelector(`.adm-nav-item[data-sec="${id}"]`)?.classList.add('active');
+  }
   const titles = {dashboard:'Dashboard',estadisticas:'Estadísticas',bots:'Bots · Captador',leads:'Leads',compradores:'Compradores',vendedores:'Operaciones',inmuebles:'Inmuebles',colaboradores:'Colaboradores',visitas:'Visitas',documentos:'Documentos',seguimientos:'Seguimientos','alquiler-admin':'Administración de alquileres','alquiler-integral':'Alquiler integral','alquiler-seguimientos':'Seguimientos alquileres',patrimonial:'Patrimonial',finanzas:'Finanzas',blog:'Blog',newsletter:'Newsletter',seo:'SEO',configuraciones:'Configuraciones'};
   document.getElementById('adm-section-title').textContent = titles[id]||id;
   if(id==='dashboard')   loadDashboard();
@@ -5527,7 +5549,6 @@ async function loadDashboard(force){
     if(partHint) partHint.textContent = alarmas ? `${leadAlarms} leads · ${partAlarms} seg. · ${compAlarms} comp.` : 'En captación';
     updateLeadAlarmUI(leadsList);
 
-    window.nhLoadBotsDashboard?.();
     renderDashInmuebles(_dashCache.inmuebles);
     renderDashLeads(_dashCache.leads);
     renderDashSeguimientos(_dashCache.seguimientos);

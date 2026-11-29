@@ -13,7 +13,7 @@
   let _botDays = 90;
   let _botGranularity = 'day';
   let _botData = null;
-  let _botsTab = 'estadisticas';
+  let _botsTab = 'metricas';
 
   function esc(s) {
     return String(s ?? '')
@@ -78,17 +78,17 @@
   function bindTools(container) {
     container.querySelector('#bot-met-days')?.addEventListener('change', (e) => {
       _botDays = Number(e.target.value) || 90;
-      loadBotsEstadisticas(true);
+      loadBotsMetricasKpis(true);
     });
     container.querySelectorAll('[data-bot-gran]').forEach((btn) => {
       btn.onclick = () => {
         _botGranularity = btn.dataset.botGran || 'day';
-        loadBotsEstadisticas(true);
+        loadBotsMetricasKpis(true);
       };
     });
     container.querySelector('#bot-met-refresh')?.addEventListener('click', () => {
       _botData = null;
-      loadBotsEstadisticas(true);
+      loadBotsMetricasKpis(true);
     });
   }
 
@@ -115,6 +115,7 @@
       : `<p class="text-muted" style="font-size:.75rem;margin-top:.75rem">Tabla <code>captador_eventos</code> vacía o migración 076 pendiente. Ver pestaña <strong>Cableado VPS</strong>.</p>`;
 
     root.innerHTML = `
+      <h4 style="font-size:.92rem;margin:0 0 .65rem;color:var(--text)">KPIs período extendido</h4>
       ${toolsHtml()}
       <p class="text-muted" style="font-size:.76rem;line-height:1.45;margin:.5rem 0 .75rem">
         Métricas legacy (Supabase) + eventos VPS cuando estén cableados. Javier en VPS: <strong>${jv.disponible ? jv.eventos ?? 0 : '—'}</strong> eventos.
@@ -145,8 +146,8 @@
     bindTools(root);
   }
 
-  async function loadBotsEstadisticas(force) {
-    const root = document.getElementById('bots-panel-estadisticas');
+  async function loadBotsMetricasKpis(force) {
+    const root = document.getElementById('bots-metricas-kpis');
     if (!root) return;
     if (!force && _botData) {
       renderEstadisticas(root, _botData);
@@ -159,6 +160,12 @@
     } catch (e) {
       root.innerHTML = `<p style="color:var(--orange);font-size:.85rem">${esc(e.message)}</p>`;
     }
+  }
+
+  function loadBotsMetricas() {
+    window.ensureBotsMetricasPanel?.();
+    window.nhLoadBotsDashboard?.();
+    loadBotsMetricasKpis();
   }
 
   async function loadBotsActividad() {
@@ -233,14 +240,21 @@
     document.querySelectorAll('#bots-subtabs .adm-subtab').forEach((b) => {
       b.classList.toggle('active', b.dataset.botsTab === tab);
     });
-    ['estadisticas', 'actividad', 'integracion'].forEach((t) => {
+    ['metricas', 'actividad', 'integracion'].forEach((t) => {
       const el = document.getElementById(`bots-panel-${t}`);
       if (el) el.hidden = t !== tab;
     });
-    if (tab === 'estadisticas') loadBotsEstadisticas();
+    const titles = { metricas: 'Bots · Métricas', actividad: 'Bots · Actividad VPS', integracion: 'Bots · Cableado VPS' };
+    const head = document.getElementById('adm-section-title');
+    if (head && titles[tab]) head.textContent = titles[tab];
+    document.querySelectorAll('.adm-nav-item[data-sec="bots"]').forEach((n) => {
+      n.classList.toggle('active', n.dataset.botsNav === tab);
+    });
+    if (tab === 'metricas') loadBotsMetricas();
     if (tab === 'actividad') loadBotsActividad();
     if (tab === 'integracion') renderIntegracion();
   }
+  window.switchBotsTab = switchBotsTab;
 
   function initBotsSubtabs() {
     document.querySelectorAll('#bots-subtabs [data-bots-tab]').forEach((btn) => {
@@ -251,7 +265,9 @@
   window.loadBotsSection = function () {
     ensureEstStyles();
     initBotsSubtabs();
-    switchBotsTab(_botsTab || 'estadisticas');
+    const tab = window._pendingBotsTab || _botsTab || 'metricas';
+    window._pendingBotsTab = null;
+    switchBotsTab(tab);
   };
 
   document.addEventListener('DOMContentLoaded', initBotsSubtabs);
