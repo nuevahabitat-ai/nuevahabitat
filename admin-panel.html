@@ -2977,8 +2977,10 @@ select.adm-control{
 <script src="js/nh-pwa-install.js"></script>
 <script src="js/admin-leads-notify.js"></script>
 <script src="js/admin-estadisticas.js"></script>
+<script src="js/particular-intent-client.js"></script>
 <script src="js/admin-cliente-caracteristicas.js"></script>
 <script src="js/admin-bot-ficha-nav.js"></script>
+<script src="js/admin-bots-autopilot.js"></script>
 <script src="js/admin-bots-section.js"></script>
 <script src="js/admin-bots-estadisticas.js"></script>
 <script src="js/idealista-import-chunks.js"></script>
@@ -8062,6 +8064,7 @@ function renderCompradores(){
           <div class="pub-ref">COMPRADOR ${typeof nhBotBadgeHtml==='function'?nhBotBadgeHtml(compradorBotAgent(c),{mini:true}):''}</div>
           <div style="display:flex;align-items:center;gap:.35rem;flex-wrap:wrap">
             ${alarm ? '<span class="adm-alarm-badge">⏰ Alarma</span>' : ''}
+            ${missC.length ? `<span class="badge badge-warn" title="Falta: ${dashEsc(missC.join(', '))}">⚠ criterios</span>` : ''}
             ${matchN ? `<button type="button" class="adm-match-badge adm-match-badge-btn" title="Ver inmuebles compatibles" onclick="event.stopPropagation();openCompMatchModal('${c.id}')">🎯 ${matchN} compatible${matchN===1?'':'s'}</button>` : ''}
             ${honorariosPagoBadge(c)}
             ${honorariosTransferConfirmBtn('comprador', c)}
@@ -11355,6 +11358,21 @@ function closePartCardModal(){
 }
 window.closePartCardModal = closePartCardModal;
 
+function partPatchAfterSeguimiento(p, comentario, now) {
+  const inferred = window.nhInferParticularEstadoFromText?.(comentario);
+  let nuevoEstado = p?.estado === 'nuevo' ? 'contactado' : p?.estado;
+  if (inferred && typeof window.nhMergeParticularEstado === 'function') {
+    nuevoEstado = window.nhMergeParticularEstado(nuevoEstado, inferred);
+  }
+  const patch = {
+    ultimo_contacto_at: now,
+    proxima_alarma_at: inferred?.estado === 'descartado' ? null : partAlarmDate(now),
+    estado: nuevoEstado,
+  };
+  if (inferred?.estado === 'descartado') patch.activo = false;
+  return { patch, inferred };
+}
+
 async function savePartCardSeguimiento(){
   const id = _partCardModalId;
   const comentario = document.getElementById('part-card-seg-comentario')?.value.trim();
@@ -11363,14 +11381,10 @@ async function savePartCardSeguimiento(){
   const { error: err1 } = await window.nhSupabase.from('particulares_seguimientos').insert({ particular_id:id, comentario });
   if(err1){ nhToast('Error: '+err1.message, 'error'); return; }
   const p = _partData.find(x => x.id === id);
-  const nuevoEstado = p?.estado === 'nuevo' ? 'contactado' : p?.estado;
-  const { error: err2 } = await window.nhSupabase.from('particulares').update({
-    ultimo_contacto_at: now,
-    proxima_alarma_at: partAlarmDate(now),
-    estado: nuevoEstado,
-  }).eq('id', id);
+  const { patch: partPatch, inferred } = partPatchAfterSeguimiento(p, comentario, now);
+  const { error: err2 } = await window.nhSupabase.from('particulares').update(partPatch).eq('id', id);
   if(err2){ nhToast('Seguimiento guardado pero error al actualizar alarma: '+err2.message, 'info'); }
-  else nhToast(`Seguimiento registrado. Alarma +${getPartAlarmDays()} días.`, 'success');
+  else nhToast(inferred?.motivo === 'vendido' ? 'Seguimiento registrado. Particular descartado (vendido).' : `Seguimiento registrado. Alarma +${getPartAlarmDays()} días.`, 'success');
   await loadParticulares();
   await refreshPartCardModal();
 }
@@ -11402,14 +11416,10 @@ async function savePartSeguimiento(){
   const { error: err1 } = await window.nhSupabase.from('particulares_seguimientos').insert({ particular_id:id, comentario });
   if(err1){ nhToast('Error: '+err1.message, 'error'); return; }
   const p = _partData.find(x => x.id === id);
-  const nuevoEstado = p?.estado === 'nuevo' ? 'contactado' : p?.estado;
-  const { error: err2 } = await window.nhSupabase.from('particulares').update({
-    ultimo_contacto_at: now,
-    proxima_alarma_at: partAlarmDate(now),
-    estado: nuevoEstado,
-  }).eq('id', id);
+  const { patch: partPatch, inferred } = partPatchAfterSeguimiento(p, comentario, now);
+  const { error: err2 } = await window.nhSupabase.from('particulares').update(partPatch).eq('id', id);
   if(err2){ nhToast('Seguimiento guardado pero error al actualizar alarma: '+err2.message, 'info'); }
-  else nhToast(`Seguimiento registrado. Alarma +${getPartAlarmDays()} días.`, 'success');
+  else nhToast(inferred?.motivo === 'vendido' ? 'Seguimiento registrado. Particular descartado (vendido).' : `Seguimiento registrado. Alarma +${getPartAlarmDays()} días.`, 'success');
   document.getElementById('part-seg-comentario').value = '';
   await loadParticulares();
   await openPartDetail(id);

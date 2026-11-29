@@ -1340,6 +1340,36 @@ async function handleCronPanelTelegramRelay(req, res) {
   }
 }
 
+async function handleCronNhAutopilot(req, res) {
+  const bearer = req.headers?.authorization || req.headers?.Authorization || '';
+  const secret = process.env.CRON_SECRET;
+  if (!secret || bearer !== `Bearer ${secret}`) {
+    return res.status(401).json({ ok: false, error: 'No autorizado' });
+  }
+  try {
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { runNhCronAutopilot } = await import('../lib/server/nh-cron-autopilot.js');
+    const result = await runNhCronAutopilot(body);
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('cron-nh-autopilot', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
+async function handleAdminCompradoresFichasRotas(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const { scanCompradoresFichasRotas } = await import('../lib/server/comprador-fichas-rotas.js');
+    const result = await scanCompradoresFichasRotas(body || {});
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('admin-compradores-fichas-rotas', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleCronAlfredoAlarmDigest(req, res) {
   const bearer = req.headers?.authorization || req.headers?.Authorization || '';
   const secret = process.env.CRON_SECRET;
@@ -2195,7 +2225,9 @@ export default async function handler(req, res) {
   if (action === 'admin-bot-panel-order') return handleAdminBotPanelOrder(req, res, body);
   if (action === 'admin-comprador-seguimiento-bot') return handleAdminCompradorSeguimientoBot(req, res, body);
   if (action === 'cron-alfredo-alarm-digest') return handleCronAlfredoAlarmDigest(req, res);
+  if (action === 'cron-nh-autopilot') return handleCronNhAutopilot(req, res);
   if (action === 'cron-panel-telegram-relay') return handleCronPanelTelegramRelay(req, res);
+  if (action === 'admin-compradores-fichas-rotas') return handleAdminCompradoresFichasRotas(req, res, body);
   if (action === 'admin-bot-metrics') return handleAdminBotMetrics(req, res, body);
   if (action === 'admin-bot-estadisticas') return handleAdminBotEstadisticas(req, res, body);
   if (action === 'admin-sync-captador-pipeline') return handleAdminSyncCaptadorPipeline(req, res, body);

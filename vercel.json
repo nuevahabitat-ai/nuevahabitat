@@ -321,6 +321,10 @@
       "destination": "/api/notify?__action=cron-alfredo-alarm-digest"
     },
     {
+      "source": "/api/cron-nh-autopilot",
+      "destination": "/api/notify?__action=cron-nh-autopilot"
+    },
+    {
       "source": "/api/cron-panel-telegram-relay",
       "destination": "/api/notify?__action=cron-panel-telegram-relay"
     }

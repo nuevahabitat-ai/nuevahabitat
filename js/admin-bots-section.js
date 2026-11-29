@@ -253,6 +253,10 @@
     if (tab === 'estadisticas') window.nhLoadBotEstadisticas?.();
     if (tab === 'actividad') loadBotsActividad();
     if (tab === 'integracion') renderIntegracion();
+    if (tab === 'estadisticas') {
+      const fr = document.getElementById('bots-fichas-rotas');
+      if (fr && window.nhLoadBotsFichasRotas) window.nhLoadBotsFichasRotas(fr);
+    }
   }
   window.switchBotsTab = switchBotsTab;
 

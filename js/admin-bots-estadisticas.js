@@ -377,7 +377,11 @@
       toolsHtml().replace(/<motion/g, '<div').replace(/<\/motion>/g, '</div>') +
       `<p class="text-muted" style="font-size:.72rem;margin:.5rem 0 .75rem">${esc(vpsNote)}</p>` +
       body +
-      `<div class="nh-est-card" style="margin-top:1rem">
+      `<div class="nh-est-card" style="margin-top:1rem" id="bots-fichas-rotas-card">
+        <h4>Calidad de datos · compradores</h4>
+        <div id="bots-fichas-rotas"></div>
+      </div>
+      <div class="nh-est-card" style="margin-top:1rem">
         <h4>Detalle · ${esc(VIEW_LABEL[_botEstView] || '')}</h4>
         <p class="text-muted" style="font-size:.72rem;margin:0 0 .5rem">Pulsa una fila para abrir la ficha del cliente (estado, seguimientos y comentarios).</p>
         ${filtersHtml(tableRows)}
@@ -385,6 +389,7 @@
       </div>`;
 
     bindTools(root, data);
+    window.nhLoadBotsFichasRotas?.(document.getElementById('bots-fichas-rotas'));
   }
 
   async function loadBotEstadisticas(force) {
