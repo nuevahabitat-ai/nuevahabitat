@@ -1,12 +1,14 @@
 /**
- * Bots · Estadísticas (contactos clasificados — estilo panel Estadísticas).
+ * Bots · Estadísticas (resumen · captación · Alfredo compradores).
  */
 (function () {
+  let _botEstView = 'resumen';
   let _botEstMode = 'mes';
   let _botEstDays = 90;
   let _botEstTableFamilia = '';
   let _botEstTableAgent = '';
   let _botEstTableDays = '90';
+  let _botEstAlfredoChart = 'contactos';
   let _botEstPayload = null;
 
   const FAM_LABEL = {
@@ -18,6 +20,12 @@
   };
 
   const AGENT_LABEL = { jose: 'José', javier: 'Javier', alfredo: 'Alfredo', panel: 'Panel', sistema: 'Sistema' };
+
+  const VIEW_LABEL = {
+    resumen: 'Resumen contactos',
+    captacion: 'Captación pisos',
+    alfredo: 'Alfredo · compradores',
+  };
 
   function esc(s) {
     return String(s ?? '')
@@ -59,7 +67,7 @@
     return buckets
       .map((b) => {
         const h = Math.round((b.n / max) * 88) || (b.n ? 6 : 3);
-        return `<div class="nh-est-bar-col" title="${esc(b.key)}: ${b.n}">
+        return `<div class="nh-est-bar-col" title="${esc(b.key || b.label)}: ${b.n}">
           <span class="nh-est-bar-n">${b.n}</span>
           <div class="nh-est-bar${b.n ? '' : ' muted-bar'}" style="height:${h}px"></div>
           <span class="nh-est-bar-lbl">${esc(b.label)}</span>
@@ -86,33 +94,25 @@
     return json;
   }
 
-  function filterTableRows(rows) {
+  function weekStartMs(d) {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    const day = x.getDay();
+    const diff = day === 0 ? -6 : 1 - day;
+    x.setDate(x.getDate() + diff);
+    return x.getTime();
+  }
+
+  function filterTableRows(rows, view) {
     let out = rows.slice();
+    if (view === 'captacion') out = out.filter((r) => r.cliente_tipo === 'particular');
+    if (view === 'alfredo') out = out.filter((r) => r.agent === 'alfredo' || r.cliente_tipo === 'comprador');
     if (_botEstTableFamilia) out = out.filter((r) => r.familia === _botEstTableFamilia);
     if (_botEstTableAgent) out = out.filter((r) => r.agent === _botEstTableAgent);
     const now = new Date();
     if (_botEstTableDays === 'week') {
-      const ws = (function (d) {
-        const x = new Date(d);
-        x.setHours(0, 0, 0, 0);
-        const day = x.getDay();
-        const diff = day === 0 ? -6 : 1 - day;
-        x.setDate(x.getDate() + diff);
-        return x.getTime();
-      })(now);
-      out = out.filter((r) => {
-        const d = new Date(r.at);
-        return (
-          (function (dd) {
-            const x = new Date(dd);
-            x.setHours(0, 0, 0, 0);
-            const day = x.getDay();
-            const diff = day === 0 ? -6 : 1 - day;
-            x.setDate(x.getDate() + diff);
-            return x.getTime();
-          })(d) === ws
-        );
-      });
+      const ws = weekStartMs(now);
+      out = out.filter((r) => weekStartMs(new Date(r.at)) === ws);
     } else if (_botEstTableDays === 'month') {
       const tm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       out = out.filter((r) => {
@@ -163,26 +163,42 @@
         if (!id) return;
         if (type === 'comprador' && typeof window.switchSection === 'function') {
           window.switchSection('compradores');
-          setTimeout(() => {
-            if (typeof window.editComprador === 'function') window.editComprador(id);
-          }, 200);
+          setTimeout(() => window.editComprador?.(id), 200);
         } else if (type === 'particular' && typeof window.switchSection === 'function') {
           window.switchSection('seguimientos');
-          setTimeout(() => {
-            if (typeof window.openPartDetail === 'function') window.openPartDetail(id);
-          }, 200);
+          setTimeout(() => window.openPartDetail?.(id), 200);
         }
       };
     });
   }
 
-  function render(root, data) {
-    const k = data.kpis || {};
-    const tableRows = filterTableRows(data.rows || []);
-    const modoLabel =
-      _botEstMode === 'mes' ? 'mensual' : _botEstMode === 'sem' ? 'semanal' : 'diario';
+  function toolsHtml() {
+    return `
+      <div class="nh-est-tools" style="flex-wrap:wrap">
+        <div class="nh-est-pills">
+          ${['resumen', 'captacion', 'alfredo']
+            .map(
+              (v) =>
+                `<button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstView === v ? ' active' : ''}" data-bot-est-view="${v}">${VIEW_LABEL[v]}</button>`,
+            )
+            .join('')}
+        </div>
+        <motion class="nh-est-pills">
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'mes' ? ' active' : ''}" data-bot-est-mode="mes">Gráfico · mes</button>
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'sem' ? ' active' : ''}" data-bot-est-mode="sem">Gráfico · semana</button>
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'dia' ? ' active' : ''}" data-bot-est-mode="dia">Gráfico · día</button>
+        </motion>
+        <label class="text-muted" style="font-size:.75rem">Ventana
+          <select id="bot-est-api-days" class="adm-control" style="width:auto;margin-left:.35rem">
+            ${[30, 90, 180, 365].map((d) => `<option value="${d}"${d === _botEstDays ? ' selected' : ''}>${d} días</option>`).join('')}
+          </select>
+        </label>
+        <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" id="bot-est-refresh">Actualizar</button>
+      </div>`;
+  }
 
-    const filters = `
+  function filtersHtml(tableRows) {
+    return `
       <div class="nh-est-filters">
         <label class="text-muted">Clasificación:
           <select id="bot-est-fam" class="adm-control" style="min-width:160px">
@@ -211,56 +227,115 @@
         </label>
         <span class="text-muted">${tableRows.length} fila(s)</span>
       </div>`;
+  }
 
-    const vpsNote = data.fuentes?.captador_eventos
-      ? `${data.fuentes.eventos_count || 0} eventos VPS en ventana`
-      : 'Sin eventos VPS — solo legacy (particulares/compradores)';
-
-    root.innerHTML = `
-      <div class="nh-est-tools">
-        <motion class="nh-est-pills">
-          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'mes' ? ' active' : ''}" data-bot-est-mode="mes">Contactos · mes</button>
-          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'sem' ? ' active' : ''}" data-bot-est-mode="sem">Contactos · semana</button>
-          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'dia' ? ' active' : ''}" data-bot-est-mode="dia">Contactos · día</button>
-        </motion>
-        <label class="text-muted" style="font-size:.75rem">Ventana API
-          <select id="bot-est-api-days" class="adm-control" style="width:auto;margin-left:.35rem">
-            ${[30, 90, 180].map((d) => `<option value="${d}"${d === _botEstDays ? ' selected' : ''}>${d} días</option>`).join('')}
-          </select>
-        </label>
-        <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" id="bot-est-refresh">Actualizar</button>
-      </div>
-      <p class="text-muted" style="font-size:.72rem;margin:0 0 .75rem">${esc(vpsNote)}</p>
+  function bodyResumen(data) {
+    const k = data.kpis || {};
+    const modoLabel = _botEstMode === 'mes' ? 'mensual' : _botEstMode === 'sem' ? 'semanal' : 'diario';
+    const emb = data.embudo?.kpis || {};
+    const conv = emb.conversion_captado_sobre_permiten;
+    return `
       <div class="nh-est-grid">
         <div class="nh-est-kpi"><strong>${k.total ?? 0}</strong><span>Contactos (ventana)</span></div>
         <div class="nh-est-kpi"><strong>${k.hoy ?? 0}</strong><span>Hoy</span></div>
         <div class="nh-est-kpi"><strong>${k.semana ?? 0}</strong><span>Esta semana</span></div>
         <div class="nh-est-kpi"><strong>${k.mes ?? 0}</strong><span>Este mes</span></div>
+        <div class="nh-est-kpi"><strong>${emb.pisos_captados ?? 0}</strong><span>Captados / <strong>${emb.propietarios_permiten ?? 0}</strong> permiten entrada</span></div>
+        <div class="nh-est-kpi"><strong>${conv != null ? conv + '%' : '—'}</strong><span>Ratio captado ÷ permiten trabajar</span></div>
         <div class="nh-est-kpi"><strong>${k.primer_contacto ?? 0}</strong><span>Primeros contactos</span></div>
         <div class="nh-est-kpi"><strong>${k.seguimiento ?? 0}</strong><span>Seguimientos</span></div>
         <div class="nh-est-kpi"><strong>${(k.comprador ?? 0) + (k.comprador_seguimiento ?? 0)}</strong><span>Compradores (contactos)</span></div>
-        <div class="nh-est-kpi"><strong>${k.captados ?? 0}</strong><span>Captados · José ${k.captados_jose ?? 0} · Javier ${k.captados_javier ?? 0}</span></div>
-        <div class="nh-est-kpi"><strong>${k.acepta_visita ?? 0}</strong><span>Aceptan visita / estado visita</span></div>
-        <div class="nh-est-kpi"><strong>${k.acepta_colaboracion ?? 0}</strong><span>Aceptan colaboración</span></div>
       </div>
       <div class="nh-est-card">
-        <h4>Contactos bot (${modoLabel})</h4>
+        <h4>Todos los contactos (${modoLabel})</h4>
         <div class="nh-est-bars">${barsHtml(data.chart || [])}</div>
         <p class="nh-est-seg">${esc(data.segmentTxt || '')}</p>
+      </div>`;
+  }
+
+  function bodyCaptacion(data) {
+    const e = data.embudo || {};
+    const k = e.kpis || {};
+    const st = e.por_estado_bot || {};
+    const charts = e.charts || {};
+    const modoLabel = _botEstMode === 'mes' ? 'mensual' : _botEstMode === 'sem' ? 'semanal' : 'diario';
+    return `
+      <p class="text-muted" style="font-size:.78rem;margin:0 0 .85rem">${esc(e.resumen_txt || '')}</p>
+      <div class="nh-est-grid">
+        <div class="nh-est-kpi"><strong>${k.primeras_captaciones ?? 0}</strong><span>Primeras captaciones (Kelify/Telegram)</span></div>
+        <div class="nh-est-kpi"><strong>${k.primeros_contactos_unicos ?? 0}</strong><span>Primeros contactos (pisos únicos)</span></div>
+        <div class="nh-est-kpi"><strong>${k.pasaron_contactado ?? 0}</strong><span>En estado contactado+</span></div>
+        <div class="nh-est-kpi"><strong>${k.propietarios_permiten ?? 0}</strong><span>Permiten visita / colaborar</span></div>
+        <div class="nh-est-kpi"><strong>${k.pisos_captados ?? 0}</strong><span>Pisos captados</span></div>
+        <div class="nh-est-kpi"><strong>${k.conversion_captado_sobre_permiten != null ? k.conversion_captado_sobre_permiten + '%' : '—'}</strong><span>Captados ÷ permiten</span></div>
+        <div class="nh-est-kpi"><strong>${k.conversion_captado_sobre_captaciones != null ? k.conversion_captado_sobre_captaciones + '%' : '—'}</strong><span>Captados ÷ primeras captaciones</span></div>
       </div>
       <div class="nh-est-card">
-        <h4>Detalle de contactos</h4>
-        <p class="text-muted" style="font-size:.78rem;margin:0 0 .5rem">Clasificación: primer contacto, seguimiento, comprador. Resultado: captado (José/Javier), aceptación visita o colaboración. Clic → fichas.</p>
-        ${filters}
-        ${tableHtml(tableRows)}
+        <h4>Embudo actual (fichas bot · Kelify/Telegram) — ${st.total ?? 0} total</h4>
+        <div class="nh-est-grid" style="margin-bottom:.5rem">
+          <div class="nh-est-kpi"><strong>${st.nuevo ?? 0}</strong><span>Nuevo</span></div>
+          <div class="nh-est-kpi"><strong>${st.contactado ?? 0}</strong><span>Contactado</span></div>
+          <div class="nh-est-kpi"><strong>${st.visita ?? 0}</strong><span>Visita</span></div>
+          <div class="nh-est-kpi"><strong>${st.negociacion ?? 0}</strong><span>Negociación</span></div>
+          <div class="nh-est-kpi"><strong>${st.captado ?? 0}</strong><span>Captado</span></div>
+          <div class="nh-est-kpi"><strong>${st.descartado ?? 0}</strong><span>Descartado</span></div>
+        </div>
+        <h4 style="font-size:.85rem;margin:.75rem 0 .45rem">Nuevas captaciones (${modoLabel})</h4>
+        <div class="nh-est-bars">${barsHtml(charts.primer_captacion || [])}</div>
+        <h4 style="font-size:.85rem;margin:.75rem 0 .45rem">Propietarios que permiten (eventos/estado) · ${modoLabel}</h4>
+        <div class="nh-est-bars">${barsHtml(charts.permiten || [])}</div>
+        <h4 style="font-size:.85rem;margin:.75rem 0 .45rem">Captados · ${modoLabel}</h4>
+        <div class="nh-est-bars">${barsHtml(charts.captados || [])}</div>
       </div>`;
+  }
 
-    root.innerHTML = root.innerHTML.replace(/<motion/g, '<div').replace(/<\/motion>/g, '</div>');
+  function bodyAlfredo(data) {
+    const a = data.alfredo || {};
+    const k = a.kpis || {};
+    const chart =
+      _botEstAlfredoChart === 'altas' ? a.chart_altas || [] : a.chart_contactos || [];
+    const modoLabel = _botEstMode === 'mes' ? 'mensual' : _botEstMode === 'sem' ? 'semanal' : 'diario';
+    return `
+      <div class="nh-est-grid">
+        <div class="nh-est-kpi"><strong>${k.contactos_semana ?? 0}</strong><span>Contactos esta semana</span></div>
+        <div class="nh-est-kpi"><strong>${k.contactos_mes ?? 0}</strong><span>Contactos este mes</span></div>
+        <div class="nh-est-kpi"><strong>${k.altas_semana ?? 0}</strong><span>Altas comprador · semana</span></div>
+        <div class="nh-est-kpi"><strong>${k.altas_mes ?? 0}</strong><span>Altas comprador · mes</span></div>
+        <div class="nh-est-kpi"><strong>${k.seguimientos ?? 0}</strong><span>Seguimientos en notas</span></div>
+        <div class="nh-est-kpi"><strong>${k.consultas_gestion ?? 0}</strong><span>«Trabajó el pedido» / compatibles</span></div>
+        <div class="nh-est-kpi"><strong>${k.wa_comprador ?? 0}</strong><span>WhatsApp comprador</span></div>
+        <div class="nh-est-kpi"><strong>${k.compradores_unicos ?? 0}</strong><span>Compradores distintos en ventana</span></div>
+      </div>
+      <div class="nh-est-tools" style="margin-bottom:.5rem">
+        <div class="nh-est-pills">
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstAlfredoChart === 'contactos' ? ' active' : ''}" data-bot-alf-chart="contactos">Contactos</button>
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstAlfredoChart === 'altas' ? ' active' : ''}" data-bot-alf-chart="altas">Altas</button>
+        </div>
+      </div>
+      <div class="nh-est-card">
+        <h4>Alfredo — ${_botEstAlfredoChart === 'altas' ? 'altas comprador' : 'contactos comprador'} (${modoLabel})</h4>
+        <div class="nh-est-bars">${barsHtml(chart)}</div>
+      </div>`;
+  }
 
+  function bindTools(root, data) {
+    root.querySelectorAll('[data-bot-est-view]').forEach((btn) => {
+      btn.onclick = () => {
+        _botEstView = btn.dataset.botEstView || 'resumen';
+        if (_botEstView === 'alfredo') _botEstTableAgent = _botEstTableAgent || '';
+        render(root, data);
+      };
+    });
     root.querySelectorAll('[data-bot-est-mode]').forEach((btn) => {
       btn.onclick = () => {
         _botEstMode = btn.dataset.botEstMode || 'mes';
         loadBotEstadisticas(true);
+      };
+    });
+    root.querySelectorAll('[data-bot-alf-chart]').forEach((btn) => {
+      btn.onclick = () => {
+        _botEstAlfredoChart = btn.dataset.botAlfChart || 'contactos';
+        render(root, data);
       };
     });
     root.querySelector('#bot-est-api-days')?.addEventListener('change', (e) => {
@@ -278,19 +353,44 @@
     if (fam)
       fam.onchange = () => {
         _botEstTableFamilia = fam.value;
-        render(root, _botEstPayload);
+        render(root, data);
       };
     if (ag)
       ag.onchange = () => {
         _botEstTableAgent = ag.value;
-        render(root, _botEstPayload);
+        render(root, data);
       };
     if (td)
       td.onchange = () => {
         _botEstTableDays = td.value;
-        render(root, _botEstPayload);
+        render(root, data);
       };
     bindRowClicks(root);
+  }
+
+  function render(root, data) {
+    const vpsNote = data.fuentes?.captador_eventos
+      ? `${data.fuentes.eventos_count || 0} eventos VPS en ventana`
+      : 'Sin eventos VPS — particulares/compradores legacy';
+
+    let body = '';
+    if (_botEstView === 'captacion') body = bodyCaptacion(data);
+    else if (_botEstView === 'alfredo') body = bodyAlfredo(data);
+    else body = bodyResumen(data);
+
+    const tableRows = filterTableRows(data.rows || [], _botEstView);
+
+    root.innerHTML =
+      toolsHtml().replace(/<motion/g, '<div').replace(/<\/motion>/g, '</div>') +
+      `<p class="text-muted" style="font-size:.72rem;margin:.5rem 0 .75rem">${esc(vpsNote)}</p>` +
+      body +
+      `<div class="nh-est-card" style="margin-top:1rem">
+        <h4>Detalle · ${esc(VIEW_LABEL[_botEstView] || '')}</h4>
+        ${filtersHtml(tableRows)}
+        ${tableHtml(tableRows)}
+      </div>`;
+
+    bindTools(root, data);
   }
 
   async function loadBotEstadisticas(force) {
