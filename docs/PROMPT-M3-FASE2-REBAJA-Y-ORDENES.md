@@ -78,12 +78,10 @@ El panel **ya filtra** antes de encolar. M3 solo consume el lote; no recalcular 
 
 ---
 
-## E) Panel (siguiente iteración — opcional Daniel/agente NH)
+## E) Panel (implementado)
 
-- Checkbox config: **«Al encolar rebaja, mandar Alfredo compatibles sin segundo clic»** (hoy es manual en modal).
-- Cron Vercel: sanear alarmas 09:30 (encola `panel_order_sanear_compradores`).
-
-M3 **no** depende de esto para Fase 2; solo asegurar que **`panel_dispatch_wa` en producción es fiable**.
+- Config → **Tras rebaja, encolar Alfredo** (default on): al abrir modal de rebaja se llama `admin-rebaja-wa-auto` con `dispatch: true`.
+- Cron Vercel **08:30 UTC lun–sáb** → `/api/cron-alfredo-alarm-digest`: digest Telegram + `panel_order_sanear_compradores` (top 5). Requiere `CRON_SECRET` en Vercel.
 
 ---
 

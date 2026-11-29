@@ -106,13 +106,15 @@
     }
   };
 
-  window.nhRebajaEncolarWaCompatibles = async function () {
+  window.nhRebajaEncolarWaCompatibles = async function (opts) {
     if (!_rebajaVisState?.inm) {
       nhToast?.('Abre primero el modal de rebaja.', 'info');
       return;
     }
     const { inm, precioAnterior, precioNuevo } = _rebajaVisState;
+    const auto = opts?.auto === true;
     if (
+      !auto &&
       !confirm(
         `¿Encolar WhatsApp de rebaja solo para compatibles EXCELENTES (≥85) sin aviso previo?\n\nAlfredo en VPS debe procesar el lote (panel_dispatch_wa).`,
       )
@@ -131,14 +133,20 @@
       });
       const n = json.count || 0;
       if (!n) {
-        nhToast?.('Ningún compatible Excelente sin WA previo.', 'info', 7000);
+        nhToast?.(auto ? 'Rebaja guardada. Ningún compatible Excelente sin WA previo.' : 'Ningún compatible Excelente sin WA previo.', 'info', auto ? 9000 : 7000);
         return;
       }
       if (json.dispatch?.ok === false) {
         nhToast?.('Plan listo pero VPS no encolado: ' + (json.dispatch?.ingest?.error || 'revisa Bots → Actividad'), 'error', 10000);
         return;
       }
-      nhToast?.(`Orden encolada: ${n} WA(s). batch ${json.dispatch?.batch_id || '—'}. VPS debe enviar.`, 'success', 10000);
+      nhToast?.(
+        auto
+          ? `Alfredo encolado: ${n} WA(s) de rebaja con enlace. batch ${json.dispatch?.batch_id || '—'}.`
+          : `Orden encolada: ${n} WA(s). batch ${json.dispatch?.batch_id || '—'}. VPS debe enviar.`,
+        'success',
+        10000,
+      );
     } catch (e) {
       nhToast?.(e.message || 'Error', 'error');
     }

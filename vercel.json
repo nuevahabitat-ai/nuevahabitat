@@ -357,5 +357,11 @@
       "source": "/sw-site.js",
       "headers": [{ "key": "Cache-Control", "value": "no-cache, max-age=0" }]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron-alfredo-alarm-digest",
+      "schedule": "30 8 * * 1-6"
+    }
   ]
 }

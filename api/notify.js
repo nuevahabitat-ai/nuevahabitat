@@ -1347,15 +1347,30 @@ async function handleCronAlfredoAlarmDigest(req, res) {
     return res.status(401).json({ ok: false, error: 'No autorizado' });
   }
   try {
-    const body = req.body || {};
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const q = req.query || {};
+    const limit = Number(body.limit ?? q.limit) || 5;
+    const alarmDays = Number(body.alarmDays ?? q.alarmDays) || 14;
+    const sanearWa = String(body.sanearWa ?? q.sanearWa ?? '1') !== '0';
     const { runAlfredoAlarmDigest } = await import('../lib/server/alfredo-automation.js');
     const result = await runAlfredoAlarmDigest({
-      limit: body.limit ?? 5,
-      alarmDays: body.alarmDays ?? 14,
+      limit,
+      alarmDays,
       sendTelegram: body.sendTelegram !== false,
-      dispatchVps: !!body.dispatchVps,
+      dispatchVps: body.dispatchVps !== false,
     });
-    return res.status(200).json(result);
+    let sanear = null;
+    if (sanearWa) {
+      const { createBotPanelOrder } = await import('../lib/server/bot-panel-orders.js');
+      sanear = await createBotPanelOrder({
+        intent: 'sanear_compradores',
+        limit,
+        alarmDays,
+        dispatch: true,
+        autoExecute: true,
+      });
+    }
+    return res.status(200).json({ ...result, sanear_order: sanear });
   } catch (err) {
     console.error('cron-alfredo-alarm-digest', err);
     return res.status(500).json({ ok: false, error: err.message });
