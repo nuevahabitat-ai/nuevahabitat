@@ -88,14 +88,16 @@
         alarmDays: typeof getCompAlarmDays === 'function' ? getCompAlarmDays() : 14,
       });
       showAlfredoDigestModal(json);
-      if (json.telegram?.ok) {
-        nhToast?.(`Lista enviada a Telegram (${json.count || 0} comprador(es)).`, 'success', 6000);
-      } else if (json.vps_dispatched || (json.count || 0) > 0) {
+      if (json.telegram?.ok || json.delivered) {
+        nhToast?.(`Listo (${json.count || 0} comprador(es)). Revisa Telegram o el modal.`, 'success', 6000);
+      } else if (json.need_bot_ping) {
         nhToast?.(
-          `Orden registrada (${json.count || 0}). Lista en pantalla; Telegram pendiente (configura ALFREDO_OPS_CHAT_ID en Vercel).`,
-          'warning',
-          12000,
+          'Mándale un «hola» a @Alfredo_nuevahabitat_bot en Telegram una vez; después «Hoy toca» llega solo.',
+          'info',
+          14000,
         );
+      } else if ((json.count || 0) > 0) {
+        nhToast?.(`Orden registrada (${json.count}). Lista en pantalla.`, 'success', 8000);
       } else {
         nhToast?.('Ningún comprador en alarma ahora.', 'info', 6000);
       }

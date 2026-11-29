@@ -150,7 +150,12 @@ export default async function handler(req, res) {
 
   if (!chatId) return res.status(200).json({ ok: true });
 
-
+  try {
+    const { rememberTelegramOpsChat } = await import('../lib/server/private-integrations.js');
+    await rememberTelegramOpsChat(chatId, 'alfredo');
+  } catch (e) {
+    console.warn('rememberTelegramOpsChat', e?.message || e);
+  }
 
   try {
 
