@@ -16,7 +16,7 @@ import {
   clearGoogleCalendarIntegration,
   defaultGoogleClientId,
 } from '../lib/server/integration-secrets.js';
-import { verifyPanelApiKey } from '../lib/server/panel-api-auth.js';
+import { verifyPanelApiKey, checkRateLimit } from '../lib/server/panel-api-auth.js';
 import {
   insertLeadServer,
   normalizeLeadTipo,
@@ -1147,27 +1147,40 @@ async function handleAdminInferCompradorCriterios(req, res, body) {
 
 /** Pipeline nocturno / manual: fichas Alfredo + inferencia criterios (compradores bot). */
 async function handleCaptadorEventsIngest(req, res) {
-  const auth = verifyPanelApiKey(req);
-  if (!auth.ok) {
-    const secret = process.env.CRON_SECRET;
-    const bearer = req.headers?.authorization || req.headers?.Authorization || '';
-    if (!secret || bearer !== `Bearer ${secret}`) {
-      return res.status(auth.status || 401).json({ ok: false, error: auth.error || 'No autorizado' });
-    }
-  } else {
-    const rate = checkRateLimit(req);
-    if (!rate.ok) return res.status(rate.status).json({ ok: false, error: rate.error });
-  }
-  const body = req.body || {};
-  const events = Array.isArray(body.events) ? body.events : body.agent ? [body] : [];
   try {
+    const auth = verifyPanelApiKey(req);
+    if (!auth.ok) {
+      const secret = process.env.CRON_SECRET;
+      const bearer = req.headers?.authorization || req.headers?.Authorization || '';
+      if (!secret || bearer !== `Bearer ${secret}`) {
+        return res.status(auth.status || 401).json({ ok: false, error: auth.error || 'No autorizado' });
+      }
+    } else {
+      const rate = checkRateLimit(req);
+      if (!rate.ok) return res.status(rate.status).json({ ok: false, error: rate.error });
+    }
+    // Acepta {events:[...]}, un evento suelto o un array directo.
+    const raw = req.body;
+    const events = Array.isArray(raw)
+      ? raw
+      : Array.isArray(raw?.events)
+        ? raw.events
+        : raw?.agent
+          ? [raw]
+          : [];
     const { ingestCaptadorEvents } = await import('../lib/server/captador-events-api.js');
     const result = await ingestCaptadorEvents(events);
-    if (!result.ok) return res.status(result.errores?.length ? 400 : 500).json(result);
+    if (!result?.ok) {
+      return res
+        .status(result?.errores?.length ? 400 : 500)
+        .json(result ?? { ok: false, error: 'respuesta inválida del ingestor' });
+    }
     return res.status(201).json(result);
   } catch (err) {
+    // Sin este try/catch, cualquier ReferenceError fuera del flujo (p. ej. una
+    // importación que falte) sale como FUNCTION_INVOCATION_FAILED sin detalle.
     console.error('captador-events-ingest', err);
-    return res.status(500).json({ ok: false, error: err.message });
+    return res.status(500).json({ ok: false, error: String(err?.message || err) });
   }
 }
 
