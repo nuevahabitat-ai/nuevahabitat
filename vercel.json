@@ -325,6 +325,10 @@
       "destination": "/api/notify?__action=cron-nh-autopilot"
     },
     {
+      "source": "/api/cron-rebaja-wa-auto",
+      "destination": "/api/notify?__action=cron-rebaja-wa-auto"
+    },
+    {
       "source": "/api/cron-panel-telegram-relay",
       "destination": "/api/notify?__action=cron-panel-telegram-relay"
     }

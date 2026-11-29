@@ -23,9 +23,12 @@ Content-Type: application/json
 2. Inferir criterios (lote)
 3. Escanear **fichas rotas** (zona basura / solo Barcelona / perfil incompleto) → evento `excepcion`
 4. **08:00–11:00 UTC** (aprox. mañana CET): `panel_order_sanear_compradores` + `sanear_particulares`
-5. Relay Telegram pendiente
+5. **Rebajas de cartera** — hasta 5 inmuebles con `precio_anterior` − `precio` ≥ 500 € sin `panel_dispatch_wa` para ese precio → Alfredo encolado (`rebaja_dispatch:{id}:{precio}`)
+6. Relay Telegram pendiente
 
-Opciones en body: `enrich: false`, `infer: false`, `sanearCompradores: false`, `sanearParticulares: false`, `forceSanear: true` (ignora ventana horaria).
+Opciones en body: `enrich: false`, `infer: false`, `rebajaAuto: false`, `rebajaMax: 5`, `sanearCompradores: false`, `sanearParticulares: false`, `forceSanear: true` (ignora ventana horaria).
+
+Solo rebajas: `POST /api/cron-rebaja-wa-auto` (misma auth).
 
 ## Ejemplo cron VPS
 

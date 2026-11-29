@@ -3898,6 +3898,9 @@ async function publishProperty(){
       document.getElementById('wiz-ok').textContent = '✅ Inmueble actualizado correctamente.' + vendWarn;
       loadVendedores();
       if(rebajaNotify){
+        if(getPanelAlarmConfig().autoRebajaWaAlfredo !== false && typeof nhRebajaEncolarWaForInmueble === 'function'){
+          setTimeout(() => nhRebajaEncolarWaForInmueble(rebajaNotify.inmuebleId, rebajaNotify.precioAnterior, rebajaNotify.precioNuevo, { auto: true }), 500);
+        }
         const ahorro = rebajaNotify.precioAnterior - rebajaNotify.precioNuevo;
         const msg = `Precio rebajado ${rebajaNotify.precioAnterior.toLocaleString('es-ES')} → ${rebajaNotify.precioNuevo.toLocaleString('es-ES')} € (−${ahorro.toLocaleString('es-ES')} €).\n\n¿Avisar por email y/o WhatsApp a quienes visitaron este inmueble?`;
         if(confirm(msg)) openRebajaVisitantesModal(rebajaNotify.inmuebleId, rebajaNotify.precioAnterior, rebajaNotify.precioNuevo);
@@ -4875,6 +4878,9 @@ async function submitInmQuickPrecio(){
   nhToast('Precio actualizado.', 'success');
   await loadPublications(true);
   if(rebajaNotify){
+    if(getPanelAlarmConfig().autoRebajaWaAlfredo !== false && typeof nhRebajaEncolarWaForInmueble === 'function'){
+      setTimeout(() => nhRebajaEncolarWaForInmueble(rebajaNotify.inmuebleId, rebajaNotify.precioAnterior, rebajaNotify.precioNuevo, { auto: true }), 500);
+    }
     const ahorro = rebajaNotify.precioAnterior - rebajaNotify.precioNuevo;
     const msg = `Rebaja ${rebajaNotify.precioAnterior.toLocaleString('es-ES')} → ${rebajaNotify.precioNuevo.toLocaleString('es-ES')} € (−${ahorro.toLocaleString('es-ES')} €).\n\n¿Avisar por email y/o WhatsApp a quienes visitaron este inmueble?`;
     if(confirm(msg)) openRebajaVisitantesModal(rebajaNotify.inmuebleId, rebajaNotify.precioAnterior, rebajaNotify.precioNuevo);

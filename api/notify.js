@@ -1433,6 +1433,23 @@ async function handleAdminAlfredoAlarmDigest(req, res, body) {
   }
 }
 
+async function handleCronRebajaWaAuto(req, res) {
+  const bearer = req.headers?.authorization || req.headers?.Authorization || '';
+  const secret = process.env.CRON_SECRET;
+  if (!secret || bearer !== `Bearer ${secret}`) {
+    return res.status(401).json({ ok: false, error: 'No autorizado' });
+  }
+  try {
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { runRebajaAutoDispatchCron } = await import('../lib/server/rebaja-auto-cron.js');
+    const result = await runRebajaAutoDispatchCron(body);
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('cron-rebaja-wa-auto', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminRebajaWaAutoPlan(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -1450,7 +1467,14 @@ async function handleAdminRebajaWaAutoPlan(req, res, body) {
     });
     if (!plan.ok) return res.status(400).json(plan);
     let dispatch = null;
-    if (body?.dispatch) dispatch = await dispatchRebajaWaPlanToVps(plan, body);
+    if (body?.dispatch) {
+      const precioN = Number(body?.precio_nuevo ?? body?.precioNuevo ?? plan.precio ?? plan.plan?.[0]?.precio);
+      const idem =
+        precioN > 0 && plan.inmueble_id
+          ? `rebaja_dispatch:${plan.inmueble_id}:${Math.round(precioN)}`
+          : undefined;
+      dispatch = await dispatchRebajaWaPlanToVps(plan, { ...body, idempotencyKey: idem });
+    }
     return res.status(200).json({ ...plan, dispatch });
   } catch (err) {
     console.error('admin-rebaja-wa-auto', err);
@@ -2226,6 +2250,7 @@ export default async function handler(req, res) {
   if (action === 'admin-comprador-seguimiento-bot') return handleAdminCompradorSeguimientoBot(req, res, body);
   if (action === 'cron-alfredo-alarm-digest') return handleCronAlfredoAlarmDigest(req, res);
   if (action === 'cron-nh-autopilot') return handleCronNhAutopilot(req, res);
+  if (action === 'cron-rebaja-wa-auto') return handleCronRebajaWaAuto(req, res);
   if (action === 'cron-panel-telegram-relay') return handleCronPanelTelegramRelay(req, res);
   if (action === 'admin-compradores-fichas-rotas') return handleAdminCompradoresFichasRotas(req, res, body);
   if (action === 'admin-bot-metrics') return handleAdminBotMetrics(req, res, body);

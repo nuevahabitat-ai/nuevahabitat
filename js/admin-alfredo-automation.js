@@ -106,6 +106,36 @@
     }
   };
 
+  window.nhRebajaEncolarWaForInmueble = async function (inmuebleId, precioAnterior, precioNuevo, opts = {}) {
+    if (!inmuebleId) return null;
+    const auto = opts.auto === true;
+    try {
+      const json = await adminPost('admin-rebaja-wa-auto', {
+        inmuebleId,
+        precio_anterior: precioAnterior,
+        precio_nuevo: precioNuevo,
+        minScore: 85,
+        strict: true,
+        agent: 'alfredo',
+        dispatch: true,
+      });
+      const n = json.count || 0;
+      if (n && json.dispatch?.ok !== false) {
+        nhToast?.(
+          auto
+            ? `Alfredo encolado (rebaja): ${n} WA(s). batch ${json.dispatch?.batch_id || '—'}.`
+            : `Encolados ${n} WA(s) de rebaja.`,
+          'success',
+          10000,
+        );
+      }
+      return json;
+    } catch (e) {
+      if (!auto) nhToast?.(e.message || 'Error', 'error');
+      return null;
+    }
+  };
+
   window.nhRebajaEncolarWaCompatibles = async function (opts) {
     if (!_rebajaVisState?.inm) {
       nhToast?.('Abre primero el modal de rebaja.', 'info');
