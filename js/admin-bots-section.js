@@ -6,7 +6,7 @@
     if (document.getElementById('nh-est-styles')) return;
     const s = document.createElement('style');
     s.id = 'nh-est-styles';
-    s.textContent = `.nh-est-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;margin-bottom:1.25rem}.nh-est-kpi{padding:.85rem 1rem;border-radius:10px;border:1px solid rgba(184,147,106,.22);background:rgba(0,0,0,.25)}.nh-est-kpi strong{display:block;font-size:1.65rem;color:#f3f4f6;line-height:1.1}.nh-est-kpi span{font-size:.72rem;color:var(--muted,#9ca3af)}.nh-est-card{margin-bottom:1rem;padding:1rem 1.1rem;border:1px solid rgba(184,147,106,.2);border-radius:10px;background:rgba(0,0,0,.18)}.nh-est-bars{display:flex;align-items:flex-end;gap:.4rem;min-height:110px;padding:.35rem 0;overflow-x:auto}.nh-est-bar-col{flex:1 1 0;min-width:38px;max-width:64px;display:flex;flex-direction:column;align-items:center;gap:.3rem}.nh-est-bar{width:100%;max-width:44px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,rgba(184,147,106,.92),rgba(184,147,106,.4));min-height:3px}.nh-est-bar.muted-bar{background:rgba(100,100,100,.35)}.nh-est-bar-lbl{font-size:.62rem;color:var(--muted);text-align:center;line-height:1.1}.nh-est-bar-n{font-size:.7rem;font-weight:600}.nh-est-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.75rem}.nh-est-pills{display:flex;gap:.35rem}.nh-est-pills button.active{background:rgba(184,147,106,.2);border-color:var(--gold);color:var(--gold)}`;
+    s.textContent = `.nh-est-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;margin-bottom:1.25rem}.nh-est-kpi{padding:.85rem 1rem;border-radius:10px;border:1px solid rgba(184,147,106,.22);background:rgba(0,0,0,.25)}.nh-est-kpi strong{display:block;font-size:1.65rem;color:#f3f4f6;line-height:1.1}.nh-est-kpi span{font-size:.72rem;color:var(--muted,#9ca3af)}.nh-est-card{margin-bottom:1rem;padding:1rem 1.1rem;border:1px solid rgba(184,147,106,.2);border-radius:10px;background:rgba(0,0,0,.18)}.nh-est-card h4{margin:0 0 .65rem;font-size:.92rem;color:var(--gold,#b8936a)}.nh-est-bars{display:flex;align-items:flex-end;gap:.4rem;min-height:110px;padding:.35rem 0;overflow-x:auto}.nh-est-bar-col{flex:1 1 0;min-width:38px;max-width:64px;display:flex;flex-direction:column;align-items:center;gap:.3rem}.nh-est-bar{width:100%;max-width:44px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,rgba(184,147,106,.92),rgba(184,147,106,.4));min-height:3px}.nh-est-bar.muted-bar{background:rgba(100,100,100,.35)}.nh-est-bar-lbl{font-size:.62rem;color:var(--muted);text-align:center;line-height:1.1}.nh-est-bar-n{font-size:.7rem;font-weight:600}.nh-est-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.75rem}.nh-est-pills{display:flex;gap:.35rem}.nh-est-pills button.active{background:rgba(184,147,106,.2);border-color:var(--gold);color:var(--gold)}.nh-est-seg{font-size:.78rem;color:var(--muted);margin-top:.5rem}.nh-est-table-wrap{margin-top:.5rem;border:1px solid rgba(255,255,255,.06);border-radius:8px}.nh-est-leads-table th{position:sticky;top:0;background:#1a1a1a;z-index:1}.nh-est-lead-row:hover td{background:rgba(184,147,106,.08);cursor:pointer}.nh-est-filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 .75rem;font-size:.8rem}`;
     document.head.appendChild(s);
   }
 
@@ -217,17 +217,23 @@
     document.querySelectorAll('#bots-subtabs .adm-subtab').forEach((b) => {
       b.classList.toggle('active', b.dataset.botsTab === tab);
     });
-    ['metricas', 'actividad', 'integracion'].forEach((t) => {
+    ['metricas', 'estadisticas', 'actividad', 'integracion'].forEach((t) => {
       const el = document.getElementById(`bots-panel-${t}`);
       if (el) el.hidden = t !== tab;
     });
-    const titles = { metricas: 'Bots · Métricas', actividad: 'Bots · Actividad VPS', integracion: 'Bots · Cableado VPS' };
+    const titles = {
+      metricas: 'Bots · Métricas',
+      estadisticas: 'Bots · Estadísticas',
+      actividad: 'Bots · Actividad VPS',
+      integracion: 'Bots · Cableado VPS',
+    };
     const head = document.getElementById('adm-section-title');
     if (head && titles[tab]) head.textContent = titles[tab];
     document.querySelectorAll('.adm-nav-item[data-sec="bots"]').forEach((n) => {
       n.classList.toggle('active', n.dataset.botsNav === tab);
     });
     if (tab === 'metricas') loadBotsMetricas();
+    if (tab === 'estadisticas') window.nhLoadBotEstadisticas?.();
     if (tab === 'actividad') loadBotsActividad();
     if (tab === 'integracion') renderIntegracion();
   }

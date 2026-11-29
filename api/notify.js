@@ -1250,6 +1250,22 @@ async function handleAdminBotMetrics(req, res, body) {
   }
 }
 
+async function handleAdminBotEstadisticas(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const { computeBotEstadisticas } = await import('../lib/server/bot-estadisticas.js');
+    const result = await computeBotEstadisticas({
+      days: body?.days ?? 90,
+      chartMode: body?.chartMode || body?.chart_mode || 'mes',
+    });
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('admin-bot-estadisticas', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminSyncCaptadorPipeline(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -2079,6 +2095,7 @@ export default async function handler(req, res) {
   if (action === 'admin-comprador-seguimiento-bot') return handleAdminCompradorSeguimientoBot(req, res, body);
   if (action === 'cron-alfredo-alarm-digest') return handleCronAlfredoAlarmDigest(req, res);
   if (action === 'admin-bot-metrics') return handleAdminBotMetrics(req, res, body);
+  if (action === 'admin-bot-estadisticas') return handleAdminBotEstadisticas(req, res, body);
   if (action === 'admin-sync-captador-pipeline') return handleAdminSyncCaptadorPipeline(req, res, body);
   if (action === 'admin-enrich-alfredo-fichas') return handleAdminEnrichAlfredoFichas(req, res, body);
   if (action === 'admin-inmueble-idealista-sync') return handleAdminInmuebleIdealistaSync(req, res, body);
