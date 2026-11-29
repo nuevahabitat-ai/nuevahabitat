@@ -1146,6 +1146,22 @@ async function handleAdminInferCompradorCriterios(req, res, body) {
 }
 
 /** Pipeline nocturno / manual: fichas Alfredo + inferencia criterios (compradores bot). */
+async function handleAdminBotMetrics(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const { computeBotMetrics } = await import('../lib/server/bot-metrics.js');
+    const result = await computeBotMetrics({
+      days: body?.days ?? 90,
+      granularity: body?.granularity || 'day',
+    });
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('admin-bot-metrics', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminSyncCaptadorPipeline(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -1867,6 +1883,7 @@ export default async function handler(req, res) {
   if (action === 'admin-delete-vendedor') return handleAdminDeleteVendedor(req, res, body);
   if (action === 'admin-import-idealista-compradores') return handleAdminImportIdealistaCompradores(req, res, body);
   if (action === 'admin-backfill-idealista-interes') return handleAdminBackfillIdealistaInteres(req, res, body);
+  if (action === 'admin-bot-metrics') return handleAdminBotMetrics(req, res, body);
   if (action === 'admin-sync-captador-pipeline') return handleAdminSyncCaptadorPipeline(req, res, body);
   if (action === 'admin-enrich-alfredo-fichas') return handleAdminEnrichAlfredoFichas(req, res, body);
   if (action === 'admin-inmueble-idealista-sync') return handleAdminInmuebleIdealistaSync(req, res, body);
