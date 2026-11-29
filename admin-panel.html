@@ -2977,6 +2977,7 @@ select.adm-control{
 <script src="js/nh-pwa-install.js"></script>
 <script src="js/admin-leads-notify.js"></script>
 <script src="js/admin-estadisticas.js"></script>
+<script src="js/admin-cliente-caracteristicas.js"></script>
 <script src="js/admin-bot-ficha-nav.js"></script>
 <script src="js/admin-bots-section.js"></script>
 <script src="js/admin-bots-estadisticas.js"></script>
@@ -4318,21 +4319,8 @@ function compPresupuestoHtml(c){
 }
 
 function compMatchCriteriaText(c){
-  const parts = [];
-  if(c.presupuesto_min != null && c.presupuesto_max != null) parts.push(`${Number(c.presupuesto_min).toLocaleString('es-ES')}–${Number(c.presupuesto_max).toLocaleString('es-ES')} €`);
-  else if(c.presupuesto_max) parts.push(`≤ ${Number(c.presupuesto_max).toLocaleString('es-ES')} €`);
-  if(c.habitaciones_min) parts.push(`min. ${c.habitaciones_min} hab.`);
-  if(c.ascensor) parts.push('ascensor indispensable');
-  else if(c.planta_max_sin_ascensor != null && c.planta_max_sin_ascensor !== ''){
-    const pm = Number(c.planta_max_sin_ascensor);
-    parts.push(pm === 0 ? 'sin ascensor · bajo/entresuelo' : `sin ascensor · hasta ${pm}ª`);
-  } else parts.push('sin ascensor OK');
-  if(c.m2_min) parts.push(`min. ${Number(c.m2_min)} m²`);
-  if(c.banos_min) parts.push(`min. ${Number(c.banos_min) >= 3 ? '3+' : c.banos_min} baño${Number(c.banos_min) === 1 ? '' : 's'}`);
-  if(c.balcon_terraza_indispensable) parts.push('balcón/terraza');
-  if(c.exterior_indispensable) parts.push('exterior');
-  if(c.zona_buscada) parts.push(c.zona_buscada);
-  return parts.join(' · ') || 'Sin criterios extra';
+  if(typeof window.nhCompradorCriteriosResumen === 'function') return window.nhCompradorCriteriosResumen(c) || 'Sin criterios extra';
+  return 'Sin criterios extra';
 }
 
 function renderCompMatchList(matches, alreadySentInmuebleIds){
@@ -5245,13 +5233,12 @@ function openDashModal(tipo, id){
     const partId = s.particular_id || part.id;
     kicker = 'Seguimiento · Captación';
     title = part.titulo || part.direccion || part.contacto_nombre || 'Particular';
+    const partCar = typeof window.nhRenderParticularCaracteristicasSection === 'function'
+      ? window.nhRenderParticularCaracteristicasSection(part) : '';
     body = `
+      ${partCar}
       <dl class="dash-dl">
-        <dt>Estado</dt><dd>${dashEsc(part.estado || '–')}</dd>
-        <dt>Portal</dt><dd>${dashEsc(part.fuente || '–')}</dd>
-        <dt>Precio</dt><dd>${dashEsc(dashFmtPrice(part.precio) || '–')}</dd>
         <dt>Contacto</dt><dd>${dashEsc([part.contacto_nombre, part.telefono, part.email].filter(Boolean).join(' · ') || '–')}</dd>
-        <dt>Zona</dt><dd>${dashEsc([part.zona || part.barrio, part.municipio].filter(Boolean).join(', ') || '–')}</dd>
         <dt>Fecha nota</dt><dd>${dashEsc(dashFmtDate(s.created_at, true))}</dd>
         ${part.url ? `<dt>Anuncio</dt><dd><a href="${dashEsc(part.url)}" target="_blank" rel="noopener" style="color:var(--gold)">Abrir enlace original</a></dd>` : ''}
       </dl>
@@ -5265,18 +5252,18 @@ function openDashModal(tipo, id){
   }
 
   if(tipo === 'comprador'){
-    const c = _dashCache.compradores.find(x => x.id === id);
+    const c = (_compData || []).find(x => x.id === id) || _dashCache.compradores.find(x => x.id === id);
     if(!c){ nhToast('Comprador no encontrado.', 'info'); return; }
     kicker = 'Comprador';
     title = c.nombre || 'Comprador';
+    const crit = typeof window.nhRenderCompradorCaracteristicasSection === 'function'
+      ? window.nhRenderCompradorCaracteristicasSection(c) : '';
     body = `
+      ${crit}
       <dl class="dash-dl">
         <dt>Estado</dt><dd>${c.activo === false ? 'Inactivo' : 'Activo'}</dd>
         <dt>Teléfono</dt><dd>${c.telefono ? `<a href="tel:${dashEsc(c.telefono)}" style="color:var(--gold)">${dashEsc(c.telefono)}</a>` : '–'}</dd>
         <dt>Email</dt><dd>${c.email ? `<a href="mailto:${dashEsc(c.email)}" style="color:var(--gold)">${dashEsc(c.email)}</a>` : '–'}</dd>
-        <dt>Presupuesto</dt><dd>${dashEsc(dashFmtPrice(c.presupuesto_max) || '–')}</dd>
-        <dt>Busca</dt><dd>${dashEsc([c.tipo_inmueble, c.habitaciones_min != null ? 'min. '+c.habitaciones_min+' hab.' : '', c.ascensor ? 'con ascensor' : ''].filter(Boolean).join(' · ') || '–')}</dd>
-        <dt>Zona</dt><dd>${dashEsc(c.zona_buscada || '–')}</dd>
         <dt>Alta</dt><dd>${dashEsc(dashFmtDate(c.created_at, true))}</dd>
       </dl>
       ${c.notas ? `<div class="dash-modal-block"><strong>Notas</strong>${dashEsc(c.notas)}</div>` : ''}`;
@@ -6744,7 +6731,11 @@ function leadActionBtns(l, compact) {
 
 function buildLeadModalContent(l) {
   const utm = [l.utm_source, l.utm_medium, l.utm_campaign].filter(Boolean).join(' · ');
+  const carHtml = typeof window.nhRenderLeadCaracteristicasSection === 'function'
+    ? window.nhRenderLeadCaracteristicasSection(l)
+    : '';
   return `
+    ${carHtml}
     <dl class="dash-dl">
       <dt>Categoría</dt><dd>${leadCategoriaBadgeHtml(l)}</dd>
       <dt>Tipo técnico</dt><dd>${dashEsc(l.tipo || '–')}</dd>
@@ -6798,9 +6789,10 @@ function buildLeadModalContent(l) {
     </div>`;
 }
 
-function openLeadModal(id) {
+async function openLeadModal(id) {
   const l = findLeadById(id);
   if (!l) { nhToast('Lead no encontrado.', 'info'); return; }
+  await window.nhHydrateLeadNotasDesdeMensaje?.(l);
   openDashModal('lead', id);
   loadLeadSeguimientos(id);
 }
@@ -7690,7 +7682,7 @@ async function resolveCompradorRow(id, opts = {}) {
   const sid = String(id ?? '').trim();
   if (!sid || !fetchRow || !window.nhSupabase) return null;
   const cols =
-    'id,nombre,email,telefono,activo,descartado_at,presupuesto_min,presupuesto_max,tipo_inmueble,habitaciones_min,ascensor,planta_max_sin_ascensor,balcon_terraza_indispensable,m2_min,banos_min,exterior_indispensable,zona_buscada,notas,honorarios,honorarios_pagado,honorarios_pagado_at,honorarios_metodo_pago,honorarios_transferencia_pendiente,honorarios_transferencia_at,ultimo_contacto_at,proxima_alarma_at,created_at';
+    'id,nombre,email,telefono,activo,descartado_at,estado_expediente,presupuesto_min,presupuesto_max,tipo_inmueble,habitaciones_min,ascensor,planta_max_sin_ascensor,balcon_terraza_indispensable,m2_min,banos_min,exterior_indispensable,zona_buscada,notas,honorarios,honorarios_pagado,honorarios_pagado_at,honorarios_metodo_pago,honorarios_transferencia_pendiente,honorarios_transferencia_at,ultimo_contacto_at,proxima_alarma_at,created_at';
   let res = await window.nhSupabase.from('compradores').select(cols).eq('id', sid).maybeSingle();
   if (res.error && /ultimo_contacto_at|descartado_at/.test(res.error.message)) {
     res = await window.nhSupabase
@@ -8062,6 +8054,7 @@ function renderCompradores(){
     const matchN = countMatchesForComprador(c);
     const alarm = compNeedsAlarm(c);
     const notasPreview = compNotasPreview(c.notas);
+    const missC = typeof window.nhCompradorPerfilFaltante === 'function' ? window.nhCompradorPerfilFaltante(c) : [];
     return `
     <div class="pub-card pub-card-clickable${alarm ? ' vend-row-seguimiento' : ''}" onclick="openCompCardModal('${c.id}')">
       <div class="pub-body pub-body-clickzone" style="padding-top:.9rem">
@@ -8838,7 +8831,10 @@ function renderVendModalBody(v){
   const amounts = vendHonorariosFromModo(modo, v.honorarios, vendCompradorHonPrevisto(v));
 
   if(_vendModalTab === 'resumen'){
-    body.innerHTML = `<dl class="dash-dl">
+    const compCrit = comp && typeof window.nhRenderCompradorCaracteristicasSection === 'function'
+      ? window.nhRenderCompradorCaracteristicasSection(comp)
+      : '';
+    body.innerHTML = `${compCrit}<div id="vend-modal-inmueble-chars"></div><dl class="dash-dl">
       <dt>Teléfono</dt><dd>${dashEsc(v.telefono || '–')}</dd>
       <dt>Email</dt><dd>${dashEsc(v.email || '–')}</dd>
       <dt>DNI</dt><dd>${dashEsc(v.dni || '–')}</dd>
@@ -8852,6 +8848,7 @@ function renderVendModalBody(v){
       <dt>Comprador</dt><dd>${comp ? dashEsc(comp.nombre) + (comp.telefono ? ' · '+comp.telefono : '') : (modo === 'comprador' || modo === 'ambos' ? 'Comprador predefinido · '+vendFmtEuro(vendCompradorHonPrevisto(v)) : '–')}</dd>
     </dl>
     ${v.descripcion ? `<div class="dash-modal-block"><strong>Notas</strong>${dashEsc(v.descripcion)}</div>` : ''}`;
+    window.nhHydrateInmuebleCaracteristicasPorRef?.(v.inmueble_ref, 'vend-modal-inmueble-chars');
     foot.innerHTML = `
       <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="closeVendModal();editVendedor('${v.id}')">Editar operación</button>
       ${v.telefono ? `<button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="window.location.href='tel:${telHref(v.telefono)}'">Llamar</button>` : ''}
@@ -10586,21 +10583,14 @@ function renderCompNotasTimeline(notas){
 function buildCompCardDetailHtml(c){
   const alarm = compNeedsAlarm(c);
   const matchN = countMatchesForComprador(c);
-  const fields = [
-    ['Presupuesto mín.', c.presupuesto_min != null ? Number(c.presupuesto_min).toLocaleString('es-ES') + ' €' : '—'],
-    ['Presupuesto máx.', c.presupuesto_max != null ? Number(c.presupuesto_max).toLocaleString('es-ES') + ' €' : '—'],
-    ['Tipo', c.tipo_inmueble || '—'],
-    ['Habitaciones mín.', c.habitaciones_min || '—'],
-    ['M² mínimos', c.m2_min != null ? Number(c.m2_min) + ' m²' : '—'],
-    ['Baños mín.', c.banos_min != null ? (Number(c.banos_min) >= 3 ? '3 o más' : String(c.banos_min)) : '—'],
-    ['Ascensor', c.ascensor ? 'Sí' : (c.planta_max_sin_ascensor != null && c.planta_max_sin_ascensor !== '' ? `No · hasta ${c.planta_max_sin_ascensor}ª` : '—')],
-    ['Balcón / terraza', c.balcon_terraza_indispensable ? 'Indispensable' : '—'],
-    ['Exterior', c.exterior_indispensable ? 'Indispensable' : '—'],
-    ['Zona', c.zona_buscada || '—'],
+  const contactFields = [
     ['Teléfono', c.telefono || '—'],
     ['Email', c.email || '—'],
-    ['Estado', compIsDescartado(c) ? 'Descartado' : 'Activo'],
+    ['Estado cliente', compIsDescartado(c) ? 'Descartado' : 'Activo'],
   ];
+  const criteriosHtml = typeof window.nhRenderCompradorCaracteristicasSection === 'function'
+    ? window.nhRenderCompradorCaracteristicasSection(c)
+    : '';
   const days = compDaysWithoutFollowUp(c);
   return `
     <div id="comp-card-vps-event"></div>
@@ -10614,7 +10604,9 @@ function buildCompCardDetailHtml(c){
       ${matchN ? `<div style="margin-top:.35rem">${matchN} inmueble${matchN===1?'':'s'} compatible${matchN===1?'':'s'}</div>` : ''}
       ${c.created_at ? '<div style="margin-top:.35rem">' + admAltaWhenText(c.created_at, { label: 'Alta' }) + '</div>' : ''}
     </div>
-    <div class="part-card-detail-grid">${fields.map(([k,v]) => `<div><span>${k}</span><strong>${dashEsc(String(v))}</strong></div>`).join('')}</div>
+    ${criteriosHtml}
+    <div class="wiz-section-label">Contacto</div>
+    <div class="part-card-detail-grid">${contactFields.map(([k,v]) => `<div><span>${k}</span><strong>${dashEsc(String(v))}</strong></div>`).join('')}</div>
     <div class="pub-quick-actions" style="margin:.75rem 0" onclick="event.stopPropagation()">
       ${c.telefono ? `<button type="button" class="pub-btn-wa" onclick="admWhatsAppComprador('${c.id}')">WhatsApp</button><button type="button" class="pub-btn-call" onclick="admCallComprador('${c.id}')">Llamar</button>` : ''}
       ${c.telefono && matchN ? `<button type="button" class="pub-btn-wa" onclick="openCompMatchModal('${c.id}')">WhatsApp + inmuebles</button>` : ''}
@@ -10631,6 +10623,8 @@ function buildCompCardDetailHtml(c){
     <p class="text-muted" style="font-size:.72rem;margin-bottom:1rem">Cada WhatsApp, llamada o comentario actualiza el último contacto y reprograma la alarma (+${getCompAlarmDays()} días).</p>
     <div class="wiz-section-label">Documentación del panel</div>
     <div id="comp-card-docs" class="adm-cliente-docs-block"></div>
+    <div class="wiz-section-label">Consultas y textos del comprador (Idealista / bots)</div>
+    <div id="comp-card-interes-msgs" class="seg-timeline"><p class="text-muted" style="font-size:.75rem">Cargando…</p></div>
     <div class="wiz-section-label">Historial de comentarios</div>
     <div id="comp-card-seg-timeline" class="seg-timeline">${renderCompNotasTimeline(c.notas)}</div>`;
 }
@@ -10641,6 +10635,7 @@ async function refreshCompCardModal(){
   if(!c) return;
   document.getElementById('comp-card-body').innerHTML = buildCompCardDetailHtml(c);
   await loadAdminClienteDocumentos(c.email, document.getElementById('comp-card-docs'));
+  window.nhHydrateCompradorInteresMensajes?.(c.id, 'comp-card-interes-msgs');
 }
 
 async function openCompCardModal(id){
@@ -10652,6 +10647,7 @@ async function openCompCardModal(id){
   document.getElementById('comp-card-title').textContent = c.nombre || 'Comprador';
   document.getElementById('comp-card-body').innerHTML = buildCompCardDetailHtml(c);
   await loadAdminClienteDocumentos(c.email, document.getElementById('comp-card-docs'));
+  window.nhHydrateCompradorInteresMensajes?.(c.id, 'comp-card-interes-msgs');
   window.nhLoadEntityVpsEvent?.('comprador', c.id, 'comp-card-vps-event');
   document.getElementById('comp-card-foot').innerHTML = `
     <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="editComprador('${c.id}');closeCompCardModal()">Editar ficha</button>
@@ -11271,14 +11267,12 @@ function closePartDetail(){
 
 function buildPartCardDetailHtml(p){
   const alarm = partNeedsAlarm(p);
-  const fields = [
-    ['Estado', PART_ESTADOS[p.estado] || p.estado],
+  const carHtml = typeof window.nhRenderParticularCaracteristicasSection === 'function'
+    ? window.nhRenderParticularCaracteristicasSection(p)
+    : '';
+  const contactFields = [
+    ['Estado seguimiento', PART_ESTADOS[p.estado] || p.estado],
     ['Fuente', PART_FUENTES[p.fuente] || p.fuente],
-    ['Precio', p.precio != null ? Number(p.precio).toLocaleString('es-ES') + ' €' : '—'],
-    ['m²', p.m2 || '—'],
-    ['Habitaciones', p.habitaciones || '—'],
-    ['Baños', p.banos || '—'],
-    ['Zona', [p.zona, p.barrio, p.municipio].filter(Boolean).join(', ') || '—'],
     ['Contacto', p.contacto_nombre || '—'],
     ['Teléfono', p.telefono || '—'],
     ['Email', p.email || '—'],
@@ -11290,7 +11284,9 @@ function buildPartCardDetailHtml(p){
       <div style="margin-top:.35rem">${partSeguimientoHtml(p)}</div>
       ${p.url ? '<div style="margin-top:.35rem"><a href="'+dashEsc(p.url)+'" target="_blank" rel="noopener" style="color:var(--gold)">Ver anuncio original (Kelify/portal)</a></div>' : ''}
     </div>
-    <div class="part-card-detail-grid">${fields.map(([k,v]) => `<div><span>${k}</span><strong>${dashEsc(String(v))}</strong></div>`).join('')}</div>
+    ${carHtml}
+    <div class="wiz-section-label">Contacto</div>
+    <div class="part-card-detail-grid">${contactFields.map(([k,v]) => `<div><span>${k}</span><strong>${dashEsc(String(v))}</strong></div>`).join('')}</div>
     ${p.descripcion ? `<div style="font-size:.78rem;color:var(--muted);margin:.5rem 0;padding:.65rem;background:var(--surface2);border-radius:6px;line-height:1.5">${dashEsc(p.descripcion)}</div>` : ''}
     <div class="pub-quick-actions" style="margin:.75rem 0" onclick="event.stopPropagation()">${partWaButtonsHtml(p)}</div>
     <div id="part-card-estado-bar" style="margin-bottom:1rem">${renderPartEstadoBar(p.id, p.estado)}</div>
