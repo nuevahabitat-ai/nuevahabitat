@@ -377,7 +377,11 @@
       toolsHtml().replace(/<motion/g, '<div').replace(/<\/motion>/g, '</div>') +
       `<p class="text-muted" style="font-size:.72rem;margin:.5rem 0 .75rem">${esc(vpsNote)}</p>` +
       body +
-      `<div class="nh-est-card" style="margin-top:1rem" id="bots-fichas-rotas-card">
+      `<div class="nh-est-card" style="margin-top:1rem" id="bots-excepciones-card">
+        <h4>Excepciones y cola (solo mirar)</h4>
+        <div id="bots-excepciones"></div>
+      </div>
+      <div class="nh-est-card" style="margin-top:1rem" id="bots-fichas-rotas-card">
         <h4>Calidad de datos · compradores</h4>
         <div id="bots-fichas-rotas"></div>
       </div>
@@ -389,6 +393,7 @@
       </div>`;
 
     bindTools(root, data);
+    window.nhLoadBotsExcepciones?.(document.getElementById('bots-excepciones'));
     window.nhLoadBotsFichasRotas?.(document.getElementById('bots-fichas-rotas'));
   }
 

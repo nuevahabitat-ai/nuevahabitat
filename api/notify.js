@@ -1367,6 +1367,42 @@ async function handleAdminCompradoresFichasRotas(req, res, body) {
   }
 }
 
+async function handleAdminCompradoresFichasRepair(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const { runRepairCompradoresFichasRotas } = await import('../lib/server/comprador-fichas-repair.js');
+    const result = await runRepairCompradoresFichasRotas(body || {});
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('admin-compradores-fichas-repair', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
+async function handleAdminBotsExcepciones(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const { listCaptadorEventsExcepciones, listPendingCaptadorEvents } = await import(
+      '../lib/server/captador-events-api.js'
+    );
+    const [excepciones, pending] = await Promise.all([
+      listCaptadorEventsExcepciones({ days: body?.days ?? 3, limit: body?.limit ?? 25 }),
+      listPendingCaptadorEvents({ limit: body?.pendingLimit ?? 15 }),
+    ]);
+    return res.status(200).json({
+      ok: true,
+      excepciones,
+      pending: pending.ok ? pending.events : [],
+      pending_error: pending.ok ? null : pending.error,
+    });
+  } catch (err) {
+    console.error('admin-bots-excepciones', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleCronAlfredoAlarmDigest(req, res) {
   const bearer = req.headers?.authorization || req.headers?.Authorization || '';
   const secret = process.env.CRON_SECRET;
@@ -2322,6 +2358,8 @@ export default async function handler(req, res) {
   if (action === 'cron-rebaja-wa-auto') return handleCronRebajaWaAuto(req, res);
   if (action === 'cron-panel-telegram-relay') return handleCronPanelTelegramRelay(req, res);
   if (action === 'admin-compradores-fichas-rotas') return handleAdminCompradoresFichasRotas(req, res, body);
+  if (action === 'admin-compradores-fichas-repair') return handleAdminCompradoresFichasRepair(req, res, body);
+  if (action === 'admin-bots-excepciones') return handleAdminBotsExcepciones(req, res, body);
   if (action === 'admin-bot-metrics') return handleAdminBotMetrics(req, res, body);
   if (action === 'admin-bot-estadisticas') return handleAdminBotEstadisticas(req, res, body);
   if (action === 'admin-sync-captador-pipeline') return handleAdminSyncCaptadorPipeline(req, res, body);

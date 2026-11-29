@@ -21,9 +21,10 @@ Content-Type: application/json
 
 1. Enriquecer fichas comprador desde notas (lote)
 2. Inferir criterios (lote)
-3. Escanear **fichas rotas** (zona basura / solo Barcelona / perfil incompleto) → evento `excepcion`
-4. **08:00–11:00 UTC** (aprox. mañana CET): `panel_order_sanear_compradores` + `sanear_particulares`
-5. **Rebajas de cartera** — hasta 5 inmuebles con `precio_anterior` − `precio` ≥ 500 € sin `panel_dispatch_wa` para ese precio → Alfredo encolado (`rebaja_dispatch:{id}:{precio}`)
+3. Escanear **fichas rotas** → **reparar lote** (limpia zona basura + inferir, hasta 15)
+4. Evento `excepcion` si siguen quedando rotas
+5. **Saneos:** mañana lotes grandes; **horario laboral** micro-lotes (3) cada tick
+6. **Rebajas de cartera** — hasta 5 inmuebles con `precio_anterior` − `precio` ≥ 500 € sin `panel_dispatch_wa` para ese precio → Alfredo encolado (`rebaja_dispatch:{id}:{precio}`)
 6. **Pisos nuevos** — hasta 4 inmuebles `disponible` sin `nuevo_dispatch:{id}` → compatibles Excelente
 7. **Captado automático** — empareja `propietario_telefono` del inmueble con particular → `estado=captado` + eventos `particular_captado` / `particular_estado`
 8. Relay Telegram pendiente
