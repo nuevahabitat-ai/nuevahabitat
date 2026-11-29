@@ -75,7 +75,7 @@
           </div>
           <div class="dash-modal-body">
             <div id="nh-agent-messages"></div>
-            <textarea id="nh-agent-input" rows="3" class="adm-control" placeholder="Ej.: Abre Ramon Ros, infiere criterios y ve compatibles…"></textarea>
+            <textarea id="nh-agent-input" rows="3" class="adm-control" placeholder="Ej.: Alfredo dejó un comprador sin criterios — infiérelo y muéstrame matches. O: particulares Kelify con alarma…"></textarea>
           </div>
           <div class="dash-modal-foot">
             <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" id="nh-agent-send" style="flex:1">Enviar</button>

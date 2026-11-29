@@ -16,6 +16,7 @@ Antes de cambiar `admin-panel.html`, `/api/*`, `lib/server/*` o migraciones Supa
 |-----|---------|---------------------|
 | **José** | Kelify auto 9–20h cada 30 min | `particulares` + `particulares_seguimientos` (`fuente=kelify`, `estado=nuevo`) |
 | **Alfredo** | Telegram compradores/seguimientos | `compradores`, notas, algunos `particulares` |
+| **Javier** | Seguimientos operaciones (voz) | `particulares_seguimientos`, operaciones/vendedores |
 
 ## APIs que Captador consume — no romper
 

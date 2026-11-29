@@ -2927,6 +2927,7 @@ select.adm-control{
 <script src="js/idealista-import-chunks.js"></script>
 <script src="js/admin-idealista-compradores-import.js"></script>
 <script src="js/admin-alfredo-ficha-sync.js"></script>
+<script src="js/admin-bots-dashboard.js"></script>
 <script src="js/admin-link-idealista-auto.js"></script>
 <script src="js/admin-compradores-auto-presupuesto.js"></script>
 <script src="js/admin-agent-panel.js"></script>
@@ -5070,10 +5071,11 @@ function renderDashSeguimientos(list){
     const part = s.particulares || {};
     const title = part.titulo || part.direccion || part.contacto_nombre || 'Particular';
     const preview = (s.comentario || '').slice(0, 70);
+    const botBadge = typeof nhBotBadgeHtml === 'function' ? nhBotBadgeHtml(seguimientoBotAgent(s), { mini: true }) : '';
     return `<button type="button" class="dash-item" onclick="openDashModal('seguimiento','${s.id}')">
       ${dashIcon('seg')}
       <div class="dash-item-main">
-        <div class="dash-item-title">${dashEsc(title)}</div>
+        <div class="dash-item-title">${botBadge} ${dashEsc(title)}</div>
         <div class="dash-item-meta">${dashEsc(preview)}${(s.comentario||'').length>70?'…':''}</div>
       </div>
       <div class="dash-item-side">
@@ -5088,18 +5090,21 @@ function renderDashCompradores(list){
   const el = document.getElementById('dash-comp-list');
   if(!el) return;
   if(!list.length){ el.innerHTML = dashEmpty('Sin compradores añadidos aún.'); return; }
-  el.innerHTML = list.map(c => `
+  el.innerHTML = list.map(c => {
+    const botBadge = typeof nhBotBadgeHtml === 'function' ? nhBotBadgeHtml(compradorBotAgent(c), { mini: true }) : '';
+    return `
     <button type="button" class="dash-item" onclick="openDashModal('comprador','${c.id}')">
       ${dashIcon('comp')}
       <div class="dash-item-main">
-        <div class="dash-item-title">${dashEsc(c.nombre || 'Sin nombre')}</div>
+        <div class="dash-item-title">${botBadge} ${dashEsc(c.nombre || 'Sin nombre')}</div>
         <div class="dash-item-meta">${dashEsc([c.zona_buscada, c.tipo_inmueble, c.telefono || c.email].filter(Boolean).join(' · '))}</div>
       </div>
       <div class="dash-item-side">
         ${c.presupuesto_max != null ? `<div class="dash-item-price">${dashFmtPrice(c.presupuesto_max)}</div>` : ''}
         <div class="dash-item-date">${dashFmtDate(c.created_at, true)}</div>
       </div>
-    </button>`).join('');
+    </button>`;
+  }).join('');
 }
 
 function closeDashModal(){
@@ -5450,7 +5455,7 @@ async function loadDashboard(force){
       sb.from('particulares').select('*',{count:'exact',head:true}).eq('activo',true),
       sb.from('inmuebles').select('id,ref,titulo,precio,tipo,estado,barrio,municipio,habitaciones,banos,m2_utiles,imagen_principal,created_at,cartera_privada').eq('cartera_privada',false).order('created_at',{ascending:false}).limit(6),
       sb.from('particulares_seguimientos').select('id,particular_id,comentario,created_at,particulares(id,titulo,direccion,precio,estado,fuente,zona,barrio,municipio,contacto_nombre,telefono,email,url,m2,habitaciones,banos,imagen_url)').order('created_at',{ascending:false}).limit(6),
-      sb.from('compradores').select('id,nombre,email,telefono,activo,presupuesto_max,habitaciones_min,ascensor,zona_buscada,proxima_alarma_at,ultimo_contacto_at,created_at').order('created_at',{ascending:false}).limit(6),
+      sb.from('compradores').select('id,nombre,email,telefono,activo,presupuesto_max,habitaciones_min,ascensor,zona_buscada,notas,proxima_alarma_at,ultimo_contacto_at,created_at').order('created_at',{ascending:false}).limit(6),
       sb.from('particulares').select('id,titulo,direccion,precio,estado,fuente,zona,barrio,municipio,contacto_nombre,telefono,proxima_alarma_at,ultimo_contacto_at,activo').eq('activo',true).order('updated_at',{ascending:false}).limit(12),
       leadsPromise,
       fetchAlquilerPropietarios().catch((e) => { console.warn('loadDashboard alquiler', e); }),
@@ -5496,6 +5501,7 @@ async function loadDashboard(force){
     if(partHint) partHint.textContent = alarmas ? `${leadAlarms} leads · ${partAlarms} seg. · ${compAlarms} comp.` : 'En captación';
     updateLeadAlarmUI(leadsList);
 
+    window.nhLoadBotsDashboard?.();
     renderDashInmuebles(_dashCache.inmuebles);
     renderDashLeads(_dashCache.leads);
     renderDashSeguimientos(_dashCache.seguimientos);
@@ -7900,7 +7906,7 @@ function renderCompradores(){
     <div class="pub-card pub-card-clickable${alarm ? ' vend-row-seguimiento' : ''}" onclick="openCompCardModal('${c.id}')">
       <div class="pub-body pub-body-clickzone" style="padding-top:.9rem">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem;flex-wrap:wrap;gap:.35rem">
-          <div class="pub-ref">COMPRADOR</div>
+          <div class="pub-ref">COMPRADOR ${typeof nhBotBadgeHtml==='function'?nhBotBadgeHtml(compradorBotAgent(c),{mini:true}):''}</div>
           <div style="display:flex;align-items:center;gap:.35rem;flex-wrap:wrap">
             ${alarm ? '<span class="adm-alarm-badge">⏰ Alarma</span>' : ''}
             ${matchN ? `<button type="button" class="adm-match-badge adm-match-badge-btn" title="Ver inmuebles compatibles" onclick="event.stopPropagation();openCompMatchModal('${c.id}')">🎯 ${matchN} compatible${matchN===1?'':'s'}</button>` : ''}
@@ -11238,7 +11244,7 @@ function renderParticulares(){
     <div class="pub-card pub-card-clickable${alarm ? ' vend-row-seguimiento' : ''}" onclick="openPartCardModal('${p.id}')">
       <div class="pub-body pub-body-clickzone" style="padding-top:.9rem">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem;margin-bottom:.4rem">
-          <div class="pub-ref">${PART_FUENTES[p.fuente]||p.fuente}</div>
+          <div class="pub-ref">${PART_FUENTES[p.fuente]||p.fuente} ${typeof nhBotBadgeHtml==='function'?nhBotBadgeHtml(particularBotAgent(p),{mini:true}):''}</div>
           <div style="display:flex;gap:.35rem;flex-wrap:wrap">
             ${alarm ? '<span class="adm-alarm-badge">⏰ Alarma</span>' : ''}
             <span class="badge ${p.estado==='captado'?'badge-ok':p.estado==='descartado'?'badge-warn':''}">${PART_ESTADOS[p.estado]||p.estado}</span>

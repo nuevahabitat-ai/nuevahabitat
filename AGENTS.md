@@ -6,7 +6,10 @@ Los bots del proyecto hermano **Captador** escriben en la misma Supabase que el 
 
 - **Spec integración:** [PROMPT-INTEGRACION-CAPTADOR.md](../PROMPT-INTEGRACION-CAPTADOR.md) ← leer antes de tocar Seguimientos, particulares o APIs
 - **José:** captación Kelify auto → tabla `particulares` (fuente `kelify`, estado `nuevo`)
-- **Alfredo:** compradores + consulta seguimientos vía API
+- **Alfredo:** Telegram → compradores, cuestionarios y seguimientos vía API
+- **Javier:** seguimientos operaciones / vendedores (voz, Captador VPS) — comentarios en `particulares_seguimientos` / operaciones
+
+Panel: **Dashboard → Equipo bots** (`js/admin-bots-dashboard.js`) · doc `docs/BOTS-PANEL.md`
 
 ## API compradores (IAs externas)
 
