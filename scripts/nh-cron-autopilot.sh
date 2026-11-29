@@ -1,14 +1,13 @@
 #!/bin/sh
-# Llamar desde VPS (misma CRON_SECRET que Vercel).
+# Llamar desde VPS (CRON_SECRET o NH_PANEL_API_KEY = Vercel).
 set -eu
 BASE="${NH_PUBLIC_URL:-https://www.nuevahabitat.com}"
-SECRET="${CRON_SECRET:-${NH_CRON_SECRET:-}}"
+SECRET="${CRON_SECRET:-${NH_CRON_SECRET:-${NH_PANEL_API_KEY:-}}}"
 if [ -z "$SECRET" ]; then
-  echo "nh-cron-autopilot: falta CRON_SECRET" >&2
+  echo "nh-cron-autopilot: falta CRON_SECRET o NH_PANEL_API_KEY" >&2
   exit 1
 fi
-# FIX (29-nov-2026): el default con llaves dentro de ${...:-...} no es POSIX valido
-# (dash: "Syntax error: end of file unexpected"), y el cron fallaba cada 30 min.
+# Default con llaves fuera de ${...:-...} (POSIX / dash en cron VPS).
 BODY="${NH_AUTOPILOT_BODY:-}"
 if [ -z "$BODY" ]; then
   BODY='{"limit":8,"alarmDays":14}'

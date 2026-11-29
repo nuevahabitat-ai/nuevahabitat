@@ -1341,11 +1341,8 @@ async function handleCronPanelTelegramRelay(req, res) {
 }
 
 async function handleCronNhAutopilot(req, res) {
-  const bearer = req.headers?.authorization || req.headers?.Authorization || '';
-  const secret = process.env.CRON_SECRET;
-  if (!secret || bearer !== `Bearer ${secret}`) {
-    return res.status(401).json({ ok: false, error: 'No autorizado' });
-  }
+  const auth = await authorizeCronOrPanelKey(req);
+  if (!auth.ok) return res.status(auth.status || 401).json({ ok: false, error: auth.error || 'No autorizado' });
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const { runNhCronAutopilot } = await import('../lib/server/nh-cron-autopilot.js');
@@ -1478,11 +1475,8 @@ async function handleCaptadorEventsStatus(req, res) {
 }
 
 async function handleCronRebajaWaAuto(req, res) {
-  const bearer = req.headers?.authorization || req.headers?.Authorization || '';
-  const secret = process.env.CRON_SECRET;
-  if (!secret || bearer !== `Bearer ${secret}`) {
-    return res.status(401).json({ ok: false, error: 'No autorizado' });
-  }
+  const auth = await authorizeCronOrPanelKey(req);
+  if (!auth.ok) return res.status(auth.status || 401).json({ ok: false, error: auth.error || 'No autorizado' });
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const { runRebajaAutoDispatchCron } = await import('../lib/server/rebaja-auto-cron.js');

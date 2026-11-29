@@ -9,7 +9,9 @@ Ejecutar en SQL Editor:
 - `076_captador_eventos.sql` (si falta)
 - **`077_captador_eventos_prioridad.sql`** (nuevo — obligatorio para cola)
 
-## 2. Cron VPS (Contabo) — misma `CRON_SECRET` que Vercel
+## 2. Cron VPS (Contabo) — `CRON_SECRET` **o** `NH_PANEL_API_KEY`
+
+Ambas valen para `POST /api/cron-nh-autopilot` (desde deploy post-fallback). Ideal: misma `CRON_SECRET` en Vercel y `/opt/captador/.env`.
 
 ```bash
 # Cada 30 min laboral (además del worker NH cada 1 min)
