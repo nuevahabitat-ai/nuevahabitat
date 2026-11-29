@@ -173,8 +173,8 @@
     if (!el) return;
     el.innerHTML = `
       <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('seguimientos'); setTimeout(function(){ var f=document.getElementById('pf-fuente'); if(f){ f.value='kelify'; renderParticulares(); } }, 80);">Kelify (José)</button>
-      <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('compradores'); typeof nhSyncAlfredoFichasDesdeNotas==='function'&&nhSyncAlfredoFichasDesdeNotas();">↻ Cuestionarios Alfredo</button>
-      <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="nhSyncCaptadorPipeline()">↻ Pipeline bots</button>`;
+      <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('bots')">Ver Bots</button>
+      <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="nhSyncCaptadorPipeline()">↻ Pipeline</button>`;
   }
 
   async function nhSyncCaptadorPipeline() {

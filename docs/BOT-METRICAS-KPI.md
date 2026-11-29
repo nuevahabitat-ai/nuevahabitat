@@ -2,7 +2,9 @@
 
 ## Ya en panel
 
-**Estadísticas** → bloque **KPIs bots · Captador** (`admin-bot-metrics`).
+**Menú → Bots → Estadísticas** (`admin-bot-metrics` + `captador_eventos` si existe).
+
+Subsecciones: **Actividad** (feed eventos) · **Cableado VPS** (instrucciones ingeniero).
 
 | KPI | Bot | Fuente datos |
 |-----|-----|----------------|

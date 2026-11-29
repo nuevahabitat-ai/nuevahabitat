@@ -1146,6 +1146,56 @@ async function handleAdminInferCompradorCriterios(req, res, body) {
 }
 
 /** Pipeline nocturno / manual: fichas Alfredo + inferencia criterios (compradores bot). */
+async function handleCaptadorEventsIngest(req, res) {
+  const auth = verifyPanelApiKey(req);
+  if (!auth.ok) {
+    const secret = process.env.CRON_SECRET;
+    const bearer = req.headers?.authorization || req.headers?.Authorization || '';
+    if (!secret || bearer !== `Bearer ${secret}`) {
+      return res.status(auth.status || 401).json({ ok: false, error: auth.error || 'No autorizado' });
+    }
+  } else {
+    const rate = checkRateLimit(req);
+    if (!rate.ok) return res.status(rate.status).json({ ok: false, error: rate.error });
+  }
+  const body = req.body || {};
+  const events = Array.isArray(body.events) ? body.events : body.agent ? [body] : [];
+  try {
+    const { ingestCaptadorEvents } = await import('../lib/server/captador-events-api.js');
+    const result = await ingestCaptadorEvents(events);
+    if (!result.ok) return res.status(result.errores?.length ? 400 : 500).json(result);
+    return res.status(201).json(result);
+  } catch (err) {
+    console.error('captador-events-ingest', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
+async function handleAdminCaptadorEventsList(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const since = body?.since || new Date(Date.now() - (Number(body?.days) || 14) * 86400000).toISOString();
+    const { listCaptadorEvents } = await import('../lib/server/captador-events-api.js');
+    const rows = await listCaptadorEvents({
+      since,
+      limit: body?.limit ?? 200,
+      agent: body?.agent,
+      tipo: body?.tipo,
+    });
+    if (rows === null) {
+      return res.status(503).json({
+        ok: false,
+        error: 'Tabla captador_eventos no existe. Ejecutar migración 076.',
+      });
+    }
+    return res.status(200).json({ ok: true, count: rows.length, events: rows });
+  } catch (err) {
+    console.error('admin-captador-events-list', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminBotMetrics(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -1883,6 +1933,8 @@ export default async function handler(req, res) {
   if (action === 'admin-delete-vendedor') return handleAdminDeleteVendedor(req, res, body);
   if (action === 'admin-import-idealista-compradores') return handleAdminImportIdealistaCompradores(req, res, body);
   if (action === 'admin-backfill-idealista-interes') return handleAdminBackfillIdealistaInteres(req, res, body);
+  if (action === 'captador-events-ingest') return handleCaptadorEventsIngest(req, res);
+  if (action === 'admin-captador-events-list') return handleAdminCaptadorEventsList(req, res, body);
   if (action === 'admin-bot-metrics') return handleAdminBotMetrics(req, res, body);
   if (action === 'admin-sync-captador-pipeline') return handleAdminSyncCaptadorPipeline(req, res, body);
   if (action === 'admin-enrich-alfredo-fichas') return handleAdminEnrichAlfredoFichas(req, res, body);

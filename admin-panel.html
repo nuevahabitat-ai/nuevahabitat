@@ -640,6 +640,10 @@ select.adm-control{
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2  2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         Estadísticas
       </div>
+      <div class="adm-nav-item" data-sec="bots">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+        Bots
+      </div>
       <div class="adm-nav-item" data-sec="leads">
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0a3 3 0 11-6 0"/></svg>
         Nuevos leads
@@ -884,7 +888,26 @@ select.adm-control{
             <p class="text-muted" style="font-size:.82rem;margin:.35rem 0 0">Leads, compradores e inmuebles · vista mensual y semanal</p>
           </div>
           <div id="estadisticas-root"><p class="text-muted">Abre esta sección para cargar datos.</p></div>
-          <div id="estadisticas-bots-root" style="margin-top:.5rem"></div>
+        </div>
+      </section>
+
+      <!-- ── Bots (Captador) ───────────────────────────────────── -->
+      <section class="adm-section" id="sec-bots">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h3>Bots · Captador</h3>
+              <p class="text-muted" style="font-size:.82rem;margin:.35rem 0 0">José · Javier · Alfredo — KPIs, actividad VPS y cableado</p>
+            </div>
+          </div>
+          <div class="adm-subtabs" id="bots-subtabs">
+            <button type="button" class="adm-subtab active" data-bots-tab="estadisticas">Estadísticas</button>
+            <button type="button" class="adm-subtab" data-bots-tab="actividad">Actividad</button>
+            <button type="button" class="adm-subtab" data-bots-tab="integracion">Cableado VPS</button>
+          </div>
+          <div id="bots-panel-estadisticas" class="bots-panel"></div>
+          <div id="bots-panel-actividad" class="bots-panel" hidden></div>
+          <div id="bots-panel-integracion" class="bots-panel" hidden></div>
         </div>
       </section>
 
@@ -2925,7 +2948,7 @@ select.adm-control{
 <script src="js/nh-pwa-install.js"></script>
 <script src="js/admin-leads-notify.js"></script>
 <script src="js/admin-estadisticas.js"></script>
-<script src="js/admin-bot-metrics.js"></script>
+<script src="js/admin-bots-section.js"></script>
 <script src="js/idealista-import-chunks.js"></script>
 <script src="js/admin-idealista-compradores-import.js"></script>
 <script src="js/admin-alfredo-ficha-sync.js"></script>
@@ -3304,10 +3327,11 @@ function switchSection(id){
   document.getElementById('sec-'+id).classList.add('active');
   document.querySelectorAll('.adm-nav-item').forEach(n=>n.classList.remove('active'));
   document.querySelector(`.adm-nav-item[data-sec="${id}"]`)?.classList.add('active');
-  const titles = {dashboard:'Dashboard',estadisticas:'Estadísticas',leads:'Leads',compradores:'Compradores',vendedores:'Operaciones',inmuebles:'Inmuebles',colaboradores:'Colaboradores',visitas:'Visitas',documentos:'Documentos',seguimientos:'Seguimientos','alquiler-admin':'Administración de alquileres','alquiler-integral':'Alquiler integral','alquiler-seguimientos':'Seguimientos alquileres',patrimonial:'Patrimonial',finanzas:'Finanzas',blog:'Blog',newsletter:'Newsletter',seo:'SEO',configuraciones:'Configuraciones'};
+  const titles = {dashboard:'Dashboard',estadisticas:'Estadísticas',bots:'Bots · Captador',leads:'Leads',compradores:'Compradores',vendedores:'Operaciones',inmuebles:'Inmuebles',colaboradores:'Colaboradores',visitas:'Visitas',documentos:'Documentos',seguimientos:'Seguimientos','alquiler-admin':'Administración de alquileres','alquiler-integral':'Alquiler integral','alquiler-seguimientos':'Seguimientos alquileres',patrimonial:'Patrimonial',finanzas:'Finanzas',blog:'Blog',newsletter:'Newsletter',seo:'SEO',configuraciones:'Configuraciones'};
   document.getElementById('adm-section-title').textContent = titles[id]||id;
   if(id==='dashboard')   loadDashboard();
   if(id==='estadisticas') loadEstadisticas();
+  if(id==='bots') loadBotsSection();
   if(id==='leads')       loadLeads();
   if(id==='compradores') loadCompradores();
   if(id==='vendedores')  loadVendedores();
