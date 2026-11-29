@@ -1,6 +1,29 @@
 # API eventos Captador → Nueva Hábitat
 
-Para KPIs **Javier**, WA reales y comandos Telegram. Tabla: `captador_eventos` (migración **076**).
+Para KPIs **Javier**, WA reales y comandos Telegram. Tabla: `captador_eventos` (migración **076** + cola **077**).
+
+## Cola panel → VPS (migración 077)
+
+Campos nuevos: `prioridad` (0=alarma · 1=primer contacto · 2=seguimiento · 3=compatible/WA), `status` (`pending` | `processing` | `done` | `failed` | `skipped`), `attempts`, `processed_at`.
+
+### Listar pendientes (worker)
+
+```
+POST /api/captador-events/pending
+Authorization: Bearer $CRON_SECRET
+Content-Type: application/json
+
+{ "limit": 50 }
+```
+
+### Actualizar estado
+
+```
+POST /api/captador-events/status
+Authorization: Bearer $CRON_SECRET
+
+{ "event_id": "<uuid>", "status": "done", "attempts": 1 }
+```
 
 ## Ingesta (VPS)
 

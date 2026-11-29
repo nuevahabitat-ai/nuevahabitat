@@ -3897,6 +3897,7 @@ async function publishProperty(){
       }
       document.getElementById('wiz-ok').textContent = '✅ Inmueble actualizado correctamente.' + vendWarn;
       loadVendedores();
+      if(estadoVal === 'disponible') setTimeout(() => window.nhSyncParticularCaptado?.(editingPropertyId), 300);
       if(rebajaNotify){
         if(getPanelAlarmConfig().autoRebajaWaAlfredo !== false && typeof nhRebajaEncolarWaForInmueble === 'function'){
           setTimeout(() => nhRebajaEncolarWaForInmueble(rebajaNotify.inmuebleId, rebajaNotify.precioAnterior, rebajaNotify.precioNuevo, { auto: true }), 500);
@@ -3935,7 +3936,10 @@ async function publishProperty(){
       document.getElementById('wiz-ok').textContent = '✅ Inmueble publicado correctamente.' + vendWarn;
       loadVendedores();
       await notifyMatchesForNewInmueble(data);
-      if(estadoVal === 'disponible') setTimeout(() => window.nhMaybeAutoEncolarOnPublish?.(data), 800);
+      if(estadoVal === 'disponible'){
+        setTimeout(() => window.nhMaybeAutoEncolarOnPublish?.(data), 800);
+        if(!_fromParticularId) setTimeout(() => window.nhSyncParticularCaptado?.(data.id), 400);
+      }
       if(_fromParticularId){
         const partId = _fromParticularId;
         await markParticularCaptadoAfterPublish(partId, refVal, true);

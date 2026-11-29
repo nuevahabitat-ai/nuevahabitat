@@ -100,4 +100,13 @@
     nhToast?.('Buscando compradores Excelente para este inmueble…', 'info', 4000);
     await nhEncolarWaNuevoInmueble(inmueble.id, { ref: inmueble.ref, auto: true });
   };
+
+  window.nhSyncParticularCaptado = async function (inmuebleId) {
+    if (!inmuebleId) return;
+    try {
+      await adminPost('admin-sync-particular-captado', { inmuebleId });
+    } catch {
+      /* best effort */
+    }
+  };
 })();

@@ -317,6 +317,14 @@
       "destination": "/api/notify?__action=captador-events-ingest"
     },
     {
+      "source": "/api/captador-events/pending",
+      "destination": "/api/notify?__action=captador-events-pending"
+    },
+    {
+      "source": "/api/captador-events/status",
+      "destination": "/api/notify?__action=captador-events-status"
+    },
+    {
       "source": "/api/cron-alfredo-alarm-digest",
       "destination": "/api/notify?__action=cron-alfredo-alarm-digest"
     },

@@ -1433,6 +1433,50 @@ async function handleAdminAlfredoAlarmDigest(req, res, body) {
   }
 }
 
+async function authorizeCronOrPanelKey(req) {
+  const secret = process.env.CRON_SECRET;
+  const bearer = req.headers?.authorization || req.headers?.Authorization || '';
+  if (secret && bearer === `Bearer ${secret}`) return { ok: true };
+  const api = verifyPanelApiKey(req);
+  return api;
+}
+
+async function handleCaptadorEventsPending(req, res) {
+  const auth = await authorizeCronOrPanelKey(req);
+  if (!auth.ok) return res.status(auth.status || 401).json({ ok: false, error: auth.error || 'No autorizado' });
+  try {
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { listPendingCaptadorEvents } = await import('../lib/server/captador-events-api.js');
+    const result = await listPendingCaptadorEvents({
+      limit: body.limit ?? 50,
+      tipos: body.tipos,
+    });
+    if (!result.ok) return res.status(503).json(result);
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('captador-events-pending', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
+async function handleCaptadorEventsStatus(req, res) {
+  const auth = await authorizeCronOrPanelKey(req);
+  if (!auth.ok) return res.status(auth.status || 401).json({ ok: false, error: auth.error || 'No autorizado' });
+  try {
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { patchCaptadorEventStatus } = await import('../lib/server/captador-events-api.js');
+    const result = await patchCaptadorEventStatus(body.event_id || body.id, {
+      status: body.status,
+      attempts: body.attempts,
+    });
+    if (!result.ok) return res.status(400).json(result);
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('captador-events-status', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleCronRebajaWaAuto(req, res) {
   const bearer = req.headers?.authorization || req.headers?.Authorization || '';
   const secret = process.env.CRON_SECRET;
@@ -1504,6 +1548,29 @@ async function handleAdminBotPanelOrder(req, res, body) {
   }
 }
 
+async function handleAdminSyncParticularCaptado(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const inmuebleId = body?.inmuebleId || body?.inmueble_id;
+    if (!inmuebleId) return res.status(400).json({ ok: false, error: 'inmuebleId requerido' });
+    const { SB_URL, svcHeaders } = await import('../lib/server/supabase-server.js');
+    const { syncParticularCaptadoForInmueble } = await import('../lib/server/particular-captado-sync.js');
+    const r = await fetch(
+      `${SB_URL}/rest/v1/inmuebles?id=eq.${encodeURIComponent(inmuebleId)}&select=id,ref,estado,propietario_telefono,cartera_privada&limit=1`,
+      { headers: svcHeaders() },
+    );
+    const rows = await r.json();
+    const inm = rows?.[0];
+    if (!inm) return res.status(404).json({ ok: false, error: 'Inmueble no encontrado' });
+    const result = await syncParticularCaptadoForInmueble(inm);
+    return res.status(200).json({ ok: true, ...result });
+  } catch (err) {
+    console.error('admin-sync-particular-captado', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminNuevoInmuebleWaAuto(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -1520,7 +1587,12 @@ async function handleAdminNuevoInmuebleWaAuto(req, res, body) {
     });
     if (!plan.ok) return res.status(400).json(plan);
     let dispatch = null;
-    if (body?.dispatch) dispatch = await dispatchWaPlanToVps(plan, body);
+    if (body?.dispatch) {
+      dispatch = await dispatchWaPlanToVps(plan, {
+        ...body,
+        idempotencyKey: plan.inmueble_id ? `nuevo_dispatch:${plan.inmueble_id}` : undefined,
+      });
+    }
     return res.status(200).json({ ...plan, dispatch });
   } catch (err) {
     console.error('admin-nuevo-inmueble-wa-auto', err);
@@ -2240,12 +2312,15 @@ export default async function handler(req, res) {
   if (action === 'admin-import-idealista-compradores') return handleAdminImportIdealistaCompradores(req, res, body);
   if (action === 'admin-backfill-idealista-interes') return handleAdminBackfillIdealistaInteres(req, res, body);
   if (action === 'captador-events-ingest') return handleCaptadorEventsIngest(req, res);
+  if (action === 'captador-events-pending') return handleCaptadorEventsPending(req, res);
+  if (action === 'captador-events-status') return handleCaptadorEventsStatus(req, res);
   if (action === 'admin-captador-events-list') return handleAdminCaptadorEventsList(req, res, body);
   if (action === 'admin-captador-health') return handleAdminCaptadorHealth(req, res, body);
   if (action === 'admin-captador-entity-last') return handleAdminCaptadorEntityLast(req, res, body);
   if (action === 'admin-alfredo-alarm-digest') return handleAdminAlfredoAlarmDigest(req, res, body);
   if (action === 'admin-rebaja-wa-auto') return handleAdminRebajaWaAutoPlan(req, res, body);
   if (action === 'admin-nuevo-inmueble-wa-auto') return handleAdminNuevoInmuebleWaAuto(req, res, body);
+  if (action === 'admin-sync-particular-captado') return handleAdminSyncParticularCaptado(req, res, body);
   if (action === 'admin-bot-panel-order') return handleAdminBotPanelOrder(req, res, body);
   if (action === 'admin-comprador-seguimiento-bot') return handleAdminCompradorSeguimientoBot(req, res, body);
   if (action === 'cron-alfredo-alarm-digest') return handleCronAlfredoAlarmDigest(req, res);
