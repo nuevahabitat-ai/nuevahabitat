@@ -132,9 +132,11 @@
     const body = rows
       .map((r) => {
         const id = r.entity_id || '';
-        return `<tr class="nh-est-lead-row nh-bot-est-row" data-entity-type="${esc(r.entity_type)}" data-entity-id="${esc(id)}" title="Abrir ficha">
+        const tipo = r.cliente_tipo || (r.entity_type === 'comprador' ? 'comprador' : 'particular');
+        const link = !!id;
+        return `<tr class="nh-est-lead-row nh-bot-est-row${link ? '' : ' nh-bot-est-row--nolink'}" data-entity-type="${esc(r.entity_type)}" data-cliente-tipo="${esc(tipo)}" data-entity-id="${esc(id)}" title="${link ? 'Abrir ficha · seguimientos y comentarios' : 'Sin ficha enlazada'}">
           <td>${esc(formatFecha(r.at))}</td>
-          <td><strong>${esc(r.nombre || '—')}</strong></td>
+          <td><strong class="${link ? 'nh-bot-est-client-link' : ''}">${esc(r.nombre || '—')}</strong></td>
           <td>${esc(FAM_LABEL[r.familia] || r.familia)}</td>
           <td>${esc(AGENT_LABEL[r.agent] || r.agent)}</td>
           <td>${esc(r.cliente_tipo)}</td>
@@ -155,19 +157,35 @@
     </div>`;
   }
 
+  async function openBotEstFicha(tr) {
+    const id = (tr.dataset.entityId || '').trim();
+    const clienteTipo = tr.dataset.clienteTipo || tr.dataset.entityType;
+    if (!id) {
+      window.nhToast?.('Este contacto no tiene ficha enlazada en el panel.', 'info');
+      return;
+    }
+    if (clienteTipo === 'comprador' || tr.dataset.entityType === 'comprador') {
+      if (typeof window.dashOpenCompCard === 'function') {
+        await window.dashOpenCompCard(id);
+        return;
+      }
+      if (typeof window.switchSection === 'function') window.switchSection('compradores');
+      await window.openCompCardModal?.(id);
+      return;
+    }
+    if (typeof window.dashOpenPartDetail === 'function') {
+      await window.dashOpenPartDetail(id);
+      return;
+    }
+    if (typeof window.switchSection === 'function') window.switchSection('seguimientos');
+    if (typeof window.loadParticulares === 'function') await window.loadParticulares(true);
+    await window.openPartCardModal?.(id);
+  }
+
   function bindRowClicks(root) {
     root.querySelectorAll('.nh-bot-est-row').forEach((tr) => {
       tr.onclick = () => {
-        const type = tr.dataset.entityType;
-        const id = tr.dataset.entityId;
-        if (!id) return;
-        if (type === 'comprador' && typeof window.switchSection === 'function') {
-          window.switchSection('compradores');
-          setTimeout(() => window.editComprador?.(id), 200);
-        } else if (type === 'particular' && typeof window.switchSection === 'function') {
-          window.switchSection('seguimientos');
-          setTimeout(() => window.openPartDetail?.(id), 200);
-        }
+        void openBotEstFicha(tr);
       };
     });
   }
@@ -386,6 +404,7 @@
       body +
       `<div class="nh-est-card" style="margin-top:1rem">
         <h4>Detalle · ${esc(VIEW_LABEL[_botEstView] || '')}</h4>
+        <p class="text-muted" style="font-size:.72rem;margin:0 0 .5rem">Pulsa una fila para abrir la ficha del cliente (estado, seguimientos y comentarios).</p>
         ${filtersHtml(tableRows)}
         ${tableHtml(tableRows)}
       </div>`;

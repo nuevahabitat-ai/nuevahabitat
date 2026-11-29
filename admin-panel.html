@@ -4905,7 +4905,7 @@ async function quickSetInmuebleEstado(id, estado){
   nhToast(`${ref}: ${label}`, 'success');
   loadPublications(true);
   if(estado === 'disponible' && p){
-  const merged = { ...p, estado: 'disponible', updated_at: new Date().toISOString() };
+    const merged = { ...p, estado: 'disponible', updated_at: new Date().toISOString() };
     setTimeout(() => window.nhMaybeAutoEncolarOnPublish?.(merged), 500);
   }
 }
@@ -5325,10 +5325,35 @@ async function dashEditParticular(id){
   setTimeout(() => editParticular(id), 120);
 }
 
+async function resolveParticularRow(id) {
+  const sid = String(id ?? '').trim();
+  if (!sid) return null;
+  let p = (_partData || []).find((x) => String(x.id) === sid);
+  if (p) return p;
+  p = (_dashCache?.particulares || []).find((x) => String(x.id) === sid);
+  if (p) {
+    if (!(_partData || []).some((x) => String(x.id) === sid)) _partData.push(p);
+    return p;
+  }
+  if (!window.nhSupabase) return null;
+  const cols =
+    'id,url,fuente,titulo,direccion,precio,m2,habitaciones,banos,zona,barrio,municipio,contacto_nombre,telefono,email,imagen_url,estado,ultimo_contacto_at,proxima_alarma_at,activo,created_at,descripcion';
+  const { data, error } = await window.nhSupabase.from('particulares').select(cols).eq('id', sid).maybeSingle();
+  if (error || !data) return null;
+  if (!(_partData || []).some((x) => String(x.id) === sid)) _partData.push(data);
+  return data;
+}
+
 async function dashOpenPartDetail(id){
+  await resolveParticularRow(id);
   if(!_partData?.length) await loadParticulares();
   switchSection('seguimientos');
-  setTimeout(() => openPartCardModal(id), 120);
+  await openPartCardModal(id);
+}
+
+async function dashOpenCompCard(id){
+  switchSection('compradores');
+  await openCompCardModal(id);
 }
 
 async function dashEditComprador(id){
@@ -5600,6 +5625,8 @@ window.dashSetLeadEstado = dashSetLeadEstado;
 window.dashWhatsAppLead = dashWhatsAppLead;
 window.dashEditParticular = dashEditParticular;
 window.dashOpenPartDetail = dashOpenPartDetail;
+window.dashOpenCompCard = dashOpenCompCard;
+window.resolveParticularRow = resolveParticularRow;
 window.dashEditComprador = dashEditComprador;
 window.dashCallComprador = dashCallComprador;
 window.dashWhatsAppComprador = dashWhatsAppComprador;
@@ -11306,8 +11333,8 @@ async function refreshPartCardModal(){
 
 async function openPartCardModal(id){
   _partCardModalId = id;
-  const p = _partData.find(x => x.id === id);
-  if(!p) return;
+  const p = await resolveParticularRow(id);
+  if(!p){ nhToast('Particular no encontrado', 'error'); return; }
   document.getElementById('part-card-kicker').textContent = PART_FUENTES[p.fuente] || 'Seguimiento';
   document.getElementById('part-card-title').textContent = p.titulo || p.direccion || 'Particular';
   document.getElementById('part-card-body').innerHTML = buildPartCardDetailHtml(p);
