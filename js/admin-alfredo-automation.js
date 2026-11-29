@@ -1,7 +1,13 @@
 /**
- * Alfredo — alarmas comprador + rebaja WA compatibles (encolar VPS).
+ * Alfredo — alarmas comprador + rebaja / nuevo inmueble WA (encolar VPS).
  */
 (function () {
+  function esc(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;');
+  }
+
   async function adminPost(action, body) {
     const {
       data: { session },
@@ -20,9 +26,60 @@
     return json;
   }
 
+  function showAlfredoDigestModal(json) {
+    let el = document.getElementById('alfredo-digest-modal');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'alfredo-digest-modal';
+      el.className = 'dash-modal';
+      el.setAttribute('role', 'dialog');
+      el.hidden = true;
+      el.innerHTML = `
+        <div class="dash-modal-panel" style="max-width:520px">
+          <div class="dash-modal-head">
+            <h3>Hoy toca — Alfredo</h3>
+            <button type="button" class="dash-modal-close" aria-label="Cerrar">×</button>
+          </div>
+          <div class="dash-modal-body" id="alfredo-digest-body" style="font-size:.82rem;white-space:pre-wrap;line-height:1.5"></div>
+          <div class="dash-modal-foot">
+            <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" data-alf-close>Cerrar</button>
+          </div>
+        </div>`;
+      document.body.appendChild(el);
+      el.querySelector('.dash-modal-close')?.addEventListener('click', () => closeAlfredoDigest());
+      el.querySelector('[data-alf-close]')?.addEventListener('click', () => closeAlfredoDigest());
+      el.addEventListener('click', (e) => {
+        if (e.target === el) closeAlfredoDigest();
+      });
+    }
+    const teleNote =
+      json.telegram?.ok === false
+        ? `\n\n⚠️ Telegram: ${json.telegram.error || 'sin enviar'}`
+        : json.telegram?.ok
+          ? '\n\n✓ Enviado a Telegram ops.'
+          : '';
+    const vpsNote = json.vps_dispatched
+      ? '\n✓ Evento VPS hoy_toca_compradores registrado.'
+      : '\nℹ️ Sin evento VPS (lista vacía o error).';
+    document.getElementById('alfredo-digest-body').textContent =
+      (json.message || 'Sin compradores en alarma.') + teleNote + vpsNote;
+    el.classList.add('open');
+    el.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAlfredoDigest() {
+    const el = document.getElementById('alfredo-digest-modal');
+    if (!el) return;
+    el.classList.remove('open');
+    el.hidden = true;
+    document.body.style.overflow = '';
+  }
+  window.closeAlfredoDigest = closeAlfredoDigest;
+
   window.nhAlfredoAlarmDigestTelegram = async function (opts) {
-    if (!confirm('¿Enviar a Telegram la lista "Hoy toca" (máx. 5 compradores en alarma)?')) return;
-    nhToast?.('Preparando lista Alfredo…', 'info', 4000);
+    if (!confirm('¿Generar lista "Hoy toca" (máx. 5 compradores en alarma) y avisar a Alfredo?')) return;
+    nhToast?.('Preparando lista…', 'info', 4000);
     try {
       const json = await adminPost('admin-alfredo-alarm-digest', {
         limit: opts?.limit ?? 5,
@@ -30,10 +87,17 @@
         dispatchVps: opts?.dispatchVps !== false,
         alarmDays: typeof getCompAlarmDays === 'function' ? getCompAlarmDays() : 14,
       });
-      if (json.telegram?.ok === false) {
-        nhToast?.('Lista generada pero Telegram falló: ' + (json.telegram.error || 'revisa ALFREDO_OPS_CHAT_ID'), 'error', 10000);
+      showAlfredoDigestModal(json);
+      if (json.telegram?.ok) {
+        nhToast?.(`Lista enviada a Telegram (${json.count || 0} comprador(es)).`, 'success', 6000);
+      } else if (json.vps_dispatched || (json.count || 0) > 0) {
+        nhToast?.(
+          `Orden registrada (${json.count || 0}). Lista en pantalla; Telegram pendiente (configura ALFREDO_OPS_CHAT_ID en Vercel).`,
+          'warning',
+          12000,
+        );
       } else {
-        nhToast?.(`Lista enviada (${json.count || 0} comprador(es)). Alfredo puede hacer seguimiento.`, 'success', 8000);
+        nhToast?.('Ningún comprador en alarma ahora.', 'info', 6000);
       }
     } catch (e) {
       nhToast?.(e.message || 'Error', 'error');
@@ -48,7 +112,7 @@
     const { inm, precioAnterior, precioNuevo } = _rebajaVisState;
     if (
       !confirm(
-        `¿Encolar WhatsApp de rebaja solo para compatibles EXCELENTES (≥85) sin aviso previo?\n\nAlfredo/Javier en VPS debe procesar el lote (panel_dispatch_wa).`,
+        `¿Encolar WhatsApp de rebaja solo para compatibles EXCELENTES (≥85) sin aviso previo?\n\nAlfredo en VPS debe procesar el lote (panel_dispatch_wa).`,
       )
     )
       return;
@@ -59,15 +123,20 @@
         precio_anterior: precioAnterior,
         precio_nuevo: precioNuevo,
         minScore: 85,
+        strict: true,
         agent: 'alfredo',
         dispatch: true,
       });
       const n = json.count || 0;
       if (!n) {
-        nhToast?.('Ningún compatible excelente sin WA previo.', 'info', 7000);
+        nhToast?.('Ningún compatible Excelente sin WA previo.', 'info', 7000);
         return;
       }
-      nhToast?.(`Encolados ${n} WA(s). batch: ${json.dispatch?.batch_id || '—'}. Revisa Bots → Actividad.`, 'success', 10000);
+      if (json.dispatch?.ok === false) {
+        nhToast?.('Plan listo pero VPS no encolado: ' + (json.dispatch?.ingest?.error || 'revisa Bots → Actividad'), 'error', 10000);
+        return;
+      }
+      nhToast?.(`Orden encolada: ${n} WA(s). batch ${json.dispatch?.batch_id || '—'}. VPS debe enviar.`, 'success', 10000);
     } catch (e) {
       nhToast?.(e.message || 'Error', 'error');
     }

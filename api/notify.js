@@ -1363,6 +1363,7 @@ async function handleAdminRebajaWaAutoPlan(req, res, body) {
       precioAnterior: body?.precio_anterior ?? body?.precioAnterior,
       precioNuevo: body?.precio_nuevo ?? body?.precioNuevo,
       minScore: body?.minScore ?? 85,
+      strict: body?.strict !== false,
       agent: body?.agent || 'alfredo',
     });
     if (!plan.ok) return res.status(400).json(plan);
@@ -1371,6 +1372,30 @@ async function handleAdminRebajaWaAutoPlan(req, res, body) {
     return res.status(200).json({ ...plan, dispatch });
   } catch (err) {
     console.error('admin-rebaja-wa-auto', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
+async function handleAdminNuevoInmuebleWaAuto(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const { planNuevoInmuebleCompatiblesWa, dispatchWaPlanToVps } = await import('../lib/server/inmueble-compatibles-wa-auto.js');
+    const inmuebleId = body?.inmuebleId || body?.inmueble_id;
+    if (!inmuebleId) return res.status(400).json({ ok: false, error: 'inmuebleId requerido' });
+    const plan = await planNuevoInmuebleCompatiblesWa({
+      inmuebleId,
+      minScore: body?.minScore ?? 85,
+      strict: body?.strict !== false,
+      maxRecipients: body?.maxRecipients ?? 25,
+      agent: body?.agent || 'alfredo',
+    });
+    if (!plan.ok) return res.status(400).json(plan);
+    let dispatch = null;
+    if (body?.dispatch) dispatch = await dispatchWaPlanToVps(plan, body);
+    return res.status(200).json({ ...plan, dispatch });
+  } catch (err) {
+    console.error('admin-nuevo-inmueble-wa-auto', err);
     return res.status(500).json({ ok: false, error: err.message });
   }
 }
@@ -2092,6 +2117,7 @@ export default async function handler(req, res) {
   if (action === 'admin-captador-entity-last') return handleAdminCaptadorEntityLast(req, res, body);
   if (action === 'admin-alfredo-alarm-digest') return handleAdminAlfredoAlarmDigest(req, res, body);
   if (action === 'admin-rebaja-wa-auto') return handleAdminRebajaWaAutoPlan(req, res, body);
+  if (action === 'admin-nuevo-inmueble-wa-auto') return handleAdminNuevoInmuebleWaAuto(req, res, body);
   if (action === 'admin-comprador-seguimiento-bot') return handleAdminCompradorSeguimientoBot(req, res, body);
   if (action === 'cron-alfredo-alarm-digest') return handleCronAlfredoAlarmDigest(req, res);
   if (action === 'admin-bot-metrics') return handleAdminBotMetrics(req, res, body);

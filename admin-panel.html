@@ -2978,6 +2978,7 @@ select.adm-control{
 <script src="js/admin-bots-dashboard.js"></script>
 <script src="js/admin-captador-vps.js"></script>
 <script src="js/admin-alfredo-automation.js"></script>
+<script src="js/admin-inmueble-wa-compatibles.js"></script>
 <script src="js/admin-link-idealista-auto.js"></script>
 <script src="js/admin-compradores-auto-presupuesto.js"></script>
 <script src="js/admin-agent-panel.js"></script>
@@ -3913,6 +3914,7 @@ async function publishProperty(){
       document.getElementById('wiz-ok').textContent = '✅ Inmueble publicado correctamente.' + vendWarn;
       loadVendedores();
       await notifyMatchesForNewInmueble(data);
+      setTimeout(() => window.nhOfferWaAfterPublish?.(data), 800);
       if(_fromParticularId){
         const partId = _fromParticularId;
         await markParticularCaptadoAfterPublish(partId, refVal, true);
@@ -9812,6 +9814,7 @@ async function refreshCapturaCompradoresModalBody(){
   }
   foot.innerHTML = `
     ${pendingPhone.length ? `<button type="button" class="adm-btn adm-btn-green adm-btn-sm" onclick="sendCapturaCompradoresWhatsApp()">Enviar WhatsApp a seleccionados (${pendingPhone.length})</button>` : ''}
+    ${_capturaCompState?.inmueble?.id ? `<button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="nhEncolarWaNuevoInmueble('${_capturaCompState.inmueble.id}')">Encolar Alfredo (cruce Excelente)</button>` : ''}
     ${statusMsg}
     <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="closeCapturaCompradoresModal(${_capturaCompState.particularId ? 'true' : 'false'})">Cerrar${_capturaCompState.particularId ? ' sin avisar' : ''}</button>`;
 }
