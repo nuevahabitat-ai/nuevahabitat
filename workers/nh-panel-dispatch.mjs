@@ -593,7 +593,12 @@ async function tickOrders(state) {
       p.agent === "javier" ? "javier" : intent === "sanear_particulares" ? "jose" : null;
 
     /* --- digest a Telegram --------------------------------------------- */
-    const digest = String(p.message ?? p.message_compradores ?? p.message_particulares ?? "").trim();
+    // "sanear_todo" trae dos digests (compradores y particulares): se envían
+    // los dos en el mismo mensaje.
+    const digest = [p.message, p.message_compradores, p.message_particulares]
+      .filter((x) => typeof x === "string" && x.trim())
+      .join("\n\n")
+      .trim();
     if (digest && !p.panel_telegram_sent && !p.vps_telegram) {
       if (CFG.dryRun) {
         log(`[dry-run] Telegram ← ${digest.replace(/\s+/g, " ").slice(0, 140)}`);
