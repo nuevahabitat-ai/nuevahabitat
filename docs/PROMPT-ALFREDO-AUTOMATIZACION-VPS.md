@@ -55,11 +55,11 @@ Cada 1–2 min (o tras poll Supabase `captador_eventos` donde `tipo=panel_dispat
 
 ### B) Alfredo «hoy toca»
 
-Al recibir `hoy_toca_compradores`:
+Al recibir `hoy_toca_compradores` (payload incluye **`message`** texto completo + `comprador_ids`):
 
-- Responder en Telegram con la misma lista (ya la manda el panel) O  
-- Comando `/alfredo seguimientos hoy` que liste los IDs y ofrezca **enviar plantilla seguimiento** uno a uno  
-- Tras cada WA → `admin-comprador-seguimiento-bot`
+1. **Si `send_telegram`**: enviar `payload.message` al chat ops de Alfredo (el mismo donde ya mandas alarmas vencidas) — **el panel no necesita `ALFREDO_OPS_CHAT_ID` en Vercel** si lo haces aquí.  
+2. Comando `/alfredo seguimientos hoy` opcional  
+3. Tras cada WA → `admin-comprador-seguimiento-bot`
 
 ### C) Nuevo inmueble publicado (futuro cercano)
 
