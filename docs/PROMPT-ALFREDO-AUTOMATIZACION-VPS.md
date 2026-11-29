@@ -1,0 +1,87 @@
+# Prompt VPS — Alfredo automático (alarmas + rebaja WA)
+
+El **panel NH** ya hace la mitad. Falta el **worker Captador** que lea eventos y mande WhatsApp con topes Meta.
+
+## Qué hace el panel ya
+
+1. **Botón «Hoy toca → Alfredo»** (Compradores)  
+   - `POST /api/notify?__action=admin-alfredo-alarm-digest`  
+   - Telegram ops (`ALFREDO_OPS_CHAT_ID` + `ALFREDO_TELEGRAM_BOT_TOKEN` en Vercel)  
+   - Evento VPS: `telegram_comando` / `hoy_toca_compradores`
+
+2. **Rebaja → «Encolar WA Alfredo»**  
+   - Solo compradores **compatibles score ≥ 85**, sin fila en `comprador_inmueble_wa_avisos`  
+   - Evento: `tipo: panel_dispatch_wa` en `captador_eventos`  
+   - `payload.messages[]`: `{ comprador_id, telefono, text, score }`
+
+3. **Registrar seguimiento tras WA** (VPS llama al cerrar cada mensaje)  
+```http
+POST https://www.nuevahabitat.com/api/notify?__action=admin-comprador-seguimiento-bot
+Authorization: Bearer $NH_PANEL_API_KEY
+Content-Type: application/json
+
+{
+  "comprador_id": "uuid",
+  "comentario": "WhatsApp rebaja REF-123 · link enviado",
+  "agent": "alfredo",
+  "channel": "whatsapp",
+  "idempotency_key": "wa:rebaja:uuid:inmuebleId"
+}
+```
+   Actualiza `ultimo_contacto_at`, `proxima_alarma_at`, `notas` + evento `contacto_comprador`.
+
+## Cron opcional (mañanas)
+
+```http
+POST https://www.nuevahabitat.com/api/cron-alfredo-alarm-digest
+Authorization: Bearer $CRON_SECRET
+{"limit":5,"dispatchVps":true}
+```
+
+## Qué implementar en Captador (tú)
+
+### A) Worker `panel_dispatch_wa`
+
+Cada 1–2 min (o tras poll Supabase `captador_eventos` donde `tipo=panel_dispatch_wa` y no procesado):
+
+1. Leer lote `payload.messages`  
+2. Por cada mensaje, respetar **cooldown WA** (5 días / 6 h / 12–15 día — mismos que envío actual)  
+3. Enviar WA línea Alfredo (3005) o Javier (3006) según `agent` del evento  
+4. Llamar `admin-comprador-seguimiento-bot`  
+5. Insertar `comprador_inmueble_wa_avisos` (motivo `rebaja_compatible` o `compatible`)  
+6. Evento `wa_comprador` con `entity_id` comprador + inmueble en payload  
+
+**No reenviar** si teléfono ya tiene aviso ese inmueble (doble check).
+
+### B) Alfredo «hoy toca»
+
+Al recibir `hoy_toca_compradores`:
+
+- Responder en Telegram con la misma lista (ya la manda el panel) O  
+- Comando `/alfredo seguimientos hoy` que liste los IDs y ofrezca **enviar plantilla seguimiento** uno a uno  
+- Tras cada WA → `admin-comprador-seguimiento-bot`
+
+### C) Nuevo inmueble publicado (futuro cercano)
+
+Panel puede emitir `panel_dispatch_wa` con `motivo: match_nuevo_inmueble` (mismo motor score ≥ 85). Misma cola.
+
+## Tipos evento (añadir en nhLogEvent)
+
+| tipo | Uso |
+|------|-----|
+| `panel_dispatch_wa` | Lote WA desde panel |
+| `contacto_comprador` | Seguimiento registrado (API) |
+
+## Env Vercel (Daniel)
+
+- `ALFREDO_TELEGRAM_BOT_TOKEN`  
+- `ALFREDO_OPS_CHAT_ID` (chat ops / Daniel)  
+
+Sin chat ID: el panel igual genera la lista; solo falla el Telegram.
+
+## Prueba
+
+1. Panel: rebaja un inmueble → Encolar WA Alfredo  
+2. Supabase: fila `captador_eventos` `panel_dispatch_wa`  
+3. VPS: procesar → WA real  
+4. Panel: comprador sin alarma, nota nueva, Bots → Actividad `wa_comprador`

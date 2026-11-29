@@ -315,6 +315,10 @@
     {
       "source": "/api/captador-events",
       "destination": "/api/notify?__action=captador-events-ingest"
+    },
+    {
+      "source": "/api/cron-alfredo-alarm-digest",
+      "destination": "/api/notify?__action=cron-alfredo-alarm-digest"
     }
   ],
   "headers": [

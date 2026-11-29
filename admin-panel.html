@@ -1132,9 +1132,12 @@ select.adm-control{
         </div>
 
         <!-- Filtros estado -->
-        <div id="comp-alarm-banner" class="adm-alarm-banner" style="display:none;margin-bottom:.75rem">
-          <div><strong>⏰ Alarmas de seguimiento</strong> — <span id="comp-alarm-text"></span></div>
-          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="filterCompradores('alarmas')">Ver alarmas</button>
+        <div id="comp-alarm-banner" class="adm-alarm-banner" style="display:none;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem">
+          <div style="flex:1;min-width:200px"><strong>⏰ Alarmas de seguimiento</strong> — <span id="comp-alarm-text"></span></div>
+          <div style="display:flex;gap:.35rem;flex-wrap:wrap">
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="filterCompradores('alarmas')">Ver alarmas</button>
+            <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="nhAlfredoAlarmDigestTelegram()">📲 Hoy toca → Alfredo</button>
+          </div>
         </div>
 
         <div class="adm-subtabs" style="margin-bottom:.75rem">
@@ -2967,6 +2970,7 @@ select.adm-control{
 <script src="js/admin-alfredo-ficha-sync.js"></script>
 <script src="js/admin-bots-dashboard.js"></script>
 <script src="js/admin-captador-vps.js"></script>
+<script src="js/admin-alfredo-automation.js"></script>
 <script src="js/admin-link-idealista-auto.js"></script>
 <script src="js/admin-compradores-auto-presupuesto.js"></script>
 <script src="js/admin-agent-panel.js"></script>
