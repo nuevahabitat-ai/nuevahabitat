@@ -6,6 +6,8 @@ Para KPIs **Javier**, WA reales y comandos Telegram. Tabla: `captador_eventos` (
 
 ```
 POST https://www.nuevahabitat.com/api/captador-events
+
+(Vercel Hobby: máximo **12** serverless; esta ruta es **rewrite** → `api/notify`, no un `api/captador-events.js` aparte.)
 Authorization: Bearer $NH_PANEL_API_KEY
 Content-Type: application/json
 ```
