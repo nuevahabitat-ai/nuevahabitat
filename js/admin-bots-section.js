@@ -181,21 +181,38 @@
         return;
       }
       root.innerHTML = `
-        <p class="text-muted" style="font-size:.76rem;margin:0 0 .65rem">${rows.length} eventos (14 días)</p>
+        <p class="text-muted" style="font-size:.76rem;margin:0 0 .65rem">${rows.length} eventos (14 días) · pulsa una fila con cliente para abrir la ficha</p>
         <div class="nh-est-table-wrap" style="max-height:420px;overflow:auto">
           <table class="adm-table nh-est-leads-table" style="font-size:.78rem;width:100%">
-            <thead><tr><th>Fecha</th><th>Agente</th><th>Tipo</th><th>Canal</th><th>Detalle</th></tr></thead>
+            <thead><tr><th>Fecha</th><th>Agente</th><th>Tipo</th><th>Cliente</th><th>Canal</th><th>Detalle</th></tr></thead>
             <tbody>
               ${rows
                 .map((e) => {
-                  const det = e.payload && Object.keys(e.payload).length ? JSON.stringify(e.payload).slice(0, 80) : '—';
-                  return `<tr><td>${esc(new Date(e.created_at).toLocaleString('es-ES'))}</td><td>${esc(e.agent)}</td><td>${esc(e.tipo)}</td><td>${esc(e.channel || '—')}</td><td>${esc(det)}</td></tr>`;
+                  const ent = window.nhResolveEntityFromCaptadorEvent?.(e) || {};
+                  const id = ent.entity_id || '';
+                  const det =
+                    typeof window.nhCaptadorEventDetalleCorto === 'function'
+                      ? window.nhCaptadorEventDetalleCorto(e)
+                      : JSON.stringify(e.payload || {}).slice(0, 80);
+                  const link = !!id;
+                  const nombre = ent.label && ent.label !== 'Comprador' && ent.label !== 'Particular' ? ent.label : id ? ent.label : '—';
+                  return `<tr class="nh-est-lead-row nh-bot-est-row${link ? '' : ' nh-bot-est-row--nolink'}" data-entity-type="${esc(ent.entity_type || '')}" data-cliente-tipo="${esc(ent.cliente_tipo || '')}" data-entity-id="${esc(id)}" title="${link ? 'Abrir ficha · seguimientos' : 'Sin ficha enlazada'}">
+                    <td>${esc(new Date(e.created_at).toLocaleString('es-ES'))}</td>
+                    <td>${esc(e.agent)}</td>
+                    <td>${esc(e.tipo)}</td>
+                    <td><strong class="${link ? 'nh-bot-est-client-link' : ''}">${esc(nombre)}</strong></td>
+                    <td>${esc(e.channel || '—')}</td>
+                    <td>${esc(det)}</td>
+                  </tr>`;
                 })
                 .join('')}
             </tbody>
           </table>
         </div>
         <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" style="margin-top:.5rem" id="bots-act-refresh">↻</button>`;
+      root.querySelectorAll('.nh-bot-est-row').forEach((tr) => {
+        tr.onclick = () => void window.nhOpenBotEstRowFicha?.(tr);
+      });
       root.querySelector('#bots-act-refresh')?.addEventListener('click', () => loadBotsActividad());
     } catch (e) {
       root.innerHTML = `<p style="color:var(--orange);font-size:.82rem">${esc(e.message)}</p>`;

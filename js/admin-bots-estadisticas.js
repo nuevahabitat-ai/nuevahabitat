@@ -157,35 +157,10 @@
     </div>`;
   }
 
-  async function openBotEstFicha(tr) {
-    const id = (tr.dataset.entityId || '').trim();
-    const clienteTipo = tr.dataset.clienteTipo || tr.dataset.entityType;
-    if (!id) {
-      window.nhToast?.('Este contacto no tiene ficha enlazada en el panel.', 'info');
-      return;
-    }
-    if (clienteTipo === 'comprador' || tr.dataset.entityType === 'comprador') {
-      if (typeof window.dashOpenCompCard === 'function') {
-        await window.dashOpenCompCard(id);
-        return;
-      }
-      if (typeof window.switchSection === 'function') window.switchSection('compradores');
-      await window.openCompCardModal?.(id);
-      return;
-    }
-    if (typeof window.dashOpenPartDetail === 'function') {
-      await window.dashOpenPartDetail(id);
-      return;
-    }
-    if (typeof window.switchSection === 'function') window.switchSection('seguimientos');
-    if (typeof window.loadParticulares === 'function') await window.loadParticulares(true);
-    await window.openPartCardModal?.(id);
-  }
-
   function bindRowClicks(root) {
     root.querySelectorAll('.nh-bot-est-row').forEach((tr) => {
       tr.onclick = () => {
-        void openBotEstFicha(tr);
+        void window.nhOpenBotEstRowFicha?.(tr);
       };
     });
   }
