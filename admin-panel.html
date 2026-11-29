@@ -2966,6 +2966,7 @@ select.adm-control{
 <script src="js/admin-idealista-compradores-import.js"></script>
 <script src="js/admin-alfredo-ficha-sync.js"></script>
 <script src="js/admin-bots-dashboard.js"></script>
+<script src="js/admin-captador-vps.js"></script>
 <script src="js/admin-link-idealista-auto.js"></script>
 <script src="js/admin-compradores-auto-presupuesto.js"></script>
 <script src="js/admin-agent-panel.js"></script>
@@ -10520,6 +10521,7 @@ function buildCompCardDetailHtml(c){
   ];
   const days = compDaysWithoutFollowUp(c);
   return `
+    <div id="comp-card-vps-event"></div>
     <div style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">
       ${buildSeguimientoFollowUpHtml({
         alarm,
@@ -10568,6 +10570,7 @@ async function openCompCardModal(id){
   document.getElementById('comp-card-title').textContent = c.nombre || 'Comprador';
   document.getElementById('comp-card-body').innerHTML = buildCompCardDetailHtml(c);
   await loadAdminClienteDocumentos(c.email, document.getElementById('comp-card-docs'));
+  window.nhLoadEntityVpsEvent?.('comprador', c.id, 'comp-card-vps-event');
   document.getElementById('comp-card-foot').innerHTML = `
     <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="editComprador('${c.id}');closeCompCardModal()">Editar ficha</button>
     <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="closeCompCardModal()">Cerrar</button>`;
@@ -11199,6 +11202,7 @@ function buildPartCardDetailHtml(p){
     ['Email', p.email || '—'],
   ];
   return `
+    <div id="part-card-vps-event"></div>
     <div style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">
       ${PART_FUENTES[p.fuente]||p.fuente} · ${PART_ESTADOS[p.estado]||p.estado}
       <div style="margin-top:.35rem">${partSeguimientoHtml(p)}</div>
@@ -11258,6 +11262,7 @@ async function openPartCardModal(id){
     <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="editParticular('${p.id}');closePartCardModal()">Editar ficha</button>
     <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="closePartCardModal()">Cerrar</button>`;
   await loadPartCardSeguimientos(id);
+  window.nhLoadEntityVpsEvent?.('particular', p.id, 'part-card-vps-event');
   const m = document.getElementById('part-card-modal');
   m.classList.add('open');
   m.hidden = false;

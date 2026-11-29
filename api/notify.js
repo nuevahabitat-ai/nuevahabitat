@@ -1196,6 +1196,44 @@ async function handleAdminCaptadorEventsList(req, res, body) {
   }
 }
 
+async function handleAdminCaptadorHealth(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const days = Math.min(Number(body?.days) || 7, 14);
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    const { listCaptadorEvents, computeCaptadorHealth } = await import('../lib/server/captador-events-api.js');
+    const rows = await listCaptadorEvents({ since, limit: body?.limit ?? 1500 });
+    if (rows === null) {
+      return res.status(503).json({ ok: false, error: 'Tabla captador_eventos no existe. Migración 076.' });
+    }
+    const health = computeCaptadorHealth(rows, { javierSilentHours: body?.javierSilentHours });
+    return res.status(200).json({ ok: true, days, health, sampleSize: rows.length });
+  } catch (err) {
+    console.error('admin-captador-health', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
+async function handleAdminCaptadorEntityLast(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const entityId = body?.entity_id || body?.entityId;
+    const entityType = body?.entity_type || body?.entityType;
+    if (!entityId) return res.status(400).json({ ok: false, error: 'entity_id requerido' });
+    const { latestEventForEntity } = await import('../lib/server/captador-events-api.js');
+    const row = await latestEventForEntity(entityId, entityType);
+    if (row === undefined) {
+      return res.status(503).json({ ok: false, error: 'Tabla captador_eventos no disponible' });
+    }
+    return res.status(200).json({ ok: true, event: row });
+  } catch (err) {
+    console.error('admin-captador-entity-last', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminBotMetrics(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -1935,6 +1973,8 @@ export default async function handler(req, res) {
   if (action === 'admin-backfill-idealista-interes') return handleAdminBackfillIdealistaInteres(req, res, body);
   if (action === 'captador-events-ingest') return handleCaptadorEventsIngest(req, res);
   if (action === 'admin-captador-events-list') return handleAdminCaptadorEventsList(req, res, body);
+  if (action === 'admin-captador-health') return handleAdminCaptadorHealth(req, res, body);
+  if (action === 'admin-captador-entity-last') return handleAdminCaptadorEntityLast(req, res, body);
   if (action === 'admin-bot-metrics') return handleAdminBotMetrics(req, res, body);
   if (action === 'admin-sync-captador-pipeline') return handleAdminSyncCaptadorPipeline(req, res, body);
   if (action === 'admin-enrich-alfredo-fichas') return handleAdminEnrichAlfredoFichas(req, res, body);

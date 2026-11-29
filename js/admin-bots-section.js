@@ -205,34 +205,11 @@
   function renderIntegracion() {
     const root = document.getElementById('bots-panel-integracion');
     if (!root) return;
-    const url = 'https://www.nuevahabitat.com/api/captador-events';
-    const sample = `curl -sS -X POST '${url}' \\
-  -H 'Authorization: Bearer $NH_PANEL_API_KEY' \\
-  -H 'Content-Type: application/json' \\
-  -d '{"events":[{"agent":"javier","tipo":"wa_propietario","channel":"whatsapp","idempotency_key":"test:1","payload":{"demo":true}}]}'`;
-    root.innerHTML = `
-      <Input class="adm-card" style="padding:1rem">
-        <h4>Paso 1 — Supabase</h4>
-        <p class="text-muted" style="font-size:.78rem">Ejecutar migración <code>076_captador_eventos.sql</code>.</p>
-        <h4 style="margin-top:1rem">Paso 2 — VPS</h4>
-        <p class="text-muted" style="font-size:.78rem;line-height:1.5">
-          Tras cada acción relevante en <code>nh-panel.ts</code>, llamar a ingest (helper <code>nhLogEvent</code>).
-          Documentación: <code>docs/CAPTADOR-EVENTOS-API.md</code> en repo NH.
-        </p>
-        <h4 style="margin-top:1rem">Paso 3 — Probar ingest</h4>
-        <pre style="font-size:.68rem;overflow:auto;padding:.75rem;background:var(--surface2);border-radius:8px;border:1px solid var(--border)">${esc(sample)}</pre>
-        <h4 style="margin-top:1rem">Cron panel (opcional)</h4>
-        <p class="text-muted" style="font-size:.78rem">
-          <code>POST /api/cron-captador-pipeline</code> con <code>Authorization: Bearer $CRON_SECRET</code> — fichas + inferencia.
-        </p>
-        <h4 style="margin-top:1rem">Tipos mínimos recomendados</h4>
-        <ul class="text-muted" style="font-size:.76rem;line-height:1.6;margin:0;padding-left:1.2rem">
-          <li><code>kelify_nuevo</code> (jose) · <code>wa_propietario</code> (jose/javier)</li>
-          <li><code>wa_comprador</code> (alfredo) · <code>nota_comprador</code> / <code>contacto_comprador</code></li>
-          <li><code>telegram_comando</code> (alfredo) · <code>compatibles_detectados</code></li>
-        </ul>
-      </input>`;
-    root.innerHTML = root.innerHTML.replace(/<Input/g, '<div').replace(/<\/input>/gi, '</div>');
+    if (typeof window.nhRenderCaptadorHealth === 'function') {
+      window.nhRenderCaptadorHealth('bots-panel-integracion');
+      return;
+    }
+    root.innerHTML = '<p class="text-muted">Cargando monitor VPS…</p>';
   }
 
   function switchBotsTab(tab) {
