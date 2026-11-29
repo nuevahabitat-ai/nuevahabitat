@@ -317,8 +317,9 @@
   }
 
   function getComp(id) {
+    var sid = String(id || '');
     return getCompData().find(function (x) {
-      return x.id === id;
+      return String(x.id) === sid;
     });
   }
 

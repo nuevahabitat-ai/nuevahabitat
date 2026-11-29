@@ -4238,7 +4238,7 @@ async function confirmHonorariosTransferencia(tipo, id, nombre){
 function honorariosTransferConfirmBtn(tipo, row){
   if(row.honorarios_pagado || !row.honorarios_transferencia_pendiente) return '';
   const nom = (row.nombre || '').replace(/'/g, "\\'");
-  return `<button type="button" class="adm-btn adm-btn-sm adm-btn-gold" onclick="confirmHonorariosTransferencia('${tipo}','${row.id}','${nom}')" title="Confirmar ingreso en N26">✓ Confirmar transf.</button>`;
+  return `<button type="button" class="adm-btn adm-btn-sm adm-btn-gold" onclick="event.stopPropagation();confirmHonorariosTransferencia('${tipo}','${row.id}','${nom}')" title="Confirmar ingreso en N26">✓ Confirmar transf.</button>`;
 }
 
 let _compMatchState = null;
@@ -4342,7 +4342,7 @@ function renderCompMatchList(matches, alreadySentInmuebleIds){
 }
 
 async function openCompMatchModal(id){
-  const c = _compData.find(x => x.id === id);
+  const c = await resolveCompradorRow(id);
   if(!c){ nhToast('Comprador no encontrado', 'error'); return; }
   if(!_pubData.length) await ensurePubData();
   const matches = getMatchesForComprador(c);
@@ -5300,11 +5300,10 @@ async function dashOpenPartDetail(id){
 }
 
 async function dashEditComprador(id){
-  const c = _dashCache.compradores.find(x => x.id === id);
-  if(c && !_compData.find(x => x.id === id)) _compData.push(c);
-  else if(!_compData.length) await loadCompradores();
   switchSection('compradores');
-  setTimeout(() => editComprador(id), 120);
+  if(!_compData.length) await loadCompradores(true);
+  await resolveCompradorRow(id);
+  setTimeout(() => editComprador(id), 80);
 }
 
 function dashCallComprador(id){
@@ -7608,6 +7607,60 @@ let _compData = [];
 let _compCardModalId = null;
 let _compFilter = 'todos';
 
+function findCompradorLocal(id) {
+  const sid = String(id ?? '').trim();
+  if (!sid) return null;
+  return (_compData || []).find((x) => String(x.id) === sid)
+    || (_dashCache?.compradores || []).find((x) => String(x.id) === sid)
+    || null;
+}
+
+/** Busca en memoria o Supabase (evita «no encontrado» al abrir desde dashboard/bots). */
+async function resolveCompradorRow(id, opts = {}) {
+  const fetchRow = opts.fetch !== false;
+  let c = findCompradorLocal(id);
+  if (c) {
+    const sid = String(c.id);
+    if (!(_compData || []).some((x) => String(x.id) === sid)) {
+      _compData.push(c);
+      window._compData = _compData;
+    }
+    return c;
+  }
+  const sid = String(id ?? '').trim();
+  if (!sid || !fetchRow || !window.nhSupabase) return null;
+  const cols =
+    'id,nombre,email,telefono,activo,descartado_at,presupuesto_min,presupuesto_max,tipo_inmueble,habitaciones_min,ascensor,planta_max_sin_ascensor,balcon_terraza_indispensable,m2_min,banos_min,exterior_indispensable,zona_buscada,notas,honorarios,honorarios_pagado,honorarios_pagado_at,honorarios_metodo_pago,honorarios_transferencia_pendiente,honorarios_transferencia_at,ultimo_contacto_at,proxima_alarma_at,created_at';
+  let res = await window.nhSupabase.from('compradores').select(cols).eq('id', sid).maybeSingle();
+  if (res.error && /ultimo_contacto_at|descartado_at/.test(res.error.message)) {
+    res = await window.nhSupabase
+      .from('compradores')
+      .select(
+        'id,nombre,email,telefono,activo,presupuesto_min,presupuesto_max,tipo_inmueble,habitaciones_min,ascensor,zona_buscada,notas,honorarios,created_at',
+      )
+      .eq('id', sid)
+      .maybeSingle();
+  }
+  if (res.error || !res.data) return null;
+  const idx = _compData.findIndex((x) => String(x.id) === sid);
+  if (idx >= 0) _compData[idx] = { ..._compData[idx], ...res.data };
+  else _compData.push(res.data);
+  window._compData = _compData;
+  return res.data;
+}
+
+/** En ficha no mostrar calle, número ni planta en zona importada. */
+function compZonaDisplay(zona) {
+  const z = String(zona || '').trim();
+  if (!z) return '';
+  const streetRe = /\b(carrer|calle|avinguda|av\.?\s|plaça|plaza|passeig|ronda|via\s|carretera)\b/i;
+  const parts = z.split(/[,·]/).map((s) => s.trim()).filter(Boolean);
+  const safe = parts.filter((p) => !streetRe.test(p) && !/\d+\s*[-–]?\s*\d/.test(p));
+  if (safe.length) return safe.join(', ');
+  if (streetRe.test(z)) return parts.find((p) => !streetRe.test(p)) || 'Zona sin detallar';
+  return z;
+}
+
 function phoneSearchDigits(raw){
   if(!raw) return '';
   let d = String(raw).replace(/\D/g, '');
@@ -7816,16 +7869,16 @@ function buildCompWhatsAppMsg(c, inmuebles, templateKey){
   return msg.trim();
 }
 
-function admWhatsAppComprador(id){
-  const c = _compData.find(x => x.id === id);
+async function admWhatsAppComprador(id){
+  const c = await resolveCompradorRow(id);
   if(!c){ nhToast('Comprador no encontrado', 'error'); return; }
   if(!normalizePhoneWa(c.telefono)){ nhToast('Este comprador no tiene teléfono.', 'info'); return; }
   nhOpenWhatsApp(c.telefono, buildCompWhatsAppMsg(c, null, 'seguimiento'));
   markCompradorContactado(id, 'WhatsApp (seguimiento) enviado.').then(() => loadCompradores());
 }
 
-function admCallComprador(id){
-  const c = _compData.find(x => x.id === id);
+async function admCallComprador(id){
+  const c = await resolveCompradorRow(id);
   if(!c?.telefono){ nhToast('Este comprador no tiene teléfono.', 'info'); return; }
   const href = telHref(c.telefono);
   if(!href){ nhToast('Teléfono no válido.', 'error'); return; }
@@ -7833,8 +7886,8 @@ function admCallComprador(id){
   markCompradorContactado(id, 'Llamada telefónica').then(() => loadCompradores());
 }
 
-function admEmailComprador(id){
-  const c = _compData.find(x => x.id === id);
+async function admEmailComprador(id){
+  const c = await resolveCompradorRow(id);
   if(!c?.email){ nhToast('Este comprador no tiene email.', 'info'); return; }
   const subject = encodeURIComponent('NuevaHabitat · Tu búsqueda de vivienda');
   const body = encodeURIComponent(`Hola ${(c.nombre||'').trim()},\n\nTe escribo desde NuevaHabitat respecto a tu búsqueda${c.zona_buscada ? ' en '+c.zona_buscada : ''}.\n\nUn saludo.`);
@@ -7972,7 +8025,7 @@ function renderCompradores(){
           ${c.ascensor?`<span>🛗 Ascensor</span>`:(c.planta_max_sin_ascensor != null && c.planta_max_sin_ascensor !== '' ? `<span>🪜 Sin ascensor · hasta ${Number(c.planta_max_sin_ascensor)===0?'bajo':c.planta_max_sin_ascensor+'ª'}</span>` : '')}
           ${c.balcon_terraza_indispensable?`<span>🌿 Balcón/terraza</span>`:''}
           ${c.exterior_indispensable?`<span>☀ Exterior</span>`:''}
-          ${c.zona_buscada?`<span>📍 ${dashEsc(c.zona_buscada)}</span>`:''}
+          ${c.zona_buscada?`<span title="${dashEsc(c.zona_buscada)}">📍 ${dashEsc(compZonaDisplay(c.zona_buscada))}</span>`:''}
         </div>
         <div class="pub-meta" style="margin-top:.2rem">
           ${c.telefono?`<span>📞 ${dashEsc(c.telefono)}</span>`:''}
@@ -8036,9 +8089,9 @@ function closeCompForm(){
   document.getElementById('comp-form-wrap').style.display='none';
 }
 
-function editComprador(id){
-  const c = _compData.find(x=>x.id===id);
-  if(!c) return;
+async function editComprador(id){
+  const c = await resolveCompradorRow(id);
+  if(!c){ nhToast('Comprador no encontrado', 'error'); return; }
   openCompForm(c);
   document.getElementById('comp-edit-id').value=id;
   document.getElementById('comp-form-title').textContent='Editar comprador';
@@ -10500,7 +10553,7 @@ function buildCompCardDetailHtml(c){
 
 async function refreshCompCardModal(){
   if(!_compCardModalId) return;
-  const c = _compData.find(x => x.id === _compCardModalId);
+  const c = await resolveCompradorRow(_compCardModalId, { fetch: false }) || await resolveCompradorRow(_compCardModalId);
   if(!c) return;
   document.getElementById('comp-card-body').innerHTML = buildCompCardDetailHtml(c);
   await loadAdminClienteDocumentos(c.email, document.getElementById('comp-card-docs'));
@@ -10508,7 +10561,7 @@ async function refreshCompCardModal(){
 
 async function openCompCardModal(id){
   _compCardModalId = id;
-  const c = _compData.find(x => x.id === id);
+  const c = await resolveCompradorRow(id);
   if(!c){ nhToast('Comprador no encontrado', 'error'); return; }
   closeCompForm();
   document.getElementById('comp-card-kicker').textContent = c.activo ? 'Comprador activo' : 'Comprador inactivo';

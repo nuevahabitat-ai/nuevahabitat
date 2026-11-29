@@ -271,7 +271,7 @@
           title: c.nombre || 'Comprador',
           meta: (c.notas || '').slice(0, 72),
           created_at: c.created_at,
-          onclick: `switchSection('compradores'); setTimeout(function(){ openCompCardModal('${c.id}'); }, 100);`,
+          onclick: `switchSection('compradores'); loadCompradores(true).then(function(){ openCompCardModal('${c.id}'); });`,
         });
       }
       for (const s of segJose.slice(0, 4)) {
