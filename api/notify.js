@@ -1400,6 +1400,28 @@ async function handleAdminRebajaWaAutoPlan(req, res, body) {
   }
 }
 
+async function handleAdminBotPanelOrder(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const { createBotPanelOrder } = await import('../lib/server/bot-panel-orders.js');
+    const result = await createBotPanelOrder({
+      intent: body?.intent,
+      agent: body?.agent,
+      limit: body?.limit,
+      alarmDays: body?.alarmDays ?? body?.days,
+      partAlarmDays: body?.partAlarmDays,
+      dispatch: body?.dispatch !== false,
+      autoExecute: body?.autoExecute !== false,
+    });
+    if (!result.ok) return res.status(400).json(result);
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('admin-bot-panel-order', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminNuevoInmuebleWaAuto(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -2142,6 +2164,7 @@ export default async function handler(req, res) {
   if (action === 'admin-alfredo-alarm-digest') return handleAdminAlfredoAlarmDigest(req, res, body);
   if (action === 'admin-rebaja-wa-auto') return handleAdminRebajaWaAutoPlan(req, res, body);
   if (action === 'admin-nuevo-inmueble-wa-auto') return handleAdminNuevoInmuebleWaAuto(req, res, body);
+  if (action === 'admin-bot-panel-order') return handleAdminBotPanelOrder(req, res, body);
   if (action === 'admin-comprador-seguimiento-bot') return handleAdminCompradorSeguimientoBot(req, res, body);
   if (action === 'cron-alfredo-alarm-digest') return handleCronAlfredoAlarmDigest(req, res);
   if (action === 'cron-panel-telegram-relay') return handleCronPanelTelegramRelay(req, res);
