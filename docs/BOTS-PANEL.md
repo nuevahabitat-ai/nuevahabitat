@@ -25,8 +25,25 @@ Ver `.cursor/rules/captador-integracion.mdc` y `PROMPT-INTEGRACION-CAPTADOR.md`.
 - **Inferir criterios** / presupuesto desde Idealista (compradores Alfredo + Excel).
 - Alarmas de seguimiento (`ultimo_contacto_at` / `proxima_alarma_at`) — lo mismo que usan en voz.
 
+## Pipeline manual
+
+Dashboard → **↻ Pipeline bots** llama `admin-sync-captador-pipeline`:
+
+1. Enriquecer fichas desde notas Alfredo  
+2. Inferir criterios vacíos (regex/Gemini)
+
+Opcional en body: `{ presupuesto: true }` para sync Idealista.
+
+## Cuestionario ingeniero Captador
+
+`docs/CAPTADOR-PREGUNTAS-INGENIERO.md` — rellenar desde VPS para cerrar huecos (sobre todo **Javier**).
+
+## Compatibles Kelify
+
+En cada particular con precio: badge **🎯 N** + botón **Compatibles** (misma lógica que post-publicación).
+
 ## Roadmap panel (siguiente iteración)
 
-- Webhook ligero de actividad Captador → feed en tiempo real (sin nueva función Vercel).
+- Webhook actividad Captador → feed en tiempo real.
 - Filtro «Solo bots» en compradores y seguimientos.
 - KPI por bot en **Estadísticas**.
