@@ -1124,6 +1124,31 @@ async function handleAdminInferCompradorCriterios(req, res, body) {
   }
 }
 
+/** Pipeline nocturno / manual: fichas Alfredo + inferencia criterios (compradores bot). */
+async function handleAdminSyncCaptadorPipeline(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  const dryRun = body?.dryRun === true || body?.dry_run === true;
+  const out = { ok: true, dryRun };
+  try {
+    if (body?.enrich !== false) {
+      const { enrichAllCompradoresFromNotas } = await import('../lib/server/alfredo-ficha-enrich.js');
+      out.alfredo_fichas = await enrichAllCompradoresFromNotas({ dryRun });
+    }
+    if (body?.infer !== false) {
+      out.infer_criterios = await inferAllCompradoresCriterios({ dryRun });
+    }
+    if (body?.presupuesto === true) {
+      const { runSyncPresupuestoCompradores } = await import('../lib/server/sync-presupuesto-compradores.js');
+      out.presupuesto = await runSyncPresupuestoCompradores({ dryRun, all: body?.all === true });
+    }
+    return res.status(200).json(out);
+  } catch (err) {
+    console.error('admin-sync-captador-pipeline', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminEnrichAlfredoFichas(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -1821,6 +1846,7 @@ export default async function handler(req, res) {
   if (action === 'admin-delete-vendedor') return handleAdminDeleteVendedor(req, res, body);
   if (action === 'admin-import-idealista-compradores') return handleAdminImportIdealistaCompradores(req, res, body);
   if (action === 'admin-backfill-idealista-interes') return handleAdminBackfillIdealistaInteres(req, res, body);
+  if (action === 'admin-sync-captador-pipeline') return handleAdminSyncCaptadorPipeline(req, res, body);
   if (action === 'admin-enrich-alfredo-fichas') return handleAdminEnrichAlfredoFichas(req, res, body);
   if (action === 'admin-inmueble-idealista-sync') return handleAdminInmuebleIdealistaSync(req, res, body);
   if (action === 'admin-delete-inmueble') return handleAdminDeleteInmueble(req, res, body);

@@ -9704,14 +9704,14 @@ async function refreshCapturaCompradoresModalBody(){
     <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="closeCapturaCompradoresModal(${_capturaCompState.particularId ? 'true' : 'false'})">Cerrar${_capturaCompState.particularId ? ' sin avisar' : ''}</button>`;
 }
 
-async function showCapturaCompradoresModal(inmueble, particularId){
+async function showCapturaCompradoresModal(inmueble, particularId, opts = {}){
   if(!window.nhSupabase) return;
   await ensureCompData();
   const inm = particularAsInmueble(_partData.find(x => x.id === particularId) || {}, inmueble);
   const matches = getMatchesForInmuebleObj(inm);
-  _capturaCompState = { inmueble: inm, particularId, matches };
+  _capturaCompState = { inmueble: inm, particularId, matches, preview: opts.preview === true };
 
-  if(!matches.length){
+  if(!matches.length && !opts.allowEmpty){
     if(particularId){
       await logParticularSeguimientoAuto(particularId, `Inmueble captado${inm.ref ? ' ('+inm.ref+')' : ''}. Sin compradores compatibles detectados.`);
       if(_partDetailId === particularId) await loadPartSeguimientos(particularId);
@@ -9720,8 +9720,10 @@ async function showCapturaCompradoresModal(inmueble, particularId){
     return;
   }
 
-  document.getElementById('captura-comp-kicker').textContent = 'Cruce compradores';
-  document.getElementById('captura-comp-title').textContent = matches.length === 1
+  document.getElementById('captura-comp-kicker').textContent = opts.preview ? 'Kelify / captación' : 'Cruce compradores';
+  document.getElementById('captura-comp-title').textContent = !matches.length
+    ? 'Sin compradores compatibles ahora'
+    : matches.length === 1
     ? `Este piso encaja con ${matches[0].nombre || '1 comprador'}`
     : `Este piso encaja con ${matches[0].nombre || 'un comprador'} y ${matches.length - 1} más`;
   document.getElementById('captura-comp-sub').textContent = [
@@ -9739,6 +9741,21 @@ async function showCapturaCompradoresModal(inmueble, particularId){
   await refreshCapturaCompradoresModalBody();
 }
 window.showCapturaCompradoresModal = showCapturaCompradoresModal;
+
+async function openPartCompatiblesModal(particularId){
+  const p = _partData.find(x => x.id === particularId);
+  if(!p){ nhToast('Particular no encontrado', 'info'); return; }
+  if(!p.precio){ nhToast('Añade precio al particular para calcular compatibles.', 'info'); return; }
+  await showCapturaCompradoresModal(null, particularId, { allowEmpty: true, preview: true });
+}
+window.openPartCompatiblesModal = openPartCompatiblesModal;
+
+function countCompatiblesForParticular(p){
+  if(!p?.precio || p.estado === 'descartado') return 0;
+  try {
+    return getMatchesForInmuebleObj(particularAsInmueble(p)).length;
+  } catch { return 0; }
+}
 
 function closeCapturaCompradoresModal(skipLog){
   const m = document.getElementById('captura-comp-modal');
@@ -11240,6 +11257,7 @@ function renderParticulares(){
   const visible = list.slice(0, _partVisible);
   grid.innerHTML = visible.map(p => {
     const alarm = partNeedsAlarm(p);
+    const partMatches = _compData?.length ? countCompatiblesForParticular(p) : 0;
     return `
     <div class="pub-card pub-card-clickable${alarm ? ' vend-row-seguimiento' : ''}" onclick="openPartCardModal('${p.id}')">
       <div class="pub-body pub-body-clickzone" style="padding-top:.9rem">
@@ -11247,6 +11265,7 @@ function renderParticulares(){
           <div class="pub-ref">${PART_FUENTES[p.fuente]||p.fuente} ${typeof nhBotBadgeHtml==='function'?nhBotBadgeHtml(particularBotAgent(p),{mini:true}):''}</div>
           <div style="display:flex;gap:.35rem;flex-wrap:wrap">
             ${alarm ? '<span class="adm-alarm-badge">⏰ Alarma</span>' : ''}
+            ${partMatches ? `<button type="button" class="adm-match-badge adm-match-badge-btn" title="Compradores compatibles (misma lógica que Alfredo/Captador)" onclick="event.stopPropagation();openPartCompatiblesModal('${p.id}')">🎯 ${partMatches}</button>` : ''}
             <span class="badge ${p.estado==='captado'?'badge-ok':p.estado==='descartado'?'badge-warn':''}">${PART_ESTADOS[p.estado]||p.estado}</span>
           </div>
         </div>
@@ -11269,6 +11288,7 @@ function renderParticulares(){
         </div>
         <div class="pub-actions" style="margin-top:.6rem" onclick="event.stopPropagation()">
           <button class="pub-btn-publish" onclick="publishFromParticular('${p.id}')">Publicar</button>
+          ${p.precio ? `<button class="pub-btn-web" onclick="openPartCompatiblesModal('${p.id}')">Compatibles</button>` : ''}
           <button class="pub-btn-web" onclick="openPartCardModal('${p.id}')">Seguimiento</button>
           <button class="pub-btn-edit" onclick="editParticular('${p.id}')">Editar</button>
         </div>

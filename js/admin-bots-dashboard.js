@@ -49,7 +49,12 @@
     const t = normText(notas, comentario, mensaje);
 
     if (fuente === 'kelify') return 'jose';
-    if (/\b(josé|jose)\b|kelify\s*auto|extraíd[oa].*kelify|captador.*kelify|vía\s+josé/i.test(t)) return 'jose';
+    if (
+      /\b(josé|jose)\b|kelify\s*auto|extraíd[oa].*kelify|captador.*kelify|vía\s+josé|josé\s*\(kelify\)|importado automáticamente por josé/i.test(
+        t,
+      )
+    )
+      return 'jose';
 
     if (
       /\balfredo\b|importado por alfredo|telegram|cuestionario alfredo|whatsapp comprador|\[resend_msg:/i.test(t) ||
@@ -172,8 +177,50 @@
       <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('seguimientos'); setTimeout(function(){ var f=document.getElementById('pf-fuente'); if(f){ f.value='kelify'; renderParticulares(); } }, 80);">Kelify (José)</button>
       <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('compradores'); typeof nhSyncAlfredoFichasDesdeNotas==='function'&&nhSyncAlfredoFichasDesdeNotas();">↻ Cuestionarios Alfredo</button>
       <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('compradores')">Compradores</button>
-      <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('vendedores')">Operaciones</button>`;
+      <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('vendedores')">Operaciones</button>
+      <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="nhSyncCaptadorPipeline()">↻ Pipeline bots</button>`;
   }
+
+  async function nhSyncCaptadorPipeline() {
+    if (
+      !confirm(
+        '¿Ejecutar pipeline Captador?\n\n1) Completar fichas desde notas Alfredo\n2) Inferir criterios vacíos en compradores\n\nNo borra datos.',
+      )
+    )
+      return;
+    const {
+      data: { session },
+    } = await window.nhSupabase.auth.getSession();
+    if (!session?.access_token) {
+      nhToast?.('Sesión no válida', 'error');
+      return;
+    }
+    nhToast?.('Pipeline bots…', 'info', 12000);
+    try {
+      const res = await fetch('/api/notify?__action=admin-sync-captador-pipeline', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + session.access_token,
+        },
+        body: JSON.stringify({ presupuesto: false }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.ok === false) throw new Error(json.error || 'Error pipeline');
+      const af = json.alfredo_fichas || {};
+      const inf = json.infer_criterios || {};
+      nhToast?.(
+        `Pipeline listo. Alfredo: ${af.updated ?? 0} ficha(s). Inferencia: ${inf.updated ?? inf.inferred ?? 0} comprador(es).`,
+        'success',
+        10000,
+      );
+      if (typeof loadCompradores === 'function') await loadCompradores();
+      if (typeof loadDashboard === 'function') await loadDashboard(true);
+    } catch (e) {
+      nhToast?.(e.message || 'Pipeline falló', 'error', 9000);
+    }
+  }
+  window.nhSyncCaptadorPipeline = nhSyncCaptadorPipeline;
 
   async function nhLoadBotsDashboard(force) {
     injectStyles();
