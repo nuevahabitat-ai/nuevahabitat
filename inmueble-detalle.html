@@ -295,6 +295,7 @@
             <iframe id="det-map-iframe" src="" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Mapa ubicación"></iframe>
           </div>
           <p id="det-map-addr" style="font-size:.8125rem;color:var(--gris-texto);margin-top:.75rem"></p>
+          <p class="text-muted" style="font-size:.72rem;margin-top:.35rem">Zona orientativa. Calle, número y planta se facilitan al concertar visita.</p>
         </div>
 
         <!-- Banner vendedores -->
@@ -796,7 +797,6 @@ function renderProperty(p){
     ['CP',            p.cp],
     ['Habitaciones',  p.habitaciones||p.dormitorios ? (p.habitaciones||p.dormitorios) : null],
     ['Baños',         p.banos||p.aseos],
-    ['Planta',        p.planta],
     ['Año const.',    p.ano_construccion],
     ['Comunidad',     p.gastos_comunidad ? p.gastos_comunidad+' €/mes' : null],
     ['IBI aprox.',    p.ibi ? '~'+p.ibi+' €/año' : null],
@@ -1014,13 +1014,30 @@ function parseVisitaFecha(dayName, hourRange) {
 /* ═══════════════════════════════════════════════════════════════
    MAPA DINÁMICO
 ═══════════════════════════════════════════════════════════════ */
+/** Ubicación pública: nunca calle, número ni piso (solo zona aproximada). */
+function publicApproxLocationParts(p) {
+  const barrio = String(p.barrio || '').trim();
+  const municipio = String(p.municipio || 'Barcelona').trim();
+  const cp = String(p.cp || '').trim();
+  const provincia = String(p.provincia || '').trim();
+  const out = [];
+  if (barrio) out.push(barrio);
+  if (municipio && municipio.localeCompare(barrio, 'es', { sensitivity: 'accent' }) !== 0) out.push(municipio);
+  if (cp) out.push(cp);
+  if (provincia && provincia.localeCompare(municipio, 'es', { sensitivity: 'accent' }) !== 0) out.push(provincia);
+  return out.filter(Boolean);
+}
+
 function loadMap(p){
-  const parts = [p.direccion, p.barrio, p.municipio, p.cp, p.provincia].filter(Boolean);
-  if(!parts.length){ document.getElementById('det-map-section').style.display='none'; return; }
-  const addr = parts.join(', ');
-  const q    = encodeURIComponent(addr);
-  document.getElementById('det-map-iframe').src = `https://maps.google.com/maps?q=${q}&t=m&z=15&ie=UTF8&iwloc=&output=embed`;
-  document.getElementById('det-map-addr').textContent = addr;
+  const parts = publicApproxLocationParts(p);
+  if (!parts.length) {
+    document.getElementById('det-map-section').style.display = 'none';
+    return;
+  }
+  const label = parts.join(', ');
+  const q = encodeURIComponent(label);
+  document.getElementById('det-map-iframe').src = `https://maps.google.com/maps?q=${q}&t=m&z=14&ie=UTF8&iwloc=&output=embed`;
+  document.getElementById('det-map-addr').textContent = label;
 }
 
 /* ═══════════════════════════════════════════════════════════════
