@@ -2558,6 +2558,9 @@ select.adm-control{
               <div class="adm-field adm-form-col-full" style="margin-top:.35rem">
                 <label class="adm-field-check"><input type="checkbox" id="cfg-auto-rebaja-wa" checked/> Tras rebaja de precio, encolar Alfredo (WA con link a compatibles Excelente)</label>
               </div>
+              <div class="adm-field adm-form-col-full">
+                <label class="adm-field-check"><input type="checkbox" id="cfg-auto-publish-wa" checked/> Al publicar o marcar Disponible, encolar Alfredo (Excelente con enlace)</label>
+              </div>
             </div>
           </div>
         </div>
@@ -3867,6 +3870,7 @@ async function publishProperty(){
     const rebajaNotify = enrichPayloadRebaja(payload, num('w-precio'));
 
     if(isEdit){
+      const prevEstado = (_pubData || []).find((x) => x.id === editingPropertyId)?.estado;
       const { error } = await window.nhSupabase.from('inmuebles').update(payload).eq('id', editingPropertyId);
       if(error) throw error;
       if(rebajaNotify){
@@ -3894,6 +3898,11 @@ async function publishProperty(){
         const msg = `Precio rebajado ${rebajaNotify.precioAnterior.toLocaleString('es-ES')} → ${rebajaNotify.precioNuevo.toLocaleString('es-ES')} € (−${ahorro.toLocaleString('es-ES')} €).\n\n¿Avisar por email y/o WhatsApp a quienes visitaron este inmueble?`;
         if(confirm(msg)) openRebajaVisitantesModal(rebajaNotify.inmuebleId, rebajaNotify.precioAnterior, rebajaNotify.precioNuevo);
       }
+      const becameDisponible = estadoVal === 'disponible' && prevEstado !== 'disponible';
+      if(becameDisponible){
+        const fresh = { ...(_pubData || []).find((x) => x.id === editingPropertyId), ...payload, id: editingPropertyId };
+        setTimeout(() => window.nhMaybeAutoEncolarOnPublish?.(fresh), 600);
+      }
     } else {
       const refVal  = txt('w-ref') || `NH-${Date.now()}`;
       const slugVal = refVal.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '-' + Date.now();
@@ -3919,7 +3928,7 @@ async function publishProperty(){
       document.getElementById('wiz-ok').textContent = '✅ Inmueble publicado correctamente.' + vendWarn;
       loadVendedores();
       await notifyMatchesForNewInmueble(data);
-      setTimeout(() => window.nhOfferWaAfterPublish?.(data), 800);
+      if(estadoVal === 'disponible') setTimeout(() => window.nhMaybeAutoEncolarOnPublish?.(data), 800);
       if(_fromParticularId){
         const partId = _fromParticularId;
         await markParticularCaptadoAfterPublish(partId, refVal, true);
@@ -4895,6 +4904,10 @@ async function quickSetInmuebleEstado(id, estado){
   if(error){ nhToast('Error: ' + error.message, 'error'); return; }
   nhToast(`${ref}: ${label}`, 'success');
   loadPublications(true);
+  if(estado === 'disponible' && p){
+  const merged = { ...p, estado: 'disponible', updated_at: new Date().toISOString() };
+    setTimeout(() => window.nhMaybeAutoEncolarOnPublish?.(merged), 500);
+  }
 }
 window.quickSetInmuebleEstado = quickSetInmuebleEstado;
 
@@ -9146,6 +9159,8 @@ const PANEL_ALARM_DEFAULTS = {
   compAlarmsEnabled: true,
   /** Tras rebaja ≥500 €, encolar Alfredo (compatibles Excelente) al abrir modal. */
   autoRebajaWaAlfredo: true,
+  /** Al publicar o pasar a Disponible, encolar Alfredo (Excelente sin confirmación). */
+  autoPublishWaAlfredo: true,
 };
 const PART_WA_TPL_STORAGE = 'nh_part_wa_templates';
 const COMP_WA_TPL_STORAGE = 'nh_comp_wa_templates';
@@ -9390,6 +9405,7 @@ function loadPanelConfigForm(){
   setChk('cfg-part-alarms-enabled', cfg.partAlarmsEnabled);
   setChk('cfg-comp-alarms-enabled', cfg.compAlarmsEnabled);
   setChk('cfg-auto-rebaja-wa', cfg.autoRebajaWaAlfredo !== false);
+  setChk('cfg-auto-publish-wa', cfg.autoPublishWaAlfredo !== false);
   const pt = getPartWaTemplates();
   set('cfg-tpl-part-primer', pt.primer_contacto || '');
   set('cfg-tpl-part-seguimiento', pt.seguimiento || '');
@@ -9412,6 +9428,7 @@ function savePanelConfig(){
     partAlarmsEnabled: !!document.getElementById('cfg-part-alarms-enabled')?.checked,
     compAlarmsEnabled: !!document.getElementById('cfg-comp-alarms-enabled')?.checked,
     autoRebajaWaAlfredo: !!document.getElementById('cfg-auto-rebaja-wa')?.checked,
+    autoPublishWaAlfredo: !!document.getElementById('cfg-auto-publish-wa')?.checked,
   };
   localStorage.setItem(PANEL_ALARM_CONFIG_KEY, JSON.stringify(cfg));
   savePartWaTemplates({

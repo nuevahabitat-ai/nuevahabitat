@@ -27,11 +27,16 @@
       return null;
     }
     const ref = opts?.ref || '';
-    const msg =
-      `¿Encolar WhatsApp comercial a compradores con cruce **Excelente** (≥85, criterios estrictos)?\n\n` +
-      `Solo quien no haya recibido ya aviso de este piso. Alfredo en VPS procesa el lote.\n\n` +
-      (ref ? `Ref: ${ref}\n` : '');
-    if (!confirm(msg)) return null;
+    const auto = opts?.auto === true;
+    if (
+      !auto &&
+      !confirm(
+        `¿Encolar WhatsApp comercial a compradores con cruce **Excelente** (≥85, criterios estrictos)?\n\n` +
+          `Solo quien no haya recibido ya aviso de este piso. Alfredo en VPS procesa el lote.\n\n` +
+          (ref ? `Ref: ${ref}\n` : ''),
+      )
+    )
+      return null;
     nhToast?.('Calculando cruces estrictos…', 'info', 5000);
     try {
       const json = await adminPost('admin-nuevo-inmueble-wa-auto', {
@@ -43,12 +48,20 @@
       });
       const n = json.count || 0;
       if (!n) {
-        nhToast?.('Ningún comprador Excelente sin WA previo para este piso.', 'info', 9000);
+        nhToast?.(
+          auto
+            ? `Inmueble en cartera. Ningún compatible Excelente sin WA previo.`
+            : 'Ningún comprador Excelente sin WA previo para este piso.',
+          'info',
+          auto ? 8000 : 9000,
+        );
         return json;
       }
       const extra = json.count_before_cap > n ? ` (top ${n} de ${json.count_before_cap})` : '';
       nhToast?.(
-        `Encolados ${n} WA(s)${extra} · batch ${json.dispatch?.batch_id || '—'}. Revisa Bots → Actividad.`,
+        auto
+          ? `Alfredo encolado: ${n} WA(s) con enlace${extra} · batch ${json.dispatch?.batch_id || '—'}.`
+          : `Encolados ${n} WA(s)${extra} · batch ${json.dispatch?.batch_id || '—'}. Revisa Bots → Actividad.`,
         'success',
         10000,
       );
@@ -72,5 +85,19 @@
     )
       return;
     await nhEncolarWaNuevoInmueble(inmueble.id, { ref: inmueble.ref });
+  };
+
+  /** Tras alta o pasar a Disponible: auto-encolar si config activa. */
+  window.nhMaybeAutoEncolarOnPublish = async function (inmueble) {
+    if (!inmueble?.id) return;
+    const estado = inmueble.estado || 'disponible';
+    if (estado !== 'disponible') return;
+    if (inmueble.cartera_privada) return;
+    const cfg = typeof getPanelAlarmConfig === 'function' ? getPanelAlarmConfig() : {};
+    if (cfg.autoPublishWaAlfredo === false) {
+      return nhOfferWaAfterPublish(inmueble);
+    }
+    nhToast?.('Buscando compradores Excelente para este inmueble…', 'info', 4000);
+    await nhEncolarWaNuevoInmueble(inmueble.id, { ref: inmueble.ref, auto: true });
   };
 })();
