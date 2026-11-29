@@ -8165,7 +8165,9 @@ async function saveComprador(){
 
   const editId = document.getElementById('comp-edit-id').value;
   if(!editId && payload.activo){
-    payload.proxima_alarma_at = compAlarmDate();
+    const alta = new Date().toISOString();
+    payload.ultimo_contacto_at = alta;
+    payload.proxima_alarma_at = compAlarmDate(alta);
   }
   let error = await upsertClienteRow('compradores', payload, editId);
   if(error && /proxima_alarma_at|ultimo_contacto_at/.test(error.message)){
@@ -10411,6 +10413,7 @@ function getCompradorContactState(c){
     const parsed = parseUltimoContactoFromNotas(c.notas);
     if(parsed) ultimo = parsed;
   }
+  if(!ultimo && c?.created_at) ultimo = new Date(c.created_at);
   if(ultimo && (!proxima || proxima <= ultimo)){
     proxima = new Date(ultimo);
     proxima.setDate(proxima.getDate() + getCompAlarmDays());
@@ -10455,17 +10458,18 @@ function partNeedsAlarm(p){
   return new Date(p.proxima_alarma_at) <= new Date();
 }
 
+/** Alarma solo si vence proxima_alarma_at o pasaron ≥N días desde último contacto (o alta). */
 function compNeedsAlarm(c){
   if(!getPanelAlarmConfig().compAlarmsEnabled) return false;
   if(!c?.activo || compIsDescartado(c)) return false;
   const { ultimo, proxima } = getCompradorContactState(c);
-  if(!ultimo) return true;
+  if(!ultimo) return false;
   const alarmAt = proxima || (() => {
     const d = new Date(ultimo);
     d.setDate(d.getDate() + getCompAlarmDays());
     return d;
   })();
-  return alarmAt <= new Date();
+  return alarmAt.getTime() <= Date.now();
 }
 
 async function markParticularContactado(id, comentario){
