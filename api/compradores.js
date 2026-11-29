@@ -89,7 +89,7 @@ async function handleGet(req, res) {
   else if (activoParam === 'false') activo = false;
 
   const limitRaw = parseInt(req.query?.limit, 10);
-  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 50) : 50;
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 80) : 50;
 
   try {
     const rows = await listCompradores({ activo, limit });

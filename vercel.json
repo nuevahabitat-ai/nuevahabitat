@@ -307,6 +307,10 @@
     {
       "source": "/api/cron-presupuesto-compradores",
       "destination": "/api/notify?__action=cron-presupuesto-compradores"
+    },
+    {
+      "source": "/api/cron-captador-pipeline",
+      "destination": "/api/notify?__action=cron-captador-pipeline"
     }
   ],
   "headers": [

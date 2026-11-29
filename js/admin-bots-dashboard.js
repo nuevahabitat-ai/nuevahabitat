@@ -1,5 +1,6 @@
 /**
  * Alfredo · José · Javier — visibilidad en panel (Captador VPS + Telegram).
+ * Badges según docs/CAPTADOR-RESPUESTAS-VPS.md (Javier no firma en BD).
  */
 (function () {
   const NH_BOTS = {
@@ -8,7 +9,7 @@
       name: 'José',
       emoji: '⚡',
       short: 'Kelify',
-      role: 'Captación automática de particulares (Kelify 9–20h)',
+      role: 'Captación: extracción 6–23h, cron :00, hasta 4 pisos/slot',
       color: '#3b82f6',
     },
     alfredo: {
@@ -16,18 +17,21 @@
       name: 'Alfredo',
       emoji: '🤖',
       short: 'Compradores',
-      role: 'Telegram: compradores, fichas y seguimientos',
+      role: 'Compradores WA/Telegram · notas en compradores.notas',
       color: '#b8936a',
     },
     javier: {
       id: 'javier',
       name: 'Javier',
       emoji: '📞',
-      short: 'Seguimientos',
-      role: 'Seguimientos de operaciones y contacto con propietarios',
+      short: '2ª línea',
+      role: 'Mismo pipeline Captador · slot cron :15 · firma en panel como José',
       color: '#22c55e',
     },
   };
+
+  const JOSE_SEG_RE =
+    /importado automáticamente por jos[eé]\s*\((?:kelify|telegram)/i;
 
   function esc(s) {
     return String(s ?? '')
@@ -37,44 +41,36 @@
   }
 
   function normText(...parts) {
-    return parts
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
+    return parts.filter(Boolean).join(' ').toLowerCase();
   }
 
-  /** @returns {'jose'|'alfredo'|'javier'|null} */
+  /** @returns {'jose'|'alfredo'|null} — Javier no tiene marca en texto */
   function detectNhBotAgent(ctx = {}) {
-    const { fuente, notas, comentario, mensaje, origen } = ctx;
-    const t = normText(notas, comentario, mensaje);
+    const { fuente, notas, comentario, origen } = ctx;
+    const t = normText(notas, comentario);
 
-    if (fuente === 'kelify') return 'jose';
-    if (
-      /\b(josé|jose)\b|kelify\s*auto|extraíd[oa].*kelify|captador.*kelify|vía\s+josé|josé\s*\(kelify\)|importado automáticamente por josé/i.test(
-        t,
-      )
-    )
-      return 'jose';
+    if (fuente === 'kelify' || fuente === 'telegram') return 'jose';
+    if (JOSE_SEG_RE.test(comentario || '') || JOSE_SEG_RE.test(notas || '')) return 'jose';
 
     if (
-      /\balfredo\b|importado por alfredo|telegram|cuestionario alfredo|whatsapp comprador|\[resend_msg:/i.test(t) ||
+      /alfredo/i.test(t) ||
+      /importado por alfredo|whatsapp comprador|cuestionario alfredo|\[idealista import\]/i.test(t) ||
       origen === 'gmail_inbound' ||
       origen === 'resend_inbound'
     ) {
       return 'alfredo';
     }
 
-    if (/\bjavier\b|vía javier|registrado por javier|javier\s*\(/i.test(t)) return 'javier';
-
     return null;
   }
 
   function compradorBotAgent(c) {
-    return detectNhBotAgent({ notas: c?.notas, mensaje: c?.notas });
+    if (/importado por alfredo \(telegram\)/i.test(c?.notas || '')) return 'alfredo';
+    return detectNhBotAgent({ notas: c?.notas });
   }
 
   function particularBotAgent(p) {
-    return detectNhBotAgent({ fuente: p?.fuente, notas: p?.notas });
+    return detectNhBotAgent({ fuente: p?.fuente });
   }
 
   function seguimientoBotAgent(s) {
@@ -117,7 +113,7 @@
       <div class="adm-card-head">
         <div>
           <h3>Equipo bots · Captador</h3>
-          <p class="text-muted" style="font-size:.75rem;margin:.35rem 0 0;font-weight:400">Alfredo (compradores) · José (Kelify) · Javier (seguimientos)</p>
+          <p class="text-muted" style="font-size:.75rem;margin:.35rem 0 0;font-weight:400">José (:00 Kelify/Telegram) · Javier (:15, misma firma) · Alfredo (compradores)</p>
         </div>
         <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" id="dash-bots-refresh">↻</button>
       </div>
@@ -134,11 +130,13 @@
     el.innerHTML = ['jose', 'alfredo', 'javier']
       .map((id) => {
         const b = NH_BOTS[id];
-        const n = counts[id] ?? 0;
+        const n = counts[id];
+        const num = n == null ? '—' : n;
+        const hint = id === 'javier' ? 'Sin contador en BD · línea :15 en VPS' : `${b.role} · 7 días`;
         return `<div class="dash-bot-stat" style="border-color:color-mix(in srgb, ${b.color} 35%, var(--border))">
           <strong>${b.emoji} ${esc(b.name)}</strong>
-          <div class="dash-bot-stat-num" style="color:${b.color}">${n}</div>
-          <span>${esc(b.role)} · últimos 7 días</span>
+          <div class="dash-bot-stat-num" style="color:${b.color}">${num}</div>
+          <span>${esc(hint)}</span>
         </div>`;
       })
       .join('');
@@ -149,7 +147,7 @@
     if (!el) return;
     if (!items.length) {
       el.innerHTML =
-        '<p class="text-muted" style="font-size:.78rem;line-height:1.45">Sin actividad bot reciente. José captura en Kelify; Alfredo por Telegram; Javier registra seguimientos por voz.</p>';
+        '<p class="text-muted" style="font-size:.78rem;line-height:1.45">Sin actividad reciente. Origen José en comentarios «Importado automáticamente por José (Kelify|Telegram)».</p>';
       return;
     }
     el.innerHTML = items
@@ -176,8 +174,6 @@
     el.innerHTML = `
       <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('seguimientos'); setTimeout(function(){ var f=document.getElementById('pf-fuente'); if(f){ f.value='kelify'; renderParticulares(); } }, 80);">Kelify (José)</button>
       <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('compradores'); typeof nhSyncAlfredoFichasDesdeNotas==='function'&&nhSyncAlfredoFichasDesdeNotas();">↻ Cuestionarios Alfredo</button>
-      <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('compradores')">Compradores</button>
-      <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="switchSection('vendedores')">Operaciones</button>
       <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="nhSyncCaptadorPipeline()">↻ Pipeline bots</button>`;
   }
 
@@ -222,7 +218,7 @@
   }
   window.nhSyncCaptadorPipeline = nhSyncCaptadorPipeline;
 
-  async function nhLoadBotsDashboard(force) {
+  async function nhLoadBotsDashboard() {
     injectStyles();
     ensureDashPanel();
     renderBotActions();
@@ -232,22 +228,31 @@
 
     try {
       const [partsKel, compradores, segs] = await Promise.all([
-        sb.from('particulares').select('id,titulo,direccion,fuente,created_at').eq('fuente', 'kelify').gte('created_at', since).order('created_at', { ascending: false }).limit(80),
+        sb
+          .from('particulares')
+          .select('id,titulo,direccion,fuente,created_at')
+          .eq('fuente', 'kelify')
+          .gte('created_at', since)
+          .order('created_at', { ascending: false })
+          .limit(80),
         sb.from('compradores').select('id,nombre,notas,created_at').gte('created_at', since).order('created_at', { ascending: false }).limit(120),
-        sb.from('particulares_seguimientos').select('id,comentario,created_at,particular_id,particulares(titulo,direccion,fuente)').gte('created_at', since).order('created_at', { ascending: false }).limit(60),
+        sb
+          .from('particulares_seguimientos')
+          .select('id,comentario,created_at,particular_id,particulares(titulo,direccion,fuente)')
+          .gte('created_at', since)
+          .order('created_at', { ascending: false })
+          .limit(80),
       ]);
 
       const kelRows = partsKel.data || [];
-      const compRows = (compradores.data || []).filter((c) => compradorBotAgent(c) === 'alfredo');
-      const segRows = (segs.data || []).map((s) => ({ ...s, agent: seguimientoBotAgent(s) })).filter((s) => s.agent);
+      const compAlfredo = (compradores.data || []).filter((c) => compradorBotAgent(c) === 'alfredo');
+      const segJose = (segs.data || []).filter((s) => JOSE_SEG_RE.test(s.comentario || ''));
 
       const counts = {
-        jose: kelRows.length,
-        alfredo: compRows.length,
-        javier: segRows.filter((s) => s.agent === 'javier').length,
+        jose: kelRows.length + segJose.length,
+        alfredo: compAlfredo.length,
+        javier: null,
       };
-      counts.alfredo += segRows.filter((s) => s.agent === 'alfredo').length;
-      counts.jose += segRows.filter((s) => s.agent === 'jose').length;
 
       renderBotStats(counts);
 
@@ -256,12 +261,12 @@
         feed.push({
           agent: 'jose',
           title: p.titulo || p.direccion || 'Particular Kelify',
-          meta: 'Nuevo en captación',
+          meta: 'Kelify · fuente kelify',
           created_at: p.created_at,
           onclick: `switchSection('seguimientos'); setTimeout(function(){ openPartCardModal('${p.id}'); }, 100);`,
         });
       }
-      for (const c of compRows.slice(0, 4)) {
+      for (const c of compAlfredo.slice(0, 4)) {
         feed.push({
           agent: 'alfredo',
           title: c.nombre || 'Comprador',
@@ -270,11 +275,11 @@
           onclick: `switchSection('compradores'); setTimeout(function(){ openCompCardModal('${c.id}'); }, 100);`,
         });
       }
-      for (const s of segRows.slice(0, 5)) {
+      for (const s of segJose.slice(0, 4)) {
         const part = s.particulares || {};
         feed.push({
-          agent: s.agent,
-          title: part.titulo || part.direccion || 'Seguimiento',
+          agent: 'jose',
+          title: part.titulo || part.direccion || 'Particular',
           meta: (s.comentario || '').slice(0, 80),
           created_at: s.created_at,
           onclick: `switchSection('seguimientos'); setTimeout(function(){ openPartCardModal('${s.particular_id}'); }, 100);`,

@@ -1,6 +1,6 @@
 /**
  * GET /api/particulares — listar seguimientos de particulares (Alfredo / Captador)
- * Query: mode=activos|alarmas|hoy · limit=1-50
+ * Query: mode=activos|alarmas|hoy · limit=1-80 (Captador pide 80)
  * Auth: Bearer NH_PANEL_API_KEY
  */
 import { verifyPanelApiKey, checkRateLimit } from '../lib/server/panel-api-auth.js';
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
   const modeRaw = String(req.query?.mode || 'activos').toLowerCase();
   const mode = ['activos', 'alarmas', 'hoy'].includes(modeRaw) ? modeRaw : 'activos';
   const limitRaw = parseInt(req.query?.limit, 10);
-  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 50) : 30;
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 80) : 30;
 
   try {
     const rows = await listParticulares({ mode, limit });

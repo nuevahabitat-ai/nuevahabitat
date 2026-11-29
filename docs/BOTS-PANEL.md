@@ -6,7 +6,7 @@ Los tres bots viven en el VPS **Captador** y escriben en la misma Supabase que `
 |-----|--------|----------------------|
 | **José** | Kelify (auto) | Altas en **Seguimientos → Particulares** (`fuente=kelify`) |
 | **Alfredo** | Telegram | **Compradores**, notas/cuestionarios, seguimientos por voz |
-| **Javier** | Voz / WA (Captador) | Seguimientos de **operaciones** y propietarios |
+| **Javier** | Telegram 2ª línea (slot :15) | Mismo pipeline que José; **sin firma «Javier»** en BD |
 
 ## Dónde verlos
 

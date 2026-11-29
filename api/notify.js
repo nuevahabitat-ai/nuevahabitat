@@ -1029,6 +1029,27 @@ async function handleAdminFinalizeIdealistaFichas(req, res, body) {
   }
 }
 
+/** Cron nocturno: fichas Alfredo + inferir criterios (Captador VPS escribe notas). */
+async function handleCronCaptadorPipeline(req, res) {
+  const secret = process.env.CRON_SECRET;
+  const auth = req.headers?.authorization || req.headers?.Authorization || '';
+  if (secret && auth !== `Bearer ${secret}`) {
+    return res.status(401).json({ ok: false, error: 'Unauthorized' });
+  }
+  try {
+    const { enrichAllCompradoresFromNotas } = await import('../lib/server/alfredo-ficha-enrich.js');
+    const out = {
+      ok: true,
+      alfredo_fichas: await enrichAllCompradoresFromNotas({ dryRun: false }),
+      infer_criterios: await inferAllCompradoresCriterios({ dryRun: false }),
+    };
+    return res.status(200).json(out);
+  } catch (err) {
+    console.error('cron-captador-pipeline', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 /** Scheduler externo (CRON_SECRET); no cuenta como función Vercel aparte. */
 async function handleCronPresupuestoCompradores(req, res) {
   const secret = process.env.CRON_SECRET;
@@ -1855,6 +1876,7 @@ export default async function handler(req, res) {
   if (action === 'admin-idealista-precios-bulk') return handleAdminIdealistaPreciosBulk(req, res, body);
   if (action === 'admin-finalize-idealista-fichas') return handleAdminFinalizeIdealistaFichas(req, res, body);
   if (action === 'admin-link-idealista-auto') return handleAdminLinkIdealistaAuto(req, res, body);
+  if (action === 'cron-captador-pipeline') return handleCronCaptadorPipeline(req, res);
   if (action === 'cron-presupuesto-compradores') return handleCronPresupuestoCompradores(req, res);
   if (action === 'admin-auto-presupuesto-compradores') return handleAdminAutoPresupuestoCompradores(req, res, body);
   if (action === 'admin-infer-comprador-criterios') return handleAdminInferCompradorCriterios(req, res, body);

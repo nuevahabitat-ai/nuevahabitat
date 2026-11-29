@@ -78,8 +78,10 @@ Migración: `supabase/migrations/021_particulares_seguimientos.sql`
 
 José inserta comentarios automáticos, por ejemplo:
 
-- `Importado automáticamente por José (Kelify) → juan|daniel`
-- `Actualizado por José (Kelify) · lead abc12345`
+- `Importado automáticamente por José (Kelify)` + `→ juan|daniel`
+- `Importado automáticamente por José (Telegram · {chatTitle})`
+
+**Javier** usa el mismo worker pero **no firma** como Javier en BD.
 
 El panel debe seguir mostrando este historial; no borrar filas que vengan de bots.
 
@@ -127,7 +129,12 @@ Archivo clave: `packages/shared/src/nh-panel.ts` → `syncNhParticularFromKelify
 6. Inserta fila en `particulares_seguimientos`
 7. Notifica Telegram solo si hay novedad
 
-Automatización: **9:00–20:00**, cada **30 min**, **1 piso/slot** (~23/día).
+Automatización (**verificado VPS Nov 2026**, ver `docs/CAPTADOR-RESPUESTAS-VPS.md`):
+
+- Extracción **6–23** (`TELEGRAM_EXTRACT_HOURS`)
+- Cron **cada 12 min** (`TELEGRAM_CRON_MINUTE`)
+- **4 pisos/slot** (`JOSE_PER_SLOT_LIMIT=4`) — slot José **:00**, Javier **:15**
+- Envío WA **9:00–20:00**
 
 ---
 
@@ -166,8 +173,8 @@ Al diseñar o codificar cambios, **cumple siempre**:
 
 ### 4. Identificar origen en UI
 
-- Mostrar badge **KELIFY** + etiqueta **«José (auto)»** si `particulares_seguimientos.comentario` contiene `José (Kelify)`
-- Mostrar **«Alfredo (Telegram)»** en compradores con `notas` que contengan «Importado por Alfredo»
+- Badge José si `comentario` contiene `Importado automáticamente por José (Kelify|Telegram`
+- Badge Alfredo si `notas` contienen **/Alfredo/** (p. ej. `Alfredo trabajó el pedido`)
 - Ayuda al operador a distinguir captación auto vs manual
 
 ### 5. APIs nuevas (prioridad sugerida)
