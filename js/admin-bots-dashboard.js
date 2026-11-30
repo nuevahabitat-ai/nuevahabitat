@@ -25,7 +25,7 @@
       name: 'Javier',
       emoji: '📞',
       short: '2ª línea',
-      role: 'Mismo pipeline Captador · slot cron :15 · firma en panel como José',
+      role: '2ª línea WA/Telegram · cron :15 · contador vía captador_eventos (no firma en BD)',
       color: '#22c55e',
     },
   };
@@ -131,7 +131,7 @@
         const b = NH_BOTS[id];
         const n = counts[id];
         const num = n == null ? '—' : n;
-        const hint = id === 'javier' ? 'Sin contador en BD · línea :15 en VPS' : `${b.role} · 7 días`;
+        const hint = id === 'javier' ? (counts._jvHint || b.role) : `${b.role} · 7 días`;
         return `<div class="dash-bot-stat" style="border-color:color-mix(in srgb, ${b.color} 35%, var(--border))">
           <strong>${b.emoji} ${esc(b.name)}</strong>
           <div class="dash-bot-stat-num" style="color:${b.color}">${num}</div>
@@ -251,7 +251,36 @@
         jose: kelRows.length + segJose.length,
         alfredo: compAlfredo.length,
         javier: null,
+        _jvHint: 'Eventos VPS 7 días (tras Ctrl+F5)',
       };
+
+      try {
+        const {
+          data: { session },
+        } = await window.nhSupabase.auth.getSession();
+        if (session?.access_token) {
+          const hres = await fetch('/api/notify?__action=admin-captador-health', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${session.access_token}`,
+            },
+            body: JSON.stringify({ days: 7 }),
+          });
+          const hjson = await hres.json().catch(() => ({}));
+          if (hres.ok && hjson.ok !== false) {
+            const jv = hjson.events7d?.javier;
+            if (jv != null) {
+              counts.javier = jv;
+              counts._jvHint = `${jv} evento(s) VPS · 7 días · slot :15`;
+            }
+            const js = hjson.events7d?.jose;
+            if (js != null && js > counts.jose) {
+              counts.jose = js;
+            }
+          }
+        }
+      } catch (_) {}
 
       renderBotStats(counts);
 

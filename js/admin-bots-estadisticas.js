@@ -224,10 +224,21 @@
 
   function bodyResumen(data) {
     const k = data.kpis || {};
+    const pa = k.por_agente || {};
     const modoLabel = _botEstMode === 'mes' ? 'mensual' : _botEstMode === 'sem' ? 'semanal' : 'diario';
     const emb = data.embudo?.kpis || {};
     const conv = emb.conversion_captado_sobre_permiten;
     return `
+      <p class="text-muted" style="font-size:.76rem;line-height:1.45;margin:0 0 .65rem">
+        <strong>José</strong> y <strong>Javier</strong> comparten captación (Kelify/Telegram en BD solo firma José; Javier cuenta en filas VPS o texto «Soy Javier»).
+        <strong>Alfredo</strong> = compradores. Líneas WA captador: revisar VPS (José :00 · Javier :15).
+      </p>
+      <div class="nh-est-grid" style="margin-bottom:.65rem">
+        <div class="nh-est-kpi"><strong>${pa.jose ?? 0}</strong><span>⚡ José (filas)</span></div>
+        <div class="nh-est-kpi"><strong>${pa.javier ?? 0}</strong><span>📞 Javier (filas)</span></div>
+        <div class="nh-est-kpi"><strong>${pa.alfredo ?? 0}</strong><span>🤖 Alfredo (filas)</span></div>
+        <div class="nh-est-kpi"><strong>${k.captados_javier ?? 0}</strong><span>Captados · Javier</span></div>
+      </div>
       <div class="nh-est-grid">
         <div class="nh-est-kpi"><strong>${k.total ?? 0}</strong><span>Contactos (ventana)</span></div>
         <div class="nh-est-kpi"><strong>${k.hoy ?? 0}</strong><span>Hoy</span></div>
