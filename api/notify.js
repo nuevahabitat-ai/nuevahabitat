@@ -1184,6 +1184,19 @@ async function handleCaptadorEventsIngest(req, res) {
   }
 }
 
+async function handleAdminBotsWaTimeline(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const { buildBotsWaTimeline } = await import('../lib/server/bots-wa-timeline.js');
+    const out = await buildBotsWaTimeline(body || {});
+    return res.status(200).json(out);
+  } catch (err) {
+    console.error('admin-bots-wa-timeline', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminCaptadorEventsList(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -2344,6 +2357,7 @@ export default async function handler(req, res) {
   if (action === 'captador-events-ingest') return handleCaptadorEventsIngest(req, res);
   if (action === 'captador-events-pending') return handleCaptadorEventsPending(req, res);
   if (action === 'captador-events-status') return handleCaptadorEventsStatus(req, res);
+  if (action === 'admin-bots-wa-timeline') return handleAdminBotsWaTimeline(req, res, body);
   if (action === 'admin-captador-events-list') return handleAdminCaptadorEventsList(req, res, body);
   if (action === 'admin-captador-health') return handleAdminCaptadorHealth(req, res, body);
   if (action === 'admin-captador-entity-last') return handleAdminCaptadorEntityLast(req, res, body);

@@ -86,6 +86,13 @@
 
   function detalleEventoCorto(e) {
     const p = e.payload || {};
+    if (e.tipo === 'panel_dispatch_wa') {
+      const n = Array.isArray(p.messages) ? p.messages.length : 0;
+      return `${p.motivo || 'WA'} · ${p.inmueble_ref || 'inmueble'} · ${n} mensaje(s)`;
+    }
+    if (e.tipo === 'wa_comprador' && (p.nombre || p.inmueble_ref)) {
+      return `WA → ${p.nombre || 'comprador'}${p.inmueble_ref ? ' · ' + p.inmueble_ref : ''}`;
+    }
     if (p.intent) return `${e.tipo} · ${p.intent}`;
     if (p.motivo) return `${e.tipo} · ${p.motivo}`;
     if (p.batch_id) return `${e.tipo} · ${p.batch_id}`;

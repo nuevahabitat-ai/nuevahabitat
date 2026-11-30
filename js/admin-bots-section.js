@@ -234,7 +234,7 @@
     document.querySelectorAll('#bots-subtabs .adm-subtab').forEach((b) => {
       b.classList.toggle('active', b.dataset.botsTab === tab);
     });
-    ['metricas', 'estadisticas', 'actividad', 'integracion'].forEach((t) => {
+    ['metricas', 'estadisticas', 'actividad', 'wa', 'integracion'].forEach((t) => {
       const el = document.getElementById(`bots-panel-${t}`);
       if (el) el.hidden = t !== tab;
     });
@@ -242,6 +242,7 @@
       metricas: 'Bots · Métricas',
       estadisticas: 'Bots · Estadísticas',
       actividad: 'Bots · Actividad VPS',
+      wa: 'Bots · Envíos WhatsApp',
       integracion: 'Bots · Cableado VPS',
     };
     const head = document.getElementById('adm-section-title');
@@ -252,6 +253,7 @@
     if (tab === 'metricas') loadBotsMetricas();
     if (tab === 'estadisticas') window.nhLoadBotEstadisticas?.();
     if (tab === 'actividad') loadBotsActividad();
+    if (tab === 'wa') window.loadBotsWaEnvios?.(true);
     if (tab === 'integracion') renderIntegracion();
     if (tab === 'estadisticas') {
       const fr = document.getElementById('bots-fichas-rotas');
