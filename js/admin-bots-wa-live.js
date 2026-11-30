@@ -15,6 +15,35 @@
     respuesta: 'todos',
   };
 
+  function filterItemsClient(items) {
+    let list = items || [];
+    const agent = String(_filters.agent || 'todos').toLowerCase();
+    if (agent !== 'todos') list = list.filter((it) => String(it.agent || '').toLowerCase() === agent);
+    const cli = String(_filters.cliente_tipo || 'todos').toLowerCase();
+    if (cli !== 'todos') list = list.filter((it) => String(it.cliente_tipo || 'comprador') === cli);
+    const cat = String(_filters.categoria || 'todos').toLowerCase();
+    if (cat !== 'todos') list = list.filter((it) => String(it.categoria || 'otro') === cat);
+    const resp = String(_filters.respuesta || 'todos').toLowerCase();
+    if (resp === 'respondio') list = list.filter((it) => it.respuesta_estado === 'respondio');
+    if (resp === 'sin_respuesta') list = list.filter((it) => it.respuesta_estado === 'sin_respuesta');
+    if (resp === 'en_cola') list = list.filter((it) => it.respuesta_estado === 'en_cola');
+    return list;
+  }
+
+  function ensureWaFilterStyles() {
+    if (document.getElementById('nh-bot-wa-filter-style')) return;
+    const s = document.createElement('style');
+    s.id = 'nh-bot-wa-filter-style';
+    s.textContent = `
+#bots-panel-wa .nh-bot-wa-filters{display:flex;flex-wrap:wrap;gap:.55rem .75rem;align-items:flex-end;margin-bottom:.85rem;padding:.65rem .75rem;border:1px solid var(--border);border-radius:8px;background:var(--surface2)}
+#bots-panel-wa .nh-bot-wa-filters label{font-size:.72rem;color:var(--muted);display:flex;flex-direction:column;gap:.2rem}
+#bots-panel-wa .nh-bot-wa-filters .adm-control{min-width:8.5rem;font-size:.78rem;padding:.35rem .5rem}
+#bots-panel-wa .nh-bot-wa-filter-row{width:100%;display:flex;flex-wrap:wrap;gap:.55rem .75rem}
+#bots-panel-wa .nh-bot-wa-filter-apply{margin-left:auto}
+.adm-btn.nh-bot-wa-filter-chip.active{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}`;
+    document.head.appendChild(s);
+  }
+
   function esc(s) {
     return String(s ?? '')
       .replace(/&/g, '&amp;')
@@ -224,66 +253,81 @@
     </button>`;
   }
 
+  function opt(selected, value, label) {
+    return `<option value="${esc(value)}"${selected === value ? ' selected' : ''}>${esc(label)}</option>`;
+  }
+
   function renderFiltersBar() {
-    const agents = [
-      ['todos', 'Todos'],
-      ['alfredo', 'Alfredo'],
-      ['jose', 'José'],
-      ['javier', 'Javier'],
-    ];
-    const clientes = [
-      ['todos', 'Compradores y particulares'],
-      ['comprador', 'Solo compradores'],
-      ['particular', 'Solo particulares'],
-    ];
-    const cats = [
-      ['todos', 'Todos los tipos'],
-      ['piso_comercial', 'Piso compatible'],
-      ['piso_nuevo', 'Piso nuevo'],
-      ['rebaja', 'Rebaja'],
-      ['seguimiento', 'Seguimientos'],
-      ['primer_contacto', 'Primer contacto'],
-    ];
-    const chip = (group, val, label) => {
-      const on = _filters[group] === val;
-      return `<button type="button" class="adm-btn adm-btn-ghost adm-btn-sm nh-bot-wa-filter${on ? ' active' : ''}" data-wa-filter="${group}" data-wa-val="${esc(val)}" style="margin:.15rem .2rem .15rem 0">${esc(label)}</button>`;
-    };
-    const periods = [
-      ['hoy', 'Hoy'],
-      ['semana', 'Esta semana'],
-      ['14', '14 días'],
-      ['30', '30 días'],
-    ];
-    const respuestas = [
-      ['todos', 'Respuesta: todas'],
-      ['respondio', 'Respondió'],
-      ['sin_respuesta', 'Sin respuesta'],
-      ['en_cola', 'En cola'],
-    ];
-    return `<div class="nh-bot-wa-filters" style="margin-bottom:.75rem;line-height:1.8">
-      <div style="font-size:.72rem;color:var(--muted);margin-bottom:.15rem">Periodo</div>
-      ${periods.map(([v, l]) => chip('period', v, l)).join('')}
-      <div style="font-size:.72rem;color:var(--muted);margin:.45rem 0 .15rem">Respuesta</div>
-      ${respuestas.map(([v, l]) => chip('respuesta', v, l)).join('')}
-      <div style="font-size:.72rem;color:var(--muted);margin:.45rem 0 .15rem">Bot</div>
-      ${agents.map(([v, l]) => chip('agent', v, l)).join('')}
-      <div style="font-size:.72rem;color:var(--muted);margin:.45rem 0 .15rem">Contacto</div>
-      ${clientes.map(([v, l]) => chip('cliente_tipo', v, l)).join('')}
-      <div style="font-size:.72rem;color:var(--muted);margin:.45rem 0 .15rem">Motivo</div>
-      ${cats.map(([v, l]) => chip('categoria', v, l)).join('')}
+    return `<div class="nh-bot-wa-filters" id="nh-bot-wa-filters-form">
+      <label>Periodo
+        <select class="adm-control" data-wa-field="period">
+          ${opt(_filters.period, 'hoy', 'Hoy')}
+          ${opt(_filters.period, 'semana', 'Esta semana')}
+          ${opt(_filters.period, '14', 'Últimos 14 días')}
+          ${opt(_filters.period, '30', 'Últimos 30 días')}
+        </select>
+      </label>
+      <label>Respuesta
+        <select class="adm-control" data-wa-field="respuesta">
+          ${opt(_filters.respuesta, 'todos', 'Todas')}
+          ${opt(_filters.respuesta, 'respondio', 'Respondió')}
+          ${opt(_filters.respuesta, 'sin_respuesta', 'Sin respuesta')}
+          ${opt(_filters.respuesta, 'en_cola', 'En cola')}
+        </select>
+      </label>
+      <label>Bot
+        <select class="adm-control" data-wa-field="agent">
+          ${opt(_filters.agent, 'todos', 'Todos')}
+          ${opt(_filters.agent, 'alfredo', 'Alfredo')}
+          ${opt(_filters.agent, 'jose', 'José')}
+          ${opt(_filters.agent, 'javier', 'Javier')}
+        </select>
+      </label>
+      <label>Contacto
+        <select class="adm-control" data-wa-field="cliente_tipo">
+          ${opt(_filters.cliente_tipo, 'todos', 'Compradores y particulares')}
+          ${opt(_filters.cliente_tipo, 'comprador', 'Solo compradores')}
+          ${opt(_filters.cliente_tipo, 'particular', 'Solo particulares')}
+        </select>
+      </label>
+      <label>Motivo
+        <select class="adm-control" data-wa-field="categoria">
+          ${opt(_filters.categoria, 'todos', 'Todos')}
+          ${opt(_filters.categoria, 'piso_comercial', 'Piso compatible')}
+          ${opt(_filters.categoria, 'piso_nuevo', 'Piso nuevo')}
+          ${opt(_filters.categoria, 'rebaja', 'Rebaja')}
+          ${opt(_filters.categoria, 'seguimiento', 'Seguimiento')}
+          ${opt(_filters.categoria, 'primer_contacto', 'Primer contacto')}
+        </select>
+      </label>
+      <button type="button" class="adm-btn adm-btn-gold adm-btn-sm nh-bot-wa-filter-apply" id="nh-bot-wa-apply">Aplicar</button>
     </div>`;
   }
 
-  function bindFilters(root) {
-    root.querySelectorAll('.nh-bot-wa-filter').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const g = btn.dataset.waFilter;
-        const v = btn.dataset.waVal;
-        if (g && v) _filters[g] = v;
-        root.dataset.loaded = '';
-        loadBotsWaEnvios(true);
-      });
+  function readFiltersFromDom(root) {
+    const form = root.querySelector('#nh-bot-wa-filters-form') || root;
+    form.querySelectorAll('[data-wa-field]').forEach((el) => {
+      const k = el.dataset.waField;
+      if (k) _filters[k] = el.value;
     });
+  }
+
+  function bindFilters(root) {
+    const apply = () => {
+      readFiltersFromDom(root);
+      root.dataset.loaded = '';
+      loadBotsWaEnvios(true);
+    };
+    root.querySelector('#nh-bot-wa-apply')?.addEventListener('click', apply);
+    root.querySelectorAll('[data-wa-field]').forEach((sel) => {
+      sel.addEventListener('change', apply);
+    });
+  }
+
+  function bindWaPanelDelegation() {
+    const host = document.getElementById('bots-panel-wa');
+    if (!host || host.dataset.waDelegate === '1') return;
+    host.dataset.waDelegate = '1';
   }
 
   function bindCards(root) {
@@ -321,26 +365,39 @@
       if (period === 'hoy' || period === 'semana') body.period = period;
       else body.days = Number(period) || 14;
       const json = await adminPost('admin-bots-wa-timeline', body);
-      const items = json.items || [];
+      let items = filterItemsClient(json.items || []);
+      if (items.length !== (json.items || []).length) {
+        /* refuerzo cliente si API desactualizada */
+      }
       _waFeedItems = {};
       items.forEach((it, i) => {
         _waFeedItems[String(it.id || 'i' + i)] = it;
       });
+      const ventana =
+        period === 'hoy' ? 'hoy' : period === 'semana' ? 'esta semana' : `${period} días`;
+      const filtroTxt = [
+        _filters.agent !== 'todos' ? _filters.agent : null,
+        _filters.cliente_tipo !== 'todos' ? _filters.cliente_tipo : null,
+        _filters.categoria !== 'todos' ? _filters.categoria : null,
+        _filters.respuesta !== 'todos' ? _filters.respuesta : null,
+      ]
+        .filter(Boolean)
+        .join(' · ');
+
       if (!items.length) {
         root.innerHTML = `
           ${renderFiltersBar()}
-          <p class="text-muted" style="font-size:.82rem;line-height:1.5">No hay mensajes con estos filtros.
-          <strong>Actividad VPS</strong> muestra el registro técnico (JSON); aquí el texto del WhatsApp cuando el sistema lo guarda.</p>`;
+          <p class="text-muted" style="font-size:.82rem;line-height:1.5;margin-top:.5rem">
+          <strong>${ventana}</strong>${filtroTxt ? ` · Filtro: ${esc(filtroTxt)}` : ''} — <strong>0</strong> mensajes.
+          Prueba otro periodo o «Todos». <strong>Actividad VPS</strong> = registro técnico.</p>`;
         bindFilters(root);
         root.dataset.loaded = '1';
         return;
       }
       root.innerHTML = `
         <p class="text-muted" style="font-size:.76rem;margin:0 0 .5rem;line-height:1.45">
-          Ventana: <strong>${
-            period === 'hoy' ? 'hoy' : period === 'semana' ? 'esta semana' : period + ' días'
-          }</strong> · <strong>${items.length}</strong> mensajes.
-          «Respondió» = evento inbound del VPS tras el envío ([inbound] / respuesta propietario).
+          <strong>${ventana}</strong> · <strong>${items.length}</strong> mensaje(s)${filtroTxt ? ` · Filtro: <em>${esc(filtroTxt)}</em>` : ''}.
+          «Respondió» = inbound VPS tras el envío.
         </p>
         ${renderFiltersBar()}
         <div class="nh-bot-wa-feed" id="nh-bot-wa-feed">${items.map((it, i) => renderWaCard(it, i)).join('')}</div>
