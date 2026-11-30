@@ -1421,6 +1421,7 @@ select.adm-control{
         <div class="adm-subtabs">
           <button class="adm-subtab active" id="tab-pub" onclick="showInmTab('pub')">📋 Publicaciones</button>
           <button class="adm-subtab" id="tab-idealista" onclick="showInmTab('idealista')">🔗 ID Idealista</button>
+          <button class="adm-subtab" id="tab-alfredo" onclick="showInmTab('alfredo')">📲 Alfredo WA</button>
           <button class="adm-subtab" id="tab-new" onclick="showInmTab('new')">+ Nuevo inmueble</button>
         </div>
 
@@ -1503,6 +1504,14 @@ select.adm-control{
         </div>
 
         <!-- Vinculación Idealista (export contactos) -->
+        <div id="inm-alfredo" style="display:none">
+          <p class="text-muted" style="font-size:.82rem;line-height:1.55;max-width:720px;margin-bottom:1rem">
+            Desde aquí encolas lotes para <strong>Alfredo</strong> (VPS). El panel filtra compatibles; el envío real sale por WhatsApp con pausa (~15 min entre líneas).
+            Estado: <strong>Bots → Actividad</strong>. Misma cola que «Encolar Alfredo» en el modal del piso.
+          </p>
+          <div id="inm-alfredo-list" class="adm-card" style="padding:.85rem;font-size:.8rem"></div>
+        </div>
+
         <div id="inm-idealista" style="display:none">
           <p class="text-muted" style="font-size:.82rem;line-height:1.55;margin:0 0 1rem;max-width:52rem">
             Guarda el <strong>ID numérico</strong> del anuncio en Idealista (URL <code>…/inmueble/<strong>112985423</strong>/</code>).
@@ -2974,7 +2983,7 @@ select.adm-control{
 </div>
 
 <script src="js/supabase.js"></script>
-<script src="js/comprador-matching.js"></script>
+<script src="js/comprador-matching.js?v=20261230"></script>
 <script src="js/toast.js"></script>
 <script src="js/admin-whatsapp-open.js"></script>
 <script src="js/nh-pwa-install.js"></script>
@@ -3405,11 +3414,14 @@ function switchSection(id){
 function showInmTab(t, keepState){
   document.getElementById('inm-pub').style.display = t==='pub'?'block':'none';
   document.getElementById('inm-idealista').style.display = t==='idealista'?'block':'none';
+  document.getElementById('inm-alfredo').style.display = t==='alfredo'?'block':'none';
   document.getElementById('inm-new').style.display = t==='new'?'block':'none';
   document.getElementById('tab-pub').classList.toggle('active', t==='pub');
   document.getElementById('tab-idealista').classList.toggle('active', t==='idealista');
+  document.getElementById('tab-alfredo').classList.toggle('active', t==='alfredo');
   document.getElementById('tab-new').classList.toggle('active', t==='new');
   if(t==='idealista') renderInmIdealistaTab();
+  if(t==='alfredo') renderInmAlfredoTab();
   if(t==='pub' && !keepState){
     _fromParticularId = null;
     setWizFromParticularBanner(null);
@@ -3571,6 +3583,42 @@ async function saveInmIdealistaId(inmuebleId){
 }
 window.saveInmIdealistaId = saveInmIdealistaId;
 window.renderInmIdealistaTab = renderInmIdealistaTab;
+
+function renderInmAlfredoTab() {
+  const wrap = document.getElementById('inm-alfredo-list');
+  if (!wrap) return;
+  const pub = (_pubData || []).filter((p) => ['disponible', 'reservado'].includes(p.estado || 'disponible') && !p.cartera_privada);
+  if (!pub.length) {
+    wrap.innerHTML = '<p class="text-muted">No hay inmuebles publicados. Publica o marca Disponible primero.</p>';
+    return;
+  }
+  invalidateMatchCounts();
+  ensureMatchCounts();
+  const rows = [...pub]
+    .sort((a, b) => new Date(b.updated_at || b.created_at || 0) - new Date(a.updated_at || a.created_at || 0))
+    .slice(0, 40)
+    .map((p) => {
+      const ref = dashEsc(p.ref || '—');
+      const nQual = countMatchesForInmueble(p);
+      const nExc =
+        window.nhMatching && _compData
+          ? _compData.filter(
+              (c) => c.activo !== false && !compIsDescartado(c) && matchCompradorInmuebleTier(c, p, 'excelente'),
+            ).length
+          : 0;
+      const loc = dashEsc([p.barrio, p.municipio].filter(Boolean).join(', '));
+      const pre = p.precio != null ? Number(p.precio).toLocaleString('es-ES') + ' €' : '—';
+      return `<div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--border)">
+        <div style="flex:1;min-width:200px"><strong style="color:var(--gold)">${ref}</strong> · ${pre} · ${loc}<br>
+        <span class="text-muted" style="font-size:.72rem">${nQual} cualificado(s) · ${nExc} Excelente (Alfredo)</span></div>
+        <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="openInmuebleCompradoresModal('${p.id}')">Ver compatibles</button>
+        <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="nhEncolarWaNuevoInmueble('${p.id}',{ref:'${String(p.ref || '').replace(/'/g, '')}'})">Encolar Alfredo</button>
+      </div>`;
+    })
+    .join('');
+  wrap.innerHTML = rows || '<p class="text-muted">Sin filas.</p>';
+}
+window.renderInmAlfredoTab = renderInmAlfredoTab;
 
 /* ═══════════════════════════════════════════════════════════════
    WIZARD
@@ -4107,10 +4155,24 @@ document.getElementById('mo-video-file').addEventListener('change', updateProgre
 let _matchAlerts = [];
 try { _matchAlerts = JSON.parse(sessionStorage.getItem('nh_match_alerts') || '[]'); } catch(e) { _matchAlerts = []; }
 let _activeMatchComprador = null;
+/** Modal compatibles: cualificado | inversor | excelente | amplio (solo diagnóstico) */
+let _capturaMatchMode = 'cualificado';
 
-function matchCompradorInmueble(comprador, inmueble){
-  return window.nhMatching ? nhMatching.matchCompradorInmueble(comprador, inmueble) : false;
+function matchCompradorInmueble(comprador, inmueble, extraOpts){
+  if (!window.nhMatching) return false;
+  const tier =
+    extraOpts?.matchTier ||
+    (_capturaCompState ? _capturaMatchMode : null) ||
+    'cualificado';
+  return nhMatching.matchCompradorInmueble(comprador, inmueble, { matchTier: tier, ...extraOpts });
 }
+
+function matchCompradorInmuebleTier(comprador, inmueble, tier) {
+  return window.nhMatching
+    ? nhMatching.matchCompradorInmueble(comprador, inmueble, { matchTier: tier || 'cualificado' })
+    : false;
+}
+window.matchCompradorInmuebleTier = matchCompradorInmuebleTier;
 
 let _matchCountByCompId = null;
 let _matchCountByInmId = null;
@@ -4469,9 +4531,10 @@ function showCompatiblesInGrid(id){
 }
 window.showCompatiblesInGrid = showCompatiblesInGrid;
 
-function getMatchesForInmueble(inmueble, compradores){
+function getMatchesForInmueble(inmueble, compradores, tier){
+  const mode = tier || (_capturaCompState ? _capturaMatchMode : 'cualificado');
   return (compradores || _compData || [])
-    .filter(c => c.activo !== false && !compIsDescartado(c) && matchCompradorInmueble(c, inmueble))
+    .filter(c => c.activo !== false && !compIsDescartado(c) && matchCompradorInmuebleTier(c, inmueble, mode))
     .slice()
     .sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
 }
@@ -9830,9 +9893,30 @@ async function recordCompradorWaAviso(comprador, inm, particularId){
   await markCompradorContactado(comprador.id);
 }
 
+function capturaMatchModeHint(mode) {
+  const m = mode || _capturaMatchMode || 'cualificado';
+  const hints = {
+    cualificado:
+      'Cualificados: zona, rango min–máx. y habitaciones mín. Sin ficha completa no salen (p. ej. solo techo €).',
+    excelente:
+      'Misma lista que encolaría Alfredo: etiqueta Excelente (≥85). Comercial automático con enlace al piso.',
+    inversor:
+      'Solo compradores con [inversor] o “inversión” en notas; zona + piso por debajo del techo (sin rango −50k).',
+    amplio: 'Solo diagnóstico interno — no usar para WA masivo sin revisar ficha.',
+  };
+  return hints[m] || hints.cualificado;
+}
+
+async function setCapturaMatchMode(mode) {
+  _capturaMatchMode = mode || 'cualificado';
+  await refreshCapturaCompradoresModalBody();
+}
+window.setCapturaMatchMode = setCapturaMatchMode;
+
 function renderCapturaCompradoresList(matches, alreadySentIds, opts = {}){
   const sentSet = alreadySentIds instanceof Set ? alreadySentIds : new Set(alreadySentIds || []);
   const orden = opts.orden || getCapturaCompOrden();
+  const matchMode = opts.matchMode || _capturaMatchMode;
   const ordenOpts = [
     ['reciente', 'Más recientes'],
     ['contacto_reciente', 'Último contacto'],
@@ -9866,7 +9950,14 @@ function renderCapturaCompradoresList(matches, alreadySentIds, opts = {}){
       <label><input type="checkbox" id="captura-comp-all" ${withPhonePending ? 'checked' : ''} onchange="toggleCapturaCompAll(this.checked)"/> Seleccionar pendientes con teléfono (${withPhonePending})</label>
       <label class="captura-comp-orden">Orden <select id="captura-comp-orden" onchange="onCapturaCompOrdenChange()">${ordenSel}</select></label>
       <span class="text-muted" style="font-size:.72rem">${withPhone.length} con teléfono · ${sentCount} ya avisado${sentCount===1?'':'s'}${withoutPhone ? ` · ${withoutPhone} sin teléfono` : ''}${filtroHint}</span>
-      <p class="text-muted" style="font-size:.68rem;margin:.35rem 0 0;width:100%;line-height:1.4">Solo fichas <strong>cualificadas</strong>: zona, rango compraventa (mín.–máx.) y habitaciones mín. Los que solo tienen techo de € o sin zona no salen — usa «Forzar precios» / «Criterios desde pisos».</p>
+      <div class="comp-match-tier" style="width:100%;margin-top:.45rem;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center">
+        ${['cualificado','excelente','inversor','amplio'].map((id) => {
+          const labels = { cualificado:'Cualificados', excelente:'Solo Excelente (Alfredo)', inversor:'Inversores', amplio:'Diagnóstico (amplio)' };
+          const active = matchMode === id;
+          return `<button type="button" class="adm-btn adm-btn-sm ${active?'adm-btn-gold':'adm-btn-ghost'}" onclick="setCapturaMatchMode('${id}')">${labels[id]}</button>`;
+        }).join('')}
+      </div>
+      <p class="text-muted" style="font-size:.68rem;margin:.35rem 0 0;width:100%;line-height:1.4" id="captura-match-tier-hint">${capturaMatchModeHint(matchMode)}</p>
     </div>
     <div class="comp-match-list" id="captura-comp-list">
       ${matches.map(c => {
@@ -9895,15 +9986,21 @@ function renderCapturaCompradoresList(matches, alreadySentIds, opts = {}){
 
 async function refreshCapturaCompradoresModalBody(){
   if(!_capturaCompState) return;
-  const { inmueble, particularId, matches } = _capturaCompState;
+  const { inmueble, particularId } = _capturaCompState;
   const key = capturaInmuebleWaKey(inmueble, particularId);
-  const map = new Map(matches.map(c => [String(c.id), c]));
+  const allForMode = getMatchesForInmueble(inmueble, null, _capturaMatchMode);
+  _capturaCompState.matches = allForMode;
+  const map = new Map((_compData || []).map((c) => [String(c.id), c]));
   const orden = getCapturaCompOrden();
-  const alreadySent = await fetchCompradoresAlreadyWaNotified(matches.map(c => c.id), key, map);
+  const alreadySent = await fetchCompradoresAlreadyWaNotified(allForMode.map((c) => c.id), key, map);
   _capturaCompState.alreadySentIds = alreadySent;
   _capturaCompState.waKey = key;
-  const displayMatches = applyCapturaCompSortFilter(matches, orden, alreadySent);
-  document.getElementById('captura-comp-body').innerHTML = renderCapturaCompradoresList(displayMatches, alreadySent, { orden, baseTotal: matches.length });
+  const displayMatches = applyCapturaCompSortFilter(allForMode, orden, alreadySent);
+  document.getElementById('captura-comp-body').innerHTML = renderCapturaCompradoresList(displayMatches, alreadySent, {
+    orden,
+    baseTotal: allForMode.length,
+    matchMode: _capturaMatchMode,
+  });
   const foot = document.getElementById('captura-comp-foot');
   const withPhone = displayMatches.filter(c => normalizePhoneWa(c.telefono));
   const pendingPhone = withPhone.filter(c => !alreadySent.has(String(c.id)));
@@ -9916,7 +10013,7 @@ async function refreshCapturaCompradoresModalBody(){
     statusMsg = `<span class="text-muted" style="font-size:.78rem">Los ${withPhone.length} comprador${withPhone.length===1?'':'es'} con teléfono ya recibieron WhatsApp de este piso.</span>`;
   }
   if(withoutPhone.length){
-    const extra = withoutPhone.length === matches.length
+    const extra = withoutPhone.length === displayMatches.length
       ? ''
       : ` · ${withoutPhone.length} sin teléfono en ficha`;
     if(withPhone.length){
@@ -10031,10 +10128,11 @@ async function openCapturaWaForComprador(comprador){
 
 async function openInmuebleCompradoresModal(inmuebleId){
   if(!window.nhSupabase) return;
+  _capturaMatchMode = 'cualificado';
   await ensureCompData();
   const inm = _pubData.find(x => x.id === inmuebleId);
   if(!inm){ nhToast('Inmueble no encontrado.', 'error'); return; }
-  const matches = getMatchesForInmueble(inm);
+  const matches = getMatchesForInmueble(inm, null, 'cualificado');
   if(!matches.length){
     nhToast('No hay compradores compatibles con este inmueble.', 'info');
     return;
