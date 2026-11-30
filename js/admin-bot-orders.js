@@ -23,7 +23,12 @@
       sanear_particulares: 'José sanea alarmas particulares',
       sanear_todo: 'Bots sanean compradores + particulares',
     };
-    if (!confirm(`¿Enviar orden a M3/VPS?\n\n${labels[intent] || intent}\n\nLos bots ejecutan WA/seguimientos y actualizan fichas.`)) return;
+    if (
+      !confirm(
+        `¿Alfredo/José envían WhatsApp de seguimiento ahora?\n\n${labels[intent] || intent}\n\nSe encolan mensajes en la misma cola que pisos/rebajas (1–2 min en horario laboral).`,
+      )
+    )
+      return;
     nhToast?.('Encolando orden…', 'info', 4000);
     try {
       const json = await post('admin-bot-panel-order', {
@@ -35,10 +40,16 @@
         partAlarmDays: typeof getPartAlarmDays === 'function' ? getPartAlarmDays() : 14,
         agent: opts?.agent,
       });
+      const wa =
+        (json.wa_dispatch?.queued ?? 0) +
+        (json.wa_dispatch_compradores?.queued ?? 0) +
+        (json.wa_dispatch_particulares?.queued ?? 0);
       nhToast?.(
-        `Orden encolada: ${json.count || 0} fichas · revisa Bots → Actividad (${json.dispatched?.inserted ? 'ok' : 'evento'})`,
+        wa > 0
+          ? `${wa} WhatsApp(s) encolados · Alfredo los manda en minutos. Bots → Actividad.`
+          : `Orden registrada (${json.count || 0} fichas). Sin teléfono o ya enviado hoy.`,
         'success',
-        9000,
+        10000,
       );
       if (json.message && intent === 'sanear_compradores') {
         if (typeof showAlfredoDigestModal === 'function') showAlfredoDigestModal({ message: json.message, count: json.count });

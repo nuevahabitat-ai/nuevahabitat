@@ -58,11 +58,15 @@
         : json.telegram?.ok
           ? '\n\n✓ Enviado a Telegram ops.'
           : '';
+    const waNote =
+      json.wa_queued > 0
+        ? `\n✓ ${json.wa_queued} WhatsApp(s) encolados (panel_dispatch_wa) — Alfredo envía en 1–2 min.`
+        : '\nℹ️ Sin WA encolados (¿sin teléfono o ya enviado hoy?).';
     const vpsNote = json.vps_dispatched
       ? '\n✓ Evento VPS hoy_toca_compradores registrado.'
-      : '\nℹ️ Sin evento VPS (lista vacía o error).';
+      : '\nℹ️ Sin evento Telegram VPS (lista vacía o error).';
     document.getElementById('alfredo-digest-body').textContent =
-      (json.message || 'Sin compradores en alarma.') + teleNote + vpsNote;
+      (json.message || 'Sin compradores en alarma.') + waNote + teleNote + vpsNote;
     el.classList.add('open');
     el.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -89,7 +93,13 @@
       });
       showAlfredoDigestModal(json);
       if (json.telegram?.ok || json.delivered) {
-        nhToast?.(`Listo (${json.count || 0} comprador(es)). Revisa Telegram o el modal.`, 'success', 6000);
+        nhToast?.(
+          json.wa_queued > 0
+            ? `${json.wa_queued} WA encolados + lista en modal. Alfredo manda en minutos.`
+            : `Listo (${json.count || 0} comprador(es)). Revisa Telegram o el modal.`,
+          'success',
+          9000,
+        );
       } else if (json.need_bot_ping) {
         nhToast?.(
           'Mándale un «hola» a @Alfredo_nuevahabitat_bot en Telegram una vez; después «Hoy toca» llega solo.',

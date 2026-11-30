@@ -9,10 +9,13 @@ El **panel NH** ya hace la mitad. Falta el **worker Captador** que lea eventos y
    - Telegram ops (`ALFREDO_OPS_CHAT_ID` + `ALFREDO_TELEGRAM_BOT_TOKEN` en Vercel)  
    - Evento VPS: `telegram_comando` / `hoy_toca_compradores`
 
-2. **Rebaja → «Encolar WA Alfredo»**  
-   - Solo compradores **compatibles score ≥ 85**, sin fila en `comprador_inmueble_wa_avisos`  
-   - Evento: `tipo: panel_dispatch_wa` en `captador_eventos`  
-   - `payload.messages[]`: `{ comprador_id, telefono, text, score }`
+2. **Rebaja / piso nuevo / alarma comprador** → mismo tipo `panel_dispatch_wa`  
+   - Rebaja/nuevo: score ≥ 85, avisos en `comprador_inmueble_wa_avisos`  
+   - **Alarma** (botón «Hoy toca» / «Sanear alarmas»): `payload.motivo: seguimiento_comprador`, `wa_kind: buyer`, **prioridad 0**  
+   - Un evento por comprador/día: `idempotency_key` `alarma_wa:{comprador_id}:{YYYY-MM-DD}`  
+   - `payload.messages[]`: `{ comprador_id, telefono, text, nombre, motivo }` — **sin inmueble_id**  
+   - Tras enviar: `admin-comprador-seguimiento-bot` + KPI `wa_comprador` (idempotencia `wa_comprador_seg:…`)  
+   - Particulares: `motivo: seguimiento_particular`, `wa_kind: followup`, agent jose/javier
 
 3. **Registrar seguimiento tras WA** (VPS llama al cerrar cada mensaje)  
 ```http
