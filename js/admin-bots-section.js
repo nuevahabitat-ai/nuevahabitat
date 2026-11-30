@@ -242,7 +242,7 @@
       metricas: 'Bots · Métricas',
       estadisticas: 'Bots · Estadísticas',
       actividad: 'Bots · Actividad VPS',
-      wa: 'Bots · Envíos WhatsApp',
+      wa: 'Bots · Contactos WhatsApp',
       integracion: 'Bots · Cableado VPS',
     };
     const head = document.getElementById('adm-section-title');
