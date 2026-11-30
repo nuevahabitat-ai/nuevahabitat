@@ -18,6 +18,12 @@ const HERO_IMAGES = {
   cadiz: 'imagenes/interior11.jpg',
   bilbao: 'imagenes/interior14.jpg',
   zaragoza: 'imagenes/interior4.jpg',
+  alicante: 'imagenes/interior13.jpg',
+  granada: 'imagenes/gracia2.jpg',
+  cordoba: 'imagenes/interior4.jpg',
+  palma: 'imagenes/barcelona7.webp',
+  murcia: 'imagenes/interior15.jpg',
+  vigo: 'imagenes/lescorts2.jpg',
 };
 
 function baseLocalFaq(ventaDigitalHref, cityName) {
@@ -97,7 +103,7 @@ const VENDE_PISO_1900_NATIONAL = {
   heroH1:
     'Vende tu piso por 1.900 euros: 8 pasos con fotos y lista completa de acciones (plan digital 1.999 € + IVA)',
   metaDescription:
-    'vende tu piso por 1900 euros: línea SEO del plan venta 100 % digital (1.999 € + IVA). Guías por ciudad con diseños distintos: Barcelona, Madrid, Valencia, Sevilla, Málaga, Cádiz, Bilbao, Zaragoza.',
+    'vende tu piso por 1900 euros: línea SEO del plan venta 100 % digital (1.999 € + IVA). Guías por ciudad: Barcelona, Madrid, Valencia, Sevilla, Málaga, Cádiz, Bilbao, Zaragoza, Alicante, Granada, Córdoba, Palma, Murcia, Vigo y más.',
   keyword_principal: 'vende tu piso por 1900 euros',
   keyword_aliases: [
     'vende tu piso por 1990 euros',
@@ -111,16 +117,32 @@ const VENDE_PISO_1900_NATIONAL = {
   heroImage: 'imagenes/interior11.jpg',
   marketLead:
     'Reforzamos búsquedas «1.900–1.990 €» con landings distintas por ciudad (checklist, pilares, zonas…). Contrato: venta 100 % digital · 1.999 € + IVA.',
-  zones: ['Barcelona', 'Madrid', 'Valencia', 'Sevilla', 'Málaga', 'Cádiz', 'Bilbao', 'Zaragoza'],
+  zones: ['Barcelona', 'Madrid', 'Valencia', 'Sevilla', 'Málaga', 'Cádiz', 'Bilbao', 'Zaragoza', 'Alicante', 'Granada', 'Córdoba', 'Palma', 'Murcia', 'Vigo'],
   priceExample: 280000,
   cardTeaser: 'Hub SEO precio fijo ~1.900 € · varias guías por ciudad (1.999 € + IVA).',
   localFaq:
     baseLocalFaq('/venta-digital', 'España') +
-    '<details><summary>¿Qué ciudades tienen guía propia?</summary><p>Barcelona, Madrid, Valencia, Sevilla, Málaga, Cádiz, Bilbao y Zaragoza — cada una con título y bloques diferentes.</p></details>',
+    '<details><summary>¿Qué ciudades tienen guía propia?</summary><p><a href="/vende-tu-piso-por-1900-euros-barcelona">Barcelona</a>, <a href="/vende-tu-piso-por-1900-euros-madrid">Madrid</a>, <a href="/vende-tu-piso-por-1900-euros-valencia">Valencia</a>, <a href="/vende-tu-piso-por-1900-euros-sevilla">Sevilla</a>, <a href="/vende-tu-piso-por-1900-euros-malaga">Málaga</a>, <a href="/vende-tu-piso-por-1900-euros-cadiz">Cádiz</a>, <a href="/vende-tu-piso-por-1900-euros-bilbao">Bilbao</a> y <a href="/vende-tu-piso-por-1900-euros-zaragoza">Zaragoza</a> — cada una con título y bloques distintos. Índice: <a href="#guias-por-ciudad">guías por ciudad</a>.</p></details>',
   waText: 'Hola, quiero la guía vende tu piso por ~1.900 € (plan digital 1.999 + IVA)',
   footerBlurb: 'Línea SEO vende tu piso por ~1.900 € · plan digital 1.999 € + IVA.',
-  seoExtra: `<h2>Dos familias de URL</h2>
-<p><code>/venta-digital-*</code> (ficha ciudad) y <code>/vende-tu-piso-por-1900-euros-*</code> (intención precio). Misma operativa.</p>`,
+  seoExtra: `<h2>Guías por ciudad (~1.900 € en búsqueda)</h2>
+<ul>
+<li><a href="/vende-tu-piso-por-1900-euros-barcelona">Barcelona</a> · <a href="/venta-digital-barcelona">venta digital Barcelona</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-madrid">Madrid</a> · <a href="/venta-digital-madrid">venta digital Madrid</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-valencia">Valencia</a> · <a href="/venta-digital-valencia">venta digital Valencia</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-sevilla">Sevilla</a> · <a href="/venta-digital-sevilla">venta digital Sevilla</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-malaga">Málaga</a> · <a href="/venta-digital-malaga">venta digital Málaga</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-cadiz">Cádiz</a> · <a href="/venta-digital-cadiz">venta digital Cádiz</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-bilbao">Bilbao</a> · <a href="/venta-digital-bilbao">venta digital Bilbao</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-zaragoza">Zaragoza</a> · <a href="/venta-digital-zaragoza">venta digital Zaragoza</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-alicante">Alicante</a> · <a href="/venta-digital-alicante">venta digital Alicante</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-granada">Granada</a> · <a href="/venta-digital-granada">venta digital Granada</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-cordoba">Córdoba</a> · <a href="/venta-digital-cordoba">venta digital Córdoba</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-palma">Palma</a> · <a href="/venta-digital-palma">venta digital Palma</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-murcia">Murcia</a> · <a href="/venta-digital-murcia">venta digital Murcia</a></li>
+<li><a href="/vende-tu-piso-por-1900-euros-vigo">Vigo</a> · <a href="/venta-digital-vigo">venta digital Vigo</a></li>
+</ul>
+<p>Misma operativa en ambas familias de URL; aquí reforzamos la intención «honorarios ~1.900–1.990&nbsp;€».</p>`,
   ctaSectionTitle: 'Contratar venta digital por honorarios fijos',
 };
 
@@ -192,6 +214,73 @@ const VENDE_PISO_1900_LANDINGS = [
     heroCtaPrimaryLabel: 'Ver todas las acciones',
     keyword_principal: 'vender piso zaragoza menos 2000 euros gestion',
     cardTeaser: 'Zaragoza: zonas destacadas + 8 fases sin galería repetida.',
+  }),
+  makeCityLanding('alicante', {
+    layoutVariant: 'pilares',
+    pageTitle: 'Vender en Alicante por 1.999 € + IVA · búsquedas ~1.900 € costa',
+    heroH1: 'Vender piso en Alicante y la costa: inmobiliaria a precio fijo (1.999 € + IVA), sin 6 % de comisión',
+    heroBadge: 'Alicante · costa · 4 pilares',
+    keyword_principal: 'vender piso alicante 1900 euros sin comision',
+    cardTeaser: 'Alicante: pilares visuales playa/centro + plan digital fijo.',
+    pillars: [
+      { img: 'imagenes/interior13.jpg', t: 'Playa y centro', p: 'San Juan, Carolinas o casco: comparables y anuncio por micro-zona.' },
+      { img: 'imagenes/portales/idealista.jpg', t: 'Idealista + pisos.com', p: 'Máxima difusión con compradores internacionales filtrados.' },
+      { img: 'imagenes/agente inmobiliario2.jpg', t: 'Visitas en casa', p: 'Tú eliges franjas; solo entran perfiles con solvencia contrastada.' },
+      { img: 'imagenes/firma1.jpg', t: '1.999 € + IVA', p: 'Honorarios fijos 50/50, no porcentaje sobre el precio de venta.' },
+    ],
+  }),
+  makeCityLanding('granada', {
+    layoutVariant: 'checklist-first',
+    pageTitle: 'Vender piso Granada sin comisión del 3 % · plan digital 1.999 € + IVA',
+    heroH1: 'Vender piso en Granada (Albaicín, Realejo, vega): checklist y plan ~1.900 €',
+    heroBadge: 'Granada · checklist + mitos',
+    heroCtaPrimary: '#todas-las-acciones',
+    heroCtaPrimaryLabel: 'Ver checklist',
+    keyword_principal: 'vender piso granada 1900 euros precio fijo',
+    cardTeaser: 'Granada: tabla de acciones primero + mitos de «agencia barata».',
+    myths: [
+      { myth: 'En Granada solo hay demanda de estudiantes', fact: 'Segmentamos anuncio por zona (Albaicín vs Zaidín) y filtramos solvencia real.' },
+      { myth: '1.900 € es solo un anuncio turístico', fact: 'Plan digital completo hasta escritura, con panel y negociación profesional.' },
+      { myth: 'Patios y protección hacen imposible vender online', fact: 'Gestionamos documentación y valoración; tú en visitas cualificadas.' },
+    ],
+  }),
+  makeCityLanding('cordoba', {
+    layoutVariant: 'compact4',
+    pageTitle: 'Vende en Córdoba con honorarios cerrados · 4 pasos · 1.999 € + IVA',
+    heroH1: 'Vender piso en Córdoba: 4 pasos ilustrados + checklist (búsqueda ~1.900 €)',
+    heroBadge: 'Córdoba · formato 4 pasos',
+    keyword_principal: 'vender piso cordoba honorarios cerrados 1900',
+    cardTeaser: 'Córdoba: Judería, Centro o ampliaciones — recorrido compacto + acciones.',
+    compactStepIndexes: [1, 4, 6, 7],
+  }),
+  makeCityLanding('palma', {
+    layoutVariant: 'split-equipo',
+    pageTitle: 'Vender piso en Palma Mallorca · agencia 1.999 € + IVA (~1.900 €)',
+    heroH1: 'Vender en Palma de Mallorca: NH en portales y negociación, tú en las visitas (1.999 € + IVA)',
+    heroBadge: 'Palma · islas · NH vs propietario',
+    keyword_principal: 'vender piso palma mallorca 1900 euros agencia',
+    cardTeaser: 'Palma: reparto NH/propietario con fotos + mismo plan digital.',
+  }),
+  makeCityLanding('murcia', {
+    layoutVariant: 'zonas-texto',
+    pageTitle: 'Vender piso Murcia por menos de 2.000 € de gestión · 1.999 € + IVA',
+    heroH1: 'Vender piso en Murcia: zonas, fases en lista y honorarios fijos (1.999 € + IVA)',
+    heroBadge: 'Murcia · zonas + proceso en texto',
+    heroClass: 'nh-vp1900-hero--centered',
+    keyword_principal: 'vender piso murcia 1900 euros inmobiliaria',
+    cardTeaser: 'Murcia: etiquetas de barrios + lista de fases sin duplicar galería.',
+  }),
+  makeCityLanding('vigo', {
+    layoutVariant: 'guia',
+    pageTitle: 'Vender piso Vigo por 1.900 euros · guía ilustrada · 1.999 € + IVA',
+    heroH1: 'Vender piso en Vigo y comarca: guía completa con fotos (plan digital 1.999 € + IVA)',
+    heroBadge: 'Vigo · Galicia · guía ilustrada clásica',
+    keyword_principal: 'vender piso vigo 1900 euros precio fijo',
+    cardTeaser: 'Vigo: 8 pasos ilustrados + checklist · honorarios fijos.',
+    journeyOpts: {
+      title: '8 pasos para vender en Vigo con agencia a precio fijo',
+      intro: 'Puerto, ensanche o metrópoli: misma operativa digital que en el resto de España, explicada con fotos del proceso NuevaHabitat.',
+    },
   }),
 ];
 

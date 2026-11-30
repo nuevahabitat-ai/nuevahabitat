@@ -9,13 +9,41 @@ window.nhMatching = {
     sant_andreu: ['sant andreu', 'bon pastor', 'la sagrera', 'trinitat vella'],
     horta: ['horta', 'guinardo', 'guinardó', 'montbau', 'valldaura'],
     nou_barris: ['nou barris', 'roquetes', 'verdum', 'trinitat vella', 'porta'],
-    l_hospitalet: ['hospitalet', "l'hospitalet", 'bellvitge', 'pubilla cases', '08901', '08902'],
+    l_hospitalet: [
+      'hospitalet',
+      "l'hospitalet",
+      'bellvitge',
+      'pubilla cases',
+      'la torrassa',
+      'torrassa',
+      'collblanc',
+      'florida',
+      'gornal',
+      'sant josep',
+      '08901',
+      '08902',
+      '08903',
+    ],
     badalona: ['badalona', 'montgat', 'litoral norte', '08911', '08912', '08915'],
     cornella: ['cornella', 'cornellà', '08940'],
     area_metro: ['area metropolitana', 'área metropolitana', 'metro barcelona', 'baix llobregat', 'besos'],
   },
 
   METRO_MUNICIPIOS: ['badalona', "l'hospitalet", 'hospitalet', 'cornella', 'cornellà', 'esplugues', 'sant just', 'santa coloma'],
+
+  PRESUPUESTO_BAND_RATIO: 0.9,
+  PRESUPUESTO_BAND_GAP_EUR: 40000,
+  ZONA_GENERIC: new Set([
+    'barcelona',
+    'bcn',
+    'area metropolitana',
+    'metro barcelona',
+    'cataluna',
+    'catalunya',
+    'espana',
+    'españa',
+    'catalonia',
+  ]),
 
   normalize(s) {
     return String(s || '')
@@ -40,17 +68,58 @@ window.nhMatching = {
     return [...terms];
   },
 
+  specificZonaTerms(zonaBuscada) {
+    return this.expandZonaTerms(zonaBuscada).filter(
+      (t) => t.length >= 3 && !this.ZONA_GENERIC.has(t) && !/^\d{5}$/.test(t)
+    );
+  },
+
+  haystackMatchesTerm(haystack, barrio, municipio, term) {
+    if (term.length < 3) return false;
+    const b = this.normalize(barrio || '');
+    const m = this.normalize(municipio || '');
+    if (haystack.includes(term) || term.includes(haystack)) return true;
+    if (b.length >= 3 && (b.includes(term) || term.includes(b))) return true;
+    if (m.length >= 3 && (m.includes(term) || term.includes(m))) return true;
+    return false;
+  },
+
   zonaCoincide(zonaBuscada, barrio, municipio) {
     if (!zonaBuscada || !String(zonaBuscada).trim()) return true;
     const haystack = this.normalize(`${barrio || ''} ${municipio || ''}`);
     if (!haystack || haystack.length < 2) return this.normalize(zonaBuscada).length < 3;
+    const specific = this.specificZonaTerms(zonaBuscada);
+    if (specific.length > 0) {
+      return specific.some((t) => this.haystackMatchesTerm(haystack, barrio, municipio, t));
+    }
     const terms = this.expandZonaTerms(zonaBuscada);
-    return terms.some((t) => {
-      if (t.length < 3) return false;
-      return haystack.includes(t) || t.includes(haystack)
-        || (barrio && t.includes(this.normalize(barrio)))
-        || (municipio && t.includes(this.normalize(municipio)));
-    });
+    return terms.some((t) => this.haystackMatchesTerm(haystack, barrio, municipio, t));
+  },
+
+  effectivePresupuestoMin(comprador) {
+    const pMinRaw = comprador?.presupuesto_min != null ? Number(comprador.presupuesto_min) : null;
+    const pMaxRaw = comprador?.presupuesto_max != null ? Number(comprador.presupuesto_max) : null;
+    const pMin = Number.isFinite(pMinRaw) && pMinRaw > 0 ? pMinRaw : null;
+    const pMax = Number.isFinite(pMaxRaw) && pMaxRaw > 0 ? pMaxRaw : null;
+    if (pMin != null) return pMin;
+    if (pMax == null) return null;
+    const byRatio = Math.round(pMax * this.PRESUPUESTO_BAND_RATIO);
+    const byGap = Math.round(pMax - this.PRESUPUESTO_BAND_GAP_EUR);
+    return Math.max(byRatio, byGap);
+  },
+
+  presupuestoEnRango(comprador, precio) {
+    const p = Number(precio);
+    if (!Number.isFinite(p) || p <= 0) return { ok: true };
+    const pMax = comprador?.presupuesto_max != null ? Number(comprador.presupuesto_max) : null;
+    if (Number.isFinite(pMax) && pMax > 0 && p > pMax * 1.12) {
+      return { ok: false, reason: 'Fuera de presupuesto (por encima del máximo)' };
+    }
+    const floor = this.effectivePresupuestoMin(comprador);
+    if (floor != null && p < floor) {
+      return { ok: false, reason: 'Precio muy por debajo del target del comprador' };
+    }
+    return { ok: true };
   },
 
   tipoCoincide(tipoBuscado, tipoInmueble) {
@@ -75,7 +144,8 @@ window.nhMatching = {
     if (!Number.isFinite(max) || !Number.isFinite(p)) return 15;
     if (p <= max) {
       const ratio = p / max;
-      return ratio >= 0.75 ? 30 : 25;
+      if (ratio < this.PRESUPUESTO_BAND_RATIO) return -999;
+      return ratio >= 0.95 ? 30 : 25;
     }
     const over = (p - max) / max;
     if (over > 0.12) return -999;
@@ -156,9 +226,9 @@ window.nhMatching = {
     let score = 0;
 
     const precio = Number(inmueble.precio);
-    const pMin = comprador.presupuesto_min != null ? Number(comprador.presupuesto_min) : null;
-    if (Number.isFinite(pMin) && pMin > 0 && Number.isFinite(precio) && precio < pMin) {
-      return { match: false, score: 0, reasons: ['Por debajo del rango buscado'] };
+    const band = this.presupuestoEnRango(comprador, precio);
+    if (!band.ok) {
+      return { match: false, score: 0, reasons: [band.reason] };
     }
     const sp = this.scorePresupuesto(comprador.presupuesto_max, inmueble.precio);
     if (sp === -999) return { match: false, score: 0, reasons: ['Fuera de presupuesto'] };

@@ -365,6 +365,12 @@ window.NH_LANDING_ORDER = [
   "vende-tu-piso-por-1900-euros-cadiz",
   "vende-tu-piso-por-1900-euros-bilbao",
   "vende-tu-piso-por-1900-euros-zaragoza",
+  "vende-tu-piso-por-1900-euros-alicante",
+  "vende-tu-piso-por-1900-euros-granada",
+  "vende-tu-piso-por-1900-euros-cordoba",
+  "vende-tu-piso-por-1900-euros-palma",
+  "vende-tu-piso-por-1900-euros-murcia",
+  "vende-tu-piso-por-1900-euros-vigo",
   "venta-digital-barcelona",
   "venta-digital-madrid",
   "venta-digital-valencia",
@@ -6185,6 +6191,60 @@ window.NH_LANDINGS = {
     "priority": 0.93,
     "indexable": true,
     "cardTeaser": "Zaragoza: zonas destacadas + fases en lista."
+  },
+  "vende-tu-piso-por-1900-euros-alicante": {
+    "slug": "vende-tu-piso-por-1900-euros-alicante",
+    "cluster": "ventaDigital",
+    "footerLabel": "Alicante · ~1.900 €",
+    "keyword_principal": "vender piso alicante 1900 euros sin comision",
+    "priority": 0.92,
+    "indexable": true,
+    "cardTeaser": "Alicante costa: 4 pilares en foto + plan digital fijo."
+  },
+  "vende-tu-piso-por-1900-euros-granada": {
+    "slug": "vende-tu-piso-por-1900-euros-granada",
+    "cluster": "ventaDigital",
+    "footerLabel": "Granada · ~1.900 €",
+    "keyword_principal": "vender piso granada 1900 euros precio fijo",
+    "priority": 0.92,
+    "indexable": true,
+    "cardTeaser": "Granada: checklist primero + mitos desmontados."
+  },
+  "vende-tu-piso-por-1900-euros-cordoba": {
+    "slug": "vende-tu-piso-por-1900-euros-cordoba",
+    "cluster": "ventaDigital",
+    "footerLabel": "Córdoba · ~1.900 €",
+    "keyword_principal": "vender piso cordoba honorarios cerrados 1900",
+    "priority": 0.92,
+    "indexable": true,
+    "cardTeaser": "Córdoba: 4 pasos visuales + tabla de acciones."
+  },
+  "vende-tu-piso-por-1900-euros-palma": {
+    "slug": "vende-tu-piso-por-1900-euros-palma",
+    "cluster": "ventaDigital",
+    "footerLabel": "Palma · ~1.900 €",
+    "keyword_principal": "vender piso palma mallorca 1900 euros agencia",
+    "priority": 0.92,
+    "indexable": true,
+    "cardTeaser": "Palma: NH vs propietario ilustrado."
+  },
+  "vende-tu-piso-por-1900-euros-murcia": {
+    "slug": "vende-tu-piso-por-1900-euros-murcia",
+    "cluster": "ventaDigital",
+    "footerLabel": "Murcia · ~1.900 €",
+    "keyword_principal": "vender piso murcia 1900 euros inmobiliaria",
+    "priority": 0.92,
+    "indexable": true,
+    "cardTeaser": "Murcia: mapa de zonas + fases en lista."
+  },
+  "vende-tu-piso-por-1900-euros-vigo": {
+    "slug": "vende-tu-piso-por-1900-euros-vigo",
+    "cluster": "ventaDigital",
+    "footerLabel": "Vigo · ~1.900 €",
+    "keyword_principal": "vender piso vigo 1900 euros precio fijo",
+    "priority": 0.92,
+    "indexable": true,
+    "cardTeaser": "Vigo: guía ilustrada 8 pasos + checklist."
   }
 };
 Object.keys(window.NH_LANDINGS).forEach(function(slug){

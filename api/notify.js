@@ -808,10 +808,10 @@ async function handleAdminGoogleCalendarSave(req, res, body) {
   const calendarId = String(body?.calendarId || body?.calendar_id || 'admin.nuevahabitat@gmail.com').trim();
   const clientId = String(body?.clientId || body?.client_id || defaultGoogleClientId()).trim();
 
-  if (!clientSecret || !refreshToken) {
+  if (!clientSecret) {
     return res.status(400).json({
       ok: false,
-      error: 'clientSecret y refreshToken son obligatorios (OAuth Playground → scope calendar).',
+      error: 'Pega el Client secret (GOCSPX…) del cliente OAuth nuevahabitat en Google Cloud.',
     });
   }
 
@@ -819,17 +819,26 @@ async function handleAdminGoogleCalendarSave(req, res, body) {
     const saved = await saveGoogleCalendarIntegration({
       clientId,
       clientSecret,
-      refreshToken,
+      refreshToken: refreshToken || undefined,
       calendarId,
     });
     if (!saved.ok) {
       return res.status(500).json({ ok: false, error: saved.error || 'No se pudo guardar' });
     }
+    if (!refreshToken) {
+      return res.status(200).json({
+        ok: true,
+        needsConnect: true,
+        configured: false,
+        source: 'supabase',
+        message: 'Secret guardado. Pulsa «Conectar con Google» en Visitas.',
+      });
+    }
     const auth = await verifyOAuthCredentials({ clientId, clientSecret, refreshToken });
     return res.status(200).json({
       ok: auth.ok,
       error: auth.ok ? null : auth.error,
-      configured: true,
+      configured: auth.ok,
       source: 'supabase',
     });
   } catch (err) {

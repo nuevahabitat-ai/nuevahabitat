@@ -22,6 +22,8 @@ const {
   illustratedJourneyBlock,
   allActionsBlock,
   citySwitcherBlock,
+  cityGuidesHubBlock,
+  footerGuideLinksHtml,
   composeVariantBody,
 } = require('./vende-piso-1900-blocks');
 
@@ -62,6 +64,30 @@ function renderVendePiso1900Page(c, allLandings) {
   const ctaPrimaryLabel = esc(c.heroCtaPrimaryLabel || 'Ver pasos ilustrados');
   const variantBody = composeVariantBody(c);
 
+  const isNationalHub = c.slug === 'vende-tu-piso-por-1900-euros';
+  const cityGuideList =
+    isNationalHub && landings.length > 1
+      ? [
+          {
+            '@type': 'ItemList',
+            name: 'Guías vende tu piso por ~1.900 € por ciudad',
+            itemListElement: landings
+              .filter((L) => L.cityKey)
+              .map((L, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                url: `${SITE}/${L.slug}`,
+                name: `Vende tu piso por ~1.900 € · ${L.cityName}`,
+              })),
+          },
+        ]
+      : [];
+  const guidesHubSection = isNationalHub ? cityGuidesHubBlock(landings) : '';
+  const heroGuidesBtn = isNationalHub
+    ? `<a href="#guias-por-ciudad" class="btn btn-outline-light">Guías por ciudad</a>`
+    : '';
+  const footerGuides = footerGuideLinksHtml(landings);
+
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
@@ -98,6 +124,7 @@ function renderVendePiso1900Page(c, allLandings) {
         ],
       },
       { '@type': 'WebPage', name: title, url: canonical, description },
+      ...cityGuideList,
     ],
   });
 
@@ -155,6 +182,7 @@ function renderVendePiso1900Page(c, allLandings) {
       <div class="nh-svc-hero-actions" style="margin-top:1.25rem">
         <a href="${ctaPrimary}" class="btn btn-outline-light">${ctaPrimaryLabel}</a>
         <a href="#todas-las-acciones" class="btn btn-outline-light">Lista de ${ALL_ACTIONS.length} acciones</a>
+        ${heroGuidesBtn}
         <a href="/registro?tipo=vender&amp;plan=digital${registroCiudadQS}" class="btn btn-gold">Contratar</a>
       </div>
       ${heroSavings}
@@ -164,6 +192,7 @@ function renderVendePiso1900Page(c, allLandings) {
 </section>
 
 ${citySwitchSection}
+${guidesHubSection}
 ${variantBody}
 ${portalsPublicationBlock(cityPub)}
 
@@ -198,7 +227,7 @@ ${gestoresStrip()}
   <div class="container">
     <div class="footer-top" style="grid-template-columns:1.5fr 2fr 1fr">
       <div class="footer-brand"><img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat"/><p>${esc(c.footerBlurb || 'Guía vende tu piso por ~1.900 € · plan digital 1.999 € + IVA.')}</p></div>
-      <div class="footer-col footer-col--servicios"><h4>Planes venta</h4><ul><li><a href="/venta-digital-barcelona">Digital · 1.999 € + IVA</a></li><li><a href="/vende-tu-piso-por-1900-euros-barcelona">Guía ~1.900 € BCN</a></li><li><a href="/vende-tu-piso-por-1900-euros-madrid">Guía ~1.900 € MAD</a></li><li><a href="/vende-tu-piso-por-1900-euros-valencia">Guía ~1.900 € VLC</a></li></ul></div>
+      <div class="footer-col footer-col--servicios"><h4>Planes venta</h4><ul><li><a href="/venta-digital">Venta digital · España</a></li><li><a href="/vende-tu-piso-por-1900-euros">Hub guía ~1.900 €</a></li>${footerGuides}</ul></div>
       <div class="footer-col"><h4>Contacto</h4><ul><li><a href="tel:+34603656587">603 656 587</a></li><li><a href="mailto:info@nuevahabitat.com">info@nuevahabitat.com</a></li></ul></div>
     </div>
     <div class="footer-bottom"><p>© 2026 NuevaHabitat</p><div class="footer-bottom-links"><a href="/privacidad">Privacidad</a><a href="/aviso-legal">Aviso legal</a></div></div>

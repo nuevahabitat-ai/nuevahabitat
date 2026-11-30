@@ -54,6 +54,12 @@ const VENTA_DIGITAL_GSC = [
   `${SITE}/vende-tu-piso-por-1900-euros-cadiz`,
   `${SITE}/vende-tu-piso-por-1900-euros-bilbao`,
   `${SITE}/vende-tu-piso-por-1900-euros-zaragoza`,
+  `${SITE}/vende-tu-piso-por-1900-euros-alicante`,
+  `${SITE}/vende-tu-piso-por-1900-euros-granada`,
+  `${SITE}/vende-tu-piso-por-1900-euros-cordoba`,
+  `${SITE}/vende-tu-piso-por-1900-euros-palma`,
+  `${SITE}/vende-tu-piso-por-1900-euros-murcia`,
+  `${SITE}/vende-tu-piso-por-1900-euros-vigo`,
   ...VD_CIUDADES.map((c) => `${SITE}/${c.slug}`),
 ];
 

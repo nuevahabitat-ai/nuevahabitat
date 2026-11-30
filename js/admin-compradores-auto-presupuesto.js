@@ -39,7 +39,7 @@
           'Content-Type': 'application/json',
           Authorization: 'Bearer ' + session.access_token,
         },
-        body: JSON.stringify({ maxScrape: 80, limit: 500 }),
+        body: JSON.stringify({ maxScrape: 60, limit: 500, skipScrape: false }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) return;

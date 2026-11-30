@@ -2307,6 +2307,11 @@
     "cluster": "ventaDigital",
     "canonical": "/vende-tu-piso-por-1900-euros"
   },
+  "vende-tu-piso-por-1900-euros-alicante": {
+    "keyword": "vender piso alicante 1900 euros sin comision",
+    "cluster": "ventaDigital",
+    "canonical": "/vende-tu-piso-por-1900-euros-alicante"
+  },
   "vende-tu-piso-por-1900-euros-barcelona": {
     "keyword": "vende tu piso por 1900 euros barcelona",
     "cluster": "ventaDigital",
@@ -2322,6 +2327,16 @@
     "cluster": "ventaDigital",
     "canonical": "/vende-tu-piso-por-1900-euros-cadiz"
   },
+  "vende-tu-piso-por-1900-euros-cordoba": {
+    "keyword": "vender piso cordoba honorarios cerrados 1900",
+    "cluster": "ventaDigital",
+    "canonical": "/vende-tu-piso-por-1900-euros-cordoba"
+  },
+  "vende-tu-piso-por-1900-euros-granada": {
+    "keyword": "vender piso granada 1900 euros precio fijo",
+    "cluster": "ventaDigital",
+    "canonical": "/vende-tu-piso-por-1900-euros-granada"
+  },
   "vende-tu-piso-por-1900-euros-madrid": {
     "keyword": "vende tu piso por 1900 euros madrid",
     "cluster": "ventaDigital",
@@ -2332,6 +2347,16 @@
     "cluster": "ventaDigital",
     "canonical": "/vende-tu-piso-por-1900-euros-malaga"
   },
+  "vende-tu-piso-por-1900-euros-murcia": {
+    "keyword": "vender piso murcia 1900 euros inmobiliaria",
+    "cluster": "ventaDigital",
+    "canonical": "/vende-tu-piso-por-1900-euros-murcia"
+  },
+  "vende-tu-piso-por-1900-euros-palma": {
+    "keyword": "vender piso palma mallorca 1900 euros agencia",
+    "cluster": "ventaDigital",
+    "canonical": "/vende-tu-piso-por-1900-euros-palma"
+  },
   "vende-tu-piso-por-1900-euros-sevilla": {
     "keyword": "vender piso sevilla sin comision 1900 euros",
     "cluster": "ventaDigital",
@@ -2341,6 +2366,11 @@
     "keyword": "vende tu piso por 1900 euros valencia",
     "cluster": "ventaDigital",
     "canonical": "/vende-tu-piso-por-1900-euros-valencia"
+  },
+  "vende-tu-piso-por-1900-euros-vigo": {
+    "keyword": "vender piso vigo 1900 euros precio fijo",
+    "cluster": "ventaDigital",
+    "canonical": "/vende-tu-piso-por-1900-euros-vigo"
   },
   "vende-tu-piso-por-1900-euros-zaragoza": {
     "keyword": "vender piso zaragoza menos 2000 euros gestion",

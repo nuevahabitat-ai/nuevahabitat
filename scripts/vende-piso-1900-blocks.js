@@ -139,12 +139,23 @@ function nhVp1900Styles() {
 .nh-vp1900-hero--centered .nh-vp1900-hero-media{display:none}
 .nh-vp1900-hero--centered{grid-template-columns:1fr;max-width:820px;margin:0 auto;text-align:center}
 .nh-vp1900-hero--centered .nh-svc-hero-actions{justify-content:center}
+.nh-vp1900-guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1100px;margin:0 auto}
+.nh-vp1900-guide-card{background:#fff;border:1px solid var(--crema-dark);border-radius:var(--radius-md);padding:1.25rem 1.35rem;display:flex;flex-direction:column;gap:.45rem;height:100%;box-shadow:var(--shadow-sm)}
+.nh-vp1900-guide-card h3{margin:0;font-size:1.05rem;font-family:var(--font-serif)}
+.nh-vp1900-guide-card h3 a{color:var(--negro);text-decoration:none}
+.nh-vp1900-guide-card h3 a:hover{color:var(--oro-oscuro)}
+.nh-vp1900-guide-card p{margin:0;font-size:.8125rem;line-height:1.55;color:var(--gris-texto);flex:1}
+.nh-vp1900-guide-badge{display:inline-block;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--oro-oscuro)}
+.nh-vp1900-guide-links{font-size:.8125rem!important;margin-top:.35rem!important}
+.nh-vp1900-guide-links a{font-weight:600}
 @media(max-width:900px){
   .nh-vp1900-hero{grid-template-columns:1fr;padding-top:3rem}
   .nh-vp1900-savings{grid-template-columns:1fr}
   .nh-vp1900-step,.nh-vp1900-step:nth-child(even){grid-template-columns:1fr;direction:ltr}
   .nh-vp1900-pilars,.nh-vp1900-compact,.nh-vp1900-split{grid-template-columns:1fr}
+  .nh-vp1900-guide-grid{grid-template-columns:repeat(2,1fr)}
 }
+@media(max-width:520px){.nh-vp1900-guide-grid{grid-template-columns:1fr}}
 `;
 }
 
@@ -237,6 +248,54 @@ function citySwitcherBlock(currentSlug, landings) {
     })
     .join('');
   return `<div class="nh-vp1900-cities">${links}</div>`;
+}
+
+const LAYOUT_VARIANT_LABEL = {
+  guia: 'Guía ilustrada',
+  'checklist-first': 'Checklist + mitos',
+  pilares: '4 pilares',
+  compact4: '4 pasos visuales',
+  'split-equipo': 'NH vs propietario',
+  'zonas-texto': 'Zonas + fases',
+};
+
+function cityGuidesHubBlock(landings) {
+  const cities = (landings || []).filter((L) => L.cityKey);
+  if (!cities.length) return '';
+  const cards = cities
+    .map((L) => {
+      const badge = LAYOUT_VARIANT_LABEL[L.layoutVariant] || 'Guía ~1.900 €';
+      const teaser = esc(L.cardTeaser || `Guía vende tu piso ~1.900 € en ${L.cityName}.`);
+      const vd = esc(L.ventaDigitalSlug || 'venta-digital');
+      return `<article class="nh-vp1900-guide-card fade-up">
+      <span class="nh-vp1900-guide-badge">${esc(badge)}</span>
+      <h3><a href="/${esc(L.slug)}">${esc(L.cityName)}</a></h3>
+      <p>${teaser}</p>
+      <p class="nh-vp1900-guide-links"><a href="/${esc(L.slug)}">Abrir guía</a> · <a href="/${vd}">Venta digital</a></p>
+    </article>`;
+    })
+    .join('');
+  return `<section class="lc-section" style="background:var(--crema);padding:2.75rem 0" id="guias-por-ciudad">
+  <div class="container">
+    <div class="text-center fade-up" style="max-width:720px;margin:0 auto 2rem">
+      <span class="overline">Guías por ciudad</span>
+      <h2 class="section-title">Elige tu ciudad: mismo plan, páginas distintas para buscar</h2>
+      <p style="color:var(--gris-texto);line-height:1.65;margin:.5rem 0 0">Enlaces directos a cada guía (~1.900 € en Google, <strong>1.999 € + IVA</strong> en contrato). Cada ciudad tiene diseño propio; la operativa es la venta 100&nbsp;% digital.</p>
+    </div>
+    <div class="nh-vp1900-guide-grid">${cards}</div>
+    <p class="text-center fade-up" style="margin-top:1.5rem;font-size:.875rem;color:var(--gris-texto)">¿Otras provincias? <a href="/venta-digital">Índice venta digital · 39 ciudades</a></p>
+  </div>
+</section>`;
+}
+
+function footerGuideLinksHtml(landings) {
+  return (landings || [])
+    .filter((L) => L.cityKey)
+    .map(
+      (L) =>
+        `<li><a href="/${esc(L.slug)}">Guía ~1.900 € · ${esc(L.switcherLabel || L.cityName)}</a></li>`
+    )
+    .join('');
 }
 
 function mythsRealityBlock(c) {
@@ -415,6 +474,8 @@ module.exports = {
   illustratedJourneyBlock,
   allActionsBlock,
   citySwitcherBlock,
+  cityGuidesHubBlock,
+  footerGuideLinksHtml,
   angleIntroBlock,
   composeVariantBody,
   mythsRealityBlock,

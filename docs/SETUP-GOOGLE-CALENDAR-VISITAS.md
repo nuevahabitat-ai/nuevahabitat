@@ -1,57 +1,55 @@
-# Google Calendar ↔ Visitas (panel admin)
+# Google Calendar ↔ Visitas (forma estándar)
 
-La sync **solo funciona en Vercel Production** con estas variables (no basta el login Google de Supabase):
+**Un solo flujo en el panel** — sin OAuth Playground y sin variables `GOOGLE_*` en Vercel (evitan credenciales mezcladas).
 
-| Variable | Ejemplo |
-|----------|---------|
-| `GOOGLE_CLIENT_ID` | `311723462282-….apps.googleusercontent.com` (cliente OAuth Web **nuevahabitat**) |
-| `GOOGLE_CLIENT_SECRET` | `GOCSPX-…` |
-| `GOOGLE_REFRESH_TOKEN` | `1//0…` (ver abajo) |
-| `GOOGLE_CALENDAR_ID` | `admin.nuevahabitat@gmail.com` |
+## Requisitos (una vez)
 
-Opcional: `GOOGLE_CALENDAR_ID_INFO`, `GOOGLE_CALENDAR_SYNC_DAYS_BACK` (180), `GOOGLE_CALENDAR_SYNC_DAYS_AHEAD` (120).
+1. **Supabase** — SQL Editor → ejecutar `supabase/migrations/062_private_integrations.sql`.
+2. **Google Cloud** — APIs & Services:
+   - Activar **Google Calendar API**.
+   - Cliente OAuth **Web** `nuevahabitat`.
+   - **Authorized redirect URI:**  
+     `https://www.nuevahabitat.com/api/google-calendar-oauth`
+   - Copiar el **Client secret** (`GOCSPX-…`).
 
-## 1. Google Cloud Console
+## Conectar (2 pasos en el panel)
 
-1. Proyecto **My First Project** (o el que tenga el cliente OAuth).
-2. **APIs & Services → OAuth consent screen**: añade scope `…/auth/calendar` y usuario de prueba `admin.nuevahabitat@gmail.com` si la app está en modo Testing.
-3. **Credentials → OAuth client Web «nuevahabitat»**:
-   - **Authorized redirect URIs** debe incluir:  
-     `https://developers.google.com/oauthplayground`
+1. [Admin → Visitas](https://www.nuevahabitat.com/admin-panel#visitas).
+2. Pega el **Client secret** → **Guardar secret**.
+3. **Conectar con Google** → sesión **`admin.nuevahabitat@gmail.com`** → Aceptar permiso de Calendar.
+4. **Sincronizar calendario** (pestaña «Últimos meses» o «Todas» si las citas son antiguas).
 
-## 2. Generar `GOOGLE_REFRESH_TOKEN` (OAuth Playground)
+El refresh token queda en Supabase (`private_integrations`). No hace falta redeploy en Vercel.
 
-1. Abre [OAuth 2.0 Playground](https://developers.google.com/oauthplayground).
-2. Icono **⚙ Settings** → activa **Use your own OAuth credentials**.
-3. Pega el mismo **Client ID** y **Client secret** que pondrás en Vercel.
-4. En **Step 1**, busca **Google Calendar API v3** → marca  
-   `https://www.googleapis.com/auth/calendar` → **Authorize APIs**.
-5. Inicia sesión con **`admin.nuevahabitat@gmail.com`** y acepta permisos.
-6. **Step 2 → Exchange authorization code for tokens**.
-7. Copia el **`Refresh token`** (empieza por `1//` o similar).  
-   Si no aparece refresh token: revoca acceso en [Google Account → Third-party apps](https://myaccount.google.com/permissions) y repite con consentimiento nuevo.
+## Reconectar
 
-## 3. Supabase (alternativa — recomendada si Vercel no tiene el refresh token)
+Si Google revoca el acceso o cambias el Client secret:
 
-1. SQL Editor → pega y ejecuta `supabase/migrations/062_private_integrations.sql`.
-2. Tras deploy en producción: **Admin → Visitas** → formulario «Conectar Google Calendar» → client secret + refresh token → **Guardar y probar**.
+1. Visitas → pega el secret nuevo → **Guardar secret**.
+2. **Conectar con Google** otra vez (consent).
 
-El backend lee primero variables de Vercel; si faltan, usa `private_integrations` (solo service role).
+Opcional: en [Google Account → apps de terceros](https://myaccount.google.com/permissions) revoca «nuevahabitat» antes de repetir el paso 2.
 
-## 4. Vercel
+## Limpiar credenciales viejas (recomendado si hubo errores)
 
-1. [Vercel → nuevahabitat → Settings → Environment Variables](https://vercel.com/nuevahabitat/nuevahabitat/settings/environment-variables).
-2. Crea las cuatro variables anteriores.
-3. **Environment**: marca solo **Production** (o también Preview si quieres probar).
-4. Sin comillas en el valor; pega el token completo en una sola línea.
-5. **Deployments → … → Redeploy** (el último deployment de `main`).
+En **Vercel → Environment Variables (Production)** elimina si existen:
 
-## 5. Comprobar
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `GOOGLE_REFRESH_TOKEN`
+- `GOOGLE_CALENDAR_ID`
 
-1. Entra en [admin-panel](https://www.nuevahabitat.com/admin-panel) como `admin.nuevahabitat@gmail.com`.
-2. **Visitas** → **Sincronizar calendario**.
-3. El banner debe indicar eventos leídos / nuevas filas (no “Faltan GOOGLE_…”).
+Luego usa solo el panel. Tras un cambio accidental en Vercel, **Redeploy** para que no queden restos en memoria.
 
-Si ves **`invalid_grant`**: el refresh token no coincide con el Client ID/Secret de Vercel o fue revocado — regenera en Playground.
+## Alternativa avanzada (opcional)
 
-Si ves **`invalid_client`**: Client ID o Secret incorrectos en Vercel.
+**Cuenta de servicio:** una variable `GOOGLE_SERVICE_ACCOUNT_JSON` en Vercel + compartir el calendario con el email `…@….iam.gserviceaccount.com` (permiso modificar eventos). El código la usa si está definida; no mezcles con OAuth del panel.
+
+## Fallos frecuentes
+
+| Síntoma | Qué hacer |
+|--------|-----------|
+| `client secret is invalid` | Secret distinto al del cliente OAuth en Cloud → copiar de nuevo y **Guardar secret** |
+| `invalid_grant` | **Conectar con Google** de nuevo |
+| Sync OK pero tabla vacía en «Hoy» | Usar **Últimos meses** / **Todas** |
+| «Falta GOOGLE_CLIENT_SECRET» al conectar | **Guardar secret** en el panel antes del botón |

@@ -326,7 +326,8 @@ const CIUDADES = [
 <h2>Playa vs centro</h2>
 <p>El comprador de línea de playa no es el de Carolinas Altas: segmentamos anuncio y difusión. Reportaje profesional incluido.</p>
 <h2>Panel y FIRMACERT</h2>
-<p>Arras y reservas con trazabilidad; menos riesgo que gestionar todo como particular en portal.</p>`,
+<p>Arras y reservas con trazabilidad; menos riesgo que gestionar todo como particular en portal.</p>
+<p>Guía precio fijo: <a href="/vende-tu-piso-por-1900-euros-alicante">vender en Alicante ~1.900 €</a>.</p>`,
   },
   {
     slug: 'venta-digital-murcia',
@@ -365,7 +366,8 @@ const CIUDADES = [
 <h2>Universidad y familias</h2>
 <p>Compradores jóvenes comparan metro bus y metros útiles; familias priorizan colegios y parking. Ajustamos ficha comercial al perfil real del activo.</p>
 <h2>Herencias y varios titulares</h2>
-<p>Panel único para documentación y ofertas; útil cuando varios herederos deben alinearse antes de rebajar precio.</p>`,
+<p>Panel único para documentación y ofertas; útil cuando varios herederos deben alinearse antes de rebajar precio.</p>
+<p>Guía alternativa: <a href="/vende-tu-piso-por-1900-euros-murcia">vender en Murcia por ~1.900 €</a>.</p>`,
   },
   {
     slug: 'venta-digital-palma',
@@ -403,7 +405,8 @@ const CIUDADES = [
 <h2>Son Armadams vs Playa de Palma</h2>
 <p>No mezclamos comparables de segunda residencia con vivienda habitual: el pricing y el anuncio cambian. NuevaHabitat valora con cierres reales de tu micro-zona.</p>
 <h2>Panel y remoto</h2>
-<p>Si no resides todo el año en la isla, coordinamos visitas en franjas concretas y llevas el expediente desde el móvil.</p>`,
+<p>Si no resides todo el año en la isla, coordinamos visitas en franjas concretas y llevas el expediente desde el móvil.</p>
+<p>Guía alternativa: <a href="/vende-tu-piso-por-1900-euros-palma">vender en Palma ~1.900 €</a>.</p>`,
   },
   {
     slug: 'venta-digital-las-palmas',
@@ -513,7 +516,8 @@ const CIUDADES = [
     seoExtra: `<h2>Vender piso en Vigo con precio fijo</h2>
 <p>Galicia mueve demanda conservadora en financiación: por eso <strong>filtramos antes de visita</strong>. <strong>Venta digital Vigo</strong> evita comisiones del 6&nbsp;% sobre tickets orientativos de 200.000–280.000&nbsp;€.</p>
 <h2>Puerto vs ensanche</h2>
-<p>Cambia el comprador (inversión, joven, familiar). Ajustamos reportaje y titular del anuncio.</p>`,
+<p>Cambia el comprador (inversión, joven, familiar). Ajustamos reportaje y titular del anuncio.</p>
+<p>Guía alternativa: <a href="/vende-tu-piso-por-1900-euros-vigo">vender en Vigo ~1.900 €</a>.</p>`,
   },
   {
     slug: 'venta-digital-a-coruna',
@@ -582,7 +586,8 @@ const CIUDADES = [
       '<details><summary>¿Idealista Córdoba?</summary><p>Sí, más pisos.com y cartera con filtro previo.</p></details>',
     seoExtra: `<h2>Vender piso en Córdoba con agencia digital</h2>
 <p>Patrimonio y fincas con patios atraen perfiles distintos a las ampliaciones modernas. Segmentamos anuncio y comparables por tipología, no por capital genérica.</p>
-<p>Honorarios <strong>1.999 € + IVA</strong> sin porcentaje sobre el precio cerrado.</p>`,
+<p>Honorarios <strong>1.999 € + IVA</strong> sin porcentaje sobre el precio cerrado.</p>
+<p>Guía alternativa: <a href="/vende-tu-piso-por-1900-euros-cordoba">vender en Córdoba ~1.900 €</a>.</p>`,
   },
   {
     slug: 'venta-digital-granada',
@@ -617,7 +622,8 @@ const CIUDADES = [
     seoExtra: `<h2>Inmobiliaria 100 % digital en Granada</h2>
 <p>El comprador del Albaicín no es el de la vega: precisamos en ficha y en valoración. <strong>Venta 100 % digital Granada</strong> mantiene coste fijo aunque el precio final se negocie.</p>
 <h2>Estudiantes y familias</h2>
-<p>Explicitamos uso y rendimiento según zona para atraer el perfil adecuado.</p>`,
+<p>Explicitamos uso y rendimiento según zona para atraer el perfil adecuado.</p>
+<p>Guía alternativa: <a href="/vende-tu-piso-por-1900-euros-granada">vender en Granada ~1.900 €</a>.</p>`,
   },
   {
     slug: 'venta-digital-valladolid',
