@@ -7,7 +7,13 @@
   const AGENT_EMOJI = { alfredo: '🤖', jose: '⚡', javier: '📞', sistema: '⚙️' };
   const AGENT_LABEL = { alfredo: 'Alfredo', jose: 'José', javier: 'Javier', sistema: 'Sistema' };
 
-  let _filters = { agent: 'todos', cliente_tipo: 'todos', categoria: 'todos' };
+  let _filters = {
+    agent: 'todos',
+    cliente_tipo: 'todos',
+    categoria: 'todos',
+    period: '14',
+    respuesta: 'todos',
+  };
 
   function esc(s) {
     return String(s ?? '')
@@ -24,6 +30,19 @@
   function fmtEuro(n) {
     if (n == null || !Number.isFinite(Number(n))) return '';
     return Number(n).toLocaleString('es-ES') + ' €';
+  }
+
+  function respuestaLabel(it) {
+    if (it.respuesta_estado === 'respondio') return 'Respondió';
+    if (it.respuesta_estado === 'sin_respuesta') return 'Sin respuesta';
+    if (it.respuesta_estado === 'en_cola') return 'En cola';
+    return '—';
+  }
+
+  function respuestaColor(it) {
+    if (it.respuesta_estado === 'respondio') return '#22c55e';
+    if (it.respuesta_estado === 'sin_respuesta') return 'var(--orange)';
+    return 'var(--muted)';
   }
 
   function statusLabel(st) {
@@ -89,9 +108,28 @@
       `${em} ${agentName} → ${item.nombre || (item.cliente_tipo === 'particular' ? 'Particular' : 'Comprador')}`;
     const bloques = [
       item.categoria_label ? `Tipo: <strong>${esc(item.categoria_label)}</strong>` : '',
-      item.inmueble_ref ? `Piso <strong>${esc(item.inmueble_ref)}</strong>${item.ubicacion ? ' · ' + esc(item.ubicacion) : ''}` : '',
+      item.telefono_display
+        ? `Tel: <strong>${esc(item.telefono_display)}</strong>${
+            item.wa_url
+              ? ` · <a href="${esc(item.wa_url)}" target="_blank" rel="noopener">Abrir en WhatsApp</a>`
+              : ''
+          }`
+        : '',
+      item.inmueble_ref
+        ? `Piso <strong>${esc(item.inmueble_ref)}</strong>${item.ubicacion ? ' · ' + esc(item.ubicacion) : ''}${
+            item.inmueble_url
+              ? ` · <a href="${esc(item.inmueble_url)}" target="_blank" rel="noopener">Ver anuncio web</a>`
+              : ''
+          }`
+        : '',
       item.precio != null ? fmtEuro(item.precio) : '',
+      `<span style="color:${respuestaColor(item)}"><strong>${esc(respuestaLabel(item))}</strong></span>${
+        item.respuesta_at ? ' · ' + esc(fmtWhen(item.respuesta_at)) : ''
+      }`,
       `${statusLabel(item.source === 'enviado' ? 'enviado' : item.status)} · ${fmtWhen(item.created_at)}`,
+      item.respuesta_preview
+        ? `Respuesta: <em>${esc(item.respuesta_preview)}</em>`
+        : '',
       item.texto_sintetico ? '<span class="text-muted">Texto reconstruido desde panel (el envío real coincide).</span>' : '',
     ]
       .filter(Boolean)
@@ -162,18 +200,25 @@
     const sub = [
       it.categoria_label || it.motivo,
       statusLabel(st),
+      respuestaLabel(it),
+      it.telefono_display || '',
       it.inmueble_ref,
       it.precio != null ? fmtEuro(it.precio) : '',
     ]
       .filter(Boolean)
       .join(' · ');
     const preview = previewText(it.texto, 110);
+    const fichaBtn =
+      it.ficha_id && it.ficha_tipo
+        ? `<button type="button" class="adm-btn adm-btn-gold adm-btn-sm nh-bot-wa-ficha" data-ficha-id="${esc(it.ficha_id)}" data-ficha-tipo="${esc(it.ficha_tipo)}" style="margin-top:.35rem">Ficha cliente</button>`
+        : '';
     return `<button type="button" class="dash-item nh-bot-wa-card" style="width:100%;margin-bottom:.45rem;text-align:left" data-wa-key="${esc(key)}">
       <div class="dash-item-icon" style="font-size:1.15rem;line-height:1">${em}</div>
       <div class="dash-item-main">
         <div class="dash-item-title">${esc(title)}</div>
         <div class="dash-item-meta" style="${stCls}">${esc(sub)}</div>
         ${preview ? `<div class="text-muted" style="font-size:.72rem;line-height:1.35;margin-top:.2rem">${esc(preview)}</div>` : ''}
+        ${fichaBtn}
       </div>
       <div class="dash-item-side"><div class="dash-item-date">${esc(fmtWhen(it.created_at))}</div></div>
     </button>`;
@@ -203,8 +248,24 @@
       const on = _filters[group] === val;
       return `<button type="button" class="adm-btn adm-btn-ghost adm-btn-sm nh-bot-wa-filter${on ? ' active' : ''}" data-wa-filter="${group}" data-wa-val="${esc(val)}" style="margin:.15rem .2rem .15rem 0">${esc(label)}</button>`;
     };
+    const periods = [
+      ['hoy', 'Hoy'],
+      ['semana', 'Esta semana'],
+      ['14', '14 días'],
+      ['30', '30 días'],
+    ];
+    const respuestas = [
+      ['todos', 'Respuesta: todas'],
+      ['respondio', 'Respondió'],
+      ['sin_respuesta', 'Sin respuesta'],
+      ['en_cola', 'En cola'],
+    ];
     return `<div class="nh-bot-wa-filters" style="margin-bottom:.75rem;line-height:1.8">
-      <div style="font-size:.72rem;color:var(--muted);margin-bottom:.15rem">Bot</div>
+      <div style="font-size:.72rem;color:var(--muted);margin-bottom:.15rem">Periodo</div>
+      ${periods.map(([v, l]) => chip('period', v, l)).join('')}
+      <div style="font-size:.72rem;color:var(--muted);margin:.45rem 0 .15rem">Respuesta</div>
+      ${respuestas.map(([v, l]) => chip('respuesta', v, l)).join('')}
+      <div style="font-size:.72rem;color:var(--muted);margin:.45rem 0 .15rem">Bot</div>
       ${agents.map(([v, l]) => chip('agent', v, l)).join('')}
       <div style="font-size:.72rem;color:var(--muted);margin:.45rem 0 .15rem">Contacto</div>
       ${clientes.map(([v, l]) => chip('cliente_tipo', v, l)).join('')}
@@ -227,9 +288,18 @@
 
   function bindCards(root) {
     root.querySelectorAll('.nh-bot-wa-card').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (ev) => {
+        if (ev.target.closest('.nh-bot-wa-ficha')) return;
         const it = _waFeedItems[btn.dataset.waKey || ''];
         if (it) openBotWaDetail(it);
+      });
+    });
+    root.querySelectorAll('.nh-bot-wa-ficha').forEach((b) => {
+      b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const id = b.dataset.fichaId;
+        const tipo = b.dataset.fichaTipo;
+        if (id && tipo) window.nhOpenCaptadorEntityFicha?.(id, tipo, tipo);
       });
     });
   }
@@ -240,13 +310,17 @@
     if (!force && root.dataset.loaded === '1') return;
     root.innerHTML = '<p class="text-muted">Cargando contactos WhatsApp…</p>';
     try {
-      const json = await adminPost('admin-bots-wa-timeline', {
-        days: 14,
+      const period = _filters.period || '14';
+      const body = {
         limit: 80,
         agent: _filters.agent,
         cliente_tipo: _filters.cliente_tipo,
         categoria: _filters.categoria,
-      });
+        respuesta: _filters.respuesta,
+      };
+      if (period === 'hoy' || period === 'semana') body.period = period;
+      else body.days = Number(period) || 14;
+      const json = await adminPost('admin-bots-wa-timeline', body);
       const items = json.items || [];
       _waFeedItems = {};
       items.forEach((it, i) => {
@@ -263,8 +337,10 @@
       }
       root.innerHTML = `
         <p class="text-muted" style="font-size:.76rem;margin:0 0 .5rem;line-height:1.45">
-          Últimos 14 días · <strong>${items.length}</strong> mensajes (legibles).
-          No es lo mismo que <strong>Actividad VPS</strong> (tabla cruda de eventos).
+          Ventana: <strong>${
+            period === 'hoy' ? 'hoy' : period === 'semana' ? 'esta semana' : period + ' días'
+          }</strong> · <strong>${items.length}</strong> mensajes.
+          «Respondió» = evento inbound del VPS tras el envío ([inbound] / respuesta propietario).
         </p>
         ${renderFiltersBar()}
         <div class="nh-bot-wa-feed" id="nh-bot-wa-feed">${items.map((it, i) => renderWaCard(it, i)).join('')}</div>
