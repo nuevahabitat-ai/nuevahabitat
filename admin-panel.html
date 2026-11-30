@@ -998,9 +998,10 @@ select.adm-control{
             <button class="adm-subtab" data-lf="canal" data-val="formulario">Solo formulario web</button>
             <button class="adm-subtab" data-lf="canal" data-val="registro_panel">Solo registro panel</button>
           </div>
-          <div id="lead-alarm-banner" class="adm-alarm-banner" style="display:none;margin-bottom:.75rem">
-            <div><strong>⏰ Alarmas de seguimiento</strong> — <span id="lead-alarm-text"></span></div>
+          <div id="lead-alarm-banner" class="adm-alarm-banner" style="display:none;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem;align-items:center">
+            <div style="flex:1;min-width:200px"><strong>⏰ Alarmas de seguimiento</strong> — <span id="lead-alarm-text"></span></div>
             <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="filterLeadsAlarmas()">Ver alarmas</button>
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" title="Ocultar este aviso hasta la próxima sesión" onclick="nhDismissAlarmBanner('lead')">Entendido</button>
           </div>
           <div class="adm-subtabs" style="margin-bottom:1rem;flex-wrap:wrap">
             <button class="adm-subtab active" data-lf="estado" data-val="">Todos</button>
@@ -1140,10 +1141,11 @@ select.adm-control{
         <!-- Filtros estado -->
         <div id="comp-alarm-banner" class="adm-alarm-banner" style="display:none;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem">
           <div style="flex:1;min-width:200px"><strong>⏰ Alarmas de seguimiento</strong> — <span id="comp-alarm-text"></span></div>
-          <div style="display:flex;gap:.35rem;flex-wrap:wrap">
+          <div style="display:flex;gap:.35rem;flex-wrap:wrap;align-items:center">
             <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="filterCompradores('alarmas')">Ver alarmas</button>
             <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="nhAlfredoAlarmDigestTelegram()">📲 Hoy toca → Alfredo</button>
             <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="nhBotOrder('sanear_compradores',{limit:5})">🤖 Orden: sanear alarmas</button>
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" title="Ocultar este aviso hasta la próxima sesión" onclick="nhDismissAlarmBanner('comp')">Entendido</button>
           </div>
         </div>
 
@@ -1932,9 +1934,10 @@ select.adm-control{
 
         <div id="seg-particulares-block">
 
-        <div id="part-alarm-banner" class="adm-alarm-banner" style="display:none;margin-bottom:.75rem">
-          <div><strong>⏰ Alarmas de seguimiento</strong> — <span id="part-alarm-text"></span></div>
+        <div id="part-alarm-banner" class="adm-alarm-banner" style="display:none;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem;align-items:center">
+          <div style="flex:1;min-width:200px"><strong>⏰ Alarmas de seguimiento</strong> — <span id="part-alarm-text"></span></div>
           <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="filterParticulares('alarmas')">Ver alarmas</button>
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" title="Ocultar este aviso hasta la próxima sesión" onclick="nhDismissAlarmBanner('part')">Entendido</button>
         </div>
 
         <div class="adm-card" style="margin-bottom:1rem">
@@ -8040,10 +8043,14 @@ async function loadCompradores(force){
     }
   }
   if (typeof nhAutoPresupuestoCompradoresOnLoad === 'function') {
+    const skipOnce = !!window._nhSkipAutoPresupuestoOnce;
+    window._nhSkipAutoPresupuestoOnce = false;
+  if (!skipOnce) {
     const sinPrecio = (_compData || []).some(
       (c) => c.activo !== false && (c.presupuesto_max == null || c.presupuesto_min == null),
     );
-    nhAutoPresupuestoCompradoresOnLoad(_compData, { force: !!force || sinPrecio });
+    nhAutoPresupuestoCompradoresOnLoad(_compData, { force: !!force && sinPrecio });
+    }
   }
   markPanelLoaded('compradores');
 }
@@ -9418,6 +9425,24 @@ function closeLeadAlarmPopup() {
 }
 window.closeLeadAlarmPopup = closeLeadAlarmPopup;
 
+function nhAlarmBannerDismissed(kind) {
+  try {
+    return sessionStorage.getItem('nh_' + kind + '_alarm_banner_dismiss') === '1';
+  } catch (_) {
+    return false;
+  }
+}
+
+function nhDismissAlarmBanner(kind) {
+  try {
+    sessionStorage.setItem('nh_' + kind + '_alarm_banner_dismiss', '1');
+  } catch (_) {}
+  if (kind === 'comp') updateCompAlarmUI();
+  else if (kind === 'lead') updateLeadAlarmUI();
+  else if (kind === 'part') updatePartAlarmUI();
+}
+window.nhDismissAlarmBanner = nhDismissAlarmBanner;
+
 function updateLeadAlarmUI(leads){
   const list = leads || _leadsData || [];
   const alarms = list.filter(leadNeedsAlarm);
@@ -9434,7 +9459,7 @@ function updateLeadAlarmUI(leads){
     }
   }
   if(banner && text){
-    if(alarms.length && getPanelAlarmConfig().leadAlarmsEnabled){
+    if(alarms.length && getPanelAlarmConfig().leadAlarmsEnabled && !nhAlarmBannerDismissed('lead')){
       banner.style.display = 'flex';
       text.textContent = `${alarms.length} lead(s) con más de ${days} día(s) sin seguimiento registrado.`;
     } else {
@@ -10221,7 +10246,7 @@ function renderRebajaVisitantesList(state){
     const meta = state.meta;
     const hint = meta ? `Visitas NH: ${meta.visitas||0} · Interés: ${meta.interes||0} · Notas: ${meta.notas||0} · Compatibles: ${meta.compatibles||0}${meta.warn ? ' · '+meta.warn : ''}` : '';
     const idealRef = (document.getElementById('rebaja-match-idealista')?.value || '').trim() || inm?.idealista_id || '—';
-    return filters + `<p class="text-muted"><strong>Sin contactos Idealista</strong> para este anuncio (ref. en el campo). Importa el CSV de Idealista con el botón del pie del modal (ref. <strong>${idealRef}</strong>). Importa de nuevo el Excel Idealista o revisa migración 066.</p>${hint ? '<p class="text-muted" style="font-size:.72rem;margin-top:.5rem">'+hint+'</p>' : ''}`;
+    return filters + `<p class="text-muted"><strong>Sin contactos Idealista</strong> para este anuncio (ref. en el campo). Si aún no lo has hecho, importa el CSV/Excel en <strong>Compradores → Importar</strong> (ref. <strong>${idealRef}</strong>). Si ya importaste, prueba «Sincronizar notas» en el pie del modal o revisa migración 066.</p>${hint ? '<p class="text-muted" style="font-size:.72rem;margin-top:.5rem">'+hint+'</p>' : ''}`;
   }
   const rows = visitantes.map(v => {
     const key = rebajaContactKey(v);
@@ -10724,7 +10749,7 @@ function updatePartAlarmUI(){
     }
   }
   if(banner && text){
-    if(alarms.length && getPanelAlarmConfig().partAlarmsEnabled){
+    if(alarms.length && getPanelAlarmConfig().partAlarmsEnabled && !nhAlarmBannerDismissed('part')){
       banner.style.display = 'flex';
       text.textContent = `${alarms.length} particular(es) con más de ${days} día(s) sin seguimiento registrado.`;
     } else {
@@ -10748,7 +10773,7 @@ function updateCompAlarmUI(){
     }
   }
   if(banner && text){
-    if(alarms.length && getPanelAlarmConfig().compAlarmsEnabled){
+    if(alarms.length && getPanelAlarmConfig().compAlarmsEnabled && !nhAlarmBannerDismissed('comp')){
       banner.style.display = 'flex';
       text.textContent = `${alarms.length} comprador(es) con más de ${days} día(s) sin seguimiento registrado.`;
     } else {

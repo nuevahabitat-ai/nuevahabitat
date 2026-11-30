@@ -152,11 +152,16 @@
         },
       });
       const msg = `Creados ${json.compradoresCreados}, duplicados comprador ${json.compradoresDuplicadosOmitidos || 0}, intereses nuevos ${json.interesesRegistrados}, duplicados interés ${json.interesesDuplicadosOmitidos || 0}.`;
-      window.nhToast?.(msg, 'success', 9000);
       if (result) {
         result.classList.remove('hidden', 'err');
         result.classList.add('ok');
-        result.innerHTML = `${msg} Sin vínculo inmueble: ${json.sinVinculoInmueble || 0}.${json.errores?.length ? '<br><span style="color:var(--muted)">' + json.errores.map(String).join('<br>') + '</span>' : ''}`;
+        result.innerHTML =
+          `✓ <strong>Importación completada.</strong> ${msg} Sin vínculo inmueble: ${json.sinVinculoInmueble || 0}. No hace falta volver a subir el mismo archivo.${json.errores?.length ? '<br><span style="color:var(--muted)">' + json.errores.map(String).join('<br>') + '</span>' : ''}`;
+      }
+      if (btn) {
+        btn.dataset.nhImported = '1';
+        btn.disabled = true;
+        btn.textContent = '✓ Ya importado';
       }
     } catch (e) {
       if (result) {
@@ -166,9 +171,12 @@
       }
       window.nhToast?.(e.message, 'error', 7000);
     } finally {
-      if (btn) {
+      if (btn && btn.textContent === 'Importando…') {
         btn.disabled = !rows.length;
         btn.textContent = 'Importar compradores';
+      } else if (btn && btn.dataset.nhImported === '1') {
+        btn.disabled = true;
+        btn.textContent = '✓ Ya importado';
       }
     }
   }

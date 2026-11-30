@@ -88,9 +88,10 @@
             <input type="file" id="comp-idealista-file" accept=".csv,.txt,.xls,.xlsx" class="adm-control"/>
           </div>
           <div id="comp-idealista-preview" class="text-muted" style="font-size:.78rem;margin-top:.75rem;line-height:1.5;display:none"></div>
+          <div id="comp-idealista-done" class="alert-box alert-success" style="margin-top:.65rem;display:none"></div>
           <div id="comp-idealista-result" style="margin-top:.65rem;display:none"></div>
         </div>
-        <div class="dash-modal-foot">
+        <div class="dash-modal-foot" id="comp-idealista-modal-foot">
           <button type="button" class="adm-btn adm-btn-ghost" id="comp-idealista-modal-cancel">Cancelar</button>
           <button type="button" class="adm-btn adm-btn-gold" id="comp-idealista-import-btn" disabled>Importar compradores</button>
         </div>
@@ -128,20 +129,89 @@
     actions.insertBefore(imp, actions.firstChild);
   }
 
+  function resetIdealistaImportModalUi() {
+    const preview = document.getElementById('comp-idealista-preview');
+    const result = document.getElementById('comp-idealista-result');
+    const done = document.getElementById('comp-idealista-done');
+    const fileWrap = document.getElementById('comp-idealista-file')?.closest('.adm-field');
+    const file = document.getElementById('comp-idealista-file');
+    const btn = document.getElementById('comp-idealista-import-btn');
+    const cancel = document.getElementById('comp-idealista-modal-cancel');
+    const title = document.getElementById('comp-idealista-modal-title');
+    const foot = document.getElementById('comp-idealista-modal-foot');
+    document.getElementById('comp-idealista-new-btn')?.remove();
+    if (fileWrap) fileWrap.style.display = '';
+    if (file) file.value = '';
+    if (preview) preview.style.display = 'none';
+    if (result) {
+      result.style.display = 'none';
+      result.innerHTML = '';
+    }
+    if (done) {
+      done.style.display = 'none';
+      done.innerHTML = '';
+    }
+    if (btn) {
+      btn.style.display = '';
+      btn.disabled = true;
+      btn.textContent = 'Importar compradores';
+      btn.classList.remove('adm-btn-ghost');
+      btn.classList.add('adm-btn-gold');
+    }
+    if (cancel) cancel.textContent = 'Cancelar';
+    if (title) title.textContent = 'Importar contactos Idealista';
+    if (foot && btn && cancel) {
+      foot.innerHTML = '';
+      foot.appendChild(cancel);
+      foot.appendChild(btn);
+    }
+  }
+
+  function setIdealistaImportCompleteUi(json) {
+    const btn = document.getElementById('comp-idealista-import-btn');
+    const cancel = document.getElementById('comp-idealista-modal-cancel');
+    const done = document.getElementById('comp-idealista-done');
+    const fileWrap = document.getElementById('comp-idealista-file')?.closest('.adm-field');
+    const title = document.getElementById('comp-idealista-modal-title');
+    const foot = document.getElementById('comp-idealista-modal-foot');
+    if (fileWrap) fileWrap.style.display = 'none';
+    if (title) title.textContent = 'Importación completada';
+    if (done) {
+      done.style.display = 'block';
+      done.innerHTML =
+        '✓ <strong>Archivo importado.</strong> Los compradores del listado ya están en el panel; no hace falta volver a importar el mismo Excel.';
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '✓ Ya importado';
+      btn.classList.remove('adm-btn-gold');
+      btn.classList.add('adm-btn-ghost');
+      btn.style.display = '';
+    }
+    if (cancel) cancel.textContent = 'Cerrar';
+    if (foot && !document.getElementById('comp-idealista-new-btn')) {
+      const again = document.createElement('button');
+      again.type = 'button';
+      again.id = 'comp-idealista-new-btn';
+      again.className = 'adm-btn adm-btn-gold';
+      again.textContent = 'Importar otro archivo';
+      again.addEventListener('click', () => {
+        idealistaRows = [];
+        resetIdealistaImportModalUi();
+      });
+      foot.insertBefore(again, btn);
+    }
+    const dupC = json.compradoresDuplicadosOmitidos || 0;
+    if (dupC > 0 && done) {
+      done.innerHTML +=
+        `<br><span style="font-size:.78rem;font-weight:400">Compradores que ya existían (mismo teléfono): <strong>${dupC}</strong> — actualizados, no duplicados.</span>`;
+    }
+  }
+
   window.openIdealistaImportModal = function () {
     ensureModal();
     idealistaRows = [];
-    const preview = document.getElementById('comp-idealista-preview');
-    const result = document.getElementById('comp-idealista-result');
-    const file = document.getElementById('comp-idealista-file');
-    const btn = document.getElementById('comp-idealista-import-btn');
-    if (file) file.value = '';
-    if (preview) preview.style.display = 'none';
-    if (result) result.style.display = 'none';
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = 'Importar compradores';
-    }
+    resetIdealistaImportModalUi();
     document.getElementById('comp-idealista-modal')?.classList.add('open');
   };
 
@@ -150,6 +220,8 @@
   };
 
   async function onFile(ev) {
+    const importBtn = document.getElementById('comp-idealista-import-btn');
+    if (importBtn?.textContent === '✓ Ya importado') resetIdealistaImportModalUi();
     const file = ev.target?.files?.[0];
     const preview = document.getElementById('comp-idealista-preview');
     const btn = document.getElementById('comp-idealista-import-btn');
@@ -247,25 +319,27 @@
         : json.cacheAnuncios
           ? ` Anuncios en caché: ${json.cacheAnuncios.enCache}/${json.cacheAnuncios.solicitados}.`
           : '';
-      window.nhToast?.(
-        `Creados ${json.compradoresCreados}, dup. compradores ${dupC}, intereses nuevos ${json.interesesRegistrados}, dup. intereses ${dupI}.${fcTxt}${extra}`,
-        'success',
-        11000,
-      );
       if (result) {
         result.style.display = 'block';
         result.className = 'alert-box alert-info';
         result.innerHTML = `Creados: <strong>${json.compradoresCreados}</strong> · Compradores ya existían: <strong>${dupC}</strong> · Intereses nuevos: <strong>${json.interesesRegistrados}</strong> · Intereses duplicados: <strong>${dupI}</strong> · Omitidas sin nombre: <strong>${json.filasOmitidasSinNombre || 0}</strong> · Sin precio detectado: <strong>${json.sinPrecioEnImport || 0}</strong> · Sin vínculo NH: <strong>${json.sinVinculoInmueble || 0}</strong>${json.avisoMigraciones ? `<br><strong style="color:var(--gold)">${json.avisoMigraciones}</strong>` : ''}${json.errores?.length ? '<br><span style="font-size:.75rem">' + json.errores.map((e) => String(e)).join('<br>') + '</span>' : ''}`;
       }
+      setIdealistaImportCompleteUi(json);
       if (typeof bustPanelCache === 'function') bustPanelCache(['compradores', 'dashboard']);
       if (typeof nhAutoPresupuestoCompradoresOnLoad === 'function') {
-        nhAutoPresupuestoCompradoresOnLoad(null, { force: true });
+        nhAutoPresupuestoCompradoresOnLoad(null, { force: true, silent: true });
       }
-      if (typeof loadCompradores === 'function') loadCompradores(true);
+      if (typeof loadCompradores === 'function') {
+        try {
+          window._nhSkipAutoPresupuestoOnce = true;
+        } catch (_) {}
+        loadCompradores(true);
+      }
+      return;
     } catch (e) {
       window.nhToast?.(e.message, 'error', 7000);
     } finally {
-      if (btn) {
+      if (btn && btn.textContent !== '✓ Ya importado') {
         btn.disabled = !idealistaRows.length;
         btn.textContent = 'Importar compradores';
       }
