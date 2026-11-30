@@ -1007,7 +1007,7 @@ select.adm-control{
             <button class="adm-subtab" data-lf="estado" data-val="nuevo">Nuevos</button>
             <button class="adm-subtab" data-lf="estado" data-val="contactado">Contactados</button>
             <button class="adm-subtab" data-lf="estado" data-val="seguimiento" title="Pipeline en curso · mismos casos que Alquileres → Seguimientos">Seguimientos</button>
-            <button class="adm-subtab" data-lf="estado" data-val="activos" title="Alquileres en cartera activa (Administración / Integral) y ventas gestionadas">Activos</button>
+            <button class="adm-subtab" data-lf="estado" data-val="activos" title="Alquileres en cartera y ventas en gestión">En gestión / Activos</button>
             <button type="button" class="adm-subtab" id="lead-tab-cualificado" data-lf="estado" data-val="cualificado" hidden>Cualificados (compradores)</button>
             <button class="adm-subtab" data-lf="estado" data-val="cerrado">Cerrados</button>
             <button class="adm-subtab" data-lf="estado" data-val="descartado">Descartados</button>
@@ -3165,7 +3165,7 @@ function updateNavLeadsBadge(leads) {
 
 window._adminRefreshLeadsFromPoll = function (data) {
   _leadsData = data || [];
-  _dashCache.leads = _leadsData.slice(0, 6);
+  _dashCache.leads = leadsForDashWidget(_leadsData);
   updateNavLeadsBadge(_leadsData);
   const st = document.getElementById('st-leads');
   if (st) st.textContent = _leadsData.filter(l => l.estado === 'nuevo').length;
@@ -5138,7 +5138,7 @@ function renderDashLeads(list){
         <div class="dash-item-meta">${dashEsc(leadCategoriaLabel(l))}</div>
       </div>
       <div class="dash-item-side">
-        <span class="badge ${l.estado==='nuevo'?'badge-new':''}">${dashEsc(l.estado || 'nuevo')}</span>
+        <span class="badge ${l.estado==='nuevo'?'badge-new':''}">${dashEsc(leadEstadoLabel(leadDisplayEstado(l)))}</span>
         <div class="dash-item-date">${dashFmtDate(l.created_at)}</div>
       </div>
     </button>`).join('');
@@ -5652,10 +5652,21 @@ function leadEstadoOptions(l) {
 }
 
 function leadEstadoLabel(estado) {
-  if (estado === 'gestionado') return 'gestionado';
+  if (estado === 'gestionado') return 'en gestión';
   if (estado === 'activo') return 'activo';
-  if (estado === 'cualificado') return 'cualificado';
+  if (estado === 'cualificado') return 'cualificado (comprador)';
   return estado;
+}
+
+/** Ya en cartera / expediente: no alarmas ni panel «pendientes de gestión». */
+function isLeadFueraDePipelineContacto(l) {
+  if (!l || !isAdminLeadsListRow(l)) return true;
+  if (['descartado', 'cerrado'].includes(l.estado)) return true;
+  return isLeadGestionadoActivo(l);
+}
+
+function leadsForDashWidget(rows) {
+  return (rows || []).filter((l) => !isLeadGestionadoActivo(l) && !['descartado', 'cerrado'].includes(l.estado)).slice(0, 6);
 }
 
 function leadEstadoUpdatesContact(estado) {
@@ -6712,7 +6723,7 @@ function leadFmtDateTime(iso) {
 function leadEstadoBadge(est, l) {
   const e = l ? leadDisplayEstado(l) : est;
   const colors = { nuevo:'badge-new', contactado:'', gestionado:'badge-new', activo:'badge-new', cualificado:'badge-new', descartado:'', cerrado:'' };
-  const labels = { gestionado:'gestionado', activo:'activo', cualificado:'cualificado' };
+  const labels = { gestionado:'en gestión', activo:'activo', cualificado:'cualificado' };
   return `<span class="badge ${colors[e]||''}">${labels[e] || e || 'nuevo'}</span>`;
 }
 
@@ -6734,7 +6745,7 @@ function leadActionBtns(l, compact) {
       ? `<button type="button" class="adm-btn adm-btn-ghost${sm}" onclick="${stop}setLeadEstado('${l.id}','cualificado')" title="Cualificado (comprador)">✓</button>`
       : isAlquilerLeadRow(l)
         ? `<button type="button" class="adm-btn adm-btn-ghost${sm}" onclick="${stop}setLeadEstado('${l.id}','activo')" title="Activo en Administración / Integral">✓</button>`
-        : `<button type="button" class="adm-btn adm-btn-ghost${sm}" onclick="${stop}setLeadEstado('${l.id}','gestionado')" title="Gestionado">✓</button>`}
+        : `<button type="button" class="adm-btn adm-btn-ghost${sm}" onclick="${stop}setLeadEstado('${l.id}','gestionado')" title="Marcar en gestión">✓</button>`}
     <button type="button" class="adm-btn adm-btn-red${sm}" onclick="${stop}setLeadEstado('${l.id}','descartado')" title="Descartar (oculto del listado por defecto)">✕</button>
     <button type="button" class="adm-btn adm-btn-gold${sm}" onclick="${stop}setLeadEstado('${l.id}','cerrado')" title="Cerrado">🏁</button>
     <button type="button" class="adm-btn adm-btn-red${sm}" onclick="${stop}deleteLead('${l.id}')" title="Eliminar definitivamente">🗑</button>
@@ -6751,7 +6762,7 @@ function buildLeadModalContent(l) {
     <dl class="dash-dl">
       <dt>Categoría</dt><dd>${leadCategoriaBadgeHtml(l)}</dd>
       <dt>Tipo técnico</dt><dd>${dashEsc(l.tipo || '–')}</dd>
-      <dt>Estado</dt><dd>${dashEsc(l.estado || 'nuevo')}</dd>
+      <dt>Estado</dt><dd>${dashEsc(leadEstadoLabel(leadDisplayEstado(l)))}</dd>
       <dt>Nombre</dt><dd>${dashEsc(l.nombre || '–')}</dd>
       <dt>Teléfono</dt><dd>${l.telefono ? `<a href="tel:${dashEsc(l.telefono)}" style="color:var(--gold)">${dashEsc(l.telefono)}</a>` : '–'}</dd>
       <dt>Email</dt><dd>${l.email ? `<a href="mailto:${dashEsc(l.email)}" style="color:var(--gold)">${dashEsc(l.email)}</a>` : '–'}</dd>
@@ -6875,6 +6886,7 @@ function filterLeadsList() {
     if (_leadFilterAlarm && !leadNeedsAlarm(l)) return false;
     if (!_leadFilterEstado && !_leadFilterAlarm && l.estado === 'descartado') return false;
     if (!_leadFilterEstado && !_leadFilterAlarm && isLeadOcultoEnLeadsGeneral(l)) return false;
+    if (!_leadFilterEstado && !_leadFilterAlarm && isLeadGestionadoActivo(l)) return false;
     if (_leadFilterEstado === 'seguimiento') {
       if (!isLeadEnSeguimiento(l)) return false;
     } else if (_leadFilterEstado === 'activos' || _leadFilterEstado === 'gestionado') {
@@ -6923,7 +6935,7 @@ async function loadLeads(){
     window.nhToast?.('No se pudieron cargar leads: ' + err.message, 'error', 6000);
     _leadsData = [];
   }
-  _dashCache.leads = _leadsData.slice(0, 6);
+  _dashCache.leads = leadsForDashWidget(_leadsData);
   updateNavLeadsBadge(_leadsData);
   updateLeadAlarmUI();
   renderLeadsView();
@@ -6935,7 +6947,7 @@ async function setLeadEstado(id, estado) {
   if (!LEAD_ESTADOS.includes(estado)) return;
   const l = findLeadById(id);
   if (estado === 'cualificado' && l && !leadAllowsCualificado(l)) {
-    window.nhToast && nhToast('«Cualificado» solo aplica a leads comprador. Usa «Gestionado».', 'info', 4500);
+    window.nhToast && nhToast('«Cualificado» solo aplica a leads comprador. Usa «en gestión».', 'info', 4500);
     return;
   }
   if (estado === 'gestionado' && l && leadAllowsCualificado(l)) {
@@ -6946,7 +6958,7 @@ async function setLeadEstado(id, estado) {
     estado = 'activo';
   }
   if (estado === 'activo' && l && !isAlquilerLeadRow(l)) {
-    window.nhToast && nhToast('«Activo» es para alquiler en cartera. Usa «Gestionado».', 'info', 4500);
+    window.nhToast && nhToast('«Activo» es para alquiler en cartera. Usa «en gestión».', 'info', 4500);
     return;
   }
   const propId = l && leadPropietarioAlquilerId(l);
@@ -6980,7 +6992,7 @@ async function setLeadEstado(id, estado) {
     const idx = _alqPropData.findIndex((x) => x.id === propId);
     if (idx >= 0 && patch.estado_gestion) _alqPropData[idx].estado_gestion = patch.estado_gestion;
     if (idx >= 0 && patch.activo != null) _alqPropData[idx].activo = patch.activo;
-    _dashCache.leads = _leadsData.slice(0, 6);
+    _dashCache.leads = leadsForDashWidget(_leadsData);
     updateNavLeadsBadge(_leadsData);
     updateLeadAlarmUI();
     renderLeadsView();
@@ -7019,7 +7031,7 @@ async function setLeadEstado(id, estado) {
     window.nhToast && nhToast('Error: ' + err.message, 'error', 6000);
     return;
   }
-  _dashCache.leads = _leadsData.slice(0, 6);
+  _dashCache.leads = leadsForDashWidget(_leadsData);
   updateNavLeadsBadge(_leadsData);
   updateLeadAlarmUI();
   renderLeadsView();
@@ -7056,7 +7068,7 @@ async function deleteLead(id, fromModal) {
   }
   _leadsData = _leadsData.filter(x => x.id !== id);
   if (propId) _alqPropData = _alqPropData.filter(x => x.id !== propId);
-  _dashCache.leads = _leadsData.slice(0, 6);
+  _dashCache.leads = leadsForDashWidget(_leadsData);
   updateNavLeadsBadge(_leadsData);
   updateLeadAlarmUI();
   renderLeadsView();
@@ -9262,7 +9274,7 @@ function leadDaysWithoutFollowUp(l){
 function leadNeedsAlarm(l){
   if(!getPanelAlarmConfig().leadAlarmsEnabled) return false;
   if(!l || !isAdminLeadsListRow(l)) return false;
-  if(['descartado', 'cerrado'].includes(l.estado)) return false;
+  if(isLeadFueraDePipelineContacto(l)) return false;
   const days = leadDaysWithoutFollowUp(l);
   if(days == null) return true;
   return days >= getLeadAlarmDays();
@@ -9274,7 +9286,7 @@ let _leadAlarmPopupDismissedSig = null;
 function getLeadPopupRows() {
   return (_leadsData || []).filter((l) => {
     if (!isAdminLeadsListRow(l)) return false;
-    if (['descartado', 'cerrado'].includes(l.estado)) return false;
+    if (isLeadFueraDePipelineContacto(l)) return false;
     if (isLeadOcultoEnLeadsGeneral(l)) return false;
     if (leadNeedsAlarm(l)) return true;
     return l.estado === 'nuevo';
