@@ -9,13 +9,34 @@ window.nhMatching = {
     sant_andreu: ['sant andreu', 'bon pastor', 'la sagrera', 'trinitat vella'],
     horta: ['horta', 'guinardo', 'guinardó', 'montbau', 'valldaura'],
     nou_barris: ['nou barris', 'roquetes', 'verdum', 'trinitat vella', 'porta'],
-    l_hospitalet: ['hospitalet', "l'hospitalet", 'bellvitge', 'pubilla cases', '08901', '08902'],
+    l_hospitalet: ['hospitalet', "l'hospitalet", 'bellvitge', 'pubilla cases', 'torrassa', 'la torrassa', 'collblanc', 'florida', '08901', '08902'],
     badalona: ['badalona', 'montgat', 'litoral norte', '08911', '08912', '08915'],
     cornella: ['cornella', 'cornellà', '08940'],
     area_metro: ['area metropolitana', 'área metropolitana', 'metro barcelona', 'baix llobregat', 'besos'],
   },
 
   METRO_MUNICIPIOS: ['badalona', "l'hospitalet", 'hospitalet', 'cornella', 'cornellà', 'esplugues', 'sant just', 'santa coloma'],
+
+  /** Misma regla que import Idealista: si falta mín., máx. − 50.000 € */
+  PRESUPUESTO_MARGEN_EUR: 50000,
+
+  effectivePresupuestoRange(comprador) {
+    const pMax = comprador?.presupuesto_max != null ? Number(comprador.presupuesto_max) : null;
+    let pMin = comprador?.presupuesto_min != null ? Number(comprador.presupuesto_min) : null;
+    if (!Number.isFinite(pMax) || pMax < 40000) return null;
+    if (!Number.isFinite(pMin) || pMin < 40000) pMin = Math.max(40000, pMax - this.PRESUPUESTO_MARGEN_EUR);
+    if (pMin > pMax) return null;
+    return { min: pMin, max: pMax };
+  },
+
+  /** Modal compatibles y cruces WA: zona + rango € + habitaciones mín. en ficha */
+  compradorFichaCualificada(comprador) {
+    if (!comprador || comprador.activo === false) return false;
+    if (String(comprador.zona_buscada || '').trim().length < 3) return false;
+    if (!this.effectivePresupuestoRange(comprador)) return false;
+    const hab = Number(comprador.habitaciones_min);
+    return Number.isFinite(hab) && hab >= 1;
+  },
 
   normalize(s) {
     return String(s || '')
@@ -143,10 +164,20 @@ window.nhMatching = {
     return exact ? 25 : 18;
   },
 
-  scoreCompradorInmueble(comprador, inmueble) {
+  scoreCompradorInmueble(comprador, inmueble, opts = {}) {
+    const requireQualified = opts.requireQualified !== false;
+    const minScore = requireQualified ? (opts.minScore ?? 55) : (opts.minScore ?? 45);
     const reasons = [];
     if (!comprador || !inmueble) return { match: false, score: 0, reasons: ['Datos incompletos'] };
     if (comprador.activo === false) return { match: false, score: 0, reasons: ['Comprador inactivo'] };
+
+    if (requireQualified && !this.compradorFichaCualificada(comprador)) {
+      return {
+        match: false,
+        score: 0,
+        reasons: ['Ficha sin cualificar (zona, presupuesto compraventa y habitaciones mín.)'],
+      };
+    }
 
     const estado = inmueble.estado || 'disponible';
     if (!['disponible', 'reservado'].includes(estado)) {
@@ -156,16 +187,33 @@ window.nhMatching = {
     let score = 0;
 
     const precio = Number(inmueble.precio);
-    const pMin = comprador.presupuesto_min != null ? Number(comprador.presupuesto_min) : null;
-    if (Number.isFinite(pMin) && pMin > 0 && Number.isFinite(precio) && precio < pMin) {
-      return { match: false, score: 0, reasons: ['Por debajo del rango buscado'] };
-    }
-    const sp = this.scorePresupuesto(comprador.presupuesto_max, inmueble.precio);
-    if (sp === -999) return { match: false, score: 0, reasons: ['Fuera de presupuesto'] };
-    score += sp;
-    if (sp >= 25) reasons.push('Dentro de presupuesto');
-    else if (sp >= 10) reasons.push('Ligeramente por encima del presupuesto');
+    const range = this.effectivePresupuestoRange(comprador);
 
+    if (requireQualified && range && Number.isFinite(precio)) {
+      if (precio < range.min) {
+        return { match: false, score: 0, reasons: ['Por debajo del rango buscado'] };
+      }
+      if (precio > range.max) {
+        return { match: false, score: 0, reasons: ['Fuera de presupuesto'] };
+      }
+      const ratio = precio / range.max;
+      score += ratio >= 0.75 ? 30 : 25;
+      reasons.push('Dentro de presupuesto');
+    } else {
+      const pMin = comprador.presupuesto_min != null ? Number(comprador.presupuesto_min) : null;
+      if (Number.isFinite(pMin) && pMin > 0 && Number.isFinite(precio) && precio < pMin) {
+        return { match: false, score: 0, reasons: ['Por debajo del rango buscado'] };
+      }
+      const sp = this.scorePresupuesto(comprador.presupuesto_max, inmueble.precio);
+      if (sp === -999) return { match: false, score: 0, reasons: ['Fuera de presupuesto'] };
+      score += sp;
+      if (sp >= 25) reasons.push('Dentro de presupuesto');
+      else if (sp >= 10) reasons.push('Ligeramente por encima del presupuesto');
+    }
+
+  if (requireQualified && !String(comprador.zona_buscada || '').trim()) {
+      return { match: false, score: 0, reasons: ['Sin zona en ficha'] };
+    }
     const sz = this.scoreZona(comprador.zona_buscada, inmueble.barrio, inmueble.municipio);
     if (sz === -999) return { match: false, score: 0, reasons: ['Zona no coincide'] };
     score += sz;
@@ -177,8 +225,10 @@ window.nhMatching = {
       if (!hab || hab < min) return { match: false, score: 0, reasons: ['Menos habitaciones de las requeridas'] };
       score += hab >= min + 1 ? 15 : 10;
       reasons.push(`${hab} habitaciones`);
-    } else {
+    } else if (!requireQualified) {
       score += 5;
+    } else {
+      return { match: false, score: 0, reasons: ['Sin habitaciones mín. en ficha'] };
     }
 
     const sa = this.scoreAscensorPlanta(comprador, inmueble);
@@ -241,7 +291,6 @@ window.nhMatching = {
     }
 
     score = Math.min(100, Math.max(0, score));
-    const minScore = 45;
     return { match: score >= minScore, score, reasons, label: this.scoreLabel(score) };
   },
 
@@ -252,8 +301,8 @@ window.nhMatching = {
     return 'Compatible';
   },
 
-  matchCompradorInmueble(comprador, inmueble) {
-    return this.scoreCompradorInmueble(comprador, inmueble).match;
+  matchCompradorInmueble(comprador, inmueble, opts) {
+    return this.scoreCompradorInmueble(comprador, inmueble, opts).match;
   },
 
   rankMatches(comprador, inmuebles, opts = {}) {

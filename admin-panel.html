@@ -9851,7 +9851,7 @@ function renderCapturaCompradoresList(matches, alreadySentIds, opts = {}){
       </div>
       <p class="text-muted">${filtroActivo && baseTotal
         ? `Ningún comprador compatible con alta en el periodo seleccionado (${baseTotal} en total).`
-        : 'No hay compradores activos que encajen con este inmueble ahora mismo.'}</p>`;
+        : 'Ningún comprador cualificado encaja con este inmueble (revisa zona, presupuesto min–max y habitaciones en ficha).'}</p>`;
   }
   const pending = matches.filter(c => !sentSet.has(String(c.id)));
   const sentCount = matches.length - pending.length;
@@ -9866,6 +9866,7 @@ function renderCapturaCompradoresList(matches, alreadySentIds, opts = {}){
       <label><input type="checkbox" id="captura-comp-all" ${withPhonePending ? 'checked' : ''} onchange="toggleCapturaCompAll(this.checked)"/> Seleccionar pendientes con teléfono (${withPhonePending})</label>
       <label class="captura-comp-orden">Orden <select id="captura-comp-orden" onchange="onCapturaCompOrdenChange()">${ordenSel}</select></label>
       <span class="text-muted" style="font-size:.72rem">${withPhone.length} con teléfono · ${sentCount} ya avisado${sentCount===1?'':'s'}${withoutPhone ? ` · ${withoutPhone} sin teléfono` : ''}${filtroHint}</span>
+      <p class="text-muted" style="font-size:.68rem;margin:.35rem 0 0;width:100%;line-height:1.4">Solo fichas <strong>cualificadas</strong>: zona, rango compraventa (mín.–máx.) y habitaciones mín. Los que solo tienen techo de € o sin zona no salen — usa «Forzar precios» / «Criterios desde pisos».</p>
     </div>
     <div class="comp-match-list" id="captura-comp-list">
       ${matches.map(c => {
