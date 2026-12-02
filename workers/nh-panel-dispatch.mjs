@@ -267,7 +267,14 @@ async function patchEvent(id, payload) {
 
 /* --------------------------------------------------------------- plantillas */
 
-function seguimientoComprador(nombre, zona) {
+/**
+ * Seguimiento a un comprador en alarma.
+ *
+ * PETICIÓN DE DANIEL (2-dic-2026): cada voz se presenta con SU nombre. Aquí
+ * firma el bot que manda el mensaje (Alfredo, el de compradores), no un
+ * "equipo" anónimo ni un nombre humano (Daniel/Sebastián).
+ */
+function seguimientoComprador(nombre, zona, sender = "Alfredo") {
   const hola = nombre ? `Hola ${nombre},` : "Hola,";
   const donde = zona ? ` Seguimos buscando en ${zona}.` : "";
   return [
@@ -275,19 +282,25 @@ function seguimientoComprador(nombre, zona) {
     `Te escribo de Nueva Hábitat para recordarte que${donde || " seguimos buscando piso en tu zona"}.`,
     "Si te interesa, dime qué zonas y presupuesto te encajan y te mando las opciones disponibles.",
     "Si ya no te interesa, dímelo y dejo de escribirte.",
-    "— Equipo Nueva Hábitat",
+    `— ${sender}, Nueva Hábitat`,
   ].join(" ");
 }
 
-function seguimientoParticular(nombre, zona) {
+/**
+ * Seguimiento a un propietario en alarma.
+ *
+ * PETICIÓN DE DANIEL (2-dic-2026): firma el captador al que le toca
+ * (José o Javier), no un "equipo" anónimo.
+ */
+function seguimientoParticular(nombre, zona, sender = "José") {
   const hola = nombre ? `Hola ${nombre},` : "Hola,";
   const donde = zona ? ` en ${zona}` : "";
   return [
     hola,
-    `Te escribimos de Nueva Hábitat${donde} por el seguimiento de tu inmueble.`,
+    `Te escribo de Nueva Hábitat${donde} por el seguimiento de tu inmueble.`,
     "¿Te sigue interesando vender o alquilar? Dinos el precio que quieres y te enviamos los compradores que encajan.",
     "Si ya no está disponible, dínoslo y cerramos el seguimiento.",
-    "— Equipo Nueva Hábitat",
+    `— ${sender}, Nueva Hábitat`,
   ].join(" ");
 }
 
@@ -452,7 +465,7 @@ async function followUpComprador(item, state, day) {
   const key = `comprador:${id || telefono}`;
   if (dailyDone(state, day, key)) return { status: "skip", reason: "ya seguido hoy" };
 
-  const body = seguimientoComprador(nombre, zona);
+  const body = seguimientoComprador(nombre, zona, "Alfredo");
   if (CFG.dryRun) {
     log(`[dry-run] WA → ${telefono.slice(-4)} · seguimiento comprador ${nombre || ""}`);
     markDaily(state, day, key);
@@ -517,7 +530,7 @@ async function followUpParticular(item, agent, state, day) {
   const key = `particular:${id || telefono}`;
   if (dailyDone(state, day, key)) return { status: "skip", reason: "ya seguido hoy" };
 
-  const body = seguimientoParticular(nombre, zona);
+  const body = seguimientoParticular(nombre, zona, agent === "javier" ? "Javier" : "José");
   if (CFG.dryRun) {
     log(`[dry-run] WA → ${telefono.slice(-4)} · seguimiento propietario ${nombre || ""}`);
     markDaily(state, day, key);
