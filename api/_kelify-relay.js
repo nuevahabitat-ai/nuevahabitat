@@ -637,7 +637,62 @@ async function handleFicha(body) {
 }
 
 /**
- * Handler POST. Acepta el cuerpo JSON con `mode` = "lista" | "ficha".
+ * Modo "html": devuelve el HTML CRUDO de la página de Kelify.
+ *
+ * Lo usa el captador (scraper) del VPS, cuya IP está bloqueada por el WAF de
+ * Kelify: en vez de reescribir su parseo, sirve la página tal cual y sigue
+ * usando su propio código (que ya está probado). Si se pasan credenciales y el
+ * login funciona, el HTML llega con la sesión iniciada y el anuncio trae el
+ * teléfono.
+ */
+async function handleHtml(body) {
+  const url = String(body.url || '').trim();
+  if (!isKelifyUrl(url)) {
+    return { http: 400, body: { ok: false, error: 'solo se permiten URLs de https://www.kelify.com' } };
+  }
+
+  const email = String(body.email || '').trim();
+  const password = String(body.password || '');
+  let cookie = '';
+  if (email && password) {
+    const login = await loginKelify(email, password);
+    if (login.ok) cookie = login.cookie;
+  }
+
+  let response;
+  try {
+    response = await fetchKelify(url, { cookie });
+  } catch (err) {
+    return { http: 504, body: { ok: false, error: `no se pudo contactar con kelify (${err.message || err})` } };
+  }
+  if (!response.ok) {
+    const e = errorForStatus(response.status);
+    return { http: e.http, body: { ok: false, error: e.error } };
+  }
+  let html = await response.text();
+
+  // Si la sesión no vale, Kelify devuelve la página de login: se reintenta anónimo.
+  if (cookie && /\/users\/log_in/.test(response.url || '')) {
+    try {
+      const anon = await fetchKelify(url);
+      if (anon.ok) html = await anon.text();
+    } catch (_) { /* nos quedamos con el html anterior */ }
+  }
+
+  return {
+    http: 200,
+    body: {
+      ok: true,
+      html,
+      status: response.status,
+      session: Boolean(cookie),
+      paywall: hasPaywallMarker(html),
+    },
+  };
+}
+
+/**
+ * Handler POST. Acepta el cuerpo JSON con `mode` = "lista" | "ficha" | "html".
  */
 export async function handleKelifyRelay(req, res, body) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -660,7 +715,11 @@ export async function handleKelifyRelay(req, res, body) {
       const out = await handleFicha(data);
       return json(res, out.http, out.body);
     }
-    return json(res, 400, { ok: false, error: 'mode debe ser "lista" o "ficha"' });
+    if (mode === 'html') {
+      const out = await handleHtml(data);
+      return json(res, out.http, out.body);
+    }
+    return json(res, 400, { ok: false, error: 'mode debe ser "lista", "ficha" o "html"' });
   } catch (err) {
     console.error('kelify-relay:', err && err.message ? err.message : err);
     return json(res, 500, { ok: false, error: 'error interno del relay' });

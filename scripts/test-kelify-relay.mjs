@@ -175,6 +175,28 @@ ok(fuera.statusCode === 400, 'URL de otro host devuelve 400', `HTTP ${fuera.stat
 const fueraLista = await call({ mode: 'lista', city: '../evil' });
 ok(fueraLista.statusCode === 400, 'city con traversal devuelve 400', `HTTP ${fueraLista.statusCode}`);
 
+console.log('\n== 6. mode "html" (HTML crudo para el captador del VPS) ==');
+const htmlList = await call({ mode: 'html', url: 'https://www.kelify.com/venta/pisos/particulares/barcelona' });
+console.log(`  HTTP ${htmlList.statusCode} | bytes=${String(htmlList.body?.html || '').length} session=${htmlList.body?.session} paywall=${htmlList.body?.paywall}`);
+ok(htmlList.statusCode === 200 && htmlList.body?.ok === true, 'html responde 200 ok');
+ok(typeof htmlList.body?.html === 'string' && htmlList.body.html.length > 10000, 'html devuelve el HTML de la pagina');
+ok(String(htmlList.body?.html || '').includes('<!DOCTYPE html>'), 'el HTML empieza por DOCTYPE');
+ok(String(htmlList.body?.html || '').includes('property-card-'), 'el HTML del listado trae las tarjetas');
+ok(
+  htmlList.body?.paywall === false,
+  'el listado no se marca como paywall (el bloqueo de contacto es de la ficha)',
+  String(htmlList.body?.paywall),
+);
+ok(htmlList.body?.session === false, 'sin credenciales no hay sesion');
+
+const htmlFicha = await call({ mode: 'html', url: fichas[0] });
+console.log(`  ficha HTTP ${htmlFicha.statusCode} | bytes=${String(htmlFicha.body?.html || '').length} paywall=${htmlFicha.body?.paywall}`);
+ok(htmlFicha.statusCode === 200 && htmlFicha.body?.ok === true, 'html de ficha responde 200 ok');
+ok(String(htmlFicha.body?.html || '').includes('property-contact'), 'el HTML de la ficha trae el bloque de contacto');
+
+const htmlMal = await call({ mode: 'html', url: 'https://example.com/x' });
+ok(htmlMal.statusCode === 400, 'html con host ajeno devuelve 400', `HTTP ${htmlMal.statusCode}`);
+
 console.log(`\n== Resultado: ${checks - failures}/${checks} comprobaciones OK ==`);
 if (failures) {
   console.error(`[test-kelify-relay] FALLOS: ${failures}`);
