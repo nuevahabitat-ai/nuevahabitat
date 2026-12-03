@@ -742,4 +742,18 @@ export default async function handler(req, res) {
   }
 }
 
-export { parseFotocasa, parseHabitaclia, parseIdealista, extractFotocasaListing, parseFromHtml, listingIdFromFotocasaUrl, listingIdFromIdealistaUrl };
+export {
+  parseFotocasa,
+  parseHabitaclia,
+  parseIdealista,
+  extractFotocasaListing,
+  parseFromHtml,
+  listingIdFromFotocasaUrl,
+  listingIdFromIdealistaUrl,
+  // Reutilizados por api/_kelify-relay.js (mismo parser, sin duplicar lógica).
+  parseNumber,
+  decodeHtml,
+  trimText,
+  meta,
+  firstMatch,
+};

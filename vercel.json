@@ -276,6 +276,7 @@
   ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/api/kelify-relay", "destination": "/api/notify?__action=kelify-relay" },
     {
       "source": "/blog-articulo",
       "has": [{ "type": "query", "key": "slug", "value": "(?<slug>[^&]+)" }],

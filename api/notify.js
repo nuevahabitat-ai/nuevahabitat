@@ -55,6 +55,7 @@ import {
 import { inferAllCompradoresCriterios, inferCompradorCriterios } from '../lib/server/comprador-infer-criterios.js';
 import { runAdminAgentChat } from '../lib/server/admin-agent.js';
 import { deleteVendedorPermanent } from '../lib/server/vendedores-delete-api.js';
+import { handleKelifyRelay } from './_kelify-relay.js';
 
 function normLeadEmail(e) {
   return String(e || '').trim().toLowerCase();
@@ -2336,6 +2337,8 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const body = req.body || {};
+  // Relay de Kelify (Vercel no está bloqueado por el WAF; el captador sí).
+  if (action === 'kelify-relay') return handleKelifyRelay(req, res, body);
   if (action === 'insert-lead') return handleInsertLead(req, res, body);
   if (action === 'resend-inbound-webhook') return handleResendInboundWebhook(req, res);
   if (action === 'admin-sync-inbound-leads') return handleAdminSyncInboundLeads(req, res, body);
