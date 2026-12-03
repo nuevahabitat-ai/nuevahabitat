@@ -537,6 +537,72 @@ function parseFotocasa(html, url) {
   return out;
 }
 
+/**
+ * KELIFY: la ficha trae la zona en el breadcrumb del JSON-LD
+ * ("Inicio / Venta de particulares / Barcelona / Horta-Guinardó / Can Baró /
+ * título") y el nombre del contacto en el texto ("Enrique Particular").
+ *
+ * Sin esto la ficha se quedaba SIN zona, SIN barrio y SIN nombre, que es
+ * exactamente lo que se veía en el panel (solo precio y características).
+ */
+function enrichKelify(html, out) {
+  const blocks = html.match(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi) || [];
+  for (const block of blocks) {
+    try {
+      const data = JSON.parse(block.replace(/<\/?script[^>]*>/gi, '').trim());
+      const graph = Array.isArray(data) ? data : (data['@graph'] ?? [data]);
+      const bc = graph.find((g) => (g['@type'] || '') === 'BreadcrumbList');
+      if (!bc || !Array.isArray(bc.itemListElement)) continue;
+      const names = bc.itemListElement.map((i) => String(i.name || '').trim()).filter(Boolean);
+      const idx = names.findIndex((n) => n === 'Barcelona');
+      if (idx >= 0) {
+        out.municipio = out.municipio || names[idx];
+        // El siguiente es el distrito y el siguiente el barrio.
+        const distrito = names[idx + 1] || '';
+        const barrio = names[idx + 2] || distrito;
+        if (barrio) {
+          out.barrio = out.barrio || barrio;
+          out.zona = out.zona || barrio;
+        }
+        if (distrito && barrio && distrito !== barrio) {
+          out.distrito = out.distrito || distrito;
+        }
+      }
+      break;
+    } catch (_) { /* siguiente bloque */ }
+  }
+
+  // Fallback: el <title> trae "Venta de Piso en <dirección>, <barrio>, <ciudad> | ..."
+  if (!out.barrio) {
+    const t = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
+    const m = t.match(/,\s*([^,|]+?)\s*,\s*([^|]+?)\s*\|/);
+    if (m) {
+      out.barrio = out.barrio || decodeHtml(m[1]).trim();
+      out.zona = out.zona || decodeHtml(m[1]).trim();
+      out.municipio = out.municipio || decodeHtml(m[2]).trim();
+    }
+  }
+
+  // Nombre del contacto: "<Nombre> Particular" (solo particular; los
+  // profesionales no se capturan por esta vía).
+  if (!out.contacto_nombre) {
+    const texto = html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    const m = texto.match(/([A-ZÁÉÍÓÚÑ][\p{L}'’.\-]{1,24}(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'’.\-]{1,24})?)\s+Particular\b/u);
+    if (m) {
+      const nombre = m[1].trim();
+      // Que no sea una palabra suelta tipo "Venta de particulares".
+      if (nombre && !/^(venta|compra|alquiler|pisos|casas)$/i.test(nombre)) {
+        out.contacto_nombre = nombre;
+      }
+    }
+  }
+  return out;
+}
+
 function parseFromHtml(html, fuente, url) {
   if (fuente === 'fotocasa') {
     return parseFotocasa(html, url);
@@ -601,6 +667,12 @@ function parseFromHtml(html, fuente, url) {
   }
 
   if (fuente === 'kelify' && url.includes('/barcelona/')) {
+    out.municipio = out.municipio || 'Barcelona';
+    out.zona = out.zona || out.barrio;
+  }
+
+  if (fuente === 'kelify') {
+    enrichKelify(html, out);
     out.municipio = out.municipio || 'Barcelona';
     out.zona = out.zona || out.barrio;
   }
