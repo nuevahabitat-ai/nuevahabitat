@@ -22,6 +22,8 @@ jobs:
         run: node scripts/build-landings.js
       - name: Límite 12 funciones Vercel Hobby
         run: node scripts/check-vercel-function-count.mjs
+      - name: Test del barrio/zona de las fichas de Kelify
+        run: node scripts/test-kelify-barrio.mjs
       - name: Comprobar archivos clave de producción
         run: |
           test -f acceso-alquileres.html
