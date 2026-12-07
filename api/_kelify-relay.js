@@ -452,6 +452,100 @@ function hasPaywallMarker(html) {
     || /para\s+contactar,\s*usa\s+el\s+tel[eé]fono/i.test(html);
 }
 
+/* ─────────────────── teléfono real (enlace /out/ de WhatsApp) ─────────────────── */
+
+/**
+ * En la ficha de un PARTICULAR, el teléfono NO está en el HTML: hay un botón
+ * "Ver teléfono" (un evento LiveView, que no se puede descargar) y un enlace
+ * "/out/..." que redirige a WhatsApp. Ese enlace sí lleva el número: al
+ * seguirlo se acaba en
+ *   https://api.whatsapp.com/send/?phone=34612400795&text=Hola!...
+ * Se resuelve con un GET normal (sin LiveView) y el teléfono sale de la URL.
+ *
+ * El enlace aparece solo si hay sesión iniciada; sin sesión, Kelify pone
+ * "Regístrate gratis para ver los datos de contacto" y no hay nada que
+ * resolver.
+ */
+export function findKelifyWhatsappHref(html) {
+  const s = String(html || '');
+  for (const m of s.matchAll(/<a\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (!/href=["']\/out\/[^"']+["']/i.test(tag)) continue;
+    if (/data-pdp-outbound-destination=["']whatsapp["']/i.test(tag)) {
+      return (tag.match(/href=["'](\/out\/[^"']+)["']/i) || [])[1] || '';
+    }
+  }
+  return '';
+}
+
+/** Normaliza un número a +34XXXXXXXXX. */
+function normalizePhone(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (digits.length < 9) return '';
+  if (digits.startsWith('34') && digits.length >= 11) return `+${digits}`;
+  return `+34${digits}`;
+}
+
+/** Saca el teléfono de una URL de WhatsApp (phone=34612400795). */
+export function phoneFromWhatsappUrl(url) {
+  const m = String(url || '').match(/[?&]phone=(\+?\d{9,15})/i);
+  if (m) return normalizePhone(m[1]);
+  const wa = String(url || '').match(/wa\.me\/(\+?\d{9,15})/i);
+  return wa ? normalizePhone(wa[1]) : '';
+}
+
+/**
+ * Sigue el enlace /out/ de WhatsApp y devuelve el teléfono (o '' si no se
+ * puede). Se pide con redirect:'manual' para no descargarse la página de
+ * WhatsApp (200 KB): solo hace falta la cabecera Location.
+ */
+export async function resolveKelifyPhone(html, cookie) {
+  const href = findKelifyWhatsappHref(html);  if (!href) return '';
+  try {
+    const res = await fetch(`${KELIFY_CANONICAL}${href}`, {
+      headers: {
+        ...BROWSER_HEADERS,
+        ...(cookie ? { Cookie: cookie } : {}),
+        Referer: `${KELIFY_CANONICAL}/`,
+      },
+      redirect: 'manual',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    const location = res.headers.get('location') || '';
+    const fromLocation = phoneFromWhatsappUrl(location);
+    if (fromLocation) return fromLocation;
+    // Si no redirige (o la redirección es relativa), se sigue a mano.
+    const next = location ? new URL(location, `${KELIFY_CANONICAL}${href}`).toString() : '';
+    if (next) {
+      const res2 = await fetch(next, {
+        headers: { ...BROWSER_HEADERS, Referer: `${KELIFY_CANONICAL}/` },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      const phone = phoneFromWhatsappUrl(res2.url);
+      if (phone) return phone;
+    }
+    return '';
+  } catch (_) {
+    return '';
+  }
+}
+
+/**
+ * Inyecta el teléfono como <a href="tel:..."> en el HTML de la ficha.
+ * El scraper del captador ya busca 'a[href^="tel:"]', así que con esto el
+ * teléfono llega al lead sin tocar su lógica de parseo.
+ */
+export function injectKelifyPhone(html, phone) {
+  if (!phone) return html;
+  const s = String(html);
+  if (/<a\b[^>]*href=["']tel:/i.test(s)) return s;
+  const link = `<a href="tel:${phone}" class="kelify-phone" data-rum-target="property:contact_phone">${phone}</a>`;
+  const btn = /<button\b[^>]*id=["']property-reveal-phone-[^"']*["'][^>]*>[\s\S]{0,900}?<\/button>/i;
+  if (btn.test(s)) return s.replace(btn, link);
+  return s.replace('</body>', `${link}</body>`);
+}
+
 /** "2ª planta" -> "2ª" · "Planta baja" -> "Planta baja" · "Ático" -> "Ático". */
 function normalizePlanta(text) {
   const s = trimText(text);
@@ -633,6 +727,11 @@ async function handleFicha(body) {
     } catch (_) { /* nos quedamos con el html anterior */ }
   }
 
+  // Teléfono real: el botón "Ver teléfono" es LiveView, pero el enlace /out/
+  // de WhatsApp sí lleva el número. Se resuelve y se inyecta como tel:.
+  const phone = await resolveKelifyPhone(html, cookie);
+  if (phone) html = injectKelifyPhone(html, phone);
+
   return { http: 200, body: { ok: true, data: parseFichaHtml(html, url) } };
 }
 
@@ -679,6 +778,12 @@ async function handleHtml(body) {
     } catch (_) { /* nos quedamos con el html anterior */ }
   }
 
+  // Teléfono real: el botón "Ver teléfono" es LiveView, pero el enlace /out/
+  // de WhatsApp sí lleva el número. Se resuelve y se inyecta como tel: para
+  // que el scraper del captador lo encuentre (busca 'a[href^="tel:"]').
+  const phone = await resolveKelifyPhone(html, cookie);
+  if (phone) html = injectKelifyPhone(html, phone);
+
   return {
     http: 200,
     body: {
@@ -686,7 +791,14 @@ async function handleHtml(body) {
       html,
       status: response.status,
       session: Boolean(cookie),
-      paywall: hasPaywallMarker(html),
+      /**
+       * paywall = los datos de contacto están detrás del registro.
+       * El texto "para contactar, usa el teléfono" aparece en el modal de
+       * errores del anuncio, así que solo cuenta como paywall si además NO
+       * hemos conseguido el teléfono.
+       */
+      paywall: hasPaywallMarker(html) && !phone,
+      phone,
     },
   };
 }

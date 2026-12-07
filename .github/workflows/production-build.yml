@@ -24,6 +24,8 @@ jobs:
         run: node scripts/check-vercel-function-count.mjs
       - name: Test del barrio/zona de las fichas de Kelify
         run: node scripts/test-kelify-barrio.mjs
+      - name: Test del teléfono real de Kelify (enlace /out/ de WhatsApp)
+        run: node scripts/test-kelify-contact.mjs
       - name: Comprobar archivos clave de producción
         run: |
           test -f acceso-alquileres.html
