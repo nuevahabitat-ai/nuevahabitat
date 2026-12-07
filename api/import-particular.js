@@ -554,12 +554,27 @@ function enrichKelify(html, out) {
       const bc = graph.find((g) => (g['@type'] || '') === 'BreadcrumbList');
       if (!bc || !Array.isArray(bc.itemListElement)) continue;
       const names = bc.itemListElement.map((i) => String(i.name || '').trim()).filter(Boolean);
-      const idx = names.findIndex((n) => n === 'Barcelona');
+      /**
+       * El breadcrumb de Kelify es: "Inicio / Venta de particulares / <ciudad> /
+       * <distrito?> / <barrio> / <título del anuncio>".
+       *
+       * FIX (7-dic-2026): antes solo se buscaba "Barcelona" en el breadcrumb, así
+       * que en el resto de municipios (Sant Boi, Gavà, L'Hospitalet…) no salía
+       * nada y el barrio acababa saliendo del <title>… que cogía el NÚMERO DE
+       * PORTAL ("77"). Medido: 92 de las últimas 300 fichas de Kelify tenían el
+       * barrio = "77", "51", "13"…
+       */
+      const iPart = names.findIndex((n) => /particulares$/i.test(n));
+      const idx = iPart >= 0 ? iPart + 1 : names.findIndex((n) => n === 'Barcelona');
       if (idx >= 0) {
         out.municipio = out.municipio || names[idx];
-        // El siguiente es el distrito y el siguiente el barrio.
-        const distrito = names[idx + 1] || '';
-        const barrio = names[idx + 2] || distrito;
+        // Los niveles que vienen tras el municipio. El ÚLTIMO que no sea el
+        // título del anuncio es el barrio; el anterior, el distrito.
+        const niveles = names
+          .slice(idx + 1)
+          .filter((n) => !/^(piso|ático|atico|chalet|casa|local|d[uú]plex|estudio|planta baja|ad[aó]sado)\b/i.test(n));
+        const barrio = niveles.length ? niveles[niveles.length - 1] : '';
+        const distrito = niveles.length > 1 ? niveles[niveles.length - 2] : '';
         if (barrio) {
           out.barrio = out.barrio || barrio;
           out.zona = out.zona || barrio;
@@ -575,11 +590,27 @@ function enrichKelify(html, out) {
   // Fallback: el <title> trae "Venta de Piso en <dirección>, <barrio>, <ciudad> | ..."
   if (!out.barrio) {
     const t = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
-    const m = t.match(/,\s*([^,|]+?)\s*,\s*([^|]+?)\s*\|/);
-    if (m) {
-      out.barrio = out.barrio || decodeHtml(m[1]).trim();
-      out.zona = out.zona || decodeHtml(m[1]).trim();
-      out.municipio = out.municipio || decodeHtml(m[2]).trim();
+    const esNumero = (s) => /^\d+[a-z]?$/i.test(String(s || '').trim());
+    const trozos = t
+      .split('|')[0]
+      .split(',')
+      .map((s) => decodeHtml(s).trim())
+      .filter(Boolean);
+    /**
+     * El barrio es el trozo que va DESPUÉS del número de portal. Antes se
+     * cogía el trozo ANTERIOR (con la regex /,\s*([^,|]+?)\s*,\s*([^|]+?)\s*\|/),
+     * que en "Calle de Jaume Balmes, 77, Plaça Catalunya - Vinyets" es "77".
+     */
+    const iNum = trozos.map(esNumero).lastIndexOf(true);
+    let barrio = '';
+    if (iNum >= 0 && trozos[iNum + 1]) {
+      barrio = trozos[iNum + 1];
+    } else if (trozos.length >= 2) {
+      barrio = trozos[trozos.length - 2];
+    }
+    if (barrio && !esNumero(barrio) && !/^(calle|carrer|avenida|avinguda|plaza|plaça|passeig|paseo|ronda|gran via|traves)/i.test(barrio)) {
+      out.barrio = out.barrio || barrio;
+      out.zona = out.zona || barrio;
     }
   }
 
