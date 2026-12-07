@@ -92,6 +92,7 @@ El panel **ya filtra** antes de encolar. M3 solo consume el lote; no recalcular 
 | Sin `wa_comprador` | Guard, cooldown 5d, franja 09–20, teléfono no coincide literal, comprador también en `particulares`, líneas internas bloqueadas |
 | 0 mensajes en plan | Ningún Excelente sin aviso previo |
 | pending en motor | Reintenta siguiente tick |
+| «Encolado» otra vez y no pasa nada | El panel reactiva el lote (`status=pending`) al repetir **Encolar Alfredo** con la misma rebaja |
 
 Log: `/var/log/nh-panel-dispatch.log` + contenedor worker.
 

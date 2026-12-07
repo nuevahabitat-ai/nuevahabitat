@@ -156,7 +156,10 @@
     if (
       !auto &&
       !confirm(
-        `¿Encolar WhatsApp de rebaja solo para compatibles EXCELENTES (≥85) sin aviso previo?\n\nAlfredo en VPS debe procesar el lote (panel_dispatch_wa).`,
+        `¿Encolar WhatsApp de rebaja solo para compatibles EXCELENTES (≥85) sin aviso previo?\n\n` +
+          `Alfredo en el VPS envía el lote (no abre WhatsApp en tu móvil). ` +
+          `La lista del modal puede tener más visitantes: Alfredo solo manda a cruces Excelente.\n\n` +
+          `Si ya encolaste y no salió nada, volver a pulsar reactiva la cola.`,
       )
     )
       return;
@@ -180,12 +183,16 @@
         nhToast?.('Plan listo pero VPS no encolado: ' + (json.dispatch?.ingest?.error || 'revisa Bots → Actividad'), 'error', 10000);
         return;
       }
+      const requeued = json.dispatch?.requeued || json.dispatch?.action === 'requeued';
+      const batch = json.dispatch?.batch_id || '—';
       nhToast?.(
-        auto
-          ? `Alfredo encolado: ${n} WA(s) de rebaja con enlace. batch ${json.dispatch?.batch_id || '—'}.`
-          : `Orden encolada: ${n} WA(s). batch ${json.dispatch?.batch_id || '—'}. VPS debe enviar.`,
+        requeued
+          ? `Cola reactivada: ${n} WA(s) · batch ${batch} (antes: ${json.dispatch?.previous_status || '—'}). Alfredo en VPS en 1–2 min. Si no sale, revisa Bots → Actividad.`
+          : auto
+            ? `Alfredo encolado: ${n} WA(s) de rebaja con enlace. batch ${batch}.`
+            : `Orden encolada: ${n} WA(s). batch ${batch}. Alfredo en VPS en 1–2 min (no es «Enviar avisos» manual).`,
         'success',
-        10000,
+        12000,
       );
     } catch (e) {
       nhToast?.(e.message || 'Error', 'error');

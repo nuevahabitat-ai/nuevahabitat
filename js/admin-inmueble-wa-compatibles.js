@@ -58,12 +58,15 @@
         return json;
       }
       const extra = json.count_before_cap > n ? ` (top ${n} de ${json.count_before_cap})` : '';
+      const requeued = json.dispatch?.requeued || json.dispatch?.action === 'requeued';
       nhToast?.(
-        auto
-          ? `Alfredo encolado: ${n} WA(s) con enlace${extra} · batch ${json.dispatch?.batch_id || '—'}.`
-          : `Encolados ${n} WA(s)${extra} · batch ${json.dispatch?.batch_id || '—'}. Revisa Bots → Actividad.`,
+        requeued
+          ? `Cola reactivada: ${n} WA(s)${extra} · batch ${json.dispatch?.batch_id || '—'}. Alfredo en VPS en 1–2 min.`
+          : auto
+            ? `Alfredo encolado: ${n} WA(s) con enlace${extra} · batch ${json.dispatch?.batch_id || '—'}.`
+            : `Encolados ${n} WA(s)${extra} · batch ${json.dispatch?.batch_id || '—'}. Alfredo en VPS (Bots → Actividad).`,
         'success',
-        10000,
+        11000,
       );
       return json;
     } catch (e) {
