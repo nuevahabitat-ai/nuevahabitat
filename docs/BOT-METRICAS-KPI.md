@@ -4,6 +4,8 @@
 
 **Menú → Bots → Estadísticas** (`admin-bot-metrics` + `captador_eventos` si existe).
 
+**WhatsApp enviados (reales):** bloque en Estadísticas → Resumen (`wa_volume` en `admin-bot-estadisticas`). Cuenta mensajes WA **enviados** (no filas legacy ni cola pendiente), deduplicados como **Bots → Contactos WA**. Periodos: hoy / semana / mes / año natural (Europe/Madrid). Fuente: `captador_eventos` + `comprador_inmueble_wa_avisos` (`lib/server/bots-wa-volume.js`).
+
 Subsecciones: **Actividad** (feed eventos) · **Cableado VPS** (instrucciones ingeniero).
 
 | KPI | Bot | Fuente datos |

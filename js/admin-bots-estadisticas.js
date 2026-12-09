@@ -222,6 +222,40 @@
       </div>`;
   }
 
+  function bodyWaVolume(wa) {
+    if (!wa || wa.ok === false) {
+      return `<div class="nh-est-card" style="margin-top:.75rem;border-color:color-mix(in srgb,var(--gold) 35%,var(--border))">
+        <h4>WhatsApp enviados (mensajes reales)</h4>
+        <p class="text-muted" style="font-size:.75rem;margin:0">No se pudo cargar el volumen WA${wa?.error ? `: ${esc(wa.error)}` : ''}.</p>
+      </div>`;
+    }
+    const p = wa.periodos || {};
+    const ag = wa.por_agente_mes || {};
+    const note = esc(wa.definicion || '');
+    return `
+      <div class="nh-est-card" style="margin-top:.75rem;border-color:color-mix(in srgb,var(--gold) 35%,var(--border))">
+        <h4>WhatsApp enviados (mensajes reales)</h4>
+        <p class="text-muted" style="font-size:.72rem;margin:0 0 .55rem;line-height:1.4">
+          ${note} Calendario <strong>${esc(wa.timezone || 'Europe/Madrid')}</strong>.
+          ${wa.encolados_ahora ? ` <span style="color:var(--orange)">${wa.encolados_ahora} en cola (no cuentan).</span>` : ''}
+        </p>
+        <div class="nh-est-grid">
+          <div class="nh-est-kpi"><strong>${p.hoy ?? 0}</strong><span>WA hoy</span></div>
+          <div class="nh-est-kpi"><strong>${p.semana ?? 0}</strong><span>WA esta semana</span></div>
+          <div class="nh-est-kpi"><strong>${p.mes ?? 0}</strong><span>WA este mes</span></div>
+          <div class="nh-est-kpi"><strong>${p.anio ?? 0}</strong><span>WA este año</span></div>
+          <div class="nh-est-kpi"><strong>${ag.jose ?? 0}</strong><span>José · mes</span></div>
+          <div class="nh-est-kpi"><strong>${ag.javier ?? 0}</strong><span>Javier · mes</span></div>
+          <div class="nh-est-kpi"><strong>${ag.alfredo ?? 0}</strong><span>Alfredo · mes</span></div>
+        </div>
+        <h4 style="font-size:.85rem;margin:.85rem 0 .45rem">WA enviados (diario)</h4>
+        <div class="nh-est-bars">${barsHtml(wa.chart_diario || [])}</div>
+        <p class="nh-est-seg text-muted" style="font-size:.7rem;margin:.45rem 0 0">
+          Detalle mensaje a mensaje en <strong>Bots → Contactos</strong> (misma deduplicación).
+        </p>
+      </div>`;
+  }
+
   function bodyResumen(data) {
     const k = data.kpis || {};
     const pa = k.por_agente || {};
@@ -252,9 +286,11 @@
       </div>
       <div class="nh-est-card">
         <h4>Todos los contactos (${modoLabel})</h4>
+        <p class="text-muted" style="font-size:.7rem;margin:0 0 .4rem">Filas de actividad (eventos + legacy); no equivale a WhatsApp enviados.</p>
         <div class="nh-est-bars">${barsHtml(data.chart || [])}</div>
         <p class="nh-est-seg">${esc(data.segmentTxt || '')}</p>
-      </div>`;
+      </div>
+      ${bodyWaVolume(data.wa_volume)}`;
   }
 
   function bodyCaptacion(data) {
