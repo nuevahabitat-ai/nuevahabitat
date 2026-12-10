@@ -205,6 +205,7 @@ select.adm-control{
 .dash-modal-block{margin-top:1rem;padding:.85rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:.8rem;line-height:1.55;color:var(--text)}
 .dash-modal-block strong{display:block;font-size:.7rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem;font-weight:600}
 .dash-modal-foot{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem 1.25rem;border-top:1px solid var(--border);background:rgba(0,0,0,.15)}
+.nh-visita-agenda-body{max-height:min(50vh,420px);overflow-y:auto;padding-right:.25rem}
 
 /* ─── Buttons ─────────────────────────────────────────────────── */
 .adm-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border:none;border-radius:6px;font-size:.8rem;font-weight:500;transition:all .2s}
@@ -7303,6 +7304,7 @@ function visitaCalendarioLink(v) {
 
 let visitasAdminCache = [];
 let visitasIcalLiveCache = [];
+let visitasAgendaRenderList = [];
 let visitasRangeFilter = 'semana';
 let visitasSectionTab = 'agenda';
 
@@ -7354,8 +7356,85 @@ function visitaTituloFromNotas(v) {
 }
 
 function visitaDetalleNotas(v) {
-  return String(v.notas || '').replace(/\[gcal:[^\]]+\]/gi, '').trim();
+  return String(v.notas || '').replace(/\[gcal:[^\]]+\]/gi, '').replace(/\[ical:[^\]]+\]/gi, '').trim();
 }
+
+function visitaSubtituloFromNotas(v) {
+  const lines = visitaDetalleNotas(v)
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (lines.length <= 1) return '';
+  return lines.slice(1, 4).join(' · ').slice(0, 200);
+}
+
+function visitaAgendaBodyHtml(notas) {
+  const raw = visitaDetalleNotas({ notas });
+  if (!raw) return '<p class="text-muted" style="margin:0">Sin texto adicional en el calendario.</p>';
+  return raw
+    .split('\n')
+    .map((line) => {
+      const t = line.trim();
+      if (!t) return '';
+      const esc = dashEsc(t);
+      const linked = esc.replace(
+        /(https?:\/\/[^\s<]+)/gi,
+        (url) =>
+          `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);word-break:break-all">${url}</a>`,
+      );
+      return `<p style="margin:.4rem 0;line-height:1.55;font-size:.84rem">${linked}</p>`;
+    })
+    .filter(Boolean)
+    .join('');
+}
+
+function openVisitaAgendaModal(idx) {
+  const v = visitasAgendaRenderList[idx];
+  if (!v) return;
+  const t = new Date(v.fecha_hora);
+  const fecha = Number.isNaN(t.getTime())
+    ? '–'
+    : t.toLocaleString('es-ES', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+  const titulo = visitaTituloFromNotas(v);
+  const ref = String(v.notas || '').match(/NH-\d{4}-\d+/i)?.[0] || '';
+  const inm = v.inmuebles?.ref || v.inmuebles?.titulo || ref || '';
+  const cal = visitaCalendarioLink(v);
+  const cliente =
+    v.leads?.nombre || v.perfiles?.nombre
+      ? [v.leads?.nombre || v.perfiles?.nombre, v.leads?.telefono || v.perfiles?.telefono, v.leads?.email]
+          .filter(Boolean)
+          .join(' · ')
+      : '';
+  const body = `
+    <dl class="dash-dl">
+      <dt>Fecha y hora</dt><dd style="text-transform:capitalize">${dashEsc(fecha)}</dd>
+      <dt>Estado</dt><dd>${dashEsc(v.estado || 'pendiente')}</dd>
+      ${inm ? `<dt>Inmueble</dt><dd>${dashEsc(inm)}</dd>` : ''}
+      ${cliente ? `<dt>Cliente en ficha</dt><dd>${dashEsc(cliente)}</dd>` : ''}
+    </dl>
+    <div class="dash-modal-block"><strong>Notas del calendario</strong>
+      <div class="nh-visita-agenda-body">${visitaAgendaBodyHtml(v.notas)}</div>
+    </div>`;
+  const actions = `
+    ${cal ? `<a class="adm-btn adm-btn-gold adm-btn-sm" href="${dashEsc(cal)}" target="_blank" rel="noopener noreferrer">Abrir en Google Calendar</a>` : ''}
+    <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="closeDashModal()">Cerrar</button>`;
+  document.getElementById('dash-modal-kicker').textContent = v._fromIcalLive ? 'Agenda · sincronizado' : 'Agenda · panel';
+  document.getElementById('dash-modal-title').textContent = titulo;
+  document.getElementById('dash-modal-body').innerHTML = body;
+  document.getElementById('dash-modal-actions').innerHTML = actions;
+  const m = document.getElementById('dash-modal');
+  m.hidden = false;
+  m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+window.openVisitaAgendaModal = openVisitaAgendaModal;
 
 function renderVisitasAgenda() {
   const root = document.getElementById('visitas-agenda-list');
@@ -7379,8 +7458,14 @@ function renderVisitasAgenda() {
       '. Revisa la pestaña <strong>Calendarios</strong> (enlace iCal) y pulsa <em>Sincronizar calendario</em>.</p>';
     return;
   }
+  const sorted = [...data].sort((a, b) => new Date(a.fecha_hora).getTime() - new Date(b.fecha_hora).getTime());
+  visitasAgendaRenderList = sorted;
+  const idxByVisita = new Map();
+  sorted.forEach((v, i) => {
+    idxByVisita.set(v, i);
+  });
   const byDay = new Map();
-  for (const v of data) {
+  for (const v of sorted) {
     const d = new Date(v.fecha_hora);
     const key = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     if (!byDay.has(key)) byDay.set(key, []);
@@ -7393,17 +7478,18 @@ function renderVisitasAgenda() {
         const t = new Date(v.fecha_hora);
         const hora = t.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
         const titulo = dashEsc(visitaTituloFromNotas(v));
-        const det = dashEsc(visitaDetalleNotas(v));
-        const cal = visitaCalendarioLink(v);
+        const subt = visitaSubtituloFromNotas(v);
+        const idx = idxByVisita.get(v) ?? 0;
         const est = dashEsc(v.estado || 'pendiente');
         const live = v._fromIcalLive ? ' · calendario' : '';
-        return `<button type="button" class="nh-visita-card" data-visita-det="${det}" style="display:block;width:100%;text-align:left;margin:.35rem 0;padding:.65rem .85rem;border:1px solid var(--border);border-radius:8px;background:var(--surface2);cursor:pointer">
+        return `<button type="button" class="nh-visita-card" data-visita-idx="${idx}" style="display:block;width:100%;text-align:left;margin:.35rem 0;padding:.65rem .85rem;border:1px solid var(--border);border-radius:8px;background:var(--surface2);cursor:pointer" title="Ver notas del calendario">
           <div style="display:flex;gap:.75rem;align-items:baseline;flex-wrap:wrap">
             <strong style="font-size:.95rem;min-width:3.2rem">${dashEsc(hora)}</strong>
             <span style="flex:1;font-size:.88rem">${titulo}</span>
             <span class="badge badge-new">${est}${live}</span>
           </div>
-          ${cal ? `<span style="font-size:.7rem;color:var(--muted)">Abrir en Google Calendar</span>` : ''}
+          ${subt ? `<div style="font-size:.72rem;color:var(--muted);margin-top:.35rem;padding-left:3.95rem;line-height:1.4">${dashEsc(subt)}</div>` : ''}
+          <div style="font-size:.68rem;color:var(--gold);margin-top:.3rem;padding-left:3.95rem;opacity:.85">Pulsa para ver agenda completa</div>
         </button>`;
       })
       .join('');
@@ -7412,8 +7498,8 @@ function renderVisitasAgenda() {
   root.innerHTML = parts.join('');
   root.querySelectorAll('.nh-visita-card').forEach((btn) => {
     btn.onclick = () => {
-      const det = btn.getAttribute('data-visita-det') || '';
-      nhToast(det.slice(0, 280) || 'Sin detalle', 'info');
+      const idx = Number(btn.getAttribute('data-visita-idx'));
+      if (!Number.isNaN(idx)) openVisitaAgendaModal(idx);
     };
   });
 }
