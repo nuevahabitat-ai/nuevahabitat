@@ -2,7 +2,7 @@
  * Bots · Estadísticas (resumen · captación · Alfredo compradores).
  */
 (function () {
-  let _botEstView = 'resumen';
+  let _botEstView = 'whatsapp';
   let _botEstMode = 'mes';
   let _botEstDays = 90;
   let _botEstTableFamilia = '';
@@ -22,10 +22,13 @@
   const AGENT_LABEL = { jose: 'José', javier: 'Javier', alfredo: 'Alfredo', panel: 'Panel', sistema: 'Sistema' };
 
   const VIEW_LABEL = {
-    resumen: 'Resumen contactos',
+    whatsapp: 'WhatsApp (mensajes reales)',
     captacion: 'Captación pisos',
     alfredo: 'Alfredo · compradores',
+    legacy: 'Actividad BD (legacy)',
   };
+
+  const PERIODO_LABEL = { hoy: 'Hoy', semana: 'Semana', mes: 'Mes', anio: 'Año' };
 
   function esc(s) {
     return String(s ?? '')
@@ -166,21 +169,25 @@
   }
 
   function toolsHtml() {
+    const graphPills =
+      _botEstView === 'legacy'
+        ? `<div class="nh-est-pills">
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'mes' ? ' active' : ''}" data-bot-est-mode="mes">Gráfico · mes</button>
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'sem' ? ' active' : ''}" data-bot-est-mode="sem">Gráfico · semana</button>
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'dia' ? ' active' : ''}" data-bot-est-mode="dia">Gráfico · día</button>
+        </div>`
+        : '';
     return `
       <div class="nh-est-tools" style="flex-wrap:wrap">
         <div class="nh-est-pills">
-          ${['resumen', 'captacion', 'alfredo']
+          ${['whatsapp', 'captacion', 'alfredo', 'legacy']
             .map(
               (v) =>
                 `<button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstView === v ? ' active' : ''}" data-bot-est-view="${v}">${VIEW_LABEL[v]}</button>`,
             )
             .join('')}
         </div>
-        <motion class="nh-est-pills">
-          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'mes' ? ' active' : ''}" data-bot-est-mode="mes">Gráfico · mes</button>
-          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'sem' ? ' active' : ''}" data-bot-est-mode="sem">Gráfico · semana</button>
-          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm${_botEstMode === 'dia' ? ' active' : ''}" data-bot-est-mode="dia">Gráfico · día</button>
-        </motion>
+        ${graphPills}
         <label class="text-muted" style="font-size:.75rem">Ventana
           <select id="bot-est-api-days" class="adm-control" style="width:auto;margin-left:.35rem">
             ${[30, 90, 180, 365].map((d) => `<option value="${d}"${d === _botEstDays ? ' selected' : ''}>${d} días</option>`).join('')}
@@ -222,37 +229,82 @@
       </div>`;
   }
 
-  function bodyWaVolume(wa) {
+  function waDesgloseTableHtml(desglose) {
+    if (!desglose) return '';
+    const periods = ['hoy', 'semana', 'mes', 'anio'];
+    const metricRows = [
+      ['Total enviados', 'total'],
+      ['Particulares', 'particular'],
+      ['Compradores', 'comprador'],
+      ['Primer contacto', 'primer_contacto'],
+      ['Seguimiento', 'seguimiento'],
+      ['Avisos inmueble', 'piso_aviso'],
+      ['José', 'jose'],
+      ['Javier', 'javier'],
+      ['Alfredo', 'alfredo'],
+    ];
+    const head = periods.map((p) => `<th>${esc(PERIODO_LABEL[p])}</th>`).join('');
+    const body = metricRows
+      .map(([lab, key]) => {
+        const cells = periods.map((p) => `<td>${desglose[p]?.[key] ?? 0}</td>`).join('');
+        return `<tr><th scope="row" style="text-align:left;font-weight:600">${esc(lab)}</th>${cells}</tr>`;
+      })
+      .join('');
+    return `<div class="nh-est-table-wrap" style="max-height:none;margin:.5rem 0 0">
+      <table class="adm-table" style="font-size:.76rem;width:100%">
+        <thead><tr><th></th>${head}</tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function bodyWhatsapp(data) {
+    const wa = data.wa_volume;
     if (!wa || wa.ok === false) {
-      return `<div class="nh-est-card" style="margin-top:.75rem;border-color:color-mix(in srgb,var(--gold) 35%,var(--border))">
-        <h4>WhatsApp enviados (mensajes reales)</h4>
-        <p class="text-muted" style="font-size:.75rem;margin:0">No se pudo cargar el volumen WA${wa?.error ? `: ${esc(wa.error)}` : ''}.</p>
+      return `<div class="nh-est-card" style="border-color:color-mix(in srgb,var(--gold) 35%,var(--border))">
+        <h4>WhatsApp enviados</h4>
+        <p class="text-muted" style="font-size:.75rem;margin:0">No se pudo cargar${wa?.error ? `: ${esc(wa.error)}` : ''}.</p>
       </div>`;
     }
     const p = wa.periodos || {};
-    const ag = wa.por_agente_mes || {};
+    const emb = wa.embudo_captacion_wa || {};
     const note = esc(wa.definicion || '');
     return `
-      <div class="nh-est-card" style="margin-top:.75rem;border-color:color-mix(in srgb,var(--gold) 35%,var(--border))">
-        <h4>WhatsApp enviados (mensajes reales)</h4>
-        <p class="text-muted" style="font-size:.72rem;margin:0 0 .55rem;line-height:1.4">
-          ${note} Calendario <strong>${esc(wa.timezone || 'Europe/Madrid')}</strong>.
-          ${wa.encolados_ahora ? ` <span style="color:var(--orange)">${wa.encolados_ahora} en cola (no cuentan).</span>` : ''}
+      <p class="text-muted" style="font-size:.76rem;line-height:1.45;margin:0 0 .65rem">
+        Métrica principal: <strong>mensajes WhatsApp enviados</strong> (deduplicados, misma lógica que Bots → Contactos WA).
+        ${wa.encolados_ahora ? `<span style="color:var(--orange)"> ${wa.encolados_ahora} en cola ahora (no cuentan).</span>` : ''}
+        <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" id="bot-est-go-wa" style="margin-left:.5rem">Abrir Contactos WA</button>
+      </p>
+      <div class="nh-est-grid" style="margin-bottom:.65rem">
+        <div class="nh-est-kpi"><strong>${p.hoy ?? 0}</strong><span>WA hoy</span></div>
+        <div class="nh-est-kpi"><strong>${p.semana ?? 0}</strong><span>WA semana</span></div>
+        <div class="nh-est-kpi"><strong>${p.mes ?? 0}</strong><span>WA mes</span></div>
+        <div class="nh-est-kpi"><strong>${p.anio ?? 0}</strong><span>WA año</span></div>
+      </div>
+      <div class="nh-est-card">
+        <h4>Desglose por periodo (${esc(wa.timezone || 'Europe/Madrid')})</h4>
+        <p class="text-muted" style="font-size:.7rem;margin:0 0 .35rem">${note}</p>
+        ${waDesgloseTableHtml(wa.desglose)}
+      </div>
+      <div class="nh-est-card">
+        <h4>Embudo captación vía WA (año · Kelify/Telegram)</h4>
+        <p class="text-muted" style="font-size:.7rem;margin:0 0 .5rem">
+          Particulares con al menos un WA enviado este año vs estado actual en panel.
         </p>
         <div class="nh-est-grid">
-          <div class="nh-est-kpi"><strong>${p.hoy ?? 0}</strong><span>WA hoy</span></div>
-          <div class="nh-est-kpi"><strong>${p.semana ?? 0}</strong><span>WA esta semana</span></div>
-          <div class="nh-est-kpi"><strong>${p.mes ?? 0}</strong><span>WA este mes</span></div>
-          <div class="nh-est-kpi"><strong>${p.anio ?? 0}</strong><span>WA este año</span></div>
-          <div class="nh-est-kpi"><strong>${ag.jose ?? 0}</strong><span>José · mes</span></div>
-          <div class="nh-est-kpi"><strong>${ag.javier ?? 0}</strong><span>Javier · mes</span></div>
-          <div class="nh-est-kpi"><strong>${ag.alfredo ?? 0}</strong><span>Alfredo · mes</span></div>
+          <div class="nh-est-kpi"><strong>${emb.particulares_con_wa_anio ?? 0}</strong><span>Con WA (año)</span></div>
+          <div class="nh-est-kpi"><strong>${emb.con_primer_wa_anio ?? 0}</strong><span>Con primer WA</span></div>
+          <div class="nh-est-kpi"><strong>${emb.estado_captado ?? 0}</strong><span>Ahora captados</span></div>
+          <div class="nh-est-kpi"><strong>${emb.estado_contactado_o_mas ?? 0}</strong><span>Contactado+</span></div>
+          <div class="nh-est-kpi"><strong>${emb.tasa_captado_pct != null ? emb.tasa_captado_pct + '%' : '—'}</strong><span>Captados ÷ con WA</span></div>
+          <div class="nh-est-kpi"><strong>${emb.tasa_captado_sobre_primer_wa_pct != null ? emb.tasa_captado_sobre_primer_wa_pct + '%' : '—'}</strong><span>Captados ÷ primer WA</span></div>
         </div>
-        <h4 style="font-size:.85rem;margin:.85rem 0 .45rem">WA enviados (diario)</h4>
+      </div>
+      <div class="nh-est-card">
+        <h4>WA enviados (últimos días)</h4>
         <div class="nh-est-bars">${barsHtml(wa.chart_diario || [])}</div>
-        <p class="nh-est-seg text-muted" style="font-size:.7rem;margin:.45rem 0 0">
-          Detalle mensaje a mensaje en <strong>Bots → Contactos</strong> (misma deduplicación).
-        </p>
+        <h4 style="font-size:.85rem;margin:.85rem 0 .45rem">WA enviados (12 meses)</h4>
+        <div class="nh-est-bars">${barsHtml(wa.chart_mensual || [])}</div>
       </div>`;
   }
 
@@ -263,9 +315,13 @@
     const emb = data.embudo?.kpis || {};
     const conv = emb.conversion_captado_sobre_permiten;
     return `
+      <p class="text-muted" style="font-size:.76rem;line-height:1.45;margin:0 0 .65rem;border-left:3px solid var(--orange);padding-left:.55rem">
+        <strong>Legacy:</strong> filas de actividad en BD (eventos, seguimientos, notas). No equivale a WhatsApp enviados.
+        Usa la pestaña <strong>WhatsApp (mensajes reales)</strong> para el volumen operativo.
+      </p>
       <p class="text-muted" style="font-size:.76rem;line-height:1.45;margin:0 0 .65rem">
         <strong>José</strong> y <strong>Javier</strong> comparten captación (Kelify/Telegram en BD solo firma José; Javier cuenta en filas VPS o texto «Soy Javier»).
-        <strong>Alfredo</strong> = compradores. Líneas WA captador: revisar VPS (José :00 · Javier :15).
+        <strong>Alfredo</strong> = compradores.
       </p>
       <div class="nh-est-grid" style="margin-bottom:.65rem">
         <div class="nh-est-kpi"><strong>${pa.jose ?? 0}</strong><span>⚡ José (filas)</span></div>
@@ -289,8 +345,7 @@
         <p class="text-muted" style="font-size:.7rem;margin:0 0 .4rem">Filas de actividad (eventos + legacy); no equivale a WhatsApp enviados.</p>
         <div class="nh-est-bars">${barsHtml(data.chart || [])}</div>
         <p class="nh-est-seg">${esc(data.segmentTxt || '')}</p>
-      </div>
-      ${bodyWaVolume(data.wa_volume)}`;
+      </div>`;
   }
 
   function bodyCaptacion(data) {
@@ -361,7 +416,7 @@
   function bindTools(root, data) {
     root.querySelectorAll('[data-bot-est-view]').forEach((btn) => {
       btn.onclick = () => {
-        _botEstView = btn.dataset.botEstView || 'resumen';
+        _botEstView = btn.dataset.botEstView || 'whatsapp';
         if (_botEstView === 'alfredo') _botEstTableAgent = _botEstTableAgent || '';
         render(root, data);
       };
@@ -405,6 +460,9 @@
         _botEstTableDays = td.value;
         render(root, data);
       };
+    root.querySelector('#bot-est-go-wa')?.addEventListener('click', () => {
+      document.querySelector('.adm-nav-item[data-bots-nav="wa"]')?.click();
+    });
     bindRowClicks(root);
   }
 
@@ -414,14 +472,30 @@
       : 'Sin eventos VPS — particulares/compradores legacy';
 
     let body = '';
-    if (_botEstView === 'captacion') body = bodyCaptacion(data);
+    if (_botEstView === 'whatsapp') body = bodyWhatsapp(data);
+    else if (_botEstView === 'captacion') body = bodyCaptacion(data);
     else if (_botEstView === 'alfredo') body = bodyAlfredo(data);
     else body = bodyResumen(data);
 
-    const tableRows = filterTableRows(data.rows || [], _botEstView);
+    const tableView =
+      _botEstView === 'legacy' ? 'resumen' : _botEstView === 'whatsapp' ? null : _botEstView;
+    const tableRows = tableView ? filterTableRows(data.rows || [], tableView) : [];
+    const tableCard =
+      tableView == null
+        ? `<div class="nh-est-card" style="margin-top:1rem">
+        <p class="text-muted" style="font-size:.78rem;margin:0">
+          Listado mensaje a mensaje en <strong>Bots → Contactos WA</strong> (botón arriba).
+        </p>
+      </div>`
+        : `<div class="nh-est-card" style="margin-top:1rem">
+        <h4>Detalle · ${esc(VIEW_LABEL[_botEstView] || '')}</h4>
+        <p class="text-muted" style="font-size:.72rem;margin:0 0 .5rem">Pulsa una fila para abrir la ficha del cliente (estado, seguimientos y comentarios).</p>
+        ${filtersHtml(tableRows)}
+        ${tableHtml(tableRows)}
+      </div>`;
 
     root.innerHTML =
-      toolsHtml().replace(/<motion/g, '<div').replace(/<\/motion>/g, '</div>') +
+      toolsHtml() +
       `<p class="text-muted" style="font-size:.72rem;margin:.5rem 0 .75rem">${esc(vpsNote)}</p>` +
       body +
       `<div class="nh-est-card" style="margin-top:1rem" id="bots-excepciones-card">
@@ -432,12 +506,7 @@
         <h4>Calidad de datos · compradores</h4>
         <div id="bots-fichas-rotas"></div>
       </div>
-      <div class="nh-est-card" style="margin-top:1rem">
-        <h4>Detalle · ${esc(VIEW_LABEL[_botEstView] || '')}</h4>
-        <p class="text-muted" style="font-size:.72rem;margin:0 0 .5rem">Pulsa una fila para abrir la ficha del cliente (estado, seguimientos y comentarios).</p>
-        ${filtersHtml(tableRows)}
-        ${tableHtml(tableRows)}
-      </div>`;
+      ${tableCard}`;
 
     bindTools(root, data);
     window.nhLoadBotsExcepciones?.(document.getElementById('bots-excepciones'));
