@@ -6,7 +6,7 @@
   ```bash
   node scripts/setup-gemini-integration.mjs
   ```
-  Modelo por defecto: `gemini-3-flash-preview` (Google AI Studio / clave `AQ.…`).
+  Modelos (fallback): `gemini-2.5-flash` → `gemini-2.0-flash` → … (Google AI Studio). Diagnóstico: `POST /api/notify?__action=admin-agent-health` (JWT admin).
 
 Body:
 

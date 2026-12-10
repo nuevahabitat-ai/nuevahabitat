@@ -56,7 +56,7 @@ import {
   enrichFromExcelRows,
 } from '../lib/server/alfredo-ficha-enrich.js';
 import { inferAllCompradoresCriterios, inferCompradorCriterios } from '../lib/server/comprador-infer-criterios.js';
-import { runAdminAgentChat } from '../lib/server/admin-agent.js';
+import { adminAgentHealth, runAdminAgentChat } from '../lib/server/admin-agent.js';
 import { deleteVendedorPermanent } from '../lib/server/vendedores-delete-api.js';
 import { handleKelifyRelay } from './_kelify-relay.js';
 
@@ -923,6 +923,18 @@ async function handleAdminBackfillIdealistaInteres(req, res, body) {
     return res.status(200).json(result);
   } catch (err) {
     console.error('admin-backfill-idealista-interes', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
+async function handleAdminAgentHealth(req, res) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const health = await adminAgentHealth();
+    return res.status(health.ok ? 200 : 503).json({ ok: health.ok, ...health });
+  } catch (err) {
+    console.error('admin-agent-health', err);
     return res.status(500).json({ ok: false, error: err.message });
   }
 }
@@ -2435,6 +2447,7 @@ export default async function handler(req, res) {
   if (action === 'admin-auto-presupuesto-compradores') return handleAdminAutoPresupuestoCompradores(req, res, body);
   if (action === 'admin-infer-comprador-criterios') return handleAdminInferCompradorCriterios(req, res, body);
   if (action === 'admin-agent-chat') return handleAdminAgentChat(req, res, body);
+  if (action === 'admin-agent-health') return handleAdminAgentHealth(req, res);
   if (action === 'inmueble-rebaja-visitantes') return handleInmuebleRebajaVisitantes(req, res, body);
   if (action === 'inmueble-rebaja-email') return handleInmuebleRebajaEmail(req, res, body);
   if (action === 'resend-lead-admin') return handleResendLeadAdmin(req, res, body);
