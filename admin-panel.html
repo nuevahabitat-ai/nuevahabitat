@@ -1889,6 +1889,7 @@ select.adm-control{
               </label>
               <div class="adm-subtabs" id="visitas-section-tabs" style="margin:0">
                 <button type="button" class="adm-subtab active" data-visitas-sec="agenda" onclick="setVisitasSectionTab('agenda')">Agenda</button>
+                <button type="button" class="adm-subtab" data-visitas-sec="adquisicion" onclick="setVisitasSectionTab('adquisicion')">Adquisición</button>
                 <button type="button" class="adm-subtab" data-visitas-sec="estadisticas" onclick="setVisitasSectionTab('estadisticas')">Estadísticas</button>
                 <button type="button" class="adm-subtab" data-visitas-sec="calendarios" onclick="setVisitasSectionTab('calendarios')">Calendarios</button>
               </div>
@@ -1907,6 +1908,15 @@ select.adm-control{
           <div id="visitas-sync-banner" style="display:none;margin-bottom:.75rem"></div>
           <div id="visitas-agenda-list"><p class="text-muted">Cargando agenda…</p></div>
           <div id="visitas-table" hidden aria-hidden="true"></div>
+          </div>
+          <div id="visitas-panel-adquisicion" hidden>
+            <p class="text-muted" style="font-size:.76rem;margin:0 0 .5rem;line-height:1.45">
+              Citas de <strong>captación</strong>, <strong>valoración</strong> o <strong>adquisición</strong> en el título del calendario. Pulsa una tarjeta para ver el texto completo.
+            </p>
+            <label class="text-muted" style="font-size:.72rem;display:block;margin:.5rem 0 .35rem">Buscar
+              <input type="search" id="visitas-adquisicion-search" class="adm-control" placeholder="ADQUISICIÓN, PISO, zona…" style="max-width:320px;margin-left:.35rem" oninput="renderVisitasAdquisicion()"/>
+            </label>
+            <div id="visitas-adquisicion-list"><p class="text-muted">Cargando…</p></div>
           </div>
           <div id="visitas-panel-estadisticas" hidden>
             <div id="visitas-estadisticas-root"><p class="text-muted">Carga la sección o pulsa Actualizar en Agenda.</p></div>
@@ -3050,6 +3060,7 @@ select.adm-control{
 <script src="js/admin-bots-autopilot.js"></script>
 <script src="js/admin-bots-section.js"></script>
 <script src="js/admin-bots-estadisticas.js"></script>
+<script src="js/admin-visitas-clasificar.js"></script>
 <script src="js/admin-visitas-estadisticas.js"></script>
 <script src="js/idealista-import-chunks.js"></script>
 <script src="js/admin-idealista-compradores-import.js"></script>
@@ -7319,6 +7330,7 @@ function visitaCalendarioLink(v) {
 let visitasAdminCache = [];
 let visitasIcalLiveCache = [];
 let visitasAgendaRenderList = [];
+let visitasAdquisicionRenderList = [];
 let visitasRangeFilter = 'pasado-1m';
 window.visitasRangeFilter = visitasRangeFilter;
 
@@ -7336,21 +7348,24 @@ const VISITAS_RANGE_LABELS = {
 let visitasSectionTab = 'agenda';
 
 function setVisitasSectionTab(tab) {
-  const allowed = ['agenda', 'estadisticas', 'calendarios'];
+  const allowed = ['agenda', 'adquisicion', 'estadisticas', 'calendarios'];
   visitasSectionTab = allowed.includes(tab) ? tab : 'agenda';
   document.querySelectorAll('#visitas-section-tabs [data-visitas-sec]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.visitasSec === visitasSectionTab);
   });
   const agenda = document.getElementById('visitas-panel-agenda');
+  const adq = document.getElementById('visitas-panel-adquisicion');
   const est = document.getElementById('visitas-panel-estadisticas');
   const cal = document.getElementById('visitas-panel-calendarios');
   if (agenda) agenda.hidden = visitasSectionTab !== 'agenda';
+  if (adq) adq.hidden = visitasSectionTab !== 'adquisicion';
   if (est) est.hidden = visitasSectionTab !== 'estadisticas';
   if (cal) cal.hidden = visitasSectionTab !== 'calendarios';
   if (visitasSectionTab === 'calendarios') loadVisitasCalFeeds();
   else if (visitasSectionTab === 'estadisticas') {
     if (typeof renderVisitasEstadisticas === 'function') renderVisitasEstadisticas();
-  } else renderVisitasAgenda();
+  } else if (visitasSectionTab === 'adquisicion') renderVisitasAdquisicion();
+  else renderVisitasAgenda();
 }
 
 function visitaNormalizedTitulo(notas) {
@@ -7425,8 +7440,9 @@ function visitaAgendaBodyHtml(notas) {
     .join('');
 }
 
-function openVisitaAgendaModal(idx) {
-  const v = visitasAgendaRenderList[idx];
+function openVisitaAgendaModal(idx, panel) {
+  const list = panel === 'adquisicion' ? visitasAdquisicionRenderList : visitasAgendaRenderList;
+  const v = list[idx];
   if (!v) return;
   const t = new Date(v.fecha_hora);
   const fecha = Number.isNaN(t.getTime())
@@ -7462,7 +7478,12 @@ function openVisitaAgendaModal(idx) {
   const actions = `
     ${cal ? `<a class="adm-btn adm-btn-gold adm-btn-sm" href="${dashEsc(cal)}" target="_blank" rel="noopener noreferrer">Abrir en Google Calendar</a>` : ''}
     <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="closeDashModal()">Cerrar</button>`;
-  document.getElementById('dash-modal-kicker').textContent = v._fromIcalLive ? 'Agenda · sincronizado' : 'Agenda · panel';
+  const esAdq = typeof window.esCitaAdquisicion === 'function' && window.esCitaAdquisicion(v);
+  document.getElementById('dash-modal-kicker').textContent = esAdq
+    ? 'Adquisición · captación'
+    : v._fromIcalLive
+      ? 'Agenda · sincronizado'
+      : 'Agenda · panel';
   document.getElementById('dash-modal-title').textContent = titulo;
   document.getElementById('dash-modal-body').innerHTML = body;
   document.getElementById('dash-modal-actions').innerHTML = actions;
@@ -7473,34 +7494,33 @@ function openVisitaAgendaModal(idx) {
 }
 window.openVisitaAgendaModal = openVisitaAgendaModal;
 
-function renderVisitasAgenda() {
-  const root = document.getElementById('visitas-agenda-list');
+function renderVisitasCitasList(opts) {
+  const root = document.getElementById(opts.rootId);
   if (!root) return;
-  const q = String(document.getElementById('visitas-agenda-search')?.value || '')
+  const q = String(document.getElementById(opts.searchId)?.value || '')
     .trim()
     .toLowerCase();
   let data = mergeVisitasAgendaRows(visitasAdminCache, visitasIcalLiveCache).filter((v) =>
     visitaMatchesRange(v, visitasRangeFilter),
   );
-  if (q) {
-    data = data.filter((v) => visitaDetalleNotas(v).toLowerCase().includes(q));
+  if (opts.soloAdquisicion) {
+    data = data.filter((v) => typeof window.esCitaAdquisicion === 'function' && window.esCitaAdquisicion(v));
   }
-  const st = document.getElementById('st-visitas');
-  if (st) st.textContent = data.length;
+  if (q) data = data.filter((v) => visitaDetalleNotas(v).toLowerCase().includes(q));
+  if (opts.updateDashStat) {
+    const st = document.getElementById('st-visitas');
+    if (st) st.textContent = data.length;
+  }
   if (!data.length) {
     const hint = VISITAS_RANGE_LABELS[visitasRangeFilter] || 'el periodo elegido';
-    root.innerHTML =
-      '<p class="text-muted">Sin citas para ' +
-      dashEsc(hint) +
-      '. Prueba <strong>Todo</strong> o otro rango, o sincroniza en <strong>Calendarios</strong>.</p>';
+    root.innerHTML = `<p class="text-muted">${dashEsc(opts.emptyMsg || 'Sin citas')} para ${dashEsc(hint)}.</p>`;
+    if (opts.listRef) window[opts.listRef] = [];
     return;
   }
   const sorted = [...data].sort((a, b) => new Date(a.fecha_hora).getTime() - new Date(b.fecha_hora).getTime());
-  visitasAgendaRenderList = sorted;
+  if (opts.listRef) window[opts.listRef] = sorted;
   const idxByVisita = new Map();
-  sorted.forEach((v, i) => {
-    idxByVisita.set(v, i);
-  });
+  sorted.forEach((v, i) => idxByVisita.set(v, i));
   const byDay = new Map();
   for (const v of sorted) {
     const d = new Date(v.fecha_hora);
@@ -7508,6 +7528,7 @@ function renderVisitasAgenda() {
     if (!byDay.has(key)) byDay.set(key, []);
     byDay.get(key).push(v);
   }
+  const panel = opts.panel || 'agenda';
   const parts = [];
   for (const [dayLabel, items] of byDay.entries()) {
     const cards = items
@@ -7519,14 +7540,14 @@ function renderVisitasAgenda() {
         const idx = idxByVisita.get(v) ?? 0;
         const est = dashEsc(v.estado || 'pendiente');
         const live = v._fromIcalLive ? ' · calendario' : '';
-        return `<button type="button" class="nh-visita-card" data-visita-idx="${idx}" style="display:block;width:100%;text-align:left;margin:.35rem 0;padding:.65rem .85rem;border:1px solid var(--border);border-radius:8px;background:var(--surface2);cursor:pointer" title="Ver notas del calendario">
+        return `<button type="button" class="nh-visita-card" data-visita-idx="${idx}" data-visita-panel="${panel}" style="display:block;width:100%;text-align:left;margin:.35rem 0;padding:.65rem .85rem;border:1px solid var(--border);border-radius:8px;background:var(--surface2);cursor:pointer" title="Ver notas del calendario">
           <div style="display:flex;gap:.75rem;align-items:baseline;flex-wrap:wrap">
             <strong style="font-size:.95rem;min-width:3.2rem">${dashEsc(hora)}</strong>
             <span style="flex:1;font-size:.88rem">${titulo}</span>
             <span class="badge badge-new">${est}${live}</span>
           </div>
           ${subt ? `<div style="font-size:.72rem;color:var(--muted);margin-top:.35rem;padding-left:3.95rem;line-height:1.4">${dashEsc(subt)}</div>` : ''}
-          <div style="font-size:.68rem;color:var(--gold);margin-top:.3rem;padding-left:3.95rem;opacity:.85">Pulsa para ver agenda completa</div>
+          <div style="font-size:.68rem;color:var(--gold);margin-top:.3rem;padding-left:3.95rem;opacity:.85">Pulsa para ver detalle</div>
         </button>`;
       })
       .join('');
@@ -7536,10 +7557,34 @@ function renderVisitasAgenda() {
   root.querySelectorAll('.nh-visita-card').forEach((btn) => {
     btn.onclick = () => {
       const idx = Number(btn.getAttribute('data-visita-idx'));
-      if (!Number.isNaN(idx)) openVisitaAgendaModal(idx);
+      const p = btn.getAttribute('data-visita-panel') || 'agenda';
+      if (!Number.isNaN(idx)) openVisitaAgendaModal(idx, p);
     };
   });
 }
+
+function renderVisitasAgenda() {
+  renderVisitasCitasList({
+    rootId: 'visitas-agenda-list',
+    searchId: 'visitas-agenda-search',
+    listRef: 'visitasAgendaRenderList',
+    panel: 'agenda',
+    updateDashStat: true,
+    emptyMsg: 'Sin citas',
+  });
+}
+
+function renderVisitasAdquisicion() {
+  renderVisitasCitasList({
+    rootId: 'visitas-adquisicion-list',
+    searchId: 'visitas-adquisicion-search',
+    listRef: 'visitasAdquisicionRenderList',
+    panel: 'adquisicion',
+    soloAdquisicion: true,
+    emptyMsg: 'Sin citas de captación / adquisición',
+  });
+}
+window.renderVisitasAdquisicion = renderVisitasAdquisicion;
 
 function visitasStartOfToday() {
   const now = new Date();
@@ -7611,9 +7656,12 @@ function setVisitasRange(range) {
   window.visitasRangeFilter = visitasRangeFilter;
   const sel = document.getElementById('visitas-range-select');
   if (sel && sel.value !== visitasRangeFilter) sel.value = visitasRangeFilter;
-  renderVisitasAgenda();
   if (visitasSectionTab === 'estadisticas' && typeof renderVisitasEstadisticas === 'function') {
     renderVisitasEstadisticas();
+  } else if (visitasSectionTab === 'adquisicion') {
+    renderVisitasAdquisicion();
+  } else {
+    renderVisitasAgenda();
   }
 }
 
@@ -7787,6 +7835,8 @@ async function loadVisitas(forceSync){
     setVisitasSectionTab(visitasSectionTab);
     if (visitasSectionTab === 'estadisticas' && typeof renderVisitasEstadisticas === 'function') {
       renderVisitasEstadisticas();
+    } else if (visitasSectionTab === 'adquisicion') {
+      renderVisitasAdquisicion();
     } else {
       renderVisitasAgenda();
     }

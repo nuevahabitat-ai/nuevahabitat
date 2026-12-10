@@ -37,22 +37,16 @@
     return [...db, ...ical];
   }
 
-  /** visita | adquisicion | disponibilidad | otro */
-  function clasificarCitaTipo(v) {
-    const n = String(v.notas || '').toUpperCase();
-    if (/DISPONIBILIDAD/.test(n) && !/VISITA/.test(n)) return 'disponibilidad';
-    if (/ADQUISICI[OÓ]N|VALORACI[OÓ]N|CAPTACI[OÓ]N/.test(n)) return 'adquisicion';
-    if (/VISITA/.test(n)) return 'visita';
-    if (v.inmueble_id && (v.inmuebles?.ref || v.inmuebles?.titulo)) return 'visita';
-    return 'otro';
-  }
-
   function esVisita(v) {
-    return clasificarCitaTipo(v) === 'visita';
+    return typeof window.esCitaVisitaComprador === 'function'
+      ? window.esCitaVisitaComprador(v)
+      : /VISITA/.test(String(v.notas || '').toUpperCase());
   }
 
   function esAdquisicion(v) {
-    return clasificarCitaTipo(v) === 'adquisicion';
+    return typeof window.esCitaAdquisicion === 'function'
+      ? window.esCitaAdquisicion(v)
+      : /ADQUISICI[OÓ]N|VALORACI[OÓ]N|CAPTACI[OÓ]N/.test(String(v.notas || '').toUpperCase());
   }
 
   function aggregateCitas(list, porPiso, porMes, startWeek, endWeek, startMonth) {
