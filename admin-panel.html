@@ -1878,20 +1878,35 @@ select.adm-control{
             </div>
           </div>
           <div id="visitas-sync-banner" style="display:none;margin-bottom:.75rem"></div>
-          <div id="gcal-config-box" class="adm-card" style="display:none;margin-bottom:1rem;padding:1rem;border:1px dashed var(--adm-border,#ddd)">
-            <div class="wiz-section-label">Conectar Google Calendar (una vez)</div>
-            <p class="text-muted" style="font-size:.78rem;line-height:1.5;margin-bottom:.75rem">Genera el refresh token en <a href="https://developers.google.com/oauthplayground/" target="_blank" rel="noopener">OAuth Playground</a> (⚙ credenciales propias, scope <code>calendar</code>, cuenta <strong>admin.nuevahabitat@gmail.com</strong>). Se guarda en Supabase; no hace falta Vercel si ya tienes <code>SUPABASE_SERVICE_ROLE_KEY</code> en producción.</p>
+          <div id="visitas-cal-feeds-box" class="adm-card" style="margin-bottom:1rem;padding:1rem;border:1px dashed var(--adm-border,#ddd)">
+            <div class="wiz-section-label">Calendarios del equipo (enlace secreto iCal)</div>
+            <p class="text-muted" style="font-size:.78rem;line-height:1.55;margin-bottom:.75rem">Sin tokens ni OAuth: copia la <strong>URL secreta iCal</strong> de cada calendario. Lo que agendes en Google Calendar (o Zoho) aparece aquí al pulsar <strong>Sincronizar</strong>.</p>
+            <ul class="text-muted" style="font-size:.72rem;margin:0 0 .75rem 1.1rem;line-height:1.45">
+              <li><strong>Google</strong> (admin.nuevahabitat@gmail.com): Configuración del calendario → <em>Integrar calendario</em> → <strong>Dirección secreta en formato iCal</strong>.</li>
+              <li><strong>Zoho</strong> (juan@ / daniel@): Calendario → Configuración → exportar / sincronizar → <strong>URL iCal</strong>.</li>
+            </ul>
             <div class="adm-form-grid">
-              <div class="adm-field adm-form-col-full"><label>Client ID (mismo que en Playground ⚙)</label><input type="text" id="gcal-client-id" value="311723462282-lva0ig636e0387g12b1r51in9fceoru2.apps.googleusercontent.com" autocomplete="off" spellcheck="false"/></div>
-              <div class="adm-field adm-form-col-full"><label>Client secret (GOCSPX…)</label><input type="password" id="gcal-client-secret" autocomplete="off"/></div>
-              <div class="adm-field adm-form-col-full"><label>Refresh token</label><input type="password" id="gcal-refresh-token" autocomplete="off"/></div>
-              <div class="adm-field adm-form-col-full"><label>Calendario ID</label><input type="text" id="gcal-calendar-id" value="admin.nuevahabitat@gmail.com"/></div>
+              <div class="adm-field adm-form-col-full"><label>Google Calendar (principal)</label><input type="url" id="ical-feed-google" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" autocomplete="off" spellcheck="false"/></div>
+              <div class="adm-field adm-form-col-full"><label>Daniel (Zoho, opcional)</label><input type="url" id="ical-feed-daniel" placeholder="https://…" autocomplete="off"/></div>
+              <div class="adm-field adm-form-col-full"><label>Juan (Zoho, opcional)</label><input type="url" id="ical-feed-juan" placeholder="https://…" autocomplete="off"/></div>
             </div>
-            <div class="gap-row" style="margin-top:.75rem;flex-wrap:wrap">
-              <a class="adm-btn adm-btn-gold adm-btn-sm" href="/api/google-calendar-oauth" id="gcal-oauth-link">Conectar con Google</a>
-              <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="saveGoogleCalendarConfig()">Guardar manual (Playground)</button>
-              <span id="gcal-config-msg" class="text-muted" style="font-size:.78rem"></span>
+            <div class="gap-row" style="margin-top:.75rem;flex-wrap:wrap;align-items:center">
+              <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="saveVisitasCalFeeds(true)">Guardar y sincronizar</button>
+              <span id="visitas-cal-feeds-msg" class="text-muted" style="font-size:.78rem"></span>
             </div>
+            <details style="margin-top:.85rem;font-size:.72rem;color:var(--muted)">
+              <summary style="cursor:pointer">Avanzado: OAuth Google (solo si quieres exportar visitas del panel al calendario)</summary>
+              <p style="margin:.5rem 0;line-height:1.45">Opcional. Para <strong>importar</strong> citas basta el enlace iCal de arriba.</p>
+              <div class="adm-form-grid">
+                <div class="adm-field adm-form-col-full"><label>Client secret</label><input type="password" id="gcal-client-secret" autocomplete="off"/></div>
+                <div class="adm-field adm-form-col-full"><label>Refresh token</label><input type="password" id="gcal-refresh-token" autocomplete="off"/></div>
+              </div>
+              <div class="gap-row" style="margin-top:.5rem">
+                <a class="adm-btn adm-btn-ghost adm-btn-sm" href="/api/google-calendar-oauth">Conectar con Google</a>
+                <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="saveGoogleCalendarConfig()">Guardar OAuth manual</button>
+                <span id="gcal-config-msg" class="text-muted"></span>
+              </div>
+            </details>
           </div>
           <div id="visitas-table"><p class="text-muted">Cargando…</p></div>
         </div>
@@ -3403,7 +3418,7 @@ function switchSection(id){
   if(id==='vendedores')  loadVendedores();
   if(id==='inmuebles')   loadPublications();
   if(id==='colaboradores') loadColaboradores();
-  if(id==='visitas')     loadVisitas();
+  if(id==='visitas')     { loadVisitasCalFeeds(); loadVisitas(); }
   if(id==='documentos')  loadDocumentosAdmin();
   if(id==='seguimientos') { loadParticulares(); if (_segMainTab && _segMainTab !== 'particulares') segMainTab(_segMainTab); }
   if(id==='alquiler-admin') loadAlquilerAdmin();
@@ -7309,19 +7324,69 @@ function setVisitasRange(range) {
   renderVisitasTable(visitasAdminCache, visitasRangeFilter);
 }
 
-function showGcalConfigBox(show) {
-  const box = document.getElementById('gcal-config-box');
-  if (box) box.style.display = show ? 'block' : 'none';
+async function loadVisitasCalFeeds() {
+  try {
+    const { data: { session } } = await window.nhSupabase.auth.getSession();
+    if (!session?.access_token) return;
+    const res = await fetch('/api/notify?__action=admin-calendar-ical-get', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!json.ok || !json.feeds) return;
+    const byId = Object.fromEntries((json.feeds || []).map((f) => [f.id, f.url]));
+    const g = document.getElementById('ical-feed-google');
+    const d = document.getElementById('ical-feed-daniel');
+    const j = document.getElementById('ical-feed-juan');
+    if (g && (byId.google || byId.admin)) g.value = byId.google || byId.admin || '';
+    if (d && byId.daniel) d.value = byId.daniel;
+    if (j && byId.juan) j.value = byId.juan;
+  } catch (e) {
+    console.warn('loadVisitasCalFeeds', e);
+  }
+}
+
+async function saveVisitasCalFeeds(andSync) {
+  const msg = document.getElementById('visitas-cal-feeds-msg');
+  const feeds = [
+    { id: 'google', label: 'Google Calendar', url: document.getElementById('ical-feed-google')?.value?.trim() || '' },
+    { id: 'daniel', label: 'Daniel Zoho', url: document.getElementById('ical-feed-daniel')?.value?.trim() || '' },
+    { id: 'juan', label: 'Juan Zoho', url: document.getElementById('ical-feed-juan')?.value?.trim() || '' },
+  ].filter((f) => f.url.startsWith('https://'));
+  if (!feeds.length) {
+    nhToast('Pega al menos la URL iCal de Google Calendar', 'error');
+    return;
+  }
+  if (msg) msg.textContent = 'Guardando…';
+  try {
+    const { data: { session } } = await window.nhSupabase.auth.getSession();
+    if (!session?.access_token) throw new Error('Sesión no disponible');
+    const res = await fetch('/api/notify?__action=admin-calendar-ical-save', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify({ feeds }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok) throw new Error(json.error || `Error ${res.status}`);
+    const n = json.probe?.events ?? '?';
+    if (msg) msg.textContent = `Guardado. Prueba: ${n} cita(s) en ventana.`;
+    nhToast('Calendarios guardados', 'success');
+    if (andSync) await loadVisitas(true);
+  } catch (e) {
+    if (msg) msg.textContent = e.message;
+    nhToast(e.message, 'error');
+  }
 }
 
 async function saveGoogleCalendarConfig() {
   const msg = document.getElementById('gcal-config-msg');
-  const clientId = document.getElementById('gcal-client-id')?.value?.trim();
   const clientSecret = document.getElementById('gcal-client-secret')?.value?.trim();
   const refreshToken = document.getElementById('gcal-refresh-token')?.value?.trim();
-  const calendarId = document.getElementById('gcal-calendar-id')?.value?.trim();
   if (!clientSecret || !refreshToken) {
-    nhToast('Pega client secret y refresh token', 'error');
+    nhToast('Pega client secret y refresh token (opcional)', 'error');
     return;
   }
   if (msg) msg.textContent = 'Guardando…';
@@ -7334,13 +7399,12 @@ async function saveGoogleCalendarConfig() {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${session.access_token}`,
       },
-      body: JSON.stringify({ clientId, clientSecret, refreshToken, calendarId }),
+      body: JSON.stringify({ clientSecret, refreshToken, calendarId: 'admin.nuevahabitat@gmail.com' }),
     });
     const json = await res.json().catch(() => ({}));
     if (!res.ok || !json.ok) throw new Error(json.error || `Error ${res.status}`);
-    if (msg) msg.textContent = 'Conectado. Sincronizando…';
-    nhToast('Google Calendar conectado', 'success');
-    showGcalConfigBox(false);
+    if (msg) msg.textContent = 'OAuth guardado (exportación al calendario).';
+    nhToast('OAuth Google guardado', 'success');
     await loadVisitas(true);
   } catch (e) {
     if (msg) msg.textContent = e.message;
@@ -7351,30 +7415,30 @@ async function saveGoogleCalendarConfig() {
 function renderVisitasSyncBanner(sync) {
   const el = document.getElementById('visitas-sync-banner');
   if (!el) return;
-  if (!sync) { el.style.display = 'none'; showGcalConfigBox(false); return; }
+  if (!sync) { el.style.display = 'none'; return; }
   el.style.display = 'block';
-  showGcalConfigBox(!!sync.error || !sync.configured);
-  if (sync.error) {
+  if (sync.error && !sync.configured) {
     el.className = 'adm-alarm-banner';
-    const miss = (sync.missing && sync.missing.length)
-      ? ' Variables: ' + sync.missing.join(', ') + '.'
-      : '';
-    el.innerHTML = '<strong>Calendario Google</strong> — ' + dashEsc(sync.error + miss) +
-      ' Vercel → proyecto <em>nuevahabitat</em> → Settings → Environment Variables → marcar <strong>Production</strong> → Redeploy. Guía: <code>docs/SETUP-GOOGLE-CALENDAR-VISITAS.md</code> en el repo.';
+    el.innerHTML = '<strong>Calendarios</strong> — ' + dashEsc(sync.error);
+    return;
+  }
+  if (sync.error && sync.configured) {
+    el.className = 'adm-alarm-banner';
+    el.innerHTML = '<strong>Sync</strong> — ' + dashEsc(sync.error);
     return;
   }
   if (!sync.configured) {
     el.className = 'adm-alarm-banner';
-    el.innerHTML = '<strong>Calendario Google</strong> — Sin credenciales en el servidor. Las visitas del panel no se publicarán en Calendar hasta configurar OAuth.';
+    el.innerHTML = '<strong>Calendarios</strong> — Pega la URL iCal secreta de Google arriba y pulsa <em>Guardar y sincronizar</em>.';
     return;
   }
   const parts = [
     `Ventana: ${sync.daysBack} días atrás · ${sync.daysAhead} adelante`,
-    `${sync.eventsFromGoogle || 0} eventos leídos`,
-    `${sync.insertedFromGoogle || 0} nuevas en panel`,
-    `${sync.exportedToGoogle || 0} enviadas al calendario`,
+    `${sync.eventsFromIcal || 0} citas leídas (iCal)`,
+    `${sync.insertedFromIcal || 0} nuevas en panel`,
   ];
-  if (sync.pendingExport > 0) parts.push(`${sync.pendingExport} pendientes (vuelve a sincronizar)`);
+  if (sync.hint) parts.push(sync.hint);
+  if (sync.oauthOk && sync.exportedToGoogle > 0) parts.push(`${sync.exportedToGoogle} exportadas a Google (OAuth)`);
   el.className = 'adm-card';
   el.style.cssText = 'display:block;margin-bottom:.75rem;padding:.65rem .85rem;font-size:.78rem;line-height:1.5;background:var(--adm-surface-2,#f6f4ef)';
   el.innerHTML = '<strong>Sincronización</strong> — ' + dashEsc(parts.join(' · '));

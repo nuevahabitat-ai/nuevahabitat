@@ -15,7 +15,10 @@ import {
   saveGoogleCalendarIntegration,
   clearGoogleCalendarIntegration,
   defaultGoogleClientId,
+  getCalendarIcalFeeds,
+  saveCalendarIcalFeeds,
 } from '../lib/server/integration-secrets.js';
+import { listIcalFeedEvents } from '../lib/server/calendar-ical-feed.js';
 import { verifyPanelApiKey, checkRateLimit } from '../lib/server/panel-api-auth.js';
 import {
   insertLeadServer,
@@ -796,6 +799,42 @@ async function handleAdminGoogleCalendarClear(req, res) {
     return res.status(200).json({ ok: true, cleared: true, auth });
   } catch (err) {
     console.error('admin-google-calendar-clear', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
+async function handleAdminCalendarIcalGet(req, res) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const feeds = await getCalendarIcalFeeds();
+    return res.status(200).json({ ok: true, feeds });
+  } catch (err) {
+    console.error('admin-calendar-ical-get', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
+async function handleAdminCalendarIcalSave(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  const feeds = body?.feeds;
+  if (!Array.isArray(feeds)) {
+    return res.status(400).json({ ok: false, error: 'feeds[] requerido' });
+  }
+  try {
+    const saved = await saveCalendarIcalFeeds(feeds);
+    if (!saved.ok) return res.status(500).json({ ok: false, error: saved.error });
+    let probe = { events: 0, errors: [] };
+    try {
+      const ical = await listIcalFeedEvents({ daysBack: 14, daysAhead: 60 });
+      probe = { events: ical.events.length, errors: ical.errors || [] };
+    } catch (e) {
+      probe = { events: 0, errors: [{ error: e.message }] };
+    }
+    return res.status(200).json({ ok: true, saved: true, probe });
+  } catch (err) {
+    console.error('admin-calendar-ical-save', err);
     return res.status(500).json({ ok: false, error: err.message });
   }
 }
@@ -2352,6 +2391,8 @@ export default async function handler(req, res) {
   if (action === 'admin-propietario-alquiler-update') return handleAdminPropietarioAlquilerUpdate(req, res, body);
   if (action === 'admin-propietario-alquiler-delete') return handleAdminPropietarioAlquilerDelete(req, res, body);
   if (action === 'admin-visitas') return handleAdminVisitas(req, res, body);
+  if (action === 'admin-calendar-ical-get') return handleAdminCalendarIcalGet(req, res);
+  if (action === 'admin-calendar-ical-save') return handleAdminCalendarIcalSave(req, res, body);
   if (action === 'admin-google-calendar-save') return handleAdminGoogleCalendarSave(req, res, body);
   if (action === 'admin-google-calendar-clear') return handleAdminGoogleCalendarClear(req, res);
   if (action === 'admin-delete-vendedor') return handleAdminDeleteVendedor(req, res, body);

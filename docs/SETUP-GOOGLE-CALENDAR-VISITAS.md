@@ -1,6 +1,14 @@
 # Google Calendar ↔ Visitas (panel admin)
 
-La sync **solo funciona en Vercel Production** con estas variables (no basta el login Google de Supabase):
+## Recomendado: enlace iCal (sin tokens)
+
+Ver **[VISITAS-CALENDAR-ICAL.md](./VISITAS-CALENDAR-ICAL.md)** — pega la URL secreta iCal en **Admin → Visitas**. Importa citas de Google y Zoho sin OAuth.
+
+---
+
+## Opcional: OAuth (exportar visitas del panel al calendario)
+
+La sync API **solo funciona en Vercel Production** con estas variables (no basta el login Google de Supabase):
 
 | Variable | Ejemplo |
 |----------|---------|
