@@ -229,6 +229,44 @@
       </div>`;
   }
 
+  function waPipelineTableHtml(pipeline) {
+    if (!pipeline) return '';
+    const periods = ['hoy', 'semana', 'mes', 'anio'];
+    const metricRows = [
+      ['Importados Kelify/Telegram', 'importados', 'n'],
+      ['Con teléfono (pueden WA)', 'importados_con_telefono', 'n'],
+      ['Sin teléfono en ficha', 'importados_sin_telefono', 'n'],
+      ['Con tel → ya recibieron 1.er WA', 'importados_con_tel_primer_wa_enviado', 'n'],
+      ['Con tel → 1.er WA dentro del periodo', 'importados_con_tel_primer_wa_en_periodo', 'n'],
+      ['Con tel → pendientes de 1.er WA', 'pendientes_primer_wa_con_tel', 'n'],
+      ['% import. con tel con 1.er WA', 'tasa_primer_wa_sobre_import_con_tel_pct', 'pct'],
+      ['Mensajes WA 1.er contacto (periodo)', 'mensajes_primer_contacto', 'n'],
+      ['Mensajes WA seguimiento (periodo)', 'mensajes_seguimiento', 'n'],
+      ['Particulares con ≥1 seg. WA', 'particulares_con_seguimiento_wa', 'n'],
+      ['Media seg. WA / particular activo', 'media_seguimientos_wa_por_particular', 'avg'],
+    ];
+    const head = periods.map((p) => `<th>${esc(PERIODO_LABEL[p])}</th>`).join('');
+    const fmtCell = (kind, v) => {
+      if (kind === 'pct') return v != null ? `${v}%` : '—';
+      if (kind === 'avg') return v != null ? String(v) : '—';
+      return v ?? 0;
+    };
+    const body = metricRows
+      .map(([lab, key, kind]) => {
+        const cells = periods
+          .map((p) => `<td>${esc(String(fmtCell(kind, pipeline[p]?.[key])))}</td>`)
+          .join('');
+        return `<tr><th scope="row" style="text-align:left;font-weight:600">${esc(lab)}</th>${cells}</tr>`;
+      })
+      .join('');
+    return `<div class="nh-est-table-wrap" style="max-height:none;margin:.5rem 0 0">
+      <table class="adm-table" style="font-size:.76rem;width:100%">
+        <thead><tr><th></th>${head}</tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
+  }
+
   function waDesgloseTableHtml(desglose) {
     if (!desglose) return '';
     const periods = ['hoy', 'semana', 'mes', 'anio'];
@@ -282,7 +320,17 @@
         <div class="nh-est-kpi"><strong>${p.anio ?? 0}</strong><span>WA año</span></div>
       </div>
       <div class="nh-est-card">
-        <h4>Desglose por periodo (${esc(wa.timezone || 'Europe/Madrid')})</h4>
+        <h4>Captación: import → teléfono → 1.er WA → seguimientos</h4>
+        <p class="text-muted" style="font-size:.7rem;margin:0 0 .35rem;line-height:1.45">
+          <strong>Importados</strong> = altas Kelify/Telegram en el periodo.
+          <strong>Con teléfono</strong> = ficha con móvil válido (9+ dígitos); pueden recibir WA.
+          <strong>1.er WA</strong> = mensaje clasificado primer contacto al propietario (bots José/Javier).
+          Los seguimientos cuentan cada mensaje WA de tipo seguimiento en el periodo.
+        </p>
+        ${waPipelineTableHtml(wa.pipeline_importacion)}
+      </div>
+      <div class="nh-est-card">
+        <h4>Desglose mensajes WA por periodo (${esc(wa.timezone || 'Europe/Madrid')})</h4>
         <p class="text-muted" style="font-size:.7rem;margin:0 0 .35rem">${note}</p>
         ${waDesgloseTableHtml(wa.desglose)}
       </div>

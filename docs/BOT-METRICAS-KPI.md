@@ -4,7 +4,7 @@
 
 **Menú → Bots → Estadísticas** (`admin-bot-metrics` + `captador_eventos` si existe).
 
-**WhatsApp enviados (reales):** pestaña por defecto **Estadísticas → WhatsApp (mensajes reales)** (`wa_volume`). Cuenta mensajes WA **enviados** (no filas legacy ni cola pendiente), deduplicados como **Bots → Contactos WA**. Incluye desglose hoy/semana/mes/año (particular vs comprador, primer contacto vs seguimiento vs aviso piso, por agente), gráfico 12 meses, embudo captación (particulares con WA año → estado captado). Fuente: `captador_eventos` + `comprador_inmueble_wa_avisos` (`lib/server/bots-wa-volume.js`). La pestaña **Actividad BD (legacy)** conserva el KPI de filas/eventos (p. ej. «contactos mes») solo como referencia histórica.
+**WhatsApp enviados (reales):** pestaña por defecto **Estadísticas → WhatsApp (mensajes reales)** (`wa_volume`). Cuenta mensajes WA **enviados** (no filas legacy ni cola pendiente), deduplicados como **Bots → Contactos WA**. Incluye **pipeline captación**: importaciones Kelify/Telegram por periodo → con/sin teléfono en ficha → cuántas recibieron 1.er WA → mensajes y media de seguimientos WA; desglose hoy/semana/mes/año; gráfico 12 meses; embudo captación (estado captado). Fuente: `particulares` + `captador_eventos` + `comprador_inmueble_wa_avisos` (`lib/server/bots-wa-volume.js`). La pestaña **Actividad BD (legacy)** conserva filas/eventos solo como referencia.
 
 Subsecciones: **Actividad** (feed eventos) · **Cableado VPS** (instrucciones ingeniero).
 
