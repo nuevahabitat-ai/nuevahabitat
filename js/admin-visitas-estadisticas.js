@@ -2,7 +2,6 @@
  * Panel · Visitas → Estadísticas (productividad por piso)
  */
 (function () {
-  let _range = '12m';
 
   function injectStyles() {
     if (document.getElementById('nh-visitas-est-styles')) return;
@@ -59,25 +58,9 @@
     return { key: '__sin_ref__', label: 'Sin referencia' };
   }
 
-  function inRange(iso, range) {
-    if (!iso || range === 'all') return true;
-    const t = new Date(iso).getTime();
-    if (Number.isNaN(t)) return false;
-    const now = new Date();
-    const start = new Date(now);
-    if (range === 'ytd') {
-      start.setMonth(0, 1);
-      start.setHours(0, 0, 0, 0);
-      return t >= start.getTime();
-    }
-    if (range === '3m') {
-      start.setMonth(start.getMonth() - 3);
-      return t >= start.getTime();
-    }
-    if (range === '12m') {
-      start.setMonth(start.getMonth() - 12);
-      return t >= start.getTime();
-    }
+  function inSelectedRange(v) {
+    const range = window.visitasRangeFilter || 'pasado-1m';
+    if (typeof window.visitaMatchesRange === 'function') return window.visitaMatchesRange(v, range);
     return true;
   }
 
@@ -91,8 +74,8 @@
     return d.toLocaleDateString('es-ES', { month: 'short', year: '2-digit' });
   }
 
-  function computeStats(rows, range) {
-    const visitas = rows.filter((v) => v.fecha_hora && esVisita(v) && inRange(v.fecha_hora, range));
+  function computeStats(rows) {
+    const visitas = rows.filter((v) => v.fecha_hora && esVisita(v) && inSelectedRange(v));
     const now = new Date();
     const startWeek = new Date(now);
     const dow = startWeek.getDay();
@@ -175,14 +158,6 @@
       .join('')}</tbody></table></div>`;
   }
 
-  function setRange(r) {
-    _range = r || '12m';
-    document.querySelectorAll('[data-visitas-est-range]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.visitasEstRange === _range);
-    });
-    renderVisitasEstadisticas();
-  }
-
   function renderVisitasEstadisticas() {
     injectStyles();
     const root = document.getElementById('visitas-estadisticas-root');
@@ -193,24 +168,19 @@
         '<p class="text-muted">Aún no hay datos. En <strong>Agenda</strong> pulsa <em>Sincronizar calendario</em> y vuelve aquí.</p>';
       return;
     }
-    const s = computeStats(rows, _range);
+    const s = computeStats(rows);
     const rangeLbl =
-      { ytd: 'año en curso', '3m': 'últimos 3 meses', '12m': 'últimos 12 meses', all: 'histórico (ventana sync)' }[_range] ||
-      _range;
+      (window.VISITAS_RANGE_LABELS && window.VISITAS_RANGE_LABELS[window.visitasRangeFilter]) ||
+      window.visitasRangeFilter ||
+      'periodo seleccionado';
     const kpi = (n, lbl) =>
       `<div class="nh-est-kpi"><strong>${n}</strong><span>${lbl}</span></div>`;
 
     root.innerHTML = `
-      <p class="text-muted" style="font-size:.78rem;margin:0 0 .5rem;line-height:1.45">
-        Productividad de visitas a inmuebles (referencia NH en título del calendario o ficha enlazada). Periodo: <strong>${rangeLbl}</strong>.
+      <p class="text-muted" style="font-size:.78rem;margin:0 0 .75rem;line-height:1.45">
+        Productividad por inmueble (referencia NH). Usa el selector <strong>Periodo</strong> arriba (compartido con Agenda). Ahora: <strong>${rangeLbl}</strong>.
       </p>
-      <div class="nh-vst-est-tools">
-        <div class="adm-subtabs nh-est-pills" style="margin:0">
-          <button type="button" class="adm-subtab" data-visitas-est-range="ytd" onclick="setVisitasEstRange('ytd')">Año</button>
-          <button type="button" class="adm-subtab" data-visitas-est-range="3m" onclick="setVisitasEstRange('3m')">3 meses</button>
-          <button type="button" class="adm-subtab" data-visitas-est-range="12m" onclick="setVisitasEstRange('12m')">12 meses</button>
-          <button type="button" class="adm-subtab" data-visitas-est-range="all" onclick="setVisitasEstRange('all')">Todo</button>
-        </div>
+      <div class="nh-vst-est-tools" style="margin-bottom:.5rem">
         <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="loadVisitas(true).then(() => renderVisitasEstadisticas())">Actualizar desde calendario</button>
       </div>
       <div class="nh-vst-est-grid nh-est-grid">
@@ -230,11 +200,7 @@
         ${renderTable(s.pisos)}
       </div>
     `;
-    document.querySelectorAll('[data-visitas-est-range]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.visitasEstRange === _range);
-    });
   }
 
-  window.setVisitasEstRange = setRange;
   window.renderVisitasEstadisticas = renderVisitasEstadisticas;
 })();

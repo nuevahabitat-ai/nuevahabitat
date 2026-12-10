@@ -1868,22 +1868,36 @@ select.adm-control{
         <div class="adm-card">
           <div class="adm-card-head" style="flex-wrap:wrap;gap:.75rem;align-items:center">
             <h3>Visitas</h3>
-            <div class="adm-subtabs" id="visitas-section-tabs" style="margin:0">
-              <button type="button" class="adm-subtab active" data-visitas-sec="agenda" onclick="setVisitasSectionTab('agenda')">Agenda</button>
-              <button type="button" class="adm-subtab" data-visitas-sec="estadisticas" onclick="setVisitasSectionTab('estadisticas')">Estadísticas</button>
-              <button type="button" class="adm-subtab" data-visitas-sec="calendarios" onclick="setVisitasSectionTab('calendarios')">Calendarios</button>
+            <div class="gap-row" style="flex-wrap:wrap;align-items:center;margin-left:auto">
+              <label class="text-muted" style="font-size:.72rem;display:flex;align-items:center;gap:.35rem;margin:0">
+                Periodo
+                <select id="visitas-range-select" class="adm-control" style="min-width:11rem;font-size:.8rem" onchange="setVisitasRange(this.value)">
+                  <optgroup label="Próximo">
+                    <option value="hoy">Hoy</option>
+                    <option value="semana">Esta semana</option>
+                  </optgroup>
+                  <optgroup label="Histórico">
+                    <option value="pasado-7d">Última semana</option>
+                    <option value="pasado-14d">Últimas 2 semanas</option>
+                    <option value="pasado-1m" selected>Último mes</option>
+                    <option value="pasado-2m">Últimos 2 meses</option>
+                    <option value="pasado-6m">Últimos 6 meses</option>
+                    <option value="pasado-12m">Último año</option>
+                    <option value="todas">Todo (calendario sync)</option>
+                  </optgroup>
+                </select>
+              </label>
+              <div class="adm-subtabs" id="visitas-section-tabs" style="margin:0">
+                <button type="button" class="adm-subtab active" data-visitas-sec="agenda" onclick="setVisitasSectionTab('agenda')">Agenda</button>
+                <button type="button" class="adm-subtab" data-visitas-sec="estadisticas" onclick="setVisitasSectionTab('estadisticas')">Estadísticas</button>
+                <button type="button" class="adm-subtab" data-visitas-sec="calendarios" onclick="setVisitasSectionTab('calendarios')">Calendarios</button>
+              </div>
             </div>
           </div>
           <div id="visitas-panel-agenda">
           <div style="flex-wrap:wrap;gap:.75rem;padding:.35rem 0 0;display:flex;align-items:flex-start;justify-content:space-between">
             <p class="text-muted" style="font-size:.76rem;margin:0;flex:1 1 200px">Todas las citas del calendario (Google / Zoho). Pulsa una tarjeta para ver detalle.</p>
             <div class="gap-row" style="flex-wrap:wrap">
-              <div class="adm-subtabs" id="visitas-range-tabs" style="margin:0">
-                <button type="button" class="adm-subtab" data-visitas-range="hoy" onclick="setVisitasRange('hoy')">Hoy</button>
-                <button type="button" class="adm-subtab active" data-visitas-range="semana" onclick="setVisitasRange('semana')">Esta semana</button>
-                <button type="button" class="adm-subtab" data-visitas-range="meses" onclick="setVisitasRange('meses')">Próximos meses</button>
-                <button type="button" class="adm-subtab" data-visitas-range="todas" onclick="setVisitasRange('todas')">Todas</button>
-              </div>
               <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" id="btn-visitas-sync" onclick="loadVisitas(true)">Sincronizar calendario</button>
             </div>
           </div>
@@ -7305,7 +7319,20 @@ function visitaCalendarioLink(v) {
 let visitasAdminCache = [];
 let visitasIcalLiveCache = [];
 let visitasAgendaRenderList = [];
-let visitasRangeFilter = 'semana';
+let visitasRangeFilter = 'pasado-1m';
+window.visitasRangeFilter = visitasRangeFilter;
+
+const VISITAS_RANGE_LABELS = {
+  hoy: 'hoy',
+  semana: 'esta semana',
+  'pasado-7d': 'la última semana',
+  'pasado-14d': 'las últimas 2 semanas',
+  'pasado-1m': 'el último mes',
+  'pasado-2m': 'los últimos 2 meses',
+  'pasado-6m': 'los últimos 6 meses',
+  'pasado-12m': 'el último año',
+  todas: 'todo el historial sincronizado',
+};
 let visitasSectionTab = 'agenda';
 
 function setVisitasSectionTab(tab) {
@@ -7451,11 +7478,11 @@ function renderVisitasAgenda() {
   const st = document.getElementById('st-visitas');
   if (st) st.textContent = data.length;
   if (!data.length) {
-    const hint = visitasRangeFilter === 'hoy' ? 'hoy' : visitasRangeFilter === 'semana' ? 'esta semana' : 'el filtro elegido';
+    const hint = VISITAS_RANGE_LABELS[visitasRangeFilter] || 'el periodo elegido';
     root.innerHTML =
       '<p class="text-muted">Sin citas para ' +
       dashEsc(hint) +
-      '. Revisa la pestaña <strong>Calendarios</strong> (enlace iCal) y pulsa <em>Sincronizar calendario</em>.</p>';
+      '. Prueba <strong>Todo</strong> o otro rango, o sincroniza en <strong>Calendarios</strong>.</p>';
     return;
   }
   const sorted = [...data].sort((a, b) => new Date(a.fecha_hora).getTime() - new Date(b.fecha_hora).getTime());
@@ -7504,44 +7531,80 @@ function renderVisitasAgenda() {
   });
 }
 
+function visitasStartOfToday() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function visitasRangeMinTime(range) {
+  const sod = visitasStartOfToday();
+  switch (range) {
+    case 'pasado-7d':
+      return sod.getTime() - 7 * 86400000;
+    case 'pasado-14d':
+      return sod.getTime() - 14 * 86400000;
+    case 'pasado-1m': {
+      const d = new Date(sod);
+      d.setMonth(d.getMonth() - 1);
+      return d.getTime();
+    }
+    case 'pasado-2m': {
+      const d = new Date(sod);
+      d.setMonth(d.getMonth() - 2);
+      return d.getTime();
+    }
+    case 'pasado-6m': {
+      const d = new Date(sod);
+      d.setMonth(d.getMonth() - 6);
+      return d.getTime();
+    }
+    case 'pasado-12m': {
+      const d = new Date(sod);
+      d.setFullYear(d.getFullYear() - 1);
+      return d.getTime();
+    }
+    default:
+      return null;
+  }
+}
+
 function visitaMatchesRange(v, range) {
-  if (!v.fecha_hora || range === 'todas') return true;
+  if (!v.fecha_hora) return false;
+  if (range === 'todas' || !range) return true;
   const t = new Date(v.fecha_hora).getTime();
   if (Number.isNaN(t)) return false;
-  const now = new Date();
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const endOfToday = new Date(startOfToday);
-  endOfToday.setDate(endOfToday.getDate() + 1);
-  if (range === 'hoy') return t >= startOfToday.getTime() && t < endOfToday.getTime();
+  const startOfToday = visitasStartOfToday();
+  const endOfToday = startOfToday.getTime() + 86400000;
+  if (range === 'hoy') return t >= startOfToday.getTime() && t < endOfToday;
   if (range === 'semana') {
     const startWeek = new Date(startOfToday);
     const dow = startWeek.getDay();
     const toMon = dow === 0 ? -6 : 1 - dow;
     startWeek.setDate(startWeek.getDate() + toMon);
-    const endWeek = new Date(startWeek);
-    endWeek.setDate(endWeek.getDate() + 7);
-    return t >= startWeek.getTime() && t < endWeek.getTime();
+    const endWeek = startWeek.getTime() + 7 * 86400000;
+    return t >= startWeek.getTime() && t < endWeek;
   }
-  if (range === 'meses') {
-    const min = new Date(now);
-    min.setMonth(min.getMonth() - 3);
-    const max = new Date(now);
-    max.setDate(max.getDate() + getVisitasSyncDaysAhead());
-    return t >= min.getTime() && t <= max.getTime();
-  }
+  if (range === 'meses') return visitaMatchesRange(v, 'pasado-2m');
+  const minT = visitasRangeMinTime(range);
+  if (minT != null) return t >= minT;
   return true;
 }
+window.visitaMatchesRange = visitaMatchesRange;
+window.VISITAS_RANGE_LABELS = VISITAS_RANGE_LABELS;
 
 function getVisitasSyncDaysAhead() {
   return 400;
 }
 
 function setVisitasRange(range) {
-  visitasRangeFilter = range || 'hoy';
-  document.querySelectorAll('#visitas-range-tabs [data-visitas-range]').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.visitasRange === visitasRangeFilter);
-  });
+  visitasRangeFilter = range || 'pasado-1m';
+  window.visitasRangeFilter = visitasRangeFilter;
+  const sel = document.getElementById('visitas-range-select');
+  if (sel && sel.value !== visitasRangeFilter) sel.value = visitasRangeFilter;
   renderVisitasAgenda();
+  if (visitasSectionTab === 'estadisticas' && typeof renderVisitasEstadisticas === 'function') {
+    renderVisitasEstadisticas();
+  }
 }
 
 async function loadVisitasCalFeeds() {
