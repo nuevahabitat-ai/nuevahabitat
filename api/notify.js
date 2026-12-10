@@ -778,6 +778,7 @@ async function handleAdminVisitas(req, res, body) {
     return res.status(200).json({
       ok: true,
       data: result.data || [],
+      icalAgenda: result.icalAgenda || [],
       schemaFallback: !!result.schemaFallback,
       sync: result.sync || null,
     });
@@ -827,7 +828,7 @@ async function handleAdminCalendarIcalSave(req, res, body) {
     if (!saved.ok) return res.status(500).json({ ok: false, error: saved.error });
     let probe = { events: 0, errors: [] };
     try {
-      const ical = await listIcalFeedEvents({ daysBack: 14, daysAhead: 60 });
+      const ical = await listIcalFeedEvents({ daysBack: 365, daysAhead: 400 });
       probe = { events: ical.events.length, errors: ical.errors || [] };
     } catch (e) {
       probe = { events: 0, errors: [{ error: e.message }] };

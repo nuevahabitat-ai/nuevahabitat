@@ -1865,20 +1865,35 @@ select.adm-control{
       <!-- ── Visitas ───────────────────────────────────────────── -->
       <section class="adm-section" id="sec-visitas">
         <div class="adm-card">
-          <div class="adm-card-head" style="flex-wrap:wrap;gap:.75rem">
-            <h3>Visitas programadas</h3>
-            <div class="gap-row" style="margin-left:auto;flex-wrap:wrap">
+          <div class="adm-card-head" style="flex-wrap:wrap;gap:.75rem;align-items:center">
+            <h3>Visitas</h3>
+            <div class="adm-subtabs" id="visitas-section-tabs" style="margin:0">
+              <button type="button" class="adm-subtab active" data-visitas-sec="agenda" onclick="setVisitasSectionTab('agenda')">Agenda</button>
+              <button type="button" class="adm-subtab" data-visitas-sec="calendarios" onclick="setVisitasSectionTab('calendarios')">Calendarios</button>
+            </div>
+          </div>
+          <div id="visitas-panel-agenda">
+          <div style="flex-wrap:wrap;gap:.75rem;padding:.35rem 0 0;display:flex;align-items:flex-start;justify-content:space-between">
+            <p class="text-muted" style="font-size:.76rem;margin:0;flex:1 1 200px">Todas las citas del calendario (Google / Zoho). Pulsa una tarjeta para ver detalle.</p>
+            <div class="gap-row" style="flex-wrap:wrap">
               <div class="adm-subtabs" id="visitas-range-tabs" style="margin:0">
-                <button type="button" class="adm-subtab active" data-visitas-range="hoy" onclick="setVisitasRange('hoy')">Hoy</button>
-                <button type="button" class="adm-subtab" data-visitas-range="semana" onclick="setVisitasRange('semana')">Esta semana</button>
-                <button type="button" class="adm-subtab" data-visitas-range="meses" onclick="setVisitasRange('meses')">Últimos meses</button>
+                <button type="button" class="adm-subtab" data-visitas-range="hoy" onclick="setVisitasRange('hoy')">Hoy</button>
+                <button type="button" class="adm-subtab active" data-visitas-range="semana" onclick="setVisitasRange('semana')">Esta semana</button>
+                <button type="button" class="adm-subtab" data-visitas-range="meses" onclick="setVisitasRange('meses')">Próximos meses</button>
                 <button type="button" class="adm-subtab" data-visitas-range="todas" onclick="setVisitasRange('todas')">Todas</button>
               </div>
               <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" id="btn-visitas-sync" onclick="loadVisitas(true)">Sincronizar calendario</button>
             </div>
           </div>
+          <label class="text-muted" style="font-size:.72rem;display:block;margin:.5rem 0 .35rem">Buscar
+            <input type="search" id="visitas-agenda-search" class="adm-control" placeholder="VISITA, NH-2026, calle…" style="max-width:320px;margin-left:.35rem" oninput="renderVisitasAgenda()"/>
+          </label>
           <div id="visitas-sync-banner" style="display:none;margin-bottom:.75rem"></div>
-          <div id="visitas-cal-feeds-box" class="adm-card" style="margin-bottom:1rem;padding:1rem;border:1px dashed var(--adm-border,#ddd)">
+          <div id="visitas-agenda-list"><p class="text-muted">Cargando agenda…</p></div>
+          <div id="visitas-table" hidden aria-hidden="true"></div>
+          </div>
+          <div id="visitas-panel-calendarios" hidden>
+          <div id="visitas-cal-feeds-box" class="adm-card" style="margin-bottom:0;padding:1rem;border:1px dashed var(--adm-border,#ddd)">
             <div class="wiz-section-label">Calendarios del equipo (enlace secreto iCal)</div>
             <p class="text-muted" style="font-size:.78rem;line-height:1.55;margin-bottom:.75rem">Sin tokens ni OAuth: copia la <strong>URL secreta iCal</strong> de cada calendario. Lo que agendes en Google Calendar (o Zoho) aparece aquí al pulsar <strong>Sincronizar</strong>.</p>
             <ul class="text-muted" style="font-size:.72rem;margin:0 0 .75rem 1.1rem;line-height:1.45">
@@ -1908,7 +1923,7 @@ select.adm-control{
               </div>
             </details>
           </div>
-          <div id="visitas-table"><p class="text-muted">Cargando…</p></div>
+          </div>
         </div>
       </section>
 
@@ -3418,7 +3433,7 @@ function switchSection(id){
   if(id==='vendedores')  loadVendedores();
   if(id==='inmuebles')   loadPublications();
   if(id==='colaboradores') loadColaboradores();
-  if(id==='visitas')     { loadVisitasCalFeeds(); loadVisitas(); }
+  if(id==='visitas')     { visitasSectionTab = 'agenda'; loadVisitasCalFeeds(); loadVisitas(); }
   if(id==='documentos')  loadDocumentosAdmin();
   if(id==='seguimientos') { loadParticulares(); if (_segMainTab && _segMainTab !== 'particulares') segMainTab(_segMainTab); }
   if(id==='alquiler-admin') loadAlquilerAdmin();
@@ -7282,7 +7297,116 @@ function visitaCalendarioLink(v) {
 }
 
 let visitasAdminCache = [];
-let visitasRangeFilter = 'hoy';
+let visitasIcalLiveCache = [];
+let visitasRangeFilter = 'semana';
+let visitasSectionTab = 'agenda';
+
+function setVisitasSectionTab(tab) {
+  visitasSectionTab = tab === 'calendarios' ? 'calendarios' : 'agenda';
+  document.querySelectorAll('#visitas-section-tabs [data-visitas-sec]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.visitasSec === visitasSectionTab);
+  });
+  const agenda = document.getElementById('visitas-panel-agenda');
+  const cal = document.getElementById('visitas-panel-calendarios');
+  if (agenda) agenda.hidden = visitasSectionTab !== 'agenda';
+  if (cal) cal.hidden = visitasSectionTab !== 'calendarios';
+  if (visitasSectionTab === 'calendarios') loadVisitasCalFeeds();
+  else renderVisitasAgenda();
+}
+
+function visitaDedupeKey(v) {
+  const t = new Date(v.fecha_hora).getTime();
+  const title = String(v.notas || '')
+    .replace(/\[gcal:[^\]]+\]/gi, '')
+    .slice(0, 80)
+    .toLowerCase();
+  return `${t}|${title}`;
+}
+
+function mergeVisitasAgendaRows(dbRows, icalRows) {
+  const out = [...(dbRows || [])];
+  const keys = new Set(out.map((v) => visitaDedupeKey(v)));
+  for (const r of icalRows || []) {
+    const k = visitaDedupeKey(r);
+    if (!keys.has(k)) {
+      keys.add(k);
+      out.push(r);
+    }
+  }
+  out.sort((a, b) => new Date(a.fecha_hora).getTime() - new Date(b.fecha_hora).getTime());
+  return out;
+}
+
+function visitaTituloFromNotas(v) {
+  const n = String(v.notas || '').replace(/\[gcal:[^\]]+\]/gi, '').trim();
+  const line = n.split('\n')[0] || 'Cita';
+  return line.slice(0, 120);
+}
+
+function visitaDetalleNotas(v) {
+  return String(v.notas || '').replace(/\[gcal:[^\]]+\]/gi, '').trim();
+}
+
+function renderVisitasAgenda() {
+  const root = document.getElementById('visitas-agenda-list');
+  if (!root) return;
+  const q = String(document.getElementById('visitas-agenda-search')?.value || '')
+    .trim()
+    .toLowerCase();
+  let data = mergeVisitasAgendaRows(visitasAdminCache, visitasIcalLiveCache).filter((v) =>
+    visitaMatchesRange(v, visitasRangeFilter),
+  );
+  if (q) {
+    data = data.filter((v) => visitaDetalleNotas(v).toLowerCase().includes(q));
+  }
+  const st = document.getElementById('st-visitas');
+  if (st) st.textContent = data.length;
+  if (!data.length) {
+    const hint = visitasRangeFilter === 'hoy' ? 'hoy' : visitasRangeFilter === 'semana' ? 'esta semana' : 'el filtro elegido';
+    root.innerHTML =
+      '<p class="text-muted">Sin citas para ' +
+      dashEsc(hint) +
+      '. Revisa la pestaña <strong>Calendarios</strong> (enlace iCal) y pulsa <em>Sincronizar calendario</em>.</p>';
+    return;
+  }
+  const byDay = new Map();
+  for (const v of data) {
+    const d = new Date(v.fecha_hora);
+    const key = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    if (!byDay.has(key)) byDay.set(key, []);
+    byDay.get(key).push(v);
+  }
+  const parts = [];
+  for (const [dayLabel, items] of byDay.entries()) {
+    const cards = items
+      .map((v) => {
+        const t = new Date(v.fecha_hora);
+        const hora = t.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+        const titulo = dashEsc(visitaTituloFromNotas(v));
+        const det = dashEsc(visitaDetalleNotas(v));
+        const cal = visitaCalendarioLink(v);
+        const est = dashEsc(v.estado || 'pendiente');
+        const live = v._fromIcalLive ? ' · calendario' : '';
+        return `<button type="button" class="nh-visita-card" data-visita-det="${det}" style="display:block;width:100%;text-align:left;margin:.35rem 0;padding:.65rem .85rem;border:1px solid var(--border);border-radius:8px;background:var(--surface2);cursor:pointer">
+          <div style="display:flex;gap:.75rem;align-items:baseline;flex-wrap:wrap">
+            <strong style="font-size:.95rem;min-width:3.2rem">${dashEsc(hora)}</strong>
+            <span style="flex:1;font-size:.88rem">${titulo}</span>
+            <span class="badge badge-new">${est}${live}</span>
+          </div>
+          ${cal ? `<span style="font-size:.7rem;color:var(--muted)">Abrir en Google Calendar</span>` : ''}
+        </button>`;
+      })
+      .join('');
+    parts.push(`<div class="nh-visita-day" style="margin-bottom:1rem"><h4 style="font-size:.82rem;text-transform:capitalize;margin:0 0 .25rem;color:var(--gold)">${dashEsc(dayLabel)}</h4>${cards}</div>`);
+  }
+  root.innerHTML = parts.join('');
+  root.querySelectorAll('.nh-visita-card').forEach((btn) => {
+    btn.onclick = () => {
+      const det = btn.getAttribute('data-visita-det') || '';
+      nhToast(det.slice(0, 280) || 'Sin detalle', 'info');
+    };
+  });
+}
 
 function visitaMatchesRange(v, range) {
   if (!v.fecha_hora || range === 'todas') return true;
@@ -7304,7 +7428,7 @@ function visitaMatchesRange(v, range) {
   }
   if (range === 'meses') {
     const min = new Date(now);
-    min.setMonth(min.getMonth() - 6);
+    min.setMonth(min.getMonth() - 3);
     const max = new Date(now);
     max.setDate(max.getDate() + getVisitasSyncDaysAhead());
     return t >= min.getTime() && t <= max.getTime();
@@ -7313,7 +7437,7 @@ function visitaMatchesRange(v, range) {
 }
 
 function getVisitasSyncDaysAhead() {
-  return 120;
+  return 400;
 }
 
 function setVisitasRange(range) {
@@ -7321,7 +7445,7 @@ function setVisitasRange(range) {
   document.querySelectorAll('#visitas-range-tabs [data-visitas-range]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.visitasRange === visitasRangeFilter);
   });
-  renderVisitasTable(visitasAdminCache, visitasRangeFilter);
+  renderVisitasAgenda();
 }
 
 async function loadVisitasCalFeeds() {
@@ -7374,7 +7498,10 @@ async function saveVisitasCalFeeds(andSync) {
     const n = json.probe?.events ?? '?';
     if (msg) msg.textContent = `Guardado. Prueba: ${n} cita(s) en ventana.`;
     nhToast('Calendarios guardados', 'success');
-    if (andSync) await loadVisitas(true);
+    if (andSync) {
+      setVisitasSectionTab('agenda');
+      await loadVisitas(true);
+    }
   } catch (e) {
     if (msg) msg.textContent = e.message;
     nhToast(e.message, 'error');
@@ -7476,19 +7603,21 @@ function renderVisitasTable(allData, range) {
 }
 
 async function loadVisitas(forceSync){
-  const tbl=document.getElementById('visitas-table');
-  if (!tbl) return;
+  const agenda = document.getElementById('visitas-agenda-list');
+  if (!agenda) return;
   const btn = document.getElementById('btn-visitas-sync');
   if (btn) { btn.disabled = true; btn.textContent = 'Sincronizando…'; }
-  tbl.innerHTML = '<p class="text-muted">Cargando visitas (panel ↔ calendarios equipo)…</p>';
+  agenda.innerHTML = '<p class="text-muted">Cargando agenda (calendario → panel)…</p>';
   try {
     const payload = await fetchAdminVisitas({ syncCalendar: forceSync !== false });
     visitasAdminCache = payload.data || [];
+    visitasIcalLiveCache = payload.icalAgenda || [];
     renderVisitasSyncBanner(payload.sync);
-    renderVisitasTable(visitasAdminCache, visitasRangeFilter);
+    setVisitasSectionTab(visitasSectionTab);
+    renderVisitasAgenda();
   } catch (err) {
     console.error('loadVisitas', err);
-    tbl.innerHTML = '<p class="text-muted">No se pudieron cargar visitas: ' + dashEsc(err.message) + '</p>';
+    agenda.innerHTML = '<p class="text-muted">No se pudieron cargar visitas: ' + dashEsc(err.message) + '</p>';
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = 'Sincronizar calendario'; }
   }
