@@ -37,14 +37,88 @@
     return [...db, ...ical];
   }
 
-  function esVisita(v) {
-    const tipo = String(v.tipo_solicitud || '').toLowerCase();
-    if (tipo && tipo !== 'visita') return false;
+  /** visita | adquisicion | disponibilidad | otro */
+  function clasificarCitaTipo(v) {
     const n = String(v.notas || '').toUpperCase();
-    if (/DISPONIBILIDAD/.test(n) && !/VISITA/.test(n)) return false;
-    if (/VISITA/.test(n) || tipo === 'visita') return true;
-    if (v.inmueble_id || v.inmuebles?.ref) return true;
-    return false;
+    if (/DISPONIBILIDAD/.test(n) && !/VISITA/.test(n)) return 'disponibilidad';
+    if (/ADQUISICI[OÓ]N|VALORACI[OÓ]N|CAPTACI[OÓ]N/.test(n)) return 'adquisicion';
+    if (/VISITA/.test(n)) return 'visita';
+    if (v.inmueble_id && (v.inmuebles?.ref || v.inmuebles?.titulo)) return 'visita';
+    return 'otro';
+  }
+
+  function esVisita(v) {
+    return clasificarCitaTipo(v) === 'visita';
+  }
+
+  function esAdquisicion(v) {
+    return clasificarCitaTipo(v) === 'adquisicion';
+  }
+
+  function aggregateCitas(list, porPiso, porMes, startWeek, endWeek, startMonth) {
+    let semana = 0;
+    let mes = 0;
+    let confirmadas = 0;
+    let canceladas = 0;
+    for (const v of list) {
+      const t = new Date(v.fecha_hora);
+      const tt = t.getTime();
+      if (tt >= startWeek.getTime() && tt < endWeek.getTime()) semana += 1;
+      if (tt >= startMonth.getTime()) mes += 1;
+      const est = String(v.estado || '').toLowerCase();
+      if (est === 'cancelada' || est === 'cancelled') canceladas += 1;
+      else confirmadas += 1;
+      const { key, label } = inmuebleKey(v);
+      let row = porPiso.get(key);
+      if (!row) {
+        row = { key, label, total: 0, confirmadas: 0, ultima: null };
+        porPiso.set(key, row);
+      }
+      row.total += 1;
+      if (est === 'confirmada' || est === 'confirmed') row.confirmadas += 1;
+      if (!row.ultima || tt > row.ultima) row.ultima = tt;
+      if (porMes) {
+        const mk = ymKey(t);
+        porMes.set(mk, (porMes.get(mk) || 0) + 1);
+      }
+    }
+    return { semana, mes, confirmadas, canceladas };
+  }
+
+  function countPrimerasAdquisiciones(adquisiciones) {
+    const sorted = [...adquisiciones].sort(
+      (a, b) => new Date(a.fecha_hora).getTime() - new Date(b.fecha_hora).getTime(),
+    );
+    const seen = new Set();
+    let primeras = 0;
+    for (const v of sorted) {
+      const { key } = inmuebleKey(v);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      primeras += 1;
+    }
+    return primeras;
+  }
+
+  function dedupeRows(rows) {
+    const seen = new Set();
+    const out = [];
+    let dupes = 0;
+    const norm =
+      typeof window.visitaNormalizedTitulo === 'function'
+        ? window.visitaNormalizedTitulo
+        : (s) => String(s || '').slice(0, 80);
+    for (const v of rows) {
+      const t = new Date(v.fecha_hora).getTime();
+      const key = `${Number.isNaN(t) ? 'na' : t}|${norm(v.notas)}`;
+      if (seen.has(key)) {
+        dupes += 1;
+        continue;
+      }
+      seen.add(key);
+      out.push(v);
+    }
+    return { rows: out, dupes };
   }
 
   function inmuebleKey(v) {
@@ -75,7 +149,13 @@
   }
 
   function computeStats(rows) {
-    const visitas = rows.filter((v) => v.fecha_hora && esVisita(v) && inSelectedRange(v));
+    const merged = rows.length;
+    const { rows: deduped, dupes } = dedupeRows(rows);
+    const inRangeRows = deduped.filter((v) => v.fecha_hora && inSelectedRange(v));
+    const visitas = inRangeRows.filter((v) => esVisita(v));
+    const adquisiciones = inRangeRows.filter((v) => esAdquisicion(v));
+    const otrasCitas =
+      inRangeRows.length - visitas.length - adquisiciones.length;
     const now = new Date();
     const startWeek = new Date(now);
     const dow = startWeek.getDay();
@@ -85,49 +165,50 @@
     endWeek.setDate(endWeek.getDate() + 7);
     const startMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
-    let semana = 0;
-    let mes = 0;
-    let confirmadas = 0;
-    let canceladas = 0;
     const porPiso = new Map();
     const porMes = new Map();
+    const porAdqPiso = new Map();
+    const porAdqMes = new Map();
 
-    for (const v of visitas) {
-      const t = new Date(v.fecha_hora);
-      const tt = t.getTime();
-      if (tt >= startWeek.getTime() && tt < endWeek.getTime()) semana += 1;
-      if (tt >= startMonth.getTime()) mes += 1;
-      const est = String(v.estado || '').toLowerCase();
-      if (est === 'cancelada' || est === 'cancelled') canceladas += 1;
-      else if (est === 'confirmada' || est === 'confirmed') confirmadas += 1;
-
-      const { key, label } = inmuebleKey(v);
-      let row = porPiso.get(key);
-      if (!row) {
-        row = { key, label, total: 0, confirmadas: 0, ultima: null };
-        porPiso.set(key, row);
-      }
-      row.total += 1;
-      if (est === 'confirmada' || est === 'confirmed') row.confirmadas += 1;
-      if (!row.ultima || tt > row.ultima) row.ultima = tt;
-
-      const mk = ymKey(t);
-      porMes.set(mk, (porMes.get(mk) || 0) + 1);
-    }
+    const vAgg = aggregateCitas(visitas, porPiso, porMes, startWeek, endWeek, startMonth);
+    const aAgg = aggregateCitas(adquisiciones, porAdqPiso, porAdqMes, startWeek, endWeek, startMonth);
 
     const pisos = [...porPiso.values()].sort((a, b) => b.total - a.total);
+    const adqPisos = [...porAdqPiso.values()].sort((a, b) => b.total - a.total);
     const meses = [...porMes.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    const adqMeses = [...porAdqMes.entries()].sort((a, b) => a[0].localeCompare(b[0]));
     const pisosUnicos = pisos.filter((p) => p.key !== '__sin_ref__').length;
+    const mesSum = [...porMes.values()].reduce((a, b) => a + b, 0);
+    const primerasAdq = countPrimerasAdquisiciones(adquisiciones);
 
     return {
       total: visitas.length,
-      semana,
-      mes,
-      confirmadas,
-      canceladas,
+      semana: vAgg.semana,
+      mes: vAgg.mes,
+      confirmadas: vAgg.confirmadas,
+      canceladas: vAgg.canceladas,
       pisosUnicos,
       pisos,
       meses,
+      adquisiciones: {
+        total: adquisiciones.length,
+        primeras: primerasAdq,
+        semana: aAgg.semana,
+        mes: aAgg.mes,
+        pisos: adqPisos,
+        meses: adqMeses,
+      },
+      audit: {
+        merged,
+        deduped: deduped.length,
+        dupes,
+        inRange: inRangeRows.length,
+        visitas: visitas.length,
+        adquisiciones: adquisiciones.length,
+        otrasCitas,
+        mesSum,
+        mesOk: mesSum === visitas.length,
+      },
     };
   }
 
@@ -142,12 +223,12 @@
       .join('')}</div>`;
   }
 
-  function renderTable(pisos) {
+  function renderTable(pisos, emptyMsg) {
     const top = pisos.slice(0, 25);
-    if (!top.length) return '<p class="text-muted">No hay visitas clasificables por piso en este periodo.</p>';
+    if (!top.length) return `<p class="text-muted">${emptyMsg || 'Sin datos en este periodo.'}</p>`;
     const esc = typeof window.dashEsc === 'function' ? window.dashEsc : (s) => String(s);
     return `<div style="overflow-x:auto"><table class="nh-vst-est-table"><thead><tr>
-      <th>#</th><th>Piso / referencia</th><th>Visitas</th><th>Confirmadas</th><th>Última</th>
+      <th>#</th><th>Piso / referencia</th><th>Citas</th><th>Confirmadas</th><th>Última</th>
     </tr></thead><tbody>${top
       .map((p, i) => {
         const ult = p.ultima
@@ -178,27 +259,50 @@
 
     root.innerHTML = `
       <p class="text-muted" style="font-size:.78rem;margin:0 0 .75rem;line-height:1.45">
-        Productividad por inmueble (referencia NH). Usa el selector <strong>Periodo</strong> arriba (compartido con Agenda). Ahora: <strong>${rangeLbl}</strong>.
+        Visitas a compradores y citas de captación (adquisición/valoración), separadas. Periodo: <strong>${rangeLbl}</strong> (selector arriba).
       </p>
       <div class="nh-vst-est-tools" style="margin-bottom:.5rem">
         <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="loadVisitas(true).then(() => renderVisitasEstadisticas())">Actualizar desde calendario</button>
       </div>
       <div class="nh-vst-est-grid nh-est-grid">
-        ${kpi(s.total, 'Visitas (periodo)')}
-        ${kpi(s.semana, 'Esta semana')}
-        ${kpi(s.mes, 'Este mes')}
-        ${kpi(s.pisosUnicos, 'Pisos distintos')}
-        ${kpi(s.confirmadas, 'Confirmadas')}
-        ${kpi(s.canceladas, 'Canceladas')}
+        ${kpi(s.total, 'Visitas comprador')}
+        ${kpi(s.adquisiciones.total, 'Adquisiciones (captación)')}
+        ${kpi(s.adquisiciones.primeras, 'Primeras adquisiciones')}
+        ${kpi(s.pisosUnicos, 'Pisos con visita')}
+        ${kpi(s.semana, 'Visitas · semana')}
+        ${kpi(s.mes, 'Visitas · mes')}
       </div>
       <div class="nh-vst-est-card">
-        <h4>Visitas por mes</h4>
+        <h4>Visitas a pisos en venta (por mes)</h4>
         ${renderBars(s.meses)}
       </div>
       <div class="nh-vst-est-card">
         <h4>Visitas por piso (top 25)</h4>
-        ${renderTable(s.pisos)}
+        ${renderTable(s.pisos, 'No hay visitas (título VISITA o inmueble en ficha) en este periodo.')}
       </div>
+      <div class="nh-vst-est-card">
+        <h4>Adquisiciones / captación (por mes)</h4>
+        <p class="text-muted" style="font-size:.74rem;margin:-.35rem 0 .6rem">Citas con ADQUISICIÓN, VALORACIÓN o CAPTACIÓN en el título del calendario.</p>
+        ${renderBars(s.adquisiciones.meses)}
+      </div>
+      <div class="nh-vst-est-card">
+        <h4>Adquisiciones por zona o piso (top 25)</h4>
+        ${renderTable(s.adquisiciones.pisos, 'Sin citas de captación en este periodo.')}
+      </div>
+      <details class="nh-vst-est-card" style="font-size:.78rem;color:var(--muted)">
+        <summary style="cursor:pointer;color:var(--gold)">Cómo se calculan los números</summary>
+        <ul style="margin:.6rem 0 0 1.1rem;line-height:1.55">
+          <li>Citas cargadas (agenda merge): <strong>${s.audit.merged}</strong></li>
+          <li>Tras quitar duplicados (misma hora + título): <strong>${s.audit.deduped}</strong> (−${s.audit.dupes})</li>
+          <li>En el periodo elegido: <strong>${s.audit.inRange}</strong></li>
+          <li><em>Visitas comprador</em> (VISITA en título o ficha inmueble): <strong>${s.audit.visitas}</strong></li>
+          <li><em>Adquisiciones captación</em>: <strong>${s.audit.adquisiciones}</strong></li>
+          <li>Otras citas (disponibilidad, sin clasificar): <strong>${s.audit.otrasCitas}</strong></li>
+          <li>Primeras adquisiciones = 1ª cita de captación por zona/piso en el periodo: <strong>${s.adquisiciones.primeras}</strong></li>
+          <li>Suma barras visitas = total: <strong>${s.audit.mesOk ? 'sí (' + s.audit.mesSum + ')' : 'no (' + s.audit.mesSum + ' vs ' + s.audit.visitas + ')'}</strong></li>
+        </ul>
+        <p style="margin:.5rem 0 0">Fuente: Google/Zoho iCal sincronizado; no incluye citas anteriores a la ventana de import (~1 año).</p>
+      </details>
     `;
   }
 

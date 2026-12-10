@@ -7353,13 +7353,23 @@ function setVisitasSectionTab(tab) {
   } else renderVisitasAgenda();
 }
 
+function visitaNormalizedTitulo(notas) {
+  return String(notas || '')
+    .replace(/\[gcal:[^\]]+\]/gi, '')
+    .replace(/\[ical:[^\]]+\]/gi, '')
+    .replace(/\[[^\]]*(Calendar|Zoho)[^\]]*\]\s*/gi, '')
+    .trim()
+    .split('\n')[0]
+    .replace(/\s+/g, ' ')
+    .slice(0, 120)
+    .toLowerCase();
+}
+window.visitaNormalizedTitulo = visitaNormalizedTitulo;
+
 function visitaDedupeKey(v) {
   const t = new Date(v.fecha_hora).getTime();
-  const title = String(v.notas || '')
-    .replace(/\[gcal:[^\]]+\]/gi, '')
-    .slice(0, 80)
-    .toLowerCase();
-  return `${t}|${title}`;
+  const title = visitaNormalizedTitulo(v.notas);
+  return `${Number.isNaN(t) ? 'na' : t}|${title}`;
 }
 
 function mergeVisitasAgendaRows(dbRows, icalRows) {
