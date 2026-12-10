@@ -1869,6 +1869,7 @@ select.adm-control{
             <h3>Visitas</h3>
             <div class="adm-subtabs" id="visitas-section-tabs" style="margin:0">
               <button type="button" class="adm-subtab active" data-visitas-sec="agenda" onclick="setVisitasSectionTab('agenda')">Agenda</button>
+              <button type="button" class="adm-subtab" data-visitas-sec="estadisticas" onclick="setVisitasSectionTab('estadisticas')">Estadísticas</button>
               <button type="button" class="adm-subtab" data-visitas-sec="calendarios" onclick="setVisitasSectionTab('calendarios')">Calendarios</button>
             </div>
           </div>
@@ -1891,6 +1892,9 @@ select.adm-control{
           <div id="visitas-sync-banner" style="display:none;margin-bottom:.75rem"></div>
           <div id="visitas-agenda-list"><p class="text-muted">Cargando agenda…</p></div>
           <div id="visitas-table" hidden aria-hidden="true"></div>
+          </div>
+          <div id="visitas-panel-estadisticas" hidden>
+            <div id="visitas-estadisticas-root"><p class="text-muted">Carga la sección o pulsa Actualizar en Agenda.</p></div>
           </div>
           <div id="visitas-panel-calendarios" hidden>
           <div id="visitas-cal-feeds-box" class="adm-card" style="margin-bottom:0;padding:1rem;border:1px dashed var(--adm-border,#ddd)">
@@ -3031,6 +3035,7 @@ select.adm-control{
 <script src="js/admin-bots-autopilot.js"></script>
 <script src="js/admin-bots-section.js"></script>
 <script src="js/admin-bots-estadisticas.js"></script>
+<script src="js/admin-visitas-estadisticas.js"></script>
 <script src="js/idealista-import-chunks.js"></script>
 <script src="js/admin-idealista-compradores-import.js"></script>
 <script src="js/admin-alfredo-ficha-sync.js"></script>
@@ -7302,16 +7307,21 @@ let visitasRangeFilter = 'semana';
 let visitasSectionTab = 'agenda';
 
 function setVisitasSectionTab(tab) {
-  visitasSectionTab = tab === 'calendarios' ? 'calendarios' : 'agenda';
+  const allowed = ['agenda', 'estadisticas', 'calendarios'];
+  visitasSectionTab = allowed.includes(tab) ? tab : 'agenda';
   document.querySelectorAll('#visitas-section-tabs [data-visitas-sec]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.visitasSec === visitasSectionTab);
   });
   const agenda = document.getElementById('visitas-panel-agenda');
+  const est = document.getElementById('visitas-panel-estadisticas');
   const cal = document.getElementById('visitas-panel-calendarios');
   if (agenda) agenda.hidden = visitasSectionTab !== 'agenda';
+  if (est) est.hidden = visitasSectionTab !== 'estadisticas';
   if (cal) cal.hidden = visitasSectionTab !== 'calendarios';
   if (visitasSectionTab === 'calendarios') loadVisitasCalFeeds();
-  else renderVisitasAgenda();
+  else if (visitasSectionTab === 'estadisticas') {
+    if (typeof renderVisitasEstadisticas === 'function') renderVisitasEstadisticas();
+  } else renderVisitasAgenda();
 }
 
 function visitaDedupeKey(v) {
@@ -7612,9 +7622,15 @@ async function loadVisitas(forceSync){
     const payload = await fetchAdminVisitas({ syncCalendar: forceSync !== false });
     visitasAdminCache = payload.data || [];
     visitasIcalLiveCache = payload.icalAgenda || [];
+    window.visitasAdminCache = visitasAdminCache;
+    window.visitasIcalLiveCache = visitasIcalLiveCache;
     renderVisitasSyncBanner(payload.sync);
     setVisitasSectionTab(visitasSectionTab);
-    renderVisitasAgenda();
+    if (visitasSectionTab === 'estadisticas' && typeof renderVisitasEstadisticas === 'function') {
+      renderVisitasEstadisticas();
+    } else {
+      renderVisitasAgenda();
+    }
   } catch (err) {
     console.error('loadVisitas', err);
     agenda.innerHTML = '<p class="text-muted">No se pudieron cargar visitas: ' + dashEsc(err.message) + '</p>';
