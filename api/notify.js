@@ -1590,6 +1590,32 @@ async function handleCronRebajaWaAuto(req, res) {
   }
 }
 
+async function handleAdminRebajaWaAudiencia(req, res, body) {
+  const admin = await verifyPanelAdmin(req);
+  if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
+  try {
+    const { dispatchRebajaAudienciaWa } = await import('../lib/server/rebaja-audiencia-wa.js');
+    const inmuebleId = body?.inmuebleId || body?.inmueble_id;
+    if (!inmuebleId) return res.status(400).json({ ok: false, error: 'inmuebleId requerido' });
+    const result = await dispatchRebajaAudienciaWa({
+      inmuebleId,
+      precioAnterior: body?.precio_anterior ?? body?.precioAnterior,
+      precioNuevo: body?.precio_nuevo ?? body?.precioNuevo,
+      visitantes: body?.visitantes,
+      matchOpts: body?.matchOpts || body?.match_opts,
+      from_modal_filters: body?.visitantes?.length ? false : true,
+      agent: body?.agent || 'alfredo',
+      maxRecipients: body?.maxRecipients ?? 50,
+      min_gap_minutes: body?.min_gap_minutes ?? 5,
+    });
+    if (!result.ok) return res.status(400).json(result);
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('admin-rebaja-wa-audiencia', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminRebajaWaAutoPlan(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -2420,6 +2446,7 @@ export default async function handler(req, res) {
   if (action === 'admin-captador-entity-last') return handleAdminCaptadorEntityLast(req, res, body);
   if (action === 'admin-alfredo-alarm-digest') return handleAdminAlfredoAlarmDigest(req, res, body);
   if (action === 'admin-rebaja-wa-auto') return handleAdminRebajaWaAutoPlan(req, res, body);
+  if (action === 'admin-rebaja-wa-audiencia') return handleAdminRebajaWaAudiencia(req, res, body);
   if (action === 'admin-nuevo-inmueble-wa-auto') return handleAdminNuevoInmuebleWaAuto(req, res, body);
   if (action === 'admin-sync-particular-captado') return handleAdminSyncParticularCaptado(req, res, body);
   if (action === 'admin-bot-panel-order') return handleAdminBotPanelOrder(req, res, body);

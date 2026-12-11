@@ -116,29 +116,52 @@
     }
   };
 
+  function nhRebajaDispatchToast(json, auto) {
+    const n = json.count || 0;
+    const sk = json.skipped || {};
+    const skipNote =
+      sk.ya_avisado_precio || sk.sin_comprador
+        ? ` (${sk.ya_avisado_precio || 0} ya avisados a este precio · ${sk.sin_comprador || 0} sin ficha comprador)`
+        : '';
+    if (!n) {
+      nhToast?.(
+        auto
+          ? 'Rebaja guardada. Ningún contacto encolable en la audiencia (teléfono + comprador).'
+          : 'Ningún contacto encolable. Revisa selección y teléfonos.',
+        'info',
+        auto ? 9000 : 7000,
+      );
+      return false;
+    }
+    if (json.dispatch?.ok === false) {
+      nhToast?.('No se pudo encolar: ' + (json.dispatch?.ingest?.error || 'revisa Bots → Actividad'), 'error', 10000);
+      return false;
+    }
+    const requeued = json.dispatch?.requeued || json.dispatch?.action === 'requeued';
+    const batch = json.dispatch?.batch_id || '—';
+    nhToast?.(
+      requeued
+        ? `Cola reactivada: ${n} WA(s)${skipNote} · batch ${batch}. Alfredo envía en horario (~5 min entre mensajes) hasta vaciar.`
+        : auto
+          ? `Alfredo encolado: ${n} WA(s)${skipNote} · batch ${batch}. Envío automático en VPS.`
+          : `Encolados ${n} WA(s)${skipNote} · batch ${batch}. Alfredo en 1–2 min; el lote sigue hasta el último.`,
+      'success',
+      14000,
+    );
+    return true;
+  }
+
   window.nhRebajaEncolarWaForInmueble = async function (inmuebleId, precioAnterior, precioNuevo, opts = {}) {
     if (!inmuebleId) return null;
     const auto = opts.auto === true;
     try {
-      const json = await adminPost('admin-rebaja-wa-auto', {
+      const json = await adminPost('admin-rebaja-wa-audiencia', {
         inmuebleId,
         precio_anterior: precioAnterior,
         precio_nuevo: precioNuevo,
-        minScore: 85,
-        strict: true,
         agent: 'alfredo',
-        dispatch: true,
       });
-      const n = json.count || 0;
-      if (n && json.dispatch?.ok !== false) {
-        nhToast?.(
-          auto
-            ? `Alfredo encolado (rebaja): ${n} WA(s). batch ${json.dispatch?.batch_id || '—'}.`
-            : `Encolados ${n} WA(s) de rebaja.`,
-          'success',
-          10000,
-        );
-      }
+      nhRebajaDispatchToast(json, auto);
       return json;
     } catch (e) {
       if (!auto) nhToast?.(e.message || 'Error', 'error');
@@ -146,24 +169,72 @@
     }
   };
 
-  window.nhRebajaEncolarWaCompatibles = async function (opts) {
+  window.nhRebajaEncolarWaAudienciaLista = async function (opts) {
     if (!_rebajaVisState?.inm) {
       nhToast?.('Abre primero el modal de rebaja.', 'info');
       return;
     }
     const { inm, precioAnterior, precioNuevo } = _rebajaVisState;
     const auto = opts?.auto === true;
+    const selected =
+      typeof getSelectedRebajaVisitantes === 'function' ? getSelectedRebajaVisitantes() : [];
+    const conTel = selected.filter((v) => String(v.telefono || '').replace(/\D/g, '').length >= 9);
+    if (!conTel.length) {
+      nhToast?.('Marca visitantes con teléfono en la lista.', 'info');
+      return;
+    }
     if (
       !auto &&
       !confirm(
-        `¿Encolar WhatsApp de rebaja solo para compatibles EXCELENTES (≥85) sin aviso previo?\n\n` +
-          `Alfredo en el VPS envía el lote (no abre WhatsApp en tu móvil). ` +
-          `La lista del modal puede tener más visitantes: Alfredo solo manda a cruces Excelente.\n\n` +
-          `Si ya encolaste y no salió nada, volver a pulsar reactiva la cola.`,
+        `Alfredo enviará WhatsApp por API a los ${conTel.length} contacto(s) seleccionados (misma lista del modal).\n\n` +
+          `No abre WhatsApp en tu móvil. El VPS envía en horario (~5 min entre mensajes) hasta completar el lote.\n\n` +
+          `«Enviar avisos» sigue siendo manual (email / wa.me).\n\n¿Encolar ahora?`,
       )
-    )
+    ) {
       return;
-    nhToast?.('Calculando compatibles…', 'info', 5000);
+    }
+    nhToast?.('Encolando audiencia de rebaja…', 'info', 5000);
+    try {
+      const visitantes = conTel.map((v) => ({
+        comprador_id:
+          typeof matchCompradorIdForVisitor === 'function'
+            ? matchCompradorIdForVisitor(v)
+            : v.comprador_id,
+        nombre: v.nombre,
+        telefono: v.telefono,
+        visita_id: v.visita_id,
+      }));
+      const json = await adminPost('admin-rebaja-wa-audiencia', {
+        inmuebleId: inm.id,
+        precio_anterior: precioAnterior,
+        precio_nuevo: precioNuevo,
+        visitantes,
+        agent: 'alfredo',
+        min_gap_minutes: 5,
+      });
+      nhRebajaDispatchToast(json, auto);
+    } catch (e) {
+      nhToast?.(e.message || 'Error', 'error');
+    }
+  };
+
+  /** Mismo botón histórico del modal rebaja → lista seleccionada. */
+  window.nhRebajaEncolarWaCompatibles = window.nhRebajaEncolarWaAudienciaLista;
+
+  window.nhRebajaEncolarWaSoloExcelentes = async function () {
+    if (!_rebajaVisState?.inm) {
+      nhToast?.('Abre primero el modal de rebaja.', 'info');
+      return;
+    }
+    const { inm, precioAnterior, precioNuevo } = _rebajaVisState;
+    if (
+      !confirm(
+        'Solo compatibles Excelente (≥85) sin aviso previo a este precio — puede ser menos gente que la lista del modal.\n\n¿Continuar?',
+      )
+    ) {
+      return;
+    }
+    nhToast?.('Calculando compatibles Excelente…', 'info', 5000);
     try {
       const json = await adminPost('admin-rebaja-wa-auto', {
         inmuebleId: inm.id,
@@ -174,26 +245,7 @@
         agent: 'alfredo',
         dispatch: true,
       });
-      const n = json.count || 0;
-      if (!n) {
-        nhToast?.(auto ? 'Rebaja guardada. Ningún compatible Excelente sin WA previo.' : 'Ningún compatible Excelente sin WA previo.', 'info', auto ? 9000 : 7000);
-        return;
-      }
-      if (json.dispatch?.ok === false) {
-        nhToast?.('Plan listo pero VPS no encolado: ' + (json.dispatch?.ingest?.error || 'revisa Bots → Actividad'), 'error', 10000);
-        return;
-      }
-      const requeued = json.dispatch?.requeued || json.dispatch?.action === 'requeued';
-      const batch = json.dispatch?.batch_id || '—';
-      nhToast?.(
-        requeued
-          ? `Cola reactivada: ${n} WA(s) · batch ${batch} (antes: ${json.dispatch?.previous_status || '—'}). Alfredo en VPS en 1–2 min. Si no sale, revisa Bots → Actividad.`
-          : auto
-            ? `Alfredo encolado: ${n} WA(s) de rebaja con enlace. batch ${batch}.`
-            : `Orden encolada: ${n} WA(s). batch ${batch}. Alfredo en VPS en 1–2 min (no es «Enviar avisos» manual).`,
-        'success',
-        12000,
-      );
+      nhRebajaDispatchToast(json, false);
     } catch (e) {
       nhToast?.(e.message || 'Error', 'error');
     }

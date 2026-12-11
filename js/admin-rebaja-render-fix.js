@@ -178,9 +178,10 @@
       foot.innerHTML =
         '<button type="button" class="adm-btn adm-btn-ghost" onclick="closeRebajaVisitantesModal()">Cerrar</button>' +
         (rows.length
-          ? '<button type="button" class="adm-btn adm-btn-gold" onclick="sendRebajaVisitantesBatch()">Enviar avisos</button>'
+          ? '<button type="button" class="adm-btn adm-btn-gold" onclick="sendRebajaVisitantesBatch()">Enviar avisos (manual)</button>'
           : '') +
-        '<button type="button" class="adm-btn adm-btn-green" onclick="nhRebajaEncolarWaCompatibles()">Encolar WA Alfredo (compatibles · sin aviso)</button>' +
+        '<button type="button" class="adm-btn adm-btn-green" onclick="nhRebajaEncolarWaAudienciaLista()">Encolar WA Alfredo (lista seleccionada)</button>' +
+        '<button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="nhRebajaEncolarWaSoloExcelentes()" title="Subconjunto Excelente ≥85">Solo Excelente</button>' +
         '<button type="button" class="adm-btn adm-btn-ghost" onclick="nhSyncIdealistaSinReimportar()">Sincronizar notas</button>' +
         '<button type="button" class="adm-btn adm-btn-ghost" onclick="nhImportIdealistaSoloEstaRef()">Importar CSV (esta ref.)</button>' +
         '<button type="button" class="adm-btn adm-btn-ghost" onclick="refreshRebajaVisitantesModal()">↻ Actualizar lista</button>';
