@@ -1,0 +1,26 @@
+# No subir al CDN de Cloudflare (solo assets estáticos del sitio)
+node_modules/
+.git/
+.github/
+.cursor/
+api/
+worker/
+lib/
+scripts/
+docs/
+data/
+supabase/
+migrations/
+tests/
+test/
+*.md
+*.mjs
+package.json
+package-lock.json
+wrangler.toml
+vercel.json
+.env
+.env.*
+.gitignore
+.editorconfig
+.prettierrc*
