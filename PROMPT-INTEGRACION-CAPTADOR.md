@@ -133,8 +133,10 @@ Automatización (**verificado VPS Nov 2026**, ver `docs/CAPTADOR-RESPUESTAS-VPS.
 
 - Extracción **6–23** (`TELEGRAM_EXTRACT_HOURS`)
 - Cron **cada 12 min** (`TELEGRAM_CRON_MINUTE`)
-- **4 pisos/slot** (`JOSE_PER_SLOT_LIMIT=4`) — slot José **:00**, Javier **:15**
+- **4 pisos/slot** (`JOSE_PER_SLOT_LIMIT=4`) — slot José **:00**, Javier **:15** (en VPS puede estar más alto; ver Harness)
 - Envío WA **9:00–20:00**
+
+**Maximizar teléfonos + primer contacto Kelify** (prompt copiable DeepSeek): `docs/PROMPT-DEEPSEEK-KELIFY-MAX-VOLUMEN.md`. Usar relay NH `kelify-relay` mode `ficha` cuando el scraper VPS no resuelve `tel:`.
 
 ---
 
