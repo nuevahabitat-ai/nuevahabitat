@@ -82,7 +82,9 @@ const secretLines = [];
 for (const [k, v] of Object.entries(vars)) {
   if (skip.has(k)) continue;
   if (!v || v.length < 2) continue;
+  if (v === '[SENSITIVE]' || v.includes('[SENSITIVE]')) continue;
   if (k.startsWith('npm_')) continue;
+  if (k.startsWith('VERCEL_') || k.startsWith('TURBO_') || k === 'VERCEL' || k === 'NX_DAEMON') continue;
   secretLines.push(`${k}=${v}`);
 }
 

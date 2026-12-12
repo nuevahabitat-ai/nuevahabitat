@@ -40,5 +40,16 @@ if (!fs.existsSync(out)) {
   console.error('No se generó .env.production. ¿Token o `vercel login`?');
   process.exit(1);
 }
-const n = fs.readFileSync(out, 'utf8').split('\n').filter((l) => /^[A-Z]/.test(l)).length;
+const lines = fs.readFileSync(out, 'utf8').split('\n');
+const n = lines.filter((l) => /^[A-Z]/.test(l)).length;
+const sensitive = lines.filter((l) => l.includes('[SENSITIVE]')).length;
 console.log(`OK: ${n} variables en .env.production`);
+if (sensitive) {
+  console.warn(
+    `⚠ ${sensitive} son Secret en Vercel: el token/link funcionó, pero Vercel no devuelve el valor (solo [SENSITIVE]).`,
+  );
+  console.warn(
+    '  Cópialas desde tu .env.local de siempre, el VPS Captador (/opt/captador/.env) o regrábalas en Cloudflare → Workers → Secrets.',
+  );
+  process.exitCode = 2;
+}
