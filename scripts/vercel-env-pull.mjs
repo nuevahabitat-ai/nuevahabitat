@@ -1,16 +1,44 @@
 #!/usr/bin/env node
-/** Vercel → .env.production (requiere VERCEL_ACCESS_TOKEN o login previo). */
+/**
+ * Vercel → .env.production (production).
+ * Token: DEPLOY_TOKEN_VERCEL | VERCEL_ACCESS_TOKEN | VERCEL_TOKEN
+ * Login previo: `vercel login` en la misma máquina.
+ */
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.join(import.meta.dirname, '..');
-const token = process.env.VERCEL_ACCESS_TOKEN || process.env.VERCEL_TOKEN;
-const args = ['env', 'pull', '.env.production', '--environment=production', '--yes'];
-if (token) args.push('--token', token);
+const token =
+  process.env.DEPLOY_TOKEN_VERCEL ||
+  process.env.VERCEL_ACCESS_TOKEN ||
+  process.env.VERCEL_TOKEN;
 
-const r = spawnSync('npx', ['vercel', ...args], {
-  cwd: ROOT,
-  stdio: 'inherit',
-  env: process.env,
-});
-process.exit(r.status ?? 1);
+function runVercel(args, opts = {}) {
+  const full = ['vercel', ...args];
+  if (token) full.push('--token', token);
+  const r = spawnSync('npx', full, {
+    cwd: ROOT,
+    stdio: opts.stdio ?? 'inherit',
+    env: process.env,
+  });
+  if (r.status !== 0 && !opts.allowFail) process.exit(r.status ?? 1);
+  return r;
+}
+
+const vercelDir = path.join(ROOT, '.vercel');
+if (!fs.existsSync(vercelDir)) {
+  console.log('→ vercel link (nuevahabitat / team nuevahabitat)…');
+  runVercel(['link', '--yes', '--project', 'nuevahabitat', '--scope', 'nuevahabitat']);
+}
+
+console.log('→ vercel env pull .env.production (production)…');
+runVercel(['env', 'pull', '.env.production', '--environment=production', '--yes']);
+
+const out = path.join(ROOT, '.env.production');
+if (!fs.existsSync(out)) {
+  console.error('No se generó .env.production. ¿Token o `vercel login`?');
+  process.exit(1);
+}
+const n = fs.readFileSync(out, 'utf8').split('\n').filter((l) => /^[A-Z]/.test(l)).length;
+console.log(`OK: ${n} variables en .env.production`);
