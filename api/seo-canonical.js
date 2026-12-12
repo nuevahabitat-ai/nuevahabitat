@@ -1,5 +1,5 @@
 /** 301: inmuebles?q= → /inmuebles#q= · blog-articulo?slug= → /blog/slug (GSC) */
-module.exports = (req, res) => {
+export default function seoCanonicalHandler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'www.nuevahabitat.com';
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const base = `${proto}://${host}`.replace('://nuevahabitat.com', '://www.nuevahabitat.com');
@@ -23,4 +23,4 @@ module.exports = (req, res) => {
   }
   res.writeHead(301, { Location: `${base}/inmuebles#q=${encodeURIComponent(q)}` });
   res.end();
-};
+}

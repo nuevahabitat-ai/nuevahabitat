@@ -18,6 +18,8 @@ node_modules/
 .nh-panel-api-key.local
 .nh-captar-pin.local
 .env.vercel.tmp
+.env.production
+.env.deploy.local
 
 # Documentos internos (no subir contratos)
 imagenes/*.docx

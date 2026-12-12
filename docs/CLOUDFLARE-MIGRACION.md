@@ -21,7 +21,9 @@ Este documento cubre **nuevahabitat** (implementado en el repo). Los otros dos s
 - **`lib/cloudflare/`**: adaptador Vercel `(req,res)` → `Request`/`Response` (no reescribir todas las APIs).
 - **`_redirects` / `_headers`**: generados desde `vercel.json` con `node scripts/generate-cloudflare-rules.mjs`.
 
-Los crons que ya llaman la VPS (`scripts/nh-cron-autopilot.sh`, `CRON_SECRET`) **siguen igual**; solo cambia el host. El cron de Vercel `cron-alfredo-alarm-digest` pasa a **Cron Trigger** en `wrangler.toml` (`30 8 * * 1-6` UTC).
+Los crons que ya llaman la VPS (`scripts/nh-cron-autopilot.sh`, `CRON_SECRET`) **siguen igual**; solo cambia el host. El cron de Vercel `cron-alfredo-alarm-digest` pasa a **Cron Trigger** en `wrangler.toml` (`30 8 * * 1-6` UTC). En plan gratuito el trigger cron puede fallar en deploy (el worker sirve igual); el digest puede seguir por VPS con `CRON_SECRET`.
+
+**Workers runtime:** `api/seo-canonical.js` usa `export default` (sin `createRequire` en el router). `createRequire` rompe en Workers (`import.meta.url` undefined).
 
 ## Cutover `www.nuevahabitat.com`
 
