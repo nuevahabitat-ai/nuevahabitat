@@ -20,8 +20,9 @@
 ### Flujo operativo (Daniel)
 
 1. Panel → Inmuebles → bajar precio **≥ 500 €**.
-2. Modal **Avisar visitantes** → botón **«Encolar WA Alfredo (compatibles · sin aviso)»**.
-3. API: `POST /api/notify?__action=admin-rebaja-wa-auto` con `dispatch: true`.
+2. Modal **Avisar visitantes** → **«Encolar WA Alfredo (lista seleccionada)»** (audiencia del modal) o **Solo Excelente**.
+3. API audiencia: `admin-rebaja-wa-audiencia`. API Excelente: `admin-rebaja-wa-auto` con `dispatch: true`.
+4. Prompt VPS DeepSeek: `docs/PROMPT-DEEPSEEK-REBAJA-AUDIENCIA-ALFREDO.md`.
 4. VPS: procesa `panel_dispatch_wa` en el siguiente tick (cron 1 min).
 
 ### Qué debe hacer Captador (`POST /nh/dispatch`)
