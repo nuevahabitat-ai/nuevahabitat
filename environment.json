@@ -1,0 +1,5 @@
+{
+  "install": "cd /agent/repos/nuevahabitat && npm install --omit=dev",
+  "start": "",
+  "baseInstall": "npm install -g wrangler@4.173.1"
+}
