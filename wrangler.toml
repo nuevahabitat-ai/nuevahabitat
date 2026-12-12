@@ -1,0 +1,19 @@
+# Cloudflare Workers + Assets — producción www.nuevahabitat.com
+# Deploy: npx wrangler deploy (tras npm install y build landings)
+name = "nuevahabitat"
+main = "worker/index.mjs"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[build]
+command = "node scripts/build-landings.js"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+[triggers]
+crons = ["30 8 * * 1-6"]
+
+# Variables y secretos: dashboard Cloudflare → Workers → nuevahabitat → Settings
+# Mismos nombres que en Vercel: NH_PANEL_API_KEY, SUPABASE_SERVICE_ROLE_KEY, STRIPE_*, RESEND_API_KEY, CRON_SECRET, …

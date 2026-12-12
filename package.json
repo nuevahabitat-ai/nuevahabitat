@@ -6,6 +6,8 @@
     "svix": "^2.11.1"
   },
   "scripts": {
+    "build:cloudflare-rules": "node scripts/generate-cloudflare-rules.mjs",
+    "deploy:cloudflare": "wrangler deploy",
     "build:landings": "node scripts/build-landings.js",
     "validate:landings": "node scripts/build-landings.js",
     "validate:jsonld": "node scripts/validate-jsonld.js",

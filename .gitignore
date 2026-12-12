@@ -32,3 +32,6 @@ build-err.txt
 tmp-*.txt
 tmp-*.html
 js/main.js.bak_from_git
+
+dist/
+.wrangler/
