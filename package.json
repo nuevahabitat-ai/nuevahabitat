@@ -9,6 +9,7 @@
     "build:cloudflare-rules": "node scripts/generate-cloudflare-rules.mjs",
     "deploy:cloudflare": "wrangler deploy",
     "cutover:cloudflare": "node scripts/cloudflare-cutover-autopilot.mjs",
+    "vercel:env-pull": "node scripts/vercel-env-pull.mjs",
     "build:landings": "node scripts/build-landings.js",
     "validate:landings": "node scripts/build-landings.js",
     "validate:jsonld": "node scripts/validate-jsonld.js",

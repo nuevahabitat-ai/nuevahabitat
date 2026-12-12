@@ -53,7 +53,12 @@ if (!cfToken || !cfAccount) {
   process.exit(1);
 }
 
-if (process.env.VERCEL_ACCESS_TOKEN || process.env.VERCEL_TOKEN) {
+if (
+  process.env.DEPLOY_TOKEN_VERCEL ||
+  process.env.VERCEL_ACCESS_TOKEN ||
+  process.env.VERCEL_TOKEN ||
+  fs.existsSync(path.join(ROOT, '.vercel/project.json'))
+) {
   console.log('→ Descargando env de Vercel…');
   run('node', ['scripts/vercel-env-pull.mjs']);
 }
