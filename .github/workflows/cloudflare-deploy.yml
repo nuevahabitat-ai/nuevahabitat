@@ -9,16 +9,31 @@ on:
 
 jobs:
   deploy:
-    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     runs-on: ubuntu-latest
     steps:
+      - name: Comprobar token Cloudflare
+        id: gate
+        run: |
+          if [ -z "${{ secrets.CLOUDFLARE_API_TOKEN }}" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "CLOUDFLARE_API_TOKEN no configurado — omitiendo deploy."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.skip != 'true'
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.skip != 'true'
         with:
           node-version: "20"
-      - run: npm install --omit=dev
-      - run: node scripts/generate-cloudflare-rules.mjs
+      - name: Install dependencies
+        if: steps.gate.outputs.skip != 'true'
+        run: npm install --omit=dev
+      - name: Generate _redirects / _headers
+        if: steps.gate.outputs.skip != 'true'
+        run: node scripts/generate-cloudflare-rules.mjs
       - uses: cloudflare/wrangler-action@v3
+        if: steps.gate.outputs.skip != 'true'
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
