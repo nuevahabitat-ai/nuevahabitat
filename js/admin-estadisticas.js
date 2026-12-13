@@ -147,9 +147,12 @@
   }
 
   function leadRowsForStats(leads) {
-    const fn = window.isAdminLeadsListRow;
-    if (typeof fn !== 'function') return leads || [];
-    return (leads || []).filter(fn);
+    const listFn = window.isAdminLeadsListRow;
+    const nhFn = window.isNhLeadForEstadisticas;
+    let rows = leads || [];
+    if (typeof listFn === 'function') rows = rows.filter(listFn);
+    if (typeof nhFn === 'function') rows = rows.filter(nhFn);
+    return rows;
   }
 
   function esc(s) {

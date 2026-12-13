@@ -5479,7 +5479,8 @@ function openDashModal(tipo, id){
 }
 
 async function dashSetLeadEstado(id, estado){
-  await setLeadEstado(id, estado);
+  const ok = await setLeadEstado(id, estado);
+  if (!ok) return;
   const l = findLeadById(id);
   if (l && isLeadOcultoEnLeadsGeneral(l)) {
     renderDashLeads(_dashCache.leads);
@@ -5814,6 +5815,48 @@ window.dashWhatsAppComprador = dashWhatsAppComprador;
 window.dashDeleteComprador = dashDeleteComprador;
 
 const LEAD_ESTADOS = ['nuevo','contactado','gestionado','activo','cualificado','descartado','cerrado'];
+
+/** Metas Objetivos / Estadísticas NH: solo captación venta Nueva Hábitat (no Livendia, Gestor Hogar ni alquiler). */
+function isNhVendedorLeadForMetrics(l) {
+  if (!l || leadSegment(l) !== 'vendedor') return false;
+  if (isAlquilerLeadRow(l) || isManualAlquilerPipelineLead(l)) return false;
+  if (isPartnerAlquilerProcedencia(l.procedencia)) return false;
+  const proc = String(l.procedencia || '').trim().toLowerCase();
+  if (proc && proc !== 'nuevahabitat' && proc !== 'referido') return false;
+  if (isFormularioWebLead(l)) return true;
+  const o = (l.origen || '').trim();
+  if (o === 'manual_admin') return !proc || proc === 'nuevahabitat' || proc === 'referido';
+  return false;
+}
+
+/** Partner / pipeline alquiler externo: no entra en gráficos de Estadísticas. */
+function isNhLeadForEstadisticas(l) {
+  if (!l) return false;
+  if (isPartnerAlquilerProcedencia(l.procedencia)) return false;
+  return typeof isAdminLeadsListRow === 'function' ? isAdminLeadsListRow(l) : true;
+}
+window.isNhVendedorLeadForMetrics = isNhVendedorLeadForMetrics;
+window.isNhLeadForEstadisticas = isNhLeadForEstadisticas;
+
+function normalizeLeadEstadoForPatch(estado, l) {
+  let e = String(estado ?? '').trim().toLowerCase();
+  if (!e && l) e = String(l.estado || 'nuevo').trim().toLowerCase();
+  if (!e) return null;
+  if (LEAD_ESTADOS.includes(e)) return e;
+  if (e === 'en_gestion' || e === 'en gestión' || e === 'gestión') {
+    if (l && isAlquilerLeadRow(l)) return 'activo';
+    if (l && leadAllowsCualificado(l)) return 'cualificado';
+    return 'gestionado';
+  }
+  if (l && isAlquilerLeadRow(l) && e === 'gestionado') return 'activo';
+  if (['nuevo', 'contactado', 'descartado', 'cerrado'].includes(e)) return e;
+  return l && l.estado === 'nuevo' ? 'contactado' : 'contactado';
+}
+
+function leadPatchEstado(estado, l) {
+  const e = normalizeLeadEstadoForPatch(estado, l);
+  return e ? { estado: e } : {};
+}
 
 function leadAllowsCualificado(l) {
   return leadSegment(l) === 'comprador';
@@ -6406,9 +6449,13 @@ async function logLeadContactSeguimiento(leadId, label, channel) {
   const now = new Date().toISOString();
   const comentario = channel === 'whatsapp' ? `WhatsApp: ${label}` : `Email enviado: ${label}`;
   await window.nhSupabase.from('leads_seguimientos').insert({ lead_id: ent.id, comentario });
-  const nuevoEstado = l?.estado === 'nuevo' ? 'contactado' : l?.estado;
+  const nuevoEstado = normalizeLeadEstadoForPatch(l?.estado === 'nuevo' ? 'contactado' : l?.estado, l);
   try {
-    await adminLeadApi('admin-lead-update', { leadId: ent.id, estado: nuevoEstado, ultimo_contacto_at: now });
+    await adminLeadApi('admin-lead-update', {
+      leadId: ent.id,
+      ultimo_contacto_at: now,
+      ...(nuevoEstado ? { estado: nuevoEstado } : {}),
+    });
   } catch (e) { console.warn('logLeadContactSeguimiento', e); }
   if (l) {
     l.ultimo_contacto_at = now;
@@ -6604,6 +6651,11 @@ async function saveLeadProcedencia(leadId, procedencia) {
       await patchAlqPropietarioLocal(propId, { procedencia: val });
       if (l) l.procedencia = val;
       syncLeadRowProcedenciaFromProp(propId, val);
+      if (isRealLeadUuid(leadId)) {
+        try {
+          await adminLeadApi('admin-lead-update', { leadId, procedencia: val });
+        } catch (_) { /* expediente ya tiene procedencia */ }
+      }
     } else if (isRealLeadUuid(leadId)) {
       await adminLeadApi('admin-lead-update', { leadId, procedencia: val });
       if (l) l.procedencia = val;
@@ -6833,6 +6885,17 @@ async function saveAlqPropSeguimiento(propId, opts = {}) {
   const row = _alqPropData.find((x) => x.id === propId);
   if (row) row.ultimo_contacto_at = now;
   syncLeadUltimoContactoFromProp(propId, now);
+  if (opts.leadId && isRealLeadUuid(opts.leadId)) {
+    const linked = findLeadById(opts.leadId);
+    const st = normalizeLeadEstadoForPatch(linked?.estado === 'nuevo' ? 'contactado' : linked?.estado, linked);
+    try {
+      await adminLeadApi('admin-lead-update', {
+        leadId: opts.leadId,
+        ultimo_contacto_at: now,
+        ...(st ? { estado: st } : {}),
+      });
+    } catch (_) { /* seguimiento en expediente ya guardado */ }
+  }
   if (ta) ta.value = '';
   nhToast('Seguimiento registrado.', 'success');
   const alqBox = document.getElementById('alq-seg-timeline');
@@ -6876,9 +6939,13 @@ async function saveLeadSeguimiento(leadId) {
     nhToast('Error: ' + err1.message, 'error', 6000);
     return;
   }
-  const nuevoEstado = l?.estado === 'nuevo' ? 'contactado' : l?.estado;
+  const nuevoEstado = normalizeLeadEstadoForPatch(l?.estado === 'nuevo' ? 'contactado' : l?.estado, l);
   try {
-    await adminLeadApi('admin-lead-update', { leadId: ent.id, estado: nuevoEstado, ultimo_contacto_at: now });
+    await adminLeadApi('admin-lead-update', {
+      leadId: ent.id,
+      ultimo_contacto_at: now,
+      ...(nuevoEstado ? { estado: nuevoEstado } : {}),
+    });
   } catch (err) {
     nhToast('Seguimiento guardado pero error al actualizar lead: ' + err.message, 'info', 6000);
   }
@@ -7125,22 +7192,22 @@ async function loadLeads(){
 }
 
 async function setLeadEstado(id, estado) {
-  if (!LEAD_ESTADOS.includes(estado)) return;
+  if (!LEAD_ESTADOS.includes(estado)) return false;
   const l = findLeadById(id);
   if (estado === 'cualificado' && l && !leadAllowsCualificado(l)) {
     window.nhToast && nhToast('«Cualificado» solo aplica a leads comprador. Usa «en gestión».', 'info', 4500);
-    return;
+    return false;
   }
   if (estado === 'gestionado' && l && leadAllowsCualificado(l)) {
     window.nhToast && nhToast('Para compradores usa «Cualificado».', 'info', 4500);
-    return;
+    return false;
   }
   if (estado === 'gestionado' && l && isAlquilerLeadRow(l)) {
     estado = 'activo';
   }
   if (estado === 'activo' && l && !isAlquilerLeadRow(l)) {
     window.nhToast && nhToast('«Activo» es para alquiler en cartera. Usa «en gestión».', 'info', 4500);
-    return;
+    return false;
   }
   const propId = l && leadPropietarioAlquilerId(l);
   if (propId) {
@@ -7158,13 +7225,13 @@ async function setLeadEstado(id, estado) {
     try {
       await adminLeadApi('admin-propietario-alquiler-update', patch);
       if (isRealLeadUuid(id)) {
-        const leadPatch = { leadId: id, estado };
+        const leadPatch = { leadId: id, ...leadPatchEstado(estado, l) };
         if (leadEstadoUpdatesContact(estado)) leadPatch.ultimo_contacto_at = new Date().toISOString();
-        await adminLeadApi('admin-lead-update', leadPatch);
+        if (leadPatch.estado) await adminLeadApi('admin-lead-update', leadPatch);
       }
     } catch (err) {
       window.nhToast && nhToast('Error: ' + err.message, 'error', 6000);
-      return;
+      return false;
     }
     if (l) {
       l.estado = estado;
@@ -7180,11 +7247,15 @@ async function setLeadEstado(id, estado) {
     renderDashLeads(_dashCache.leads);
     renderAlquilerPropTable(_alqListMode);
     window.nhToast && nhToast('Expediente alquiler actualizado: ' + estado, 'success', 2500);
-    return;
+    return true;
   }
   try {
-    const patch = { leadId: id, estado };
+    const patch = { leadId: id, ...leadPatchEstado(estado, l) };
     if (leadEstadoUpdatesContact(estado)) patch.ultimo_contacto_at = new Date().toISOString();
+    if (!patch.estado && !patch.ultimo_contacto_at) {
+      nhToast('Estado no válido para este lead.', 'info', 4000);
+      return false;
+    }
     const json = await adminLeadApi('admin-lead-update', patch);
     const apiRow = json?.row;
     const leadRow = _leadsData.find(x => x.id === id);
@@ -7210,13 +7281,14 @@ async function setLeadEstado(id, estado) {
     }
   } catch (err) {
     window.nhToast && nhToast('Error: ' + err.message, 'error', 6000);
-    return;
+    return false;
   }
   _dashCache.leads = leadsForDashWidget(_leadsData);
   updateNavLeadsBadge(_leadsData);
   updateLeadAlarmUI();
   renderLeadsView();
   renderDashLeads(_dashCache.leads);
+  return true;
 }
 window.setLeadEstado = setLeadEstado;
 
