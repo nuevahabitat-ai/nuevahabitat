@@ -6442,15 +6442,18 @@ async function logLeadContactSeguimiento(leadId, label, channel) {
   const comentario = channel === 'whatsapp' ? `WhatsApp: ${label}` : `Email enviado: ${label}`;
   await window.nhSupabase.from('leads_seguimientos').insert({ lead_id: ent.id, comentario });
   const nuevoEstado = normalizeLeadEstadoForPatch(l?.estado === 'nuevo' ? 'contactado' : l?.estado, l);
+  const proxima = leadAlarmDateFrom(now);
   try {
     await adminLeadApi('admin-lead-update', {
       leadId: ent.id,
       ultimo_contacto_at: now,
+      proxima_alarma_at: proxima,
       ...(nuevoEstado ? { estado: nuevoEstado } : {}),
     });
   } catch (e) { console.warn('logLeadContactSeguimiento', e); }
   if (l) {
     l.ultimo_contacto_at = now;
+    l.proxima_alarma_at = proxima;
     if (nuevoEstado) l.estado = nuevoEstado;
   }
   updateLeadAlarmUI();
@@ -6703,13 +6706,67 @@ function buildSeguimientoFollowUpHtml({ alarm, ultimoContactoAt, daysWithout, fo
 function leadUltimoContactoHtml(l) {
   const alarm = leadNeedsAlarm(l);
   const days = leadDaysWithoutFollowUp(l);
+  const snooze = leadProximaAlarmaFuture(l)
+    ? `<br/><span class="text-muted" style="font-size:.72rem">Próximo contacto: <strong style="color:var(--gold)">${dashEsc(leadSnoozedUntilLabel(l))}</strong></span>`
+    : '';
   return buildSeguimientoFollowUpHtml({
     alarm,
     ultimoContactoAt: l?.ultimo_contacto_at,
     daysWithout: days,
     formatUltimo: leadFmtDateTime,
-  });
+  }) + snooze;
 }
+
+async function saveLeadProximoContacto(leadId, isoOrNull) {
+  const l = findLeadById(leadId);
+  if (!isRealLeadUuid(leadId)) {
+    nhToast('Solo leads del panel (no expedientes sintéticos pa:).', 'info');
+    return;
+  }
+  try {
+    const json = await adminLeadApi('admin-lead-update', { leadId, proxima_alarma_at: isoOrNull });
+    const row = json?.row;
+    if (l) l.proxima_alarma_at = row?.proxima_alarma_at ?? isoOrNull;
+    nhToast(isoOrNull ? 'Próximo contacto programado.' : 'Aplazamiento quitado.', 'success');
+    updateLeadAlarmUI();
+    renderLeadsView();
+    renderDashLeads(_dashCache.leads);
+    if (document.getElementById('lead-proxima-date')) {
+      openLeadModal(leadId);
+    }
+  } catch (err) {
+    const hint = /proxima_alarma/i.test(err.message || '') ? ' ¿Migración 080 en Supabase?' : '';
+    nhToast('Error: ' + err.message + hint, 'error', 7000);
+  }
+}
+
+async function applyLeadProximoContactoFromInput(leadId) {
+  const inp = document.getElementById('lead-proxima-date');
+  const iso = leadProximaFromDateInput(inp?.value || '');
+  if (!inp?.value) {
+    await saveLeadProximoContacto(leadId, null);
+    return;
+  }
+  if (!iso) {
+    nhToast('Fecha no válida.', 'info');
+    return;
+  }
+  if (new Date(iso).getTime() <= Date.now()) {
+    nhToast('Elige una fecha futura (mañana o más).', 'info');
+    return;
+  }
+  await saveLeadProximoContacto(leadId, iso);
+}
+
+async function setLeadProximoContactoDays(leadId, days) {
+  const d = new Date();
+  d.setDate(d.getDate() + Number(days));
+  d.setHours(9, 0, 0, 0, 0);
+  await saveLeadProximoContacto(leadId, d.toISOString());
+}
+window.saveLeadProximoContacto = saveLeadProximoContacto;
+window.applyLeadProximoContactoFromInput = applyLeadProximoContactoFromInput;
+window.setLeadProximoContactoDays = setLeadProximoContactoDays;
 
 function compDaysWithoutFollowUp(c) {
   if (!c?.activo) return null;
@@ -6932,10 +6989,12 @@ async function saveLeadSeguimiento(leadId) {
     return;
   }
   const nuevoEstado = normalizeLeadEstadoForPatch(l?.estado === 'nuevo' ? 'contactado' : l?.estado, l);
+  const proxima = leadAlarmDateFrom(now);
   try {
     await adminLeadApi('admin-lead-update', {
       leadId: ent.id,
       ultimo_contacto_at: now,
+      proxima_alarma_at: proxima,
       ...(nuevoEstado ? { estado: nuevoEstado } : {}),
     });
   } catch (err) {
@@ -6943,6 +7002,7 @@ async function saveLeadSeguimiento(leadId) {
   }
   if (l) {
     l.ultimo_contacto_at = now;
+    l.proxima_alarma_at = proxima;
     if (nuevoEstado) l.estado = nuevoEstado;
   }
   if (ta) ta.value = '';
@@ -7022,7 +7082,23 @@ function buildLeadModalContent(l) {
     </div>
     ${l.mensaje ? `<div class="dash-modal-block"><strong>Mensaje / datos enviados</strong><div style="white-space:pre-wrap;margin-top:.35rem">${dashEsc(l.mensaje)}</div></div>` : ''}
     ${l.ultimo_contacto_at ? `<div class="dash-modal-block"><strong>Último contacto</strong>${dashEsc(leadFmtDateTime(l.ultimo_contacto_at))}</div>` : ''}
+    ${leadProximaAlarmaFuture(l) ? `<div class="dash-modal-block"><strong>Próximo contacto</strong>${dashEsc(leadSnoozedUntilLabel(l))}<p class="text-muted" style="font-size:.72rem;margin:.35rem 0 0">Sin alarma ni aviso lateral hasta esa fecha.</p></div>` : ''}
     ${leadNeedsAlarm(l) ? `<div class="dash-modal-block"><span class="adm-alarm-badge">⏰ Alarma</span> ${leadDaysWithoutFollowUp(l) ?? '—'} día(s) sin seguimiento (umbral ${getLeadAlarmDays()} días).</div>` : ''}
+    ${isRealLeadUuid(l.id) ? `<div class="dash-modal-block">
+      <strong>Programar próximo contacto</strong>
+      <p class="text-muted" style="font-size:.72rem;margin:.25rem 0 .5rem">Para herencias o clientes que piden no molestar 1–3 meses.</p>
+      <div class="gap-row" style="flex-wrap:wrap;margin-bottom:.5rem">
+        <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="setLeadProximoContactoDays('${l.id}',45)">+45 días</button>
+        <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="setLeadProximoContactoDays('${l.id}',60)">+2 meses</button>
+        <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="setLeadProximoContactoDays('${l.id}',90)">+3 meses</button>
+        <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="saveLeadProximoContacto('${l.id}', null)">Quitar aplazamiento</button>
+      </div>
+      <label class="text-muted" style="font-size:.72rem">Fecha concreta</label>
+      <div class="gap-row" style="margin-top:.35rem;flex-wrap:wrap;align-items:center">
+        <input type="date" id="lead-proxima-date" class="adm-control" style="max-width:200px" value="${dashEsc(leadProximaDateInputValue(l.proxima_alarma_at))}"/>
+        <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" onclick="applyLeadProximoContactoFromInput('${l.id}')">Guardar fecha</button>
+      </div>
+    </div>` : ''}
     ${l.notas ? `<div class="dash-modal-block"><strong>Nota legacy</strong><p class="text-muted" style="font-size:.78rem;margin:.25rem 0 .35rem">Texto antiguo del campo notas — usa seguimientos abajo.</p>${dashEsc(l.notas)}</div>` : ''}
     <div class="dash-modal-block" style="margin-top:1rem">
       <strong>Cambiar estado</strong>
@@ -9943,10 +10019,48 @@ function leadDaysWithoutFollowUp(l){
   return Math.floor((Date.now() - anchor.getTime()) / 86400000);
 }
 
+function leadProximaAlarmaFuture(l) {
+  if (!l?.proxima_alarma_at) return false;
+  const t = new Date(l.proxima_alarma_at).getTime();
+  return !Number.isNaN(t) && t > Date.now();
+}
+
+function leadSnoozedUntilLabel(l) {
+  if (!leadProximaAlarmaFuture(l)) return '';
+  return leadFmtDateTime(l.proxima_alarma_at);
+}
+
+function leadAlarmDateFrom(baseDate) {
+  const d = new Date(baseDate || Date.now());
+  d.setDate(d.getDate() + getLeadAlarmDays());
+  return d.toISOString();
+}
+
+function leadProximaFromDateInput(ymd) {
+  const s = String(ymd || '').trim();
+  if (!s) return null;
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 9, 0, 0, 0);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toISOString();
+}
+
+function leadProximaDateInputValue(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const y = d.getFullYear();
+  const mo = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${mo}-${day}`;
+}
+
 function leadNeedsAlarm(l){
   if(!getPanelAlarmConfig().leadAlarmsEnabled) return false;
   if(!l || !isAdminLeadsListRow(l)) return false;
   if(isLeadFueraDePipelineContacto(l)) return false;
+  if (leadProximaAlarmaFuture(l)) return false;
   const days = leadDaysWithoutFollowUp(l);
   if(days == null) return true;
   return days >= getLeadAlarmDays();
@@ -9960,6 +10074,7 @@ function getLeadPopupRows() {
     if (!isAdminLeadsListRow(l)) return false;
     if (isLeadFueraDePipelineContacto(l)) return false;
     if (isLeadOcultoEnLeadsGeneral(l)) return false;
+    if (leadProximaAlarmaFuture(l)) return false;
     if (leadNeedsAlarm(l)) return true;
     return l.estado === 'nuevo';
   });
@@ -9987,9 +10102,12 @@ function renderLeadAlarmPopupContent(alarms) {
     const tag = leadNeedsAlarm(l)
       ? '<span class="hoy-toca-tag hoy-toca-tag--alarm">Alarma</span>'
       : '<span class="hoy-toca-tag hoy-toca-tag--seg">Nuevo</span>';
-    const daysTxt = isNew && !leadNeedsAlarm(l)
-      ? 'Sin contactar'
-      : (d != null ? `${d} d sin seguimiento` : 'Sin contacto registrado');
+    const snoozed = leadProximaAlarmaFuture(l);
+    const daysTxt = snoozed
+      ? `Próx. contacto ${leadSnoozedUntilLabel(l).slice(0, 16)}`
+      : isNew && !leadNeedsAlarm(l)
+        ? 'Sin contactar'
+        : (d != null ? `${d} d sin seguimiento` : 'Sin contacto registrado');
     const lid = String(l.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     return `<button type="button" class="lead-alarm-rail-item" onclick="openLeadFromAlarmRail('${lid}')">
       ${tag}
