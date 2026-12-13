@@ -544,6 +544,12 @@ select.adm-control{
 .vend-row-inactiva:hover td{background:rgba(100,100,100,.06)}
 .vend-row-seguimiento td{background:rgba(251,191,36,.04)}
 .vend-row-seguimiento:hover td{background:rgba(251,191,36,.08)}
+.vend-cierre-tabs{padding:0 1rem .65rem;border-bottom:1px solid var(--border);margin-bottom:0}
+.vend-estado-cierre-select{font-size:.72rem;max-width:8.5rem;padding:.25rem .4rem;border-radius:6px;border:1px solid var(--border);background:var(--bg-card,#1a1a1f);color:inherit;cursor:pointer}
+.vend-estado-cierre-select:focus{outline:2px solid rgba(184,147,106,.45);outline-offset:1px}
+.vend-estado-cierre-select[data-cierre="arras"]{border-color:rgba(251,191,36,.45)}
+.vend-estado-cierre-select[data-cierre="reserva"]{border-color:rgba(96,165,250,.45)}
+.vend-estado-cierre-select[data-cierre="escriturado"]{border-color:rgba(74,222,128,.4)}
 .vend-tab-pane{display:none}
 .vend-tab-pane.active{display:block}
 @media(max-width:1100px){
@@ -907,6 +913,7 @@ select.adm-control{
             <p class="text-muted" style="font-size:.82rem;margin:.35rem 0 0">Leads, compradores e inmuebles · vista mensual y semanal</p>
           </div>
           <div id="estadisticas-root"><p class="text-muted">Abre esta sección para cargar datos.</p></div>
+          <div id="objetivos-root" class="nh-obj-wrap"></div>
         </div>
       </section>
 
@@ -1336,6 +1343,15 @@ select.adm-control{
                 <option value="inactiva">No activa</option>
               </select>
             </div>
+            <div class="adm-field">
+              <label>Fase de cierre</label>
+              <select id="v-estado-cierre">
+                <option value="pendiente">Pendiente</option>
+                <option value="arras">Arras</option>
+                <option value="reserva">Reserva</option>
+                <option value="escriturado">Escriturado</option>
+              </select>
+            </div>
           </div>
           <div class="adm-field">
             <label>Descripción / Notas de seguimiento</label>
@@ -1393,6 +1409,13 @@ select.adm-control{
         <!-- Tabla operaciones -->
         <div class="adm-card">
           <div class="adm-card-head"><h3>Operaciones registradas</h3><span class="text-muted" id="vend-count"></span></div>
+          <div class="adm-subtabs vend-cierre-tabs" id="vend-cierre-filters">
+            <button type="button" class="adm-subtab active" data-vend-cierre="" onclick="filterVendByCierre('')">Todas</button>
+            <button type="button" class="adm-subtab" data-vend-cierre="pendiente" onclick="filterVendByCierre('pendiente')">Pendiente</button>
+            <button type="button" class="adm-subtab" data-vend-cierre="arras" onclick="filterVendByCierre('arras')">Arras</button>
+            <button type="button" class="adm-subtab" data-vend-cierre="reserva" onclick="filterVendByCierre('reserva')">Reserva</button>
+            <button type="button" class="adm-subtab" data-vend-cierre="escriturado" onclick="filterVendByCierre('escriturado')">Escriturado</button>
+          </div>
           <div id="vend-table"><p class="text-muted">Cargando…</p></div>
         </div>
       </section>
@@ -3054,6 +3077,7 @@ select.adm-control{
 <script src="js/nh-pwa-install.js"></script>
 <script src="js/admin-leads-notify.js"></script>
 <script src="js/admin-estadisticas.js"></script>
+<script src="js/admin-objetivos.js"></script>
 <script src="js/particular-intent-client.js"></script>
 <script src="js/admin-cliente-caracteristicas.js"></script>
 <script src="js/admin-bot-ficha-nav.js"></script>
@@ -8795,6 +8819,14 @@ const VEND_EXPEDIENTE_LABELS = {
   registro:'Registro', valoracion:'Valoración', fotos:'Reportaje fotos', publicacion:'Publicado',
   visitas:'Visitas', escritura:'Escritura', cerrado:'Cerrado',
 };
+const VEND_ESTADO_CIERRE_VALUES = ['pendiente', 'arras', 'reserva', 'escriturado'];
+const VEND_ESTADO_CIERRE_LABELS = {
+  pendiente: 'Pendiente',
+  arras: 'Arras',
+  reserva: 'Reserva',
+  escriturado: 'Escriturado',
+};
+let _vendCierreFilter = '';
 let _vendData = [];
 let _vendSeguimientoData = [];
 let _vendModalId = null;
@@ -8864,6 +8896,48 @@ function vendEstadoOperacionBadge(v){
   };
   return map[vendEstadoOperacion(v)] || map.activa;
 }
+
+function vendNormalizeEstadoCierre(v){
+  const raw = String(v?.estado_cierre || 'pendiente').toLowerCase();
+  return VEND_ESTADO_CIERRE_VALUES.includes(raw) ? raw : 'pendiente';
+}
+
+function vendEstadoCierreSelect(v, extraAttrs){
+  const cur = vendNormalizeEstadoCierre(v);
+  const opts = VEND_ESTADO_CIERRE_VALUES.map(k => `<option value="${k}"${k === cur ? ' selected' : ''}>${VEND_ESTADO_CIERRE_LABELS[k]}</option>`).join('');
+  const attrs = extraAttrs ? ' ' + extraAttrs : '';
+  return `<select class="vend-estado-cierre-select" data-cierre="${cur}" title="Fase de cierre"${attrs} onclick="event.stopPropagation()" onchange="setVendEstadoCierre('${v.id}', this.value, this)">${opts}</select>`;
+}
+
+async function setVendEstadoCierre(id, estadoCierre, selectEl){
+  if(!VEND_ESTADO_CIERRE_VALUES.includes(estadoCierre)) return;
+  const prev = vendFindById(id);
+  const prevVal = vendNormalizeEstadoCierre(prev);
+  if(estadoCierre === prevVal) return;
+  const { error } = await window.nhSupabase.from('vendedores').update({ estado_cierre: estadoCierre }).eq('id', id);
+  if(error){
+    if(selectEl) selectEl.value = prevVal;
+    nhToast(/estado_cierre/.test(error.message) ? 'Ejecuta migración 078 en Supabase (columna estado_cierre).' : error.message, 'error');
+    return;
+  }
+  for(const row of [..._vendData, ..._vendSeguimientoData]){
+    if(String(row.id) === String(id)) row.estado_cierre = estadoCierre;
+  }
+  if(selectEl) selectEl.dataset.cierre = estadoCierre;
+  if(_vendModalId === id) renderVendModalBody(vendFindById(id));
+  if(_vendCierreFilter && _vendCierreFilter !== estadoCierre) renderVendedores();
+  nhToast(`Fase: ${VEND_ESTADO_CIERRE_LABELS[estadoCierre]}`, 'success', 2200);
+}
+window.setVendEstadoCierre = setVendEstadoCierre;
+
+function filterVendByCierre(val){
+  _vendCierreFilter = val || '';
+  document.querySelectorAll('#vend-cierre-filters .adm-subtab').forEach(btn => {
+    btn.classList.toggle('active', (btn.dataset.vendCierre || '') === _vendCierreFilter);
+  });
+  renderVendedores();
+}
+window.filterVendByCierre = filterVendByCierre;
 
 /** Importe y estado de pago visibles en fila vendedor (si paga el comprador, usa sus honorarios). */
 function vendHonorariosEfectivos(v){
@@ -8945,6 +9019,7 @@ function vendHonorariosEfectivos(v){
     _transferNombre: v.nombre,
   };
 }
+window.vendHonorariosEfectivos = vendHonorariosEfectivos;
 
 function vendPlanVentaBadge(v){
   const map = { clasico: 'Clásica', digital: 'Digital', digital_comercial_bcn: 'Dig.+Com.' };
@@ -9070,10 +9145,13 @@ async function loadVendedores(force){
   }
   const tbl = document.getElementById('vend-table');
   if(tbl) tbl.innerHTML = '<p class="text-muted">Cargando…</p>';
-  const { data, error } = await window.nhSupabase
-    .from('vendedores')
-    .select('id,nombre,email,telefono,dni,precio_minimo,inmueble_ref,descripcion,estado_expediente,comprador_id,honorarios_pago_por,honorarios,honorarios_comprador,activo,estado_operacion,honorarios_pagado,honorarios_pagado_at,honorarios_metodo_pago,honorarios_transferencia_pendiente,honorarios_transferencia_at,plan_venta,honorarios_pago_inicial_pagado,honorarios_pago_final_pagado,pago_final_habilitado,created_at,comprador:compradores(id,nombre,telefono,honorarios,honorarios_pagado,honorarios_transferencia_pendiente)')
-    .order('created_at',{ascending:false});
+  const vendSelectWithCierre = 'id,nombre,email,telefono,dni,precio_minimo,inmueble_ref,descripcion,estado_expediente,estado_cierre,comprador_id,honorarios_pago_por,honorarios,honorarios_comprador,activo,estado_operacion,honorarios_pagado,honorarios_pagado_at,honorarios_metodo_pago,honorarios_transferencia_pendiente,honorarios_transferencia_at,plan_venta,honorarios_pago_inicial_pagado,honorarios_pago_final_pagado,pago_final_habilitado,created_at,updated_at,comprador:compradores(id,nombre,telefono,honorarios,honorarios_pagado,honorarios_pagado_at,honorarios_transferencia_pendiente)';
+  const vendSelectLegacy = vendSelectWithCierre.replace(',estado_cierre', '');
+  let { data, error } = await window.nhSupabase.from('vendedores').select(vendSelectWithCierre).order('created_at',{ascending:false});
+  if(error && /estado_cierre/.test(error.message || '')){
+    ({ data, error } = await window.nhSupabase.from('vendedores').select(vendSelectLegacy).order('created_at',{ascending:false}));
+    if(!error) nhToast('Ejecuta migración 078 en Supabase para fase de cierre en operaciones.', 'info', 8000);
+  }
   if(error){
     console.error('loadVendedores:', error);
     nhToast('No se pudieron cargar operaciones: '+error.message, 'error');
@@ -9176,21 +9254,24 @@ async function reactivarOperacion(id){
 
 function renderVendedores(){
   const tbl = document.getElementById('vend-table');
-  const cartera = _vendData.filter(v => vendEstadoOperacion(v) !== 'seguimiento');
+  let cartera = _vendData.filter(v => vendEstadoOperacion(v) !== 'seguimiento');
+  if(_vendCierreFilter) cartera = cartera.filter(v => vendNormalizeEstadoCierre(v) === _vendCierreFilter);
   renderVendStats();
   document.getElementById('vend-count').textContent = cartera.length + ' operaciones';
   if(!cartera.length){
-    tbl.innerHTML='<p class="text-muted">Sin operaciones en cartera. Las que estén en <strong>seguimiento</strong> aparecen en la sección Seguimientos.</p>';
+    const filtroCierre = _vendCierreFilter ? ` con fase «${VEND_ESTADO_CIERRE_LABELS[_vendCierreFilter] || _vendCierreFilter}»` : '';
+    tbl.innerHTML=`<p class="text-muted">Sin operaciones en cartera${filtroCierre}. Las que estén en <strong>seguimiento</strong> aparecen en la sección Seguimientos.</p>`;
     return;
   }
   tbl.innerHTML=`<table class="adm-table">
-    <thead><tr><th>Nombre</th><th>Estado</th><th>Plan</th><th>Teléfono</th><th>Email</th><th>Honorarios</th><th>Pago</th><th>Comprador</th><th>Precio mín.</th><th>Inmueble</th><th>Fecha</th><th></th></tr></thead>
+    <thead><tr><th>Nombre</th><th>Estado</th><th>Cierre</th><th>Plan</th><th>Teléfono</th><th>Email</th><th>Honorarios</th><th>Pago</th><th>Comprador</th><th>Precio mín.</th><th>Inmueble</th><th>Fecha</th><th></th></tr></thead>
     <tbody>${cartera.map(v=>{
       const estado = vendEstadoOperacion(v);
       const rowExtra = estado === 'inactiva' ? ' vend-row-inactiva' : '';
       return `<tr class="vend-row-click${rowExtra}" onclick="openVendModal('${v.id}')">
         <td style="font-weight:600">${dashEsc(v.nombre)}</td>
         <td>${vendEstadoOperacionBadge(v)}</td>
+        <td onclick="event.stopPropagation()">${vendEstadoCierreSelect(v)}</td>
         <td>${vendPlanVentaBadge(v)}</td>
         <td>${dashEsc(v.telefono||'–')}</td>
         <td>${dashEsc(v.email||'–')}</td>
@@ -9225,6 +9306,8 @@ function openVendForm(prefill={}){
   document.getElementById('v-desc').value=prefill.descripcion||'';
   document.getElementById('v-expediente').value=prefill.estado_expediente||'registro';
   document.getElementById('v-activo').value = prefill.estado_operacion || (prefill.activo === false ? 'inactiva' : 'activa');
+  const cierreEl = document.getElementById('v-estado-cierre');
+  if(cierreEl) cierreEl.value = vendNormalizeEstadoCierre(prefill);
   vendSetPagoPor(prefill.honorarios_pago_por || 'vendedor');
   document.getElementById('v-honorarios').value = prefill.honorarios ?? HONORARIOS_VENDEDOR_IVA;
   const honComp = prefill.honorarios_comprador ?? prefill.comprador?.honorarios ?? HONORARIOS_COMPRADOR_IVA;
@@ -9257,6 +9340,8 @@ function editVendedor(id){
   if(planEl) planEl.value = v.plan_venta || 'clasico';
   const pf = document.getElementById('v-pago-final-hab');
   if(pf) pf.checked = !!v.pago_final_habilitado;
+  const cierreEl = document.getElementById('v-estado-cierre');
+  if(cierreEl) cierreEl.value = vendNormalizeEstadoCierre(v);
 }
 
 async function saveVendedor(){
@@ -9268,9 +9353,11 @@ async function saveVendedor(){
   const compradorId = document.getElementById('v-comprador-id').value || null;
   const estadoOp = document.getElementById('v-activo').value || 'activa';
   const expediente = document.getElementById('v-expediente').value || 'registro';
+  const estadoCierre = document.getElementById('v-estado-cierre')?.value || 'pendiente';
   const planVenta = document.getElementById('v-plan-venta')?.value || 'clasico';
   const pagoFinalHab = document.getElementById('v-pago-final-hab')?.checked
-    || expediente === 'escritura' || expediente === 'cerrado';
+    || expediente === 'escritura' || expediente === 'cerrado'
+    || estadoCierre === 'escriturado';
   const payload = {
     nombre,
     telefono: document.getElementById('v-tel').value.trim()||null,
@@ -9280,6 +9367,7 @@ async function saveVendedor(){
     inmueble_ref: document.getElementById('v-ref').value.trim()||null,
     descripcion: document.getElementById('v-desc').value.trim()||null,
     estado_expediente: expediente,
+    estado_cierre: VEND_ESTADO_CIERRE_VALUES.includes(estadoCierre) ? estadoCierre : 'pendiente',
     estado_operacion: estadoOp,
     activo: estadoOp !== 'inactiva',
     plan_venta: planVenta,
@@ -9295,6 +9383,7 @@ async function saveVendedor(){
   if(error){
     const msg = error.message.includes('comprador_id') ? 'Ejecuta migración 031 en Supabase.'
       : error.message.includes('honorarios_comprador') || error.message.includes('activo') || error.message.includes('estado_operacion') ? 'Ejecuta migraciones 034/035 en Supabase.'
+      : error.message.includes('estado_cierre') ? 'Ejecuta migración 078 en Supabase.'
       : 'Error: '+error.message;
     document.getElementById('vend-form-err').textContent = msg;
     document.getElementById('vend-form-err').style.display='block';
@@ -9359,6 +9448,7 @@ function renderVendModalBody(v){
       <dt>Email</dt><dd>${dashEsc(v.email || '–')}</dd>
       <dt>DNI</dt><dd>${dashEsc(v.dni || '–')}</dd>
       <dt>Estado operación</dt><dd>${vendEstadoOperacionBadge(v)}</dd>
+      <dt>Fase de cierre</dt><dd>${vendEstadoCierreSelect(v, 'style="max-width:11rem"')}</dd>
       <dt>Expediente</dt><dd>${VEND_EXPEDIENTE_LABELS[v.estado_expediente] || v.estado_expediente || '–'}</dd>
       <dt>Precio mínimo</dt><dd>${v.precio_minimo ? vendFmtEuro(v.precio_minimo) : '–'}</dd>
       <dt>Inmueble ref.</dt><dd>${dashEsc(v.inmueble_ref || '–')}</dd>
