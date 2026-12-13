@@ -17,7 +17,7 @@
     { key: 'adquisiciones', label: 'Adquisiciones', meta: META.adquisiciones, source: 'Visitas · valoración propietario' },
     { key: 'reservas', label: 'Reservas', meta: META.reservas, source: 'Operaciones · fase Reserva' },
     { key: 'cierre', label: 'Cierres (arras)', meta: META.cierre, source: 'Operaciones · fase Arras' },
-    { key: 'leads_vendedor', label: 'Leads vendedor', meta: META.leads_vendedor, source: 'Leads · tipo vendedor' },
+    { key: 'leads_vendedor', label: 'Leads vendedor', meta: META.leads_vendedor, source: 'Leads venta NH (formulario o manual NuevaHabitat; sin Livendia/Gestor Hogar)' },
     { key: 'escrituracion', label: 'Escrituraciones', meta: META.escrituracion, source: 'Operaciones · fase Escriturado' },
     {
       key: 'honorarios_eur',
@@ -151,12 +151,14 @@
   }
 
   function countLeadsVendedor(leads, view, period) {
-    const fn = window.leadSegment;
-    const statsFn = window.isAdminLeadsListRow;
+    const nhFn = window.isNhVendedorLeadForMetrics;
     let rows = leads || [];
-    if (typeof statsFn === 'function') rows = rows.filter(statsFn);
     return rows.filter((l) => {
-      if (typeof fn === 'function' && fn(l) !== 'vendedor') return false;
+      if (typeof nhFn === 'function') {
+        if (!nhFn(l)) return false;
+      } else if (typeof window.leadSegment === 'function' && window.leadSegment(l) !== 'vendedor') {
+        return false;
+      }
       return inPeriod(l.created_at || l.updated_at, view, period);
     }).length;
   }
@@ -237,7 +239,7 @@
       rowHtml('Adquisiciones', metrics.adquisiciones, metaForPeriod('adquisiciones', view), 'Valoración · propietarios'),
       rowHtml('Reservas', metrics.reservas, metaForPeriod('reservas', view), 'Operaciones · Reserva'),
       rowHtml('Cierres (arras)', metrics.cierre, metaForPeriod('cierre', view), 'Operaciones · Arras'),
-      rowHtml('Leads vendedor', metrics.leads_vendedor, metaForPeriod('leads_vendedor', view), 'Leads tipo vendedor'),
+      rowHtml('Leads vendedor', metrics.leads_vendedor, metaForPeriod('leads_vendedor', view), 'Solo captación venta Nueva Hábitat'),
       rowHtml('Escrituraciones', metrics.escrituracion, metaForPeriod('escrituracion', view), 'Operaciones · Escriturado'),
       rowHtml('Honorarios cobrados', metrics.honorarios_eur, metaForPeriod('honorarios_eur', view), 'Pagos marcados en Operaciones', { euro: true }),
     ];
