@@ -40,8 +40,10 @@ Traducir lenguaje natural del operador a JSON y hacer POST. Consultar `GET /api/
 - Vercel CLI (solo emergencias, checkout `main`): `npx vercel --prod --yes --scope nuevahabitat`
 - Tras landings JSON: `node scripts/build-landings.js`
 
-## Secretos (solo Vercel, nunca en repo)
+## Secretos (Vercel / Cloud Agent — nunca en repo)
 
-`NH_PANEL_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_*`, `RESEND_API_KEY`
+`NH_PANEL_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL`, `STRIPE_*`, `RESEND_API_KEY`
+
+**Cloud Agent (esta VM):** las claves de Vercel **no** se copian solas. Configúralas una vez en [Environment → Secrets](https://cursor.com/dashboard/cloud-agents/environments) del entorno `nuevahabitat` (mismos nombres que en Vercel). El agente las recibe como variables de entorno; `environment.json` ejecuta `node scripts/cloud-agent-sync-env.mjs` en el build para generar `.env.local` en scripts. **No** usar «App Secrets» del chat salvo apps publicadas con `publish-app`. Para altas de compradores: `node scripts/alta-comprador-cli.js` con `NH_PANEL_API_KEY`.
 
 **Gemini asistente:** preferible `node scripts/setup-gemini-integration.mjs` → `private_integrations.gemini_api_key` (funciona en Vercel sin `GEMINI_API_KEY` en el dashboard).
