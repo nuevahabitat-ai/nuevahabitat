@@ -36,7 +36,7 @@
     const s = document.createElement('style');
     s.id = 'nh-obj-styles';
     s.textContent = `
-      .nh-obj-wrap{margin-top:1.25rem;display:flex;flex-direction:column;gap:1rem}
+      .nh-obj-wrap{display:flex;flex-direction:column;gap:1rem}
       .nh-obj-card{padding:1rem 1.1rem;border:1px solid rgba(184,147,106,.28);border-radius:10px;background:rgba(0,0,0,.2)}
       .nh-obj-card h3{margin:0 0 .25rem;font-size:1rem;color:var(--gold,#b8936a)}
       .nh-obj-card h4{margin:0 0 .65rem;font-size:.88rem;color:#e5e7eb}
@@ -380,18 +380,38 @@
     });
   }
 
+  async function refreshDashObjetivosTeaser() {
+    const el = document.getElementById('dash-objetivos-teaser');
+    if (!el) return;
+    try {
+      const data = await fetchData();
+      const nowYm = ymKey(new Date());
+      const m = buildMetrics(data, 'mes', nowYm);
+      const meta = (k) => META[k];
+      const line = (label, actual, target, euro) => {
+        const a = euro ? fmtEuro(actual) : String(actual);
+        const t = euro ? fmtEuro(target) : String(target);
+        return `<span style="display:inline-block;margin:.15rem .5rem .15rem 0;font-size:.76rem"><strong>${label}</strong> ${a} / ${t}</span>`;
+      };
+      el.innerHTML = `<p style="font-size:.78rem;margin:0 0 .5rem;line-height:1.55">Avance de <strong>${monthLabel(nowYm)}</strong> (resumen). <button type="button" class="dash-panel-link" style="border:0;background:0;padding:0;cursor:pointer" onclick="switchSection('objetivos')">Abrir Objetivos →</button></p>
+        <div>${line('Visitas', m.visitas, meta.visitas, false)}${line('Adquis.', m.adquisiciones, meta.adquisiciones, false)}${line('Honorarios', m.honorarios_eur, meta.honorarios_eur, true)}</div>`;
+    } catch (e) {
+      console.warn('dash objetivos teaser', e);
+    }
+  }
+
   window.loadObjetivos = async function () {
     const root = document.getElementById('objetivos-root');
     if (!root) return;
     await renderObjetivos(root);
   };
 
-  const origLoadEst = window.loadEstadisticas;
-  if (typeof origLoadEst === 'function' && !origLoadEst.__nhObjWrap) {
-    window.loadEstadisticas = async function () {
-      await origLoadEst();
-      await window.loadObjetivos();
+  const origDash = window.loadDashboard;
+  if (typeof origDash === 'function' && !origDash.__nhObjTeaser) {
+    window.loadDashboard = async function () {
+      await origDash();
+      refreshDashObjetivosTeaser();
     };
-    window.loadEstadisticas.__nhObjWrap = true;
+    window.loadDashboard.__nhObjTeaser = true;
   }
 })();
