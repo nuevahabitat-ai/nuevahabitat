@@ -9,7 +9,7 @@
     cierre: 1,
     leads_vendedor: 5,
     escrituracion: 1,
-    honorarios_eur: 5000,
+    honorarios_eur: 8000,
   };
 
   const META_ROWS = [
