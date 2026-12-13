@@ -12,9 +12,10 @@ Copiar y pegar en Harness **Captador** cuando el objetivo es **más pisos en el 
 | Guarda paywall: si relay trae teléfono, **no descartar** el lead | ✅ |
 | Multiciudad, 10 fichas/turno, banda 0–60d, 30 páginas, recientes 20 | ✅ |
 | Primer WA + `particulares_seguimientos` | ✅ |
-| Upsert NH **sin teléfono** + `kelify_nuevo.sin_telefono` | ⏳ Captador (regla obligatoria) |
-| **Cola `phone_retry`** (re-scrape horario, 60d, ficha+login) | ⏳ Siguiente en Captador |
-| **Métricas diarias** + `/informe` Telegram | ⏳ Siguiente en Captador |
+| Upsert NH **sin teléfono** + `kelify_nuevo.sin_telefono` | ✅ Captador |
+| **Cola `phone_retry`** (re-scrape horario, 60d, ficha+login) | ✅ Captador |
+| **Métricas diarias** + `/informe` Telegram (`fallos_login_kelify`, `telefono_via`) | ✅ Captador |
+| **Idealista navegador** (solo si veredicto 7d) | 📋 [REGLA-IDEALISTA-NAVEGADOR.md](./REGLA-IDEALISTA-NAVEGADOR.md) — 50 % / mín. 10 |
 
 **Dato medido (relay ficha en prueba):** ~**20–25 %** de fichas traen teléfono en la **primera pasada**. El paywall no es solo login: en muchos anuncios **no hay número** (sin botón WA / sin `/out/`). Por eso metas tipo “50 % con tel” o “15–30 con tel/día solo scrapeando Kelify” **no son realistas**.
 
@@ -145,4 +146,4 @@ Archivos: packages/shared/src/nh-panel.ts, api/_kelify-relay.js
 - Relay **ficha** es propiedad NH; no duplicar lógica `/out/` en Captador salvo consumo del API.
 - Si el informe VPS solo cuenta envíos WA, exigir el **embudo completo** del bloque métricas.
 
-Ver también: `PROMPT-INTEGRACION-CAPTADOR.md`, `docs/CAPTADOR-RESPUESTAS-VPS.md`, `docs/PROMPT-DEEPSEEK-REBAJA-AUDIENCIA-ALFREDO.md`.
+Ver también: [REGLA-IDEALISTA-NAVEGADOR.md](./REGLA-IDEALISTA-NAVEGADOR.md), `PROMPT-INTEGRACION-CAPTADOR.md`, `docs/CAPTADOR-RESPUESTAS-VPS.md`.
