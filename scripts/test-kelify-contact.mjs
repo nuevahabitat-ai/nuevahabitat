@@ -121,6 +121,15 @@ const fcHref = findKelifyOutboundHref(FICHA_PARTICULAR, 'fotocasa');
 ok(fcHref.startsWith('/out/'), 'encuentra out fotocasa', fcHref.slice(0, 24));
 ok(findKelifyOutboundHref(FICHA_ANONIMA, 'fotocasa') === '', 'anon sin out fotocasa');
 
+const FICHA_IDEALISTA = `
+<a href="/out/idealistaTest123" class="btn btn-primary"
+   data-pdp-outbound-destination="idealista" data-pdp-outbound-link-type="contact">
+   Contactar por idealista</a>`;
+ok(
+  findKelifyOutboundHref(FICHA_IDEALISTA, 'idealista') === '/out/idealistaTest123',
+  'botón Contactar por idealista → /out/',
+);
+
 console.log('== 3. inyectar el teléfono como tel: (lo que busca el captador) ==');
 const conTel = injectKelifyPhone(FICHA_PARTICULAR, '+34612400795');
 ok(/<a[^>]+href="tel:\+34612400795"/i.test(conTel), 'aparece un <a href="tel:+34612400795">');

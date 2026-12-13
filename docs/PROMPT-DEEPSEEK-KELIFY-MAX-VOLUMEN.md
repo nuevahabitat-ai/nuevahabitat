@@ -73,21 +73,43 @@ POST https://www.nuevahabitat.com/api/notify?__action=kelify-relay
 
 Cadena de teléfono en relay (dic 2025):
 1) `tel:` en HTML · 2) botón ya revelado (+34 en `#property-reveal-phone-*`) ·
-3) enlace /out/ **WhatsApp** → wa.me · 4) enlace /out/ **Fotocasa** → scrape portal ·
-5) igual **Habitaclia**
+3) enlace /out/ **WhatsApp** → wa.me · 4) **Fotocasa** · 5) **Idealista** · 6) **Habitaclia**
+   (Kelify «Encontrado en …» o botón «Contactar por idealista» → mismo `/out/`)
 
-Respuesta `data.telefono_via`: `tel_href` | `revealed_button` | `whatsapp_out` | `fotocasa_out` | `habitaclia_out`
+Respuesta `data.telefono_via`: `tel_href` | `revealed_button` | `whatsapp_out` |
+`fotocasa_out` | `idealista_out` | `habitaclia_out`
 
-**Captador (Playwright):** en cada ficha Kelify con sesión, ANTES del relay:
+**Dos UI en Kelify (dic 2025):**
+- **Fotocasa / mixto:** «Ver teléfono» + WhatsApp → clic en Kelify revela +34 en el botón.
+- **Solo Idealista:** botón rosa «Contactar por idealista» → redirige; el tel suele estar
+  solo en idealista.com tras «Ver teléfono» allí (no en Kelify).
+
+**Captador (Playwright):**
+
+_A) Ficha Kelify con «Ver teléfono» (Fotocasa, etc.):_
 ```js
-const btn = page.locator('[id^="property-reveal-phone-"]');
-if (await btn.isVisible({ timeout: 3000 }).catch(() => false)) {
-  await btn.click();
-  await page.waitForTimeout(400);
+const reveal = page.locator('[id^="property-reveal-phone-"]');
+if (await reveal.isVisible({ timeout: 4000 }).catch(() => false)) {
+  await reveal.click();
+  await page.waitForTimeout(500);
 }
-// luego POST relay mode ficha con la misma URL (o enviar HTML mode html)
+await nhKelifyRelayFicha(url); // mode ficha NH
 ```
-Sin clic, muchas fichas solo muestran «Ver teléfono» y el relay depende de /out/ WA o Fotocasa.
+
+_B) Solo «Contactar por idealista» en Kelify:_
+```js
+const portal = await resolveKelifyOutbound(page, 'idealista'); // /out/ o clic enlace
+if (portal) {
+  const p2 = await context.newPage();
+  await p2.goto(portal, { waitUntil: 'domcontentloaded' });
+  const verTel = p2.locator('a[href*="ver-telefono"], button:has-text("Ver teléfono")').first();
+  if (await verTel.isVisible({ timeout: 6000 }).catch(() => false)) await verTel.click();
+  await p2.waitForTimeout(600);
+  // extraer tel: href o JSON (mismo criterio que import-particular idealista)
+  await p2.close();
+}
+```
+El relay NH prueba `idealista_out` (HTML sin clic); si vacío, hace falta el paso B en VPS.
 
 - Mejor que HTML crudo desde IP bloqueada del VPS
 

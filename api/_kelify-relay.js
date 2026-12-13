@@ -532,10 +532,18 @@ async function followKelifyOutboundToUrl(href, cookie, maxHops = 6) {
     const loc = res.headers.get('location') || '';
     if (!loc) return next.startsWith('http') ? next : '';
     const resolved = new URL(loc, next).toString();
-    if (/fotocasa\.es|habitaclia\.com/i.test(resolved)) return resolved;
+    if (/fotocasa\.es|habitaclia\.com|idealista\.com/i.test(resolved)) return resolved;
     next = resolved;
   }
-  return /fotocasa\.es|habitaclia\.com/i.test(next) ? next : '';
+  return /fotocasa\.es|habitaclia\.com|idealista\.com/i.test(next) ? next : '';
+}
+
+function portalFuenteFromUrl(portalUrl) {
+  const u = String(portalUrl || '');
+  if (/habitaclia\.com/i.test(u)) return 'habitaclia';
+  if (/idealista\.com/i.test(u)) return 'idealista';
+  if (/fotocasa\.es/i.test(u)) return 'fotocasa';
+  return '';
 }
 
 async function resolvePhoneViaSourcePortal(html, cookie, destination) {
@@ -544,13 +552,17 @@ async function resolvePhoneViaSourcePortal(html, cookie, destination) {
   try {
     const portalUrl = await followKelifyOutboundToUrl(href, cookie);
     if (!portalUrl) return '';
+    const fuente = portalFuenteFromUrl(portalUrl);
+    if (!fuente) return '';
     const res = await fetch(portalUrl, {
-      headers: BROWSER_HEADERS,
+      headers: {
+        ...BROWSER_HEADERS,
+        Referer: `${KELIFY_CANONICAL}/`,
+      },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) return '';
     const portalHtml = await res.text();
-    const fuente = /habitaclia/i.test(portalUrl) ? 'habitaclia' : 'fotocasa';
     const data = parseFromHtml(portalHtml, fuente, portalUrl);
     return normalizePhone(data.telefono || '');
   } catch (_) {
@@ -569,10 +581,10 @@ export async function resolveKelifyContactPhone(html, cookie) {
   if (phone) return { phone, via: 'revealed_button' };
   phone = await resolveKelifyPhone(html, cookie);
   if (phone) return { phone, via: 'whatsapp_out' };
-  phone = await resolvePhoneViaSourcePortal(html, cookie, 'fotocasa');
-  if (phone) return { phone, via: 'fotocasa_out' };
-  phone = await resolvePhoneViaSourcePortal(html, cookie, 'habitaclia');
-  if (phone) return { phone, via: 'habitaclia_out' };
+  for (const dest of ['fotocasa', 'idealista', 'habitaclia']) {
+    phone = await resolvePhoneViaSourcePortal(html, cookie, dest);
+    if (phone) return { phone, via: `${dest}_out` };
+  }
   return { phone: '', via: '' };
 }
 
