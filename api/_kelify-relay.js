@@ -478,6 +478,104 @@ export function findKelifyWhatsappHref(html) {
   return '';
 }
 
+/** Enlace /out/ a portal origen (Fotocasa, Habitaclia…) en «Encontrado en …». */
+export function findKelifyOutboundHref(html, destination) {
+  const dest = String(destination || '').toLowerCase();
+  if (!dest) return '';
+  const reDest = new RegExp(`data-pdp-outbound-destination=["']${dest}["']`, 'i');
+  for (const m of String(html || '').matchAll(/<a\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (!reDest.test(tag)) continue;
+    return (tag.match(/href=["'](\/out\/[^"']+)["']/i) || [])[1] || '';
+  }
+  return '';
+}
+
+/**
+ * Tras pulsar «Ver teléfono» en Kelify, el número sustituye al texto del botón
+ * (p. ej. +34687947523). El relay HTTP no puede hacer clic; si Captador devuelve
+ * HTML post-click, aquí lo leemos.
+ */
+export function parseKelifyRevealedPhone(html) {
+  const blocks = String(html || '').match(
+    /id=["']property-reveal-phone-[^"']+["'][\s\S]{0,600}?<\/button>/gi,
+  );
+  if (!blocks) return '';
+  for (const block of blocks) {
+    const digits = block.match(/(\+34[\d\s]{9,15})/);
+    if (digits) {
+      const n = normalizePhone(digits[1]);
+      if (n.replace(/\D/g, '').length >= 11) return n;
+    }
+  }
+  const contact = String(html || '').match(/property-contact-section[\s\S]{0,3500}/i);
+  if (contact) {
+    const inSection = contact[0].match(/(\+34\d{9})/);
+    if (inSection) return normalizePhone(inSection[1]);
+  }
+  return '';
+}
+
+async function followKelifyOutboundToUrl(href, cookie, maxHops = 6) {
+  if (!href) return '';
+  let next = `${KELIFY_CANONICAL}${href.startsWith('/') ? href : `/${href}`}`;
+  for (let i = 0; i < maxHops; i++) {
+    const res = await fetch(next, {
+      headers: {
+        ...BROWSER_HEADERS,
+        ...(cookie ? { Cookie: cookie } : {}),
+        Referer: `${KELIFY_CANONICAL}/`,
+      },
+      redirect: 'manual',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    const loc = res.headers.get('location') || '';
+    if (!loc) return next.startsWith('http') ? next : '';
+    const resolved = new URL(loc, next).toString();
+    if (/fotocasa\.es|habitaclia\.com/i.test(resolved)) return resolved;
+    next = resolved;
+  }
+  return /fotocasa\.es|habitaclia\.com/i.test(next) ? next : '';
+}
+
+async function resolvePhoneViaSourcePortal(html, cookie, destination) {
+  const href = findKelifyOutboundHref(html, destination);
+  if (!href) return '';
+  try {
+    const portalUrl = await followKelifyOutboundToUrl(href, cookie);
+    if (!portalUrl) return '';
+    const res = await fetch(portalUrl, {
+      headers: BROWSER_HEADERS,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) return '';
+    const portalHtml = await res.text();
+    const fuente = /habitaclia/i.test(portalUrl) ? 'habitaclia' : 'fotocasa';
+    const data = parseFromHtml(portalHtml, fuente, portalUrl);
+    return normalizePhone(data.telefono || '');
+  } catch (_) {
+    return '';
+  }
+}
+
+/**
+ * Cadena completa de contacto Kelify (sin clic LiveView en NH; Captador puede
+ * inyectar HTML ya revelado o usar Playwright antes del relay).
+ */
+export async function resolveKelifyContactPhone(html, cookie) {
+  let phone = phoneFromHtml(html);
+  if (phone) return { phone, via: 'tel_href' };
+  phone = parseKelifyRevealedPhone(html);
+  if (phone) return { phone, via: 'revealed_button' };
+  phone = await resolveKelifyPhone(html, cookie);
+  if (phone) return { phone, via: 'whatsapp_out' };
+  phone = await resolvePhoneViaSourcePortal(html, cookie, 'fotocasa');
+  if (phone) return { phone, via: 'fotocasa_out' };
+  phone = await resolvePhoneViaSourcePortal(html, cookie, 'habitaclia');
+  if (phone) return { phone, via: 'habitaclia_out' };
+  return { phone: '', via: '' };
+}
+
 /** Normaliza un número a +34XXXXXXXXX. */
 function normalizePhone(raw) {
   const digits = String(raw || '').replace(/\D/g, '');
@@ -727,12 +825,15 @@ async function handleFicha(body) {
     } catch (_) { /* nos quedamos con el html anterior */ }
   }
 
-  // Teléfono real: el botón "Ver teléfono" es LiveView, pero el enlace /out/
-  // de WhatsApp sí lleva el número. Se resuelve y se inyecta como tel:.
-  const phone = await resolveKelifyPhone(html, cookie);
+  const { phone, via: telefono_via } = await resolveKelifyContactPhone(html, cookie);
   if (phone) html = injectKelifyPhone(html, phone);
 
-  return { http: 200, body: { ok: true, data: parseFichaHtml(html, url) } };
+  const data = parseFichaHtml(html, url);
+  if (phone && !data.telefono) data.telefono = phone;
+  data.paywall = !data.telefono;
+  if (telefono_via) data.telefono_via = telefono_via;
+
+  return { http: 200, body: { ok: true, data } };
 }
 
 /**
@@ -781,7 +882,7 @@ async function handleHtml(body) {
   // Teléfono real: el botón "Ver teléfono" es LiveView, pero el enlace /out/
   // de WhatsApp sí lleva el número. Se resuelve y se inyecta como tel: para
   // que el scraper del captador lo encuentre (busca 'a[href^="tel:"]').
-  const phone = await resolveKelifyPhone(html, cookie);
+  const { phone, via: telefono_via } = await resolveKelifyContactPhone(html, cookie);
   if (phone) html = injectKelifyPhone(html, phone);
 
   return {
@@ -799,6 +900,7 @@ async function handleHtml(body) {
        */
       paywall: hasPaywallMarker(html) && !phone,
       phone,
+      telefono_via: telefono_via || null,
     },
   };
 }

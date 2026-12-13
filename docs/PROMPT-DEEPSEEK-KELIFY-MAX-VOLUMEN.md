@@ -71,7 +71,24 @@ Pipeline técnico
 POST https://www.nuevahabitat.com/api/notify?__action=kelify-relay
 { "mode": "ficha", "url": "https://kelify.com/venta/...", "email": "...", "password": "..." }
 
-- resolveKelifyPhone (/out/ → wa.me), datos estructurados precio/m²/hab
+Cadena de teléfono en relay (dic 2025):
+1) `tel:` en HTML · 2) botón ya revelado (+34 en `#property-reveal-phone-*`) ·
+3) enlace /out/ **WhatsApp** → wa.me · 4) enlace /out/ **Fotocasa** → scrape portal ·
+5) igual **Habitaclia**
+
+Respuesta `data.telefono_via`: `tel_href` | `revealed_button` | `whatsapp_out` | `fotocasa_out` | `habitaclia_out`
+
+**Captador (Playwright):** en cada ficha Kelify con sesión, ANTES del relay:
+```js
+const btn = page.locator('[id^="property-reveal-phone-"]');
+if (await btn.isVisible({ timeout: 3000 }).catch(() => false)) {
+  await btn.click();
+  await page.waitForTimeout(400);
+}
+// luego POST relay mode ficha con la misma URL (o enviar HTML mode html)
+```
+Sin clic, muchas fichas solo muestran «Ver teléfono» y el relay depende de /out/ WA o Fotocasa.
+
 - Mejor que HTML crudo desde IP bloqueada del VPS
 
 ### Sin teléfono en 1er intento

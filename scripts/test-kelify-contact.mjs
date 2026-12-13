@@ -19,6 +19,8 @@
  */
 import {
   findKelifyWhatsappHref,
+  findKelifyOutboundHref,
+  parseKelifyRevealedPhone,
   phoneFromWhatsappUrl,
   injectKelifyPhone,
 } from '../api/_kelify-relay.js';
@@ -102,6 +104,22 @@ ok(
 ok(phoneFromWhatsappUrl('https://api.whatsapp.com/send/?text=Hola') === '', 'sin phone no inventa nada');
 ok(phoneFromWhatsappUrl('') === '', 'URL vacía no rompe');
 ok(phoneFromWhatsappUrl('https://api.whatsapp.com/send/?phone=123') === '', 'número demasiado corto');
+
+const FICHA_REVELADA = `
+<div id="property-contact-section-99">
+  <button class="btn btn-primary" id="property-reveal-phone-99" type="button">
+    <span class="hero-phone"></span><span class="font-semibold">+34687947523</span>
+  </button>
+</div>`;
+
+console.log('== 2b. teléfono ya revelado en el botón (post-clic Playwright) ==');
+ok(parseKelifyRevealedPhone(FICHA_REVELADA) === '+34687947523', 'lee +34 del botón revelado');
+ok(parseKelifyRevealedPhone(FICHA_PARTICULAR) === '', 'sin revelar no inventa');
+
+console.log('== 2c. enlace /out/ a Fotocasa (atribución) ==');
+const fcHref = findKelifyOutboundHref(FICHA_PARTICULAR, 'fotocasa');
+ok(fcHref.startsWith('/out/'), 'encuentra out fotocasa', fcHref.slice(0, 24));
+ok(findKelifyOutboundHref(FICHA_ANONIMA, 'fotocasa') === '', 'anon sin out fotocasa');
 
 console.log('== 3. inyectar el teléfono como tel: (lo que busca el captador) ==');
 const conTel = injectKelifyPhone(FICHA_PARTICULAR, '+34612400795');
