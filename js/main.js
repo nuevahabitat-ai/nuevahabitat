@@ -858,15 +858,22 @@ window.nhCookiePrefs = function (mode) {
   const SEALS = [
     { src: 'Sello-Confianza-Online.png', alt: 'Sello Confianza Online', cls: '' },
     { src: 'api.jpg', alt: 'Agente de la Propiedad Inmobiliaria — API', cls: '' },
-    { src: 'RGPD.jpg', alt: 'Cumplimiento RGPD', cls: '' },
+    { src: 'RGPD.jpg', alt: 'Cumplimiento RGPD', cls: 'footer-trust-wide' },
     { src: 'pyme_innovadora_meic-SP_web.png', alt: 'PYME Innovadora — Ministerio de Ciencia e Innovación', cls: 'footer-trust-wide' },
     { src: 'efqm500.png', alt: 'EFQM 500+ Excelencia', cls: 'footer-trust-tall' },
     { src: 'banner-consejo.jpg', alt: 'Consejo General de los Colegios de Agentes de la Propiedad Inmobiliaria de España', cls: 'footer-trust-wide' },
   ];
 
+  function sealCellClass(cls) {
+    let out = 'footer-trust-logo-cell';
+    if (cls && cls.includes('wide')) out += ' footer-trust-logo-cell--wide';
+    if (cls && cls.includes('tall')) out += ' footer-trust-logo-cell--tall';
+    return out;
+  }
+
   function buildTrustPanel(includeMap) {
     const logos = SEALS.map(s =>
-      `<img src="${SEAL_BASE + s.src}" alt="${s.alt}" class="${s.cls}" loading="lazy" decoding="async"/>`
+      `<div class="${sealCellClass(s.cls)}"><img src="${SEAL_BASE + s.src}" alt="${s.alt}" loading="lazy" decoding="async"/></div>`
     ).join('');
 
     const mapBlock = includeMap

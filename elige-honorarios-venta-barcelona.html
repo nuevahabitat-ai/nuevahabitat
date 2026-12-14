@@ -119,6 +119,21 @@
   .eh-compare th{background:var(--eh-ink);color:#fff;font-weight:600}
   .eh-compare tr:last-child td{border-bottom:0}
   .eh-compare .win{background:#f0fdf4;font-weight:600}
+  .eh-compare--desktop{display:block}
+  .eh-compare-mobile{display:none;gap:.85rem;max-width:520px;margin:0 auto}
+  .eh-cmp-card{
+    background:#fff;border:1px solid var(--eh-sand);border-radius:14px;padding:1.1rem 1.2rem;
+    box-shadow:0 4px 18px rgba(13,13,13,.05)
+  }
+  .eh-cmp-card h3{font-family:var(--font-serif);font-size:1rem;margin:0 0 .75rem;line-height:1.35;color:var(--eh-ink)}
+  .eh-cmp-line{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;
+    font-size:.875rem;line-height:1.45;padding:.55rem 0;border-top:1px solid var(--eh-sand)
+  }
+  .eh-cmp-line:first-of-type{border-top:0;padding-top:0}
+  .eh-cmp-label{font-weight:600;color:var(--gris-medio);font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em;flex:0 0 38%}
+  .eh-cmp-val{color:var(--gris-texto);text-align:right;flex:1}
+  .eh-cmp-val.win{color:#166534;font-weight:600;background:#f0fdf4;border-radius:8px;padding:.35rem .5rem;margin:-.35rem 0}
   .eh-faq{max-width:760px;margin:0 auto;display:grid;gap:1rem}
   .eh-faq details{background:#fff;border:1px solid var(--eh-sand);border-radius:12px;padding:1rem 1.15rem}
   .eh-faq summary{cursor:pointer;font-weight:600;list-style:none}
@@ -189,6 +204,10 @@
     .eh-work-grid{grid-template-columns:1fr}
     .eh-photos{grid-template-columns:1fr}
     .eh-photo-card{min-height:200px}
+    .eh-compare--desktop{display:none}
+    .eh-compare-mobile{display:grid}
+    .eh-hero-actions{flex-direction:column;width:100%}
+    .eh-hero-actions .btn{width:100%;justify-content:center;text-align:center}
   }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Agencia inmobiliaria de precio fijo en Barcelona · Tú eliges los honorarios","url":"https://www.nuevahabitat.com/elige-honorarios-venta-barcelona","description":"Honorarios fijos de intermediación 6.000 € + IVA: todo vendedor o reparto 3.000 € + 3.000 € con el comprador."},{"@type":"Service","name":"Venta con honorarios fijos y reparto elegible","provider":{"@type":"RealEstateAgent","name":"NuevaHabitat","url":"https://www.nuevahabitat.com","telephone":"+34603656587","address":{"@type":"PostalAddress","streetAddress":"Carrer de Mejía Lequerica, 42","addressLocality":"Barcelona","postalCode":"08028","addressCountry":"ES"}},"areaServed":"Barcelona","offers":{"@type":"Offer","price":"6000","priceCurrency":"EUR","description":"6.000 € + IVA total · opción reparto 3.000 € vendedor y 3.000 € comprador (+ IVA cada parte)"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué significa elegir quién paga los honorarios?","acceptedAnswer":{"@type":"Answer","text":"El servicio de intermediación tiene un importe fijo total de 6.000 € + IVA. Puedes asumirlo todo en la parte vendedora o repartir 3.000 € + IVA contigo y 3.000 € + IVA con el comprador."}},{"@type":"Question","name":"¿Es lo mismo que los planes digital o clásica?","acceptedAnswer":{"@type":"Answer","text":"Los planes digital, comercial y clásica definen el tipo de servicio y la cuota del vendedor. Esta página explica el modelo de reparto del honorario total entre vendedor y comprador; lo concretamos en contrato según tu operación."}}]}]}</script>
@@ -359,16 +378,38 @@
       <h2>Precio fijo frente a comisión del 3–6&nbsp;%</h2>
       <p>En un piso de 350.000&nbsp;€, una comisión del 5&nbsp;% puede superar los 17.000&nbsp;€ + IVA. Aquí el techo del servicio es conocido: 6.000&nbsp;€ + IVA en total.</p>
     </div>
-    <div class="eh-compare fade-up">
+    <div class="eh-compare eh-compare--desktop fade-up">
       <table>
         <thead><tr><th></th><th>NuevaHabitat (fijo)</th><th>Agencia % típica</th></tr></thead>
         <tbody>
           <tr><td>Piso 350.000&nbsp;€</td><td class="win">6.000&nbsp;€ + IVA total</td><td>~17.500&nbsp;€ + IVA (5&nbsp;%)</td></tr>
           <tr><td>Depende del precio</td><td class="win">No</td><td>Sí</td></tr>
-          <tr><td>Reparto vendedor / comprador</td><td class="win">Tú eliges 6k o 3k+3k</td><td>Suele ir todo al vendedor</td></tr>
+          <tr><td>Reparto vendedor / comprador</td><td class="win">6.000&nbsp;€ vendedor o 3.000&nbsp;€ + 3.000&nbsp;€</td><td>Suele ir todo al vendedor</td></tr>
           <tr><td>Transparencia en anuncio</td><td class="win">Honorarios explícitos</td><td>Variable</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="eh-compare-mobile fade-up" aria-label="Comparativa precio fijo vs agencia porcentaje">
+      <article class="eh-cmp-card">
+        <h3>Piso de 350.000&nbsp;€</h3>
+        <div class="eh-cmp-line"><span class="eh-cmp-label">NuevaHabitat</span><span class="eh-cmp-val win">6.000&nbsp;€ + IVA total</span></div>
+        <div class="eh-cmp-line"><span class="eh-cmp-label">Agencia %</span><span class="eh-cmp-val">~17.500&nbsp;€ + IVA (5&nbsp;%)</span></div>
+      </article>
+      <article class="eh-cmp-card">
+        <h3>¿Depende del precio de venta?</h3>
+        <div class="eh-cmp-line"><span class="eh-cmp-label">NuevaHabitat</span><span class="eh-cmp-val win">No — importe fijo</span></div>
+        <div class="eh-cmp-line"><span class="eh-cmp-label">Agencia %</span><span class="eh-cmp-val">Sí — sube con el precio</span></div>
+      </article>
+      <article class="eh-cmp-card">
+        <h3>Reparto vendedor / comprador</h3>
+        <div class="eh-cmp-line"><span class="eh-cmp-label">NuevaHabitat</span><span class="eh-cmp-val win">Todo vendedor (6k) o 3k + 3k</span></div>
+        <div class="eh-cmp-line"><span class="eh-cmp-label">Agencia %</span><span class="eh-cmp-val">Suele cargarse al vendedor</span></div>
+      </article>
+      <article class="eh-cmp-card">
+        <h3>Transparencia en el anuncio</h3>
+        <div class="eh-cmp-line"><span class="eh-cmp-label">NuevaHabitat</span><span class="eh-cmp-val win">Honorarios explícitos</span></div>
+        <div class="eh-cmp-line"><span class="eh-cmp-label">Agencia %</span><span class="eh-cmp-val">Variable</span></div>
+      </article>
     </div>
   </div>
 </section>
