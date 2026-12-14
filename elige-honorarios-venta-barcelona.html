@@ -191,6 +191,32 @@
   }
   .eh-pillar strong{display:block;font-size:.9375rem;margin-bottom:.25rem;color:var(--eh-ink)}
   .eh-pillar span{font-size:.875rem;line-height:1.55;color:var(--gris-texto)}
+  .eh-profiles{max-width:1040px;margin:0 auto}
+  .eh-profile{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:2.25rem 2.75rem;
+    align-items:center;margin-bottom:3.25rem;padding-bottom:3.25rem;border-bottom:1px solid var(--eh-sand)
+  }
+  .eh-profile:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+  .eh-profile--reverse .eh-profile__media{order:2}
+  .eh-profile--reverse .eh-profile__body{order:1}
+  .eh-profile__media{overflow:hidden;border-radius:16px;background:var(--eh-ink)}
+  .eh-profile__media img{display:block;width:100%;height:auto;object-fit:cover}
+  .eh-profile--portrait .eh-profile__media img{aspect-ratio:4/5;max-height:480px;object-position:center top}
+  .eh-profile--landscape .eh-profile__media img{aspect-ratio:16/10;max-height:340px}
+  .eh-profile__tag{
+    display:inline-block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+    color:var(--eh-accent);margin-bottom:.5rem
+  }
+  .eh-profile__body h2{
+    font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 .35rem;line-height:1.15
+  }
+  .eh-profile__role{font-size:.9375rem;font-weight:600;color:var(--gris-medio);margin:0 0 1rem}
+  .eh-profile__body p{font-size:.9375rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1rem}
+  .eh-profile__body p:last-child{margin-bottom:0}
+  .eh-profile__bullets{margin:.75rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
+  .eh-profile__bullets li{
+    font-size:.875rem;line-height:1.55;color:var(--gris-texto);padding-left:1rem;border-left:2px solid var(--eh-accent)
+  }
   .eh-cta{background:var(--eh-ink);color:#fff;text-align:center;padding:4rem 1.5rem}
   .eh-cta h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 1rem;color:#fff}
   .eh-cta p{color:rgba(255,255,255,.72);max-width:540px;margin:0 auto 1.5rem;line-height:1.65}
@@ -217,6 +243,10 @@
     .eh-hero-actions .btn{width:100%;justify-content:center;text-align:center}
     .eh-cta .btn{display:inline-flex;width:100%;max-width:22rem;justify-content:center}
     .eh-band{font-size:.8125rem;line-height:1.45;padding:.75rem 1rem}
+    .eh-profile{grid-template-columns:1fr;gap:1.15rem;margin-bottom:2.5rem;padding-bottom:2.5rem}
+    .eh-profile--reverse .eh-profile__media,.eh-profile--reverse .eh-profile__body{order:unset}
+    .eh-profile--portrait .eh-profile__media img{max-height:400px}
+    .eh-profile--landscape .eh-profile__media img{max-height:220px}
   }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Agencia inmobiliaria de precio fijo en Barcelona · Tú eliges los honorarios","url":"https://www.nuevahabitat.com/elige-honorarios-venta-barcelona","description":"Honorarios fijos de intermediación 6.000 € + IVA: todo vendedor o reparto 3.000 € + 3.000 € con el comprador."},{"@type":"Service","name":"Venta con honorarios fijos y reparto elegible","provider":{"@type":"RealEstateAgent","name":"NuevaHabitat","url":"https://www.nuevahabitat.com","telephone":"+34603656587","address":{"@type":"PostalAddress","streetAddress":"Carrer de Mejía Lequerica, 42","addressLocality":"Barcelona","postalCode":"08028","addressCountry":"ES"}},"areaServed":"Barcelona","offers":{"@type":"Offer","price":"6000","priceCurrency":"EUR","description":"6.000 € + IVA total · opción reparto 3.000 € vendedor y 3.000 € comprador (+ IVA cada parte)"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué significa elegir quién paga los honorarios?","acceptedAnswer":{"@type":"Answer","text":"El servicio de intermediación tiene un importe fijo total de 6.000 € + IVA. Puedes asumirlo todo en la parte vendedora o repartir 3.000 € + IVA contigo y 3.000 € + IVA con el comprador."}},{"@type":"Question","name":"¿Es lo mismo que los planes digital o clásica?","acceptedAnswer":{"@type":"Answer","text":"Los planes digital, comercial y clásica definen el tipo de servicio y la cuota del vendedor. Esta página explica el modelo de reparto del honorario total entre vendedor y comprador; lo concretamos en contrato según tu operación."}}]}]}</script>
@@ -353,6 +383,75 @@
       </article>
     </div>
     <p class="eh-work-bridge fade-up">Por eso <strong>repartir 3.000&nbsp;€ + IVA / 3.000&nbsp;€ + IVA</strong> es equilibrado: el comprador paga una parte del honorario cuando recibe ese acompañamiento intensivo; el vendedor puede asumir menos en anuncio o cargar todo (6.000&nbsp;€ + IVA) si prefiere un mensaje «sin honorarios de comprador».</p>
+  </div>
+</section>
+
+<section class="eh-section" id="equipo" style="background:var(--eh-paper)">
+  <div class="container">
+    <div class="eh-section-head fade-up">
+      <h2>Las personas detrás de tu venta</h2>
+      <p>En Nueva Habitat lo primero es el <strong>servicio</strong>, la <strong>profesionalidad</strong> y un <strong>trabajo ético</strong>. No somos un call center: conoces a quienes llevan tu operación en Barcelona.</p>
+    </div>
+    <div class="eh-profiles">
+      <article class="eh-profile eh-profile--portrait fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/juan.jpg" alt="Juan — CEO y socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h2>Juan</h2>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Larga trayectoria en el sector inmobiliario y especialista en el área de Barcelona y su entorno. Años de experiencia avalan un trato cercano, dedicación al detalle y máxima profesionalidad en cada expediente.</p>
+          <p>Agente inmobiliario honesto y servicial: te acompaña en todo el proceso de venta — valoración, estrategia, visitas, negociación y cierre — junto con Daniel, con la misma exigencia desde el primer día.</p>
+          <ul class="eh-profile__bullets">
+            <li>Conocimiento profundo del mercado barcelonés</li>
+            <li>Trato directo, sin intermediarios innecesarios</li>
+            <li>Honorarios claros y servicio implicado</li>
+          </ul>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--portrait eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/daniel.jpg" alt="Daniel — CEO y socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h2>Daniel</h2>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Más de <strong>veinte años de experiencia</strong> en el sector inmobiliario. Experto en <strong>cierres</strong> y en la <strong>gestión integral de la venta</strong>, especializado en Barcelona capital y operaciones que exigen rigor documental y coordinación con comprador, banco y notaría.</p>
+          <p>Trabaja codo a codo con Juan para que tu venta avance con seguridad: desde el contrato de intermediación hasta la escritura, con el mismo compromiso ético y moral que define a Nueva Habitat.</p>
+          <ul class="eh-profile__bullets">
+            <li>Negociación, arras y escritura con seguimiento continuo</li>
+            <li>Panel, FIRMACERT y expediente bajo control</li>
+            <li>Precio fijo y honestidad en cada paso</li>
+          </ul>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--landscape fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-reunion.jpg" alt="Equipo Nueva Habitat con clientes en reunión" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Servicio al cliente</span>
+          <h2>Contigo en cada fase</h2>
+          <p class="eh-profile__role">Profesionalidad que se nota en las reuniones y en el día a día</p>
+          <p>Vendedores y compradores no son un número de expediente: explicamos el reparto de honorarios, los plazos y la documentación con claridad. Para Nueva Habitat lo principal es que entiendas el proceso y sientas que hay un equipo real detrás del anuncio.</p>
+          <p>Resolución de dudas, seguimiento entre visitas y comunicación constante — ese es el estándar con el que queremos que compares cualquier otra agencia.</p>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-clientes.jpg" alt="Clientes y equipo Nueva Habitat tras una operación" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Ética y confianza</span>
+          <h2>Personas, no comisiones</h2>
+          <p class="eh-profile__role">Buen trabajo moral y técnico</p>
+          <p>Creemos en una inmobiliaria distinta: sin malas prácticas, sin comisiones especulativas y con un trato respetuoso a propietarios, compradores y colaboradores. La foto resume lo que buscamos: operaciones cerradas con confianza y trato humano.</p>
+          <p>Si eliges repartir honorarios o asumirlos tú, el compromiso es el mismo: servicio serio, precio fijo y equipo de Barcelona que responde cuando lo necesitas.</p>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
