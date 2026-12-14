@@ -178,6 +178,21 @@
   }
   .eh-sticky-cta.is-visible{transform:translateY(0);pointer-events:auto}
   .eh-sticky-cta .btn{width:100%;justify-content:center}
+  .eh-office-band{margin-top:2.75rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.14)}
+  .eh-office-grid{
+    display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:2rem;align-items:stretch;
+    max-width:1020px;margin:0 auto
+  }
+  .eh-office-copy h3{font-family:var(--font-serif);font-size:clamp(1.35rem,2.4vw,1.65rem);margin:0 0 .85rem;color:#fff;line-height:1.25}
+  .eh-office-copy p{color:rgba(255,255,255,.78);line-height:1.68;font-size:.95rem;margin:0 0 1rem}
+  .eh-office-address{font-style:normal;line-height:1.65;color:var(--eh-accent-soft);margin:0 0 1.15rem;font-size:1.02rem}
+  .eh-office-address strong{color:#fff;font-weight:600}
+  .eh-office-meta{font-size:.875rem;color:rgba(255,255,255,.55);margin:0 0 1.25rem;line-height:1.55}
+  .eh-office-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+  .eh-office-actions .btn-outline{border-color:rgba(255,255,255,.4);color:#fff}
+  .eh-office-actions .btn-outline:hover{background:rgba(255,255,255,.08)}
+  .eh-office-map{border-radius:16px;overflow:hidden;border:2px solid rgba(201,162,39,.4);min-height:min(52vw,320px);background:#1a1a1a;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+  .eh-office-map iframe{width:100%;height:100%;min-height:min(52vw,320px);border:0;display:block}
   .eh-local-note{
     font-size:.8125rem;line-height:1.55;color:var(--gris-medio);margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--eh-sand)
   }
@@ -297,7 +312,7 @@
     .eh-hero-actions{flex-direction:column;width:100%;align-items:stretch}
     .eh-hero-actions .btn{width:100%;justify-content:center;text-align:center}
     .eh-cta .btn{display:inline-flex;width:100%;max-width:22rem;justify-content:center}
-    .eh-form-band__grid{grid-template-columns:1fr}
+    .eh-form-band__grid,.eh-office-grid{grid-template-columns:1fr}
     .eh-form input,.eh-form textarea,.eh-form select{font-size:16px}
     .eh-sticky-cta{bottom:0}
     .eh-band{font-size:.8125rem;line-height:1.45;padding:.75rem 1rem}
@@ -690,6 +705,34 @@
         <textarea id="eh-notas" rows="3" placeholder="Plantas, metros, plazos…"></textarea>
         <button type="submit" id="eh-lead-btn" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:.25rem">Enviar · te llamamos</button>
       </form>
+    </div>
+  </div>
+  <div class="container eh-office-band fade-up" id="despacho">
+    <div class="eh-office-grid">
+      <div class="eh-office-copy">
+        <p class="eh-kicker" style="margin-bottom:.85rem">Nuestro despacho</p>
+        <h3>Te esperamos en Les Corts, Barcelona</h3>
+        <p>Si prefieres hablar en persona del reparto de honorarios, la valoración de tu piso o el plan de venta, <strong>te invitamos a visitarnos</strong> en nuestra oficina del distrito de <strong>Les Corts</strong>. Sin cita previa en horario de atención, o con cita si nos escribes antes por teléfono o WhatsApp.</p>
+        <address class="eh-office-address">
+          <strong>Nueva Habitat</strong><br/>
+          Carrer de Mejía Lequerica, 42<br/>
+          08028 Barcelona · Les Corts
+        </address>
+        <p class="eh-office-meta">Metro <strong>L3 Zona Universitària</strong> y <strong>L3 Les Corts</strong> · Aparcamiento en calle según zona azul/verde.</p>
+        <div class="eh-office-actions">
+          <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Carrer+de+Mej%C3%ADa+Lequerica,+42,+08028+Barcelona" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="btn btn-outline" href="tel:+34603656587">Llamar antes de venir</a>
+        </div>
+      </div>
+      <div class="eh-office-map" aria-label="Mapa del despacho Nueva Habitat en Mejía Lequerica">
+        <iframe
+          title="Mapa — Carrer de Mejía Lequerica 42, Les Corts, Barcelona"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Carrer+de+Mej%C3%ADa+Lequerica,+42,+08028+Barcelona&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+          allowfullscreen
+        ></iframe>
+      </div>
     </div>
   </div>
 </section>
