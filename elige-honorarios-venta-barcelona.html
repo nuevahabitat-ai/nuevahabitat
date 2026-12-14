@@ -25,10 +25,13 @@
     }
     .eh-page{background:var(--eh-paper);color:var(--eh-ink)}
     .eh-hero{
-      display:grid;grid-template-columns:1.05fr .95fr;min-height:88vh;align-items:stretch;
+      display:grid;grid-template-columns:minmax(0,38%) minmax(0,62%);min-height:92vh;align-items:stretch;
       background:var(--eh-ink);color:#fff;overflow:hidden;
     }
-    .eh-hero-copy{padding:clamp(5.5rem,10vw,7.5rem) clamp(1.25rem,5vw,3.5rem) 3rem;max-width:640px}
+    .eh-hero-copy{
+      padding:clamp(5.5rem,9vw,7rem) clamp(1.25rem,4vw,2.75rem) 3rem;
+      max-width:100%;align-self:center;z-index:2
+    }
     .eh-kicker{
       display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
       color:var(--eh-accent-soft);margin-bottom:1.25rem;font-weight:600
@@ -41,12 +44,18 @@
     .eh-hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
     .eh-hero-note{font-size:.8125rem;color:rgba(255,255,255,.55);margin-top:1.25rem;max-width:38ch;line-height:1.55}
     .eh-hero-visual{
-      position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.1fr .9fr;gap:.65rem;
-      padding:clamp(4.5rem,8vw,6rem) clamp(1rem,3vw,2rem) 2rem;
+      position:relative;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);
+      grid-template-rows:1fr 1fr;gap:.7rem;min-height:92vh;
+      padding:clamp(4.25rem,7vw,5.5rem) 0 clamp(1.5rem,3vw,2rem) clamp(.5rem,2vw,1.25rem);
     }
-    .eh-hero-visual img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
-    .eh-hero-visual .eh-shot-main{grid-row:1/span 2;border:3px solid rgba(201,162,39,.35)}
-    .eh-hero-visual .eh-shot-b{transform:translateY(1.25rem)}
+    .eh-hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+    .eh-hero-visual .eh-shot-main{
+      grid-row:1/-1;grid-column:1;min-height:calc(92vh - 6rem);
+      border-radius:18px 0 0 18px;border:3px solid rgba(201,162,39,.4);
+      box-shadow:-12px 0 48px rgba(0,0,0,.35)
+    }
+    .eh-hero-visual .eh-shot-side{grid-column:2;border-radius:14px}
+    .eh-hero-visual .eh-shot-b{align-self:end}
     .eh-band{
       background:linear-gradient(90deg,var(--eh-accent) 0%,#dbb84a 100%);
       color:var(--eh-ink);text-align:center;padding:.85rem 1rem;font-weight:600;font-size:.9375rem
@@ -138,9 +147,16 @@
   .eh-cta h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 1rem;color:#fff}
   .eh-cta p{color:rgba(255,255,255,.72);max-width:540px;margin:0 auto 1.5rem;line-height:1.65}
   @media(max-width:960px){
-    .eh-hero{grid-template-columns:1fr}
-    .eh-hero-visual{min-height:340px;padding-top:0}
-    .eh-hero-visual .eh-shot-b{transform:none}
+    .eh-hero{grid-template-columns:1fr;min-height:auto}
+    .eh-hero-copy{max-width:640px;margin:0 auto;padding-top:5.5rem}
+    .eh-hero-visual{
+      min-height:auto;padding:1rem 1.25rem 2rem;
+      grid-template-columns:1fr;grid-template-rows:auto auto auto
+    }
+    .eh-hero-visual .eh-shot-main{
+      grid-row:auto;grid-column:1;min-height:min(72vh,520px);border-radius:18px
+    }
+    .eh-hero-visual .eh-shot-side{grid-column:1}
     .eh-picker,.eh-summary,.eh-split,.eh-manifesto{grid-template-columns:1fr}
     .eh-manifesto-img{min-height:240px}
     .eh-photos{grid-template-columns:1fr}
@@ -170,9 +186,9 @@
     <p class="eh-hero-note">Ideal si quieres atraer compradores mostrando un reparto equilibrado, o si prefieres concentrar el coste en tu lado sin sorpresas.</p>
   </div>
   <div class="eh-hero-visual" aria-hidden="true">
-    <img class="eh-shot-main" src="imagenes/familia13.jpg" alt="Familia en un nuevo comienzo tras vender con tranquilidad" width="600" height="800" loading="eager"/>
-    <img src="imagenes/comercial2.jpg" alt="" width="400" height="280" loading="eager"/>
-    <img class="eh-shot-b" src="imagenes/familia3.jpg" alt="" width="400" height="320" loading="lazy"/>
+    <img class="eh-shot-main" src="imagenes/familia13.jpg" alt="Familia en un nuevo comienzo tras vender con tranquilidad" width="900" height="1200" loading="eager" decoding="async"/>
+    <img class="eh-shot-side" src="imagenes/comercial2.jpg" alt="Equipo Nueva Habitat trabajando en tu venta" width="400" height="280" loading="eager"/>
+    <img class="eh-shot-side eh-shot-b" src="imagenes/familia3.jpg" alt="Familia en su nuevo hogar" width="400" height="320" loading="lazy"/>
   </div>
 </header>
 
@@ -263,7 +279,7 @@
   <div class="container">
     <div class="eh-photos fade-up">
       <div class="eh-photo-card"><img src="imagenes/contrato1.jpg" alt="" loading="lazy"/><span>Contrato claro · sin letra pequeña</span></div>
-      <div class="eh-photo-card"><img src="imagenes/comercial2.jpg" alt="" loading="lazy"/><span>Equipo implicado, con ganas de hacerlo bien</span></div>
+      <div class="eh-photo-card"><img src="imagenes/comercial1.jpg" alt="" loading="lazy"/><span>Equipo implicado, con ganas de hacerlo bien</span></div>
       <div class="eh-photo-card"><img src="imagenes/familia2.jpg" alt="" loading="lazy"/><span>Tu venta, con tranquilidad para la familia</span></div>
     </div>
   </div>
