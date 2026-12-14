@@ -3176,13 +3176,15 @@ footer {
   margin-bottom: 1.15rem;
 }
 .footer-trust-logos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, max-content));
-  gap: 1.1rem 1.75rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
+  gap: 1.35rem 1.75rem;
 }
 .footer-trust-logo-cell {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3197,29 +3199,23 @@ footer {
 .footer-trust-logo-cell img {
   display: block;
   width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 76px;
+  height: 56px;
+  max-width: 168px;
   object-fit: contain;
+  object-position: center;
   background: transparent;
   padding: 0;
   border: none;
   box-shadow: none;
   border-radius: 0;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,.25));
-}
-.footer-trust-logo-cell--wide {
-  grid-column: 1 / -1;
-  justify-content: flex-start;
 }
 .footer-trust-logo-cell--wide img {
-  max-height: 52px;
-  max-width: min(460px, 100%);
-  width: auto;
+  height: 48px;
+  max-width: 220px;
 }
 .footer-trust-logo-cell--tall img {
-  max-height: 80px;
-  max-width: 110px;
+  height: 64px;
+  max-width: 88px;
 }
 
 .footer-trust-addr a {
@@ -3229,13 +3225,18 @@ footer {
 
 @media (min-width: 769px) {
   .footer-office { display: none; }
+  .footer-trust-logos {
+    flex-wrap: nowrap;
+    overflow-x: visible;
+  }
 }
 
 @media (min-width: 1024px) {
   .footer-trust-map { width: 320px; }
-  .footer-trust-logo-cell img { max-height: 82px; }
-  .footer-trust-logo-cell--wide img { max-height: 56px; max-width: 500px; }
-  .footer-trust-logo-cell--tall img { max-height: 88px; max-width: 120px; }
+  .footer-trust-logos { gap: 1.5rem 2rem; }
+  .footer-trust-logo-cell img { height: 60px; max-width: 180px; }
+  .footer-trust-logo-cell--wide img { height: 50px; max-width: 240px; }
+  .footer-trust-logo-cell--tall img { height: 68px; max-width: 96px; }
 }
 
 .office-map-section {
@@ -3601,26 +3602,28 @@ footer {
     line-height: 1.45;
   }
   .footer-trust-logos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.85rem 0.65rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 1rem 1.15rem;
     width: 100%;
-    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding-bottom: 0.35rem;
+    scrollbar-width: thin;
   }
+  .footer-trust-logo-cell { scroll-snap-align: start; }
   .footer-trust-logo-cell img {
-    max-height: 52px;
-    margin: 0 auto;
-  }
-  .footer-trust-logo-cell--wide {
-    grid-column: 1 / -1;
-    justify-content: center;
+    height: 44px;
+    max-width: 128px;
   }
   .footer-trust-logo-cell--wide img {
-    max-height: 44px;
-    max-width: min(340px, 100%);
+    height: 40px;
+    max-width: 160px;
   }
   .footer-trust-logo-cell--tall img {
-    max-height: 56px;
-    max-width: 100%;
+    height: 50px;
+    max-width: 72px;
   }
   .footer-trust-panel {
     background: transparent;
