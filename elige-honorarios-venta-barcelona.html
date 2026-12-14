@@ -134,6 +134,31 @@
   .eh-cmp-label{font-weight:600;color:var(--gris-medio);font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em;flex:0 0 38%}
   .eh-cmp-val{color:var(--gris-texto);text-align:right;flex:1}
   .eh-cmp-val.win{color:#166534;font-weight:600;background:#f0fdf4;border-radius:8px;padding:.35rem .5rem;margin:-.35rem 0}
+  .eh-local-grid{
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;align-items:start;
+    max-width:1020px;margin:0 auto
+  }
+  .eh-local-main h2{
+    font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 1rem;line-height:1.22
+  }
+  .eh-local-main p{font-size:.97rem;line-height:1.72;color:var(--gris-texto);margin:0 0 1rem}
+  .eh-local-main p:last-of-type{margin-bottom:0}
+  .eh-local-aside{
+    background:#fff;border:1px solid var(--eh-sand);border-radius:16px;padding:1.35rem 1.4rem
+  }
+  .eh-local-aside__label{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--gris-medio);margin:0 0 1rem
+  }
+  a.eh-local-link{
+    display:block;padding:.85rem 1rem;margin-bottom:.65rem;border-radius:12px;background:var(--eh-paper);
+    font-weight:600;font-size:.9rem;color:var(--eh-ink);text-decoration:none;border:1px solid transparent;
+    transition:border-color .2s,background .2s
+  }
+  a.eh-local-link:last-of-type{margin-bottom:0}
+  a.eh-local-link:hover{border-color:var(--eh-accent);background:var(--eh-accent-soft)}
+  .eh-local-note{
+    font-size:.8125rem;line-height:1.55;color:var(--gris-medio);margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--eh-sand)
+  }
   .eh-faq{max-width:760px;margin:0 auto;display:grid;gap:1rem}
   .eh-faq details{background:#fff;border:1px solid var(--eh-sand);border-radius:12px;padding:1rem 1.15rem}
   .eh-faq summary{cursor:pointer;font-weight:600;list-style:none}
@@ -229,6 +254,7 @@
   .eh-cta p{color:rgba(255,255,255,.72);max-width:540px;margin:0 auto 1.5rem;line-height:1.65}
   /* Móvil: mismo corte que styles.css (768px) en toda la landing */
   @media(max-width:768px){
+    .eh-local-grid{grid-template-columns:1fr}
     .eh-hero{grid-template-columns:1fr;min-height:auto}
     .eh-hero-copy{max-width:100%;margin:0;padding:5.25rem 0 0}
     .eh-hero-visual{min-height:auto;padding:1rem 0 1.75rem}
@@ -315,6 +341,27 @@
     </article>
   </div>
 </section>
+
+<!-- BEGIN eh-local -->
+<section class="eh-section eh-local" id="mercado-local" style="background:#fff;padding-top:1rem">
+  <div class="container">
+    <div class="eh-local-grid fade-up">
+      <article class="eh-local-main">
+        <h2>Vender en Barcelona: mercado y reparto de honorarios</h2>
+        <p>En la ciudad el comprador suele comparar <strong>varios distritos el mismo fin de semana</strong>: Eixample, Sants, Gràcia o municipios del cinturón. Si el anuncio no explica finca, planta y gastos de intermediación, pierdes visitas serias o te piden rebajas que no vienen del precio de mercado. Rangos orientativos 2026: <strong>2.800–4.800&nbsp;€/m²</strong> según barrio — una diferencia enorme entre Nou Barris y Pedralbes.</p>
+        <p>El modelo <strong>elige honorarios</strong> (6.000&nbsp;€ + IVA total o 3.000&nbsp;€ + 3.000&nbsp;€) encaja cuando quieres ser transparente en portal: el comprador entiende si asume parte del servicio o si ofreces venta <strong>sin honorarios de comprador</strong>. Nosotros hacemos el mismo trabajo de valoración, difusión, visitas filtradas y cierre; tú eliges el reparto antes de firmar.</p>
+        <p>Error habitual en Barcelona: copiar €/m² de un barrio vecino o de Idealista sin micro-zona. Priorizamos precio de salida coherente con cierres recientes en tu calle, no con el anuncio más caro del portal.</p>
+      </article>
+      <aside class="eh-local-aside">
+        <p class="eh-local-aside__label">Otras páginas en Barcelona</p>
+        <a class="eh-local-link" href="/comprar-piso-barcelona">Comprar piso en Barcelona con acompañamiento</a>
+        <a class="eh-local-link" href="/inmobiliaria-precio-fijo-barcelona">Inmobiliaria precio fijo para vender en Barcelona</a>
+        <p class="eh-local-note">Esta URL es la landing <strong>«elige honorarios»</strong> (6k o 3k+3k). La tarifa estándar de precio fijo en escritura (3.500&nbsp;€ + IVA) se explica en la página de precio fijo.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<!-- END eh-local -->
 
 <section class="eh-section" id="elige">
   <div class="container">
@@ -648,10 +695,14 @@
   <div class="container">
     <div class="footer-top" style="grid-template-columns:1.5fr 2fr 1fr">
       <div class="footer-brand"><img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat"/><p>Honorarios fijos en Barcelona · tú eliges el reparto con el comprador.</p></div>
-      <div class="footer-col footer-col--servicios"><h4>Venta</h4><ul>
-        <li><a href="/elige-honorarios-venta-barcelona">Elige honorarios</a></li>
+      <div class="footer-col footer-col--servicios"><h4>Venta · elige honorarios</h4><ul>
+        <li><a href="/elige-honorarios-venta-barcelona">Barcelona</a></li>
+        <li><a href="/elige-honorarios-venta-eixample-barcelona">l'Eixample</a></li>
+        <li><a href="/elige-honorarios-venta-les-corts-barcelona">Les Corts</a></li>
+        <li><a href="/elige-honorarios-venta-hospitalet-de-llobregat">L'Hospitalet</a></li>
+        <li><a href="/elige-honorarios-venta-cornella-de-llobregat">Cornellà</a></li>
+        <li><a href="/elige-honorarios-venta-badalona">Badalona</a></li>
         <li><a href="/vender">Hub vender · planes</a></li>
-        <li><a href="/venta-clasica-barcelona">Clásica</a></li>
       </ul></div>
       <div class="footer-col"><h4>Contacto</h4><ul><li><a href="tel:+34603656587">603 656 587</a></li><li><a href="mailto:info@nuevahabitat.com">info@nuevahabitat.com</a></li></ul></div>
     </div>
