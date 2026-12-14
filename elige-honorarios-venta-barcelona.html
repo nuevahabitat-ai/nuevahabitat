@@ -200,14 +200,15 @@
   .eh-profile--reverse .eh-profile__media{order:2}
   .eh-profile--reverse .eh-profile__body{order:1}
   .eh-profile__media{
-    overflow:hidden;border-radius:16px;background:#fff;border:1px solid var(--eh-sand);
-    display:flex;align-items:center;justify-content:center;min-height:200px
+    overflow:visible;border-radius:0;background:transparent;border:none;
+    display:flex;align-items:center;justify-content:center;min-height:0;padding:0
   }
   .eh-profile__media img{
-    display:block;width:100%;height:auto;max-height:520px;object-fit:contain;object-position:center
+    display:block;width:100%;height:auto;max-height:520px;object-fit:contain;object-position:center;
+    border:none;border-radius:0;box-shadow:none
   }
-  .eh-profile--portrait .eh-profile__media{min-height:min(520px,70vh)}
-  .eh-profile--landscape .eh-profile__media{min-height:min(320px,50vh)}
+  .eh-profile--portrait .eh-profile__media{min-height:0}
+  .eh-profile--landscape .eh-profile__media{min-height:0}
   .eh-profile--landscape .eh-profile__media img{max-height:360px}
   .eh-profile__tag{
     display:inline-block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
