@@ -678,14 +678,13 @@
     <div class="eh-form-band__copy fade-up">
       <p class="eh-kicker" style="margin-bottom:1rem">Contacto sin compromiso</p>
       <!-- BEGIN eh-form-copy -->
-      <h2>Te llamamos en Cornellà de Llobregat con tu reparto de honorarios</h2>
-      <p>Cuéntanos tu piso en Cornellà de Llobregat y si prefieres <strong>6.000&nbsp;€ + IVA</strong> todo vendedor o <strong>3.000&nbsp;€ + 3.000&nbsp;€</strong> con el comprador. Daniel o Sebastián responden en 24&nbsp;h laborables con valoración orientativa y propuesta clara.</p>
-      <p class="eh-form-note">También puedes usar el selector de arriba; el formulario envía la opción que tengas marcada.</p>
+      <h2>Te llamamos en Cornellà de Llobregat para valorar tu vivienda</h2>
+      <p><strong>Contáctanos</strong> y nos pondremos en contacto contigo para conocerte, hacer una entrevista y, cuando toque, <strong>ir a ver la vivienda</strong>. Daniel o Sebastián responden en 24&nbsp;h laborables.</p>
       <!-- END eh-form-copy -->
     </div>
     <div class="eh-form fade-up" id="valorar">
       <span class="eh-kicker" style="color:var(--gris-medio);margin-bottom:.5rem;display:block">Formulario</span>
-      <h3 class="eh-form-title">Solicitar valoración y propuesta</h3>
+      <h3 class="eh-form-title">Solicitar valoración de tu vivienda</h3>
       <form id="ehLeadForm" onsubmit="return ehLeadSubmit(event)">
         <label for="eh-nombre">Nombre</label>
         <input type="text" id="eh-nombre" placeholder="Nombre y apellidos *" required autocomplete="name"/>
@@ -693,16 +692,10 @@
         <input type="tel" id="eh-tel" placeholder="Teléfono *" required autocomplete="tel"/>
         <label for="eh-email">Email</label>
         <input type="email" id="eh-email" placeholder="Email (opcional)" autocomplete="email"/>
-        <label for="eh-zona">Zona del inmueble</label>
-        <input type="text" id="eh-zona" placeholder="Dirección, barrio o municipio"/>
-        <label for="eh-modo">Reparto de honorarios</label>
-        <select id="eh-modo" aria-describedby="eh-modo-hint">
-          <option value="vendedor">6.000 € + IVA · todo vendedor</option>
-          <option value="ambos">3.000 € + 3.000 € + IVA · reparto 50/50</option>
-          <option value="indeciso">Aún no lo sé · quiero asesoramiento</option>
-        </select>
-        <label for="eh-notas">Notas</label>
-        <textarea id="eh-notas" rows="3" placeholder="Plantas, metros, plazos…"></textarea>
+        <label for="eh-zona">Dirección de la vivienda</label>
+        <input type="text" id="eh-zona" placeholder="Calle, barrio o municipio"/>
+        <label for="eh-notas">Cuéntanos tu situación</label>
+        <textarea id="eh-notas" rows="3" placeholder="Motivo de la venta, plazos, plantas, metros…"></textarea>
         <button type="submit" id="eh-lead-btn" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:.25rem">Enviar · te llamamos</button>
       </form>
     </div>
@@ -852,8 +845,6 @@
     }).join('');
     wa.href = 'https://wa.me/34603656587?text=' + encodeURIComponent(c.wa);
     cta.href = '#valorar';
-    const sel = document.getElementById('eh-modo');
-    if (sel) sel.value = mode;
   }
   opts.forEach(o => o.addEventListener('click', () => setMode(o.dataset.mode)));
   setMode('vendedor');
@@ -869,8 +860,7 @@ async function ehLeadSubmit(e){
   btn.disabled = true;
   btn.textContent = 'Enviando…';
   const slug = document.body.dataset.nhLandingSlug || 'elige-honorarios-venta-barcelona';
-  const modo = document.getElementById('eh-modo')?.value || 'vendedor';
-  const modoTxt = { vendedor: '6k todo vendedor', ambos: '3k+3k reparto', indeciso: 'sin decidir' }[modo] || modo;
+  const modo = document.querySelector('.eh-option.is-active')?.dataset.mode || '';
   const ok = await nhSubmitLead({
     nombre: document.getElementById('eh-nombre').value,
     telefono: document.getElementById('eh-tel').value,
@@ -878,11 +868,10 @@ async function ehLeadSubmit(e){
     mensaje: [
       document.getElementById('eh-zona')?.value,
       document.getElementById('eh-notas')?.value,
-      'Reparto: ' + modoTxt,
     ].filter(Boolean).join(' · '),
     tipo: 'venta',
     origen: slug,
-    extra: { landing: slug, cluster: 'elige-honorarios', modo_honorarios: modo },
+    extra: { landing: slug, cluster: 'elige-honorarios', modo_honorarios: modo || undefined },
   });
   btn.disabled = false;
   btn.textContent = 'Enviar · te llamamos';

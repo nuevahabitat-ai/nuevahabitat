@@ -18,9 +18,8 @@ const LOCAL_MARK = {
 /** @param {typeof ZONAS[number]} z */
 function buildFormCopy(z) {
   return `<!-- BEGIN eh-form-copy -->
-      <h2>Te llamamos ${z.enZona} con tu reparto de honorarios</h2>
-      <p>Cuéntanos tu piso ${z.enZona} y si prefieres <strong>6.000&nbsp;€ + IVA</strong> todo vendedor o <strong>3.000&nbsp;€ + 3.000&nbsp;€</strong> con el comprador. Daniel o Sebastián responden en 24&nbsp;h laborables con valoración orientativa y propuesta clara.</p>
-      <p class="eh-form-note">También puedes usar el selector de arriba; el formulario envía la opción que tengas marcada.</p>
+      <h2>Te llamamos ${z.enZona} para valorar tu vivienda</h2>
+      <p><strong>Contáctanos</strong> y nos pondremos en contacto contigo para conocerte, hacer una entrevista y, cuando toque, <strong>ir a ver la vivienda</strong>. Daniel o Sebastián responden en 24&nbsp;h laborables.</p>
       <!-- END eh-form-copy -->`;
 }
 
