@@ -194,20 +194,29 @@
   .eh-cta{background:var(--eh-ink);color:#fff;text-align:center;padding:4rem 1.5rem}
   .eh-cta h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 1rem;color:#fff}
   .eh-cta p{color:rgba(255,255,255,.72);max-width:540px;margin:0 auto 1.5rem;line-height:1.65}
-  @media(max-width:960px){
+  /* Móvil: mismo corte que styles.css (768px) en toda la landing */
+  @media(max-width:768px){
     .eh-hero{grid-template-columns:1fr;min-height:auto}
-    .eh-hero-copy{max-width:640px;margin:0 auto;padding-top:5.5rem}
-    .eh-hero-visual{min-height:auto;padding:0 1.25rem 2rem}
-    .eh-hero-visual .eh-shot-main{min-height:min(68vh,480px);border-radius:18px}
+    .eh-hero-copy{max-width:100%;margin:0;padding:5.25rem 0 0}
+    .eh-hero-visual{min-height:auto;padding:1rem 0 1.75rem}
+    .eh-hero-visual .eh-shot-main{min-height:min(62vh,440px);border-radius:16px;width:100%}
     .eh-picker,.eh-summary,.eh-split,.eh-manifesto{grid-template-columns:1fr}
-    .eh-manifesto-img{min-height:240px}
+    .eh-manifesto-img{min-height:200px}
+    .eh-manifesto-body{padding:1.5rem 1.25rem}
     .eh-work-grid{grid-template-columns:1fr}
     .eh-photos{grid-template-columns:1fr}
     .eh-photo-card{min-height:200px}
+    .eh-section{padding:3rem 0}
+    .eh-section-head{margin-bottom:1.75rem;padding:0 .15rem}
+    .eh-option{padding:1.35rem 1.15rem}
+    .eh-summary{padding:1.35rem 1.2rem}
+    .eh-work-bridge{font-size:.875rem;padding:1.1rem 1.15rem}
     .eh-compare--desktop{display:none}
     .eh-compare-mobile{display:grid}
-    .eh-hero-actions{flex-direction:column;width:100%}
+    .eh-hero-actions{flex-direction:column;width:100%;align-items:stretch}
     .eh-hero-actions .btn{width:100%;justify-content:center;text-align:center}
+    .eh-cta .btn{display:inline-flex;width:100%;max-width:22rem;justify-content:center}
+    .eh-band{font-size:.8125rem;line-height:1.45;padding:.75rem 1rem}
   }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Agencia inmobiliaria de precio fijo en Barcelona · Tú eliges los honorarios","url":"https://www.nuevahabitat.com/elige-honorarios-venta-barcelona","description":"Honorarios fijos de intermediación 6.000 € + IVA: todo vendedor o reparto 3.000 € + 3.000 € con el comprador."},{"@type":"Service","name":"Venta con honorarios fijos y reparto elegible","provider":{"@type":"RealEstateAgent","name":"NuevaHabitat","url":"https://www.nuevahabitat.com","telephone":"+34603656587","address":{"@type":"PostalAddress","streetAddress":"Carrer de Mejía Lequerica, 42","addressLocality":"Barcelona","postalCode":"08028","addressCountry":"ES"}},"areaServed":"Barcelona","offers":{"@type":"Offer","price":"6000","priceCurrency":"EUR","description":"6.000 € + IVA total · opción reparto 3.000 € vendedor y 3.000 € comprador (+ IVA cada parte)"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué significa elegir quién paga los honorarios?","acceptedAnswer":{"@type":"Answer","text":"El servicio de intermediación tiene un importe fijo total de 6.000 € + IVA. Puedes asumirlo todo en la parte vendedora o repartir 3.000 € + IVA contigo y 3.000 € + IVA con el comprador."}},{"@type":"Question","name":"¿Es lo mismo que los planes digital o clásica?","acceptedAnswer":{"@type":"Answer","text":"Los planes digital, comercial y clásica definen el tipo de servicio y la cuota del vendedor. Esta página explica el modelo de reparto del honorario total entre vendedor y comprador; lo concretamos en contrato según tu operación."}}]}]}</script>
