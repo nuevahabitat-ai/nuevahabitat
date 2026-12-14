@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agencia inmobiliaria de precio fijo en Barcelona · Tú eliges los honorarios · NuevaHabitat</title>
+  <meta name="description" content="Nueva Habitat es una agencia distinta: buen servicio, precio fijo reducido y sin comisiones especulativas. En Barcelona, 6.000 € + IVA total o reparto 3.000 € vendedor + 3.000 € comprador."/>
+  <meta name="keywords" content="agencia precio fijo barcelona, honorarios fijos vender piso, repartir honorarios comprador vendedor, inmobiliaria sin comisión porcentaje barcelona"/>
+  <link rel="canonical" href="https://www.nuevahabitat.com/elige-honorarios-venta-barcelona"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="es_ES"/>
+  <meta property="og:title" content="Agencia inmobiliaria de precio fijo: tú eliges qué honorarios pagas por vender tu piso"/>
+  <meta property="og:description" content="6.000 € + IVA en total · todo vendedor o 3.000 € + 3.000 € con el comprador. Mismo servicio, tú eliges el reparto."/>
+  <meta property="og:url" content="https://www.nuevahabitat.com/elige-honorarios-venta-barcelona"/>
+  <meta property="og:image" content="https://www.nuevahabitat.com/imagenes/familia13.jpg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="icon" type="image/png" href="imagenes/Logo/logosinfondo2.png"/>
+  <style>
+    :root{
+      --eh-ink:#0d0d0d;
+      --eh-paper:#f6f1e8;
+      --eh-sand:#e8dfd0;
+      --eh-accent:#c9a227;
+      --eh-accent-soft:#f3e6bc;
+    }
+    .eh-page{background:var(--eh-paper);color:var(--eh-ink)}
+    .eh-hero{
+      display:grid;grid-template-columns:1.05fr .95fr;min-height:88vh;align-items:stretch;
+      background:var(--eh-ink);color:#fff;overflow:hidden;
+    }
+    .eh-hero-copy{padding:clamp(5.5rem,10vw,7.5rem) clamp(1.25rem,5vw,3.5rem) 3rem;max-width:640px}
+    .eh-kicker{
+      display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--eh-accent-soft);margin-bottom:1.25rem;font-weight:600
+    }
+    .eh-kicker::before{content:'';width:28px;height:2px;background:var(--eh-accent)}
+    .eh-hero h1{
+      font-family:var(--font-serif);font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.12;margin:0 0 1.1rem;font-weight:600
+    }
+    .eh-hero-lead{font-size:1.0625rem;line-height:1.75;color:rgba(255,255,255,.78);margin:0 0 1.75rem}
+    .eh-hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+    .eh-hero-note{font-size:.8125rem;color:rgba(255,255,255,.55);margin-top:1.25rem;max-width:38ch;line-height:1.55}
+    .eh-hero-visual{
+      position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.1fr .9fr;gap:.65rem;
+      padding:clamp(4.5rem,8vw,6rem) clamp(1rem,3vw,2rem) 2rem;
+    }
+    .eh-hero-visual img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+    .eh-hero-visual .eh-shot-main{grid-row:1/span 2;border:3px solid rgba(201,162,39,.35)}
+    .eh-hero-visual .eh-shot-b{transform:translateY(1.25rem)}
+    .eh-band{
+      background:linear-gradient(90deg,var(--eh-accent) 0%,#dbb84a 100%);
+      color:var(--eh-ink);text-align:center;padding:.85rem 1rem;font-weight:600;font-size:.9375rem
+    }
+  section.eh-section{padding:clamp(3.5rem,7vw,5.5rem) 0}
+  .eh-section-head{max-width:720px;margin:0 auto 2.5rem;text-align:center}
+  .eh-section-head h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.35rem);margin:0 0 .75rem}
+  .eh-section-head p{color:var(--gris-texto);line-height:1.7;margin:0;font-size:1rem}
+  .eh-picker{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;max-width:920px;margin:0 auto 2rem
+  }
+  .eh-option{
+    cursor:pointer;text-align:left;background:#fff;border:2px solid var(--eh-sand);border-radius:18px;padding:1.75rem 1.5rem;
+    transition:border-color .2s,box-shadow .2s,transform .15s;position:relative
+  }
+  .eh-option:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .eh-option.is-active{border-color:var(--eh-accent);box-shadow:0 0 0 4px var(--eh-accent-soft)}
+  .eh-option input{position:absolute;opacity:0;pointer-events:none}
+  .eh-option-tag{
+    font-size:.6875rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--gris-medio);margin-bottom:.5rem;display:block
+  }
+  .eh-option h3{font-family:var(--font-serif);font-size:1.35rem;margin:0 0 .65rem;line-height:1.25}
+  .eh-option .eh-price{font-size:1.75rem;font-weight:700;color:var(--eh-ink);margin-bottom:.35rem}
+  .eh-option .eh-price small{font-size:.875rem;font-weight:500;color:var(--gris-medio)}
+  .eh-option p{font-size:.9rem;color:var(--gris-texto);line-height:1.6;margin:0}
+  .eh-summary{
+    max-width:920px;margin:0 auto;background:var(--eh-ink);color:#fff;border-radius:20px;padding:1.75rem 2rem;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:center
+  }
+  .eh-summary h3{font-family:var(--font-serif);font-size:1.35rem;margin:0 0 .5rem}
+  .eh-summary p{margin:0;font-size:.9375rem;line-height:1.65;color:rgba(255,255,255,.75)}
+  .eh-summary-amounts{display:grid;gap:.65rem}
+  .eh-sum-row{
+    display:flex;justify-content:space-between;gap:1rem;padding:.65rem .85rem;background:rgba(255,255,255,.06);
+    border-radius:10px;font-size:.9375rem
+  }
+  .eh-sum-row strong{color:var(--eh-accent-soft)}
+  .eh-sum-total{border-top:1px solid rgba(255,255,255,.15);padding-top:.75rem;margin-top:.25rem;font-weight:600}
+  .eh-split{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center
+  }
+  .eh-split img{width:100%;border-radius:16px;object-fit:cover;min-height:320px;max-height:480px}
+  .eh-checklist{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.75rem}
+  .eh-checklist li{
+    padding-left:1.65rem;position:relative;font-size:.9375rem;line-height:1.55;color:var(--gris-texto)
+  }
+  .eh-checklist li::before{
+    content:'✓';position:absolute;left:0;top:0;color:#166534;font-weight:700;width:1.25rem;height:1.25rem;
+    background:#ecfdf5;border-radius:50%;display:grid;place-items:center;font-size:.7rem
+  }
+  .eh-photos{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem
+  }
+  .eh-photo-card{position:relative;border-radius:14px;overflow:hidden;min-height:220px}
+  .eh-photo-card img{width:100%;height:100%;object-fit:cover;display:block}
+  .eh-photo-card span{
+    position:absolute;left:0;right:0;bottom:0;padding:1rem;font-size:.8125rem;font-weight:600;color:#fff;
+    background:linear-gradient(transparent,rgba(0,0,0,.75))
+  }
+  .eh-compare{
+    background:#fff;border-radius:18px;border:1px solid var(--eh-sand);overflow:hidden;max-width:880px;margin:0 auto
+  }
+  .eh-compare table{width:100%;border-collapse:collapse;font-size:.9375rem}
+  .eh-compare th,.eh-compare td{padding:1rem 1.15rem;text-align:left;border-bottom:1px solid var(--eh-sand)}
+  .eh-compare th{background:var(--eh-ink);color:#fff;font-weight:600}
+  .eh-compare tr:last-child td{border-bottom:0}
+  .eh-compare .win{background:#f0fdf4;font-weight:600}
+  .eh-faq{max-width:760px;margin:0 auto;display:grid;gap:1rem}
+  .eh-faq details{background:#fff;border:1px solid var(--eh-sand);border-radius:12px;padding:1rem 1.15rem}
+  .eh-faq summary{cursor:pointer;font-weight:600;list-style:none}
+  .eh-faq summary::-webkit-details-marker{display:none}
+  .eh-faq p{margin:.75rem 0 0;font-size:.9375rem;line-height:1.65;color:var(--gris-texto)}
+  .eh-manifesto{
+    display:grid;grid-template-columns:.95fr 1.05fr;gap:0;align-items:stretch;background:#fff;
+    border-radius:22px;overflow:hidden;border:1px solid var(--eh-sand);max-width:1040px;margin:0 auto
+  }
+  .eh-manifesto-img{min-height:320px}
+  .eh-manifesto-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:inherit}
+  .eh-manifesto-body{padding:clamp(2rem,4vw,3rem)}
+  .eh-manifesto-body h2{font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 1rem;line-height:1.2}
+  .eh-manifesto-body>p{font-size:1rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1.5rem}
+  .eh-pillars{display:grid;gap:1rem}
+  .eh-pillar{
+    padding:1rem 1.1rem;border-radius:12px;background:var(--eh-paper);border-left:4px solid var(--eh-accent)
+  }
+  .eh-pillar strong{display:block;font-size:.9375rem;margin-bottom:.25rem;color:var(--eh-ink)}
+  .eh-pillar span{font-size:.875rem;line-height:1.55;color:var(--gris-texto)}
+  .eh-cta{background:var(--eh-ink);color:#fff;text-align:center;padding:4rem 1.5rem}
+  .eh-cta h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 1rem;color:#fff}
+  .eh-cta p{color:rgba(255,255,255,.72);max-width:540px;margin:0 auto 1.5rem;line-height:1.65}
+  @media(max-width:960px){
+    .eh-hero{grid-template-columns:1fr}
+    .eh-hero-visual{min-height:340px;padding-top:0}
+    .eh-hero-visual .eh-shot-b{transform:none}
+    .eh-picker,.eh-summary,.eh-split,.eh-manifesto{grid-template-columns:1fr}
+    .eh-manifesto-img{min-height:240px}
+    .eh-photos{grid-template-columns:1fr}
+    .eh-photo-card{min-height:200px}
+  }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Agencia inmobiliaria de precio fijo en Barcelona · Tú eliges los honorarios","url":"https://www.nuevahabitat.com/elige-honorarios-venta-barcelona","description":"Honorarios fijos de intermediación 6.000 € + IVA: todo vendedor o reparto 3.000 € + 3.000 € con el comprador."},{"@type":"Service","name":"Venta con honorarios fijos y reparto elegible","provider":{"@type":"RealEstateAgent","name":"NuevaHabitat","url":"https://www.nuevahabitat.com","telephone":"+34603656587","address":{"@type":"PostalAddress","streetAddress":"Carrer de Mejía Lequerica, 42","addressLocality":"Barcelona","postalCode":"08028","addressCountry":"ES"}},"areaServed":"Barcelona","offers":{"@type":"Offer","price":"6000","priceCurrency":"EUR","description":"6.000 € + IVA total · opción reparto 3.000 € vendedor y 3.000 € comprador (+ IVA cada parte)"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué significa elegir quién paga los honorarios?","acceptedAnswer":{"@type":"Answer","text":"El servicio de intermediación tiene un importe fijo total de 6.000 € + IVA. Puedes asumirlo todo en la parte vendedora o repartir 3.000 € + IVA contigo y 3.000 € + IVA con el comprador."}},{"@type":"Question","name":"¿Es lo mismo que los planes digital o clásica?","acceptedAnswer":{"@type":"Answer","text":"Los planes digital, comercial y clásica definen el tipo de servicio y la cuota del vendedor. Esta página explica el modelo de reparto del honorario total entre vendedor y comprador; lo concretamos en contrato según tu operación."}}]}]}</script>
+</head>
+<body class="eh-page">
+<nav id="navbar" class="scrolled" style="background:rgba(13,13,13,.97)">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo"><img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat"/><div class="nav-logo-divider"></div><div class="logo-text"><span class="logo-name">Nueva Habitat</span><span class="logo-sub">Barcelona</span></div></a>
+    <ul class="nav-links"><li><a href="/vender">Vender</a></li><li><a href="/venta-clasica-barcelona">Clásica</a></li><li><a href="/elige-honorarios-venta-barcelona" aria-current="page">Elige honorarios</a></li></ul>
+    <div class="nav-actions"><a href="#elige" class="nav-cta">Ver opciones</a></div>
+  </div>
+</nav>
+
+<header class="eh-hero">
+  <div class="eh-hero-copy fade-up">
+    <p class="eh-kicker">Nueva Habitat · Agencia distinta</p>
+    <h1>Agencia inmobiliaria de precio fijo: tú eliges qué honorarios pagas por vender tu piso</h1>
+    <p class="eh-hero-lead">Creemos en un <strong>buen servicio</strong> y en un <strong>precio fijo, reducido</strong> — no en comisiones que suben cuando sube el precio de tu casa. Un honorario total de <strong>6.000&nbsp;€ + IVA</strong> por la intermediación completa; tú decides si lo asumes en la parte vendedora o lo repartes al 50&nbsp;%: <strong>3.000&nbsp;€ + 3.000&nbsp;€</strong> (+ IVA cada parte).</p>
+    <div class="eh-hero-actions">
+      <a href="#elige" class="btn btn-gold">Elegir reparto</a>
+      <a href="/valoracion" class="btn btn-outline" style="border-color:rgba(255,255,255,.35);color:#fff">Valoración gratuita</a>
+    </div>
+    <p class="eh-hero-note">Ideal si quieres atraer compradores mostrando un reparto equilibrado, o si prefieres concentrar el coste en tu lado sin sorpresas.</p>
+  </div>
+  <div class="eh-hero-visual" aria-hidden="true">
+    <img class="eh-shot-main" src="imagenes/familia13.jpg" alt="Familia en un nuevo comienzo tras vender con tranquilidad" width="600" height="800" loading="eager"/>
+    <img src="imagenes/comercial2.jpg" alt="" width="400" height="280" loading="eager"/>
+    <img class="eh-shot-b" src="imagenes/familia3.jpg" alt="" width="400" height="320" loading="lazy"/>
+  </div>
+</header>
+
+<p class="eh-band">Buen trabajo, precio justo · Sin porcentajes especulativos · Tú eliges el reparto vendedor / comprador</p>
+
+<section class="eh-section" style="padding-bottom:2rem">
+  <div class="container">
+    <article class="eh-manifesto fade-up">
+      <div class="eh-manifesto-img">
+        <img src="imagenes/familia1.jpg" alt="Familia en su hogar" loading="lazy" width="520" height="640"/>
+      </div>
+      <div class="eh-manifesto-body">
+        <h2>Nueva Habitat es una inmobiliaria diferente</h2>
+        <p>Nació con ganas de <strong>salir del modelo tradicional</strong>: malas prácticas, letra pequeña y honorarios que crecen con el precio del inmueble como si fuera una comisión especulativa. Nosotros apostamos por lo contrario: <strong>trato claro, equipo implicado y un importe fijo</strong> que conoces antes de firmar.</p>
+        <div class="eh-pillars">
+          <div class="eh-pillar">
+            <strong>Buen servicio de verdad</strong>
+            <span>Valoración honesta, portales, filtrado de visitas, negociación y seguimiento hasta escritura. Queremos que vendas bien, no que pagues de más por una etiqueta.</span>
+          </div>
+          <div class="eh-pillar">
+            <strong>Precio fijo y reducido</strong>
+            <span>6.000&nbsp;€ + IVA en total por la intermediación — muy por debajo de un 3–6&nbsp;% sobre el precio de tu piso. Y tú eliges si lo asumes tú o lo compartes 3.000&nbsp;€ + 3.000&nbsp;€ con el comprador.</span>
+          </div>
+          <div class="eh-pillar">
+            <strong>Contra las comisiones infladas</strong>
+            <span>En Nueva Habitat el honorario no es un porcentaje oculto: es un precio cerrado. Así evitas sorpresas y el comprador entiende qué paga cada parte.</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="eh-section" id="elige">
+  <div class="container">
+    <div class="eh-section-head fade-up">
+      <h2>¿Todo el vendedor o 50&nbsp;% con el comprador?</h2>
+      <p>Selecciona el modelo antes de la visita comercial. Lo formalizamos en el contrato de intermediación; el comprador verá con claridad qué parte del honorario asume.</p>
+    </div>
+
+    <div class="eh-picker fade-up" role="radiogroup" aria-label="Modelo de pago de honorarios">
+      <label class="eh-option is-active" data-mode="vendedor">
+        <input type="radio" name="eh-mode" value="vendedor" checked/>
+        <span class="eh-option-tag">Opción A</span>
+        <h3>Todo en la parte vendedora</h3>
+        <p class="eh-price">6.000 € <small>+ IVA · total intermediación</small></p>
+        <p>El comprador no paga honorarios de agencia. Tú conoces el coste completo desde el primer día: útil si quieres un mensaje simple en el anuncio («sin honorarios de comprador»).</p>
+      </label>
+      <label class="eh-option" data-mode="ambos">
+        <input type="radio" name="eh-mode" value="ambos"/>
+        <span class="eh-option-tag">Opción B</span>
+        <h3>Reparto 50 / 50</h3>
+        <p class="eh-price">3.000 € + 3.000 € <small>+ IVA cada parte</small></p>
+        <p>Mitad del honorario fijo en la parte vendedora y mitad en la del comprador. Suele facilitar negociación cuando ambas partes comparten la gestión profesional de la venta.</p>
+      </label>
+    </div>
+
+    <div class="eh-summary fade-up" id="eh-summary">
+      <div>
+        <h3>Tu elección ahora</h3>
+        <p id="eh-summary-text">Honorarios de intermediación: <strong>6.000&nbsp;€ + IVA</strong> cargados en la operación del vendedor. El comprador paga <strong>0&nbsp;€</strong> de honorarios NuevaHabitat.</p>
+      </div>
+      <div class="eh-summary-amounts" id="eh-summary-rows">
+        <div class="eh-sum-row"><span>Parte vendedora</span><strong>6.000 € + IVA</strong></div>
+        <div class="eh-sum-row"><span>Parte compradora</span><strong>0 €</strong></div>
+        <div class="eh-sum-row eh-sum-total"><span>Total servicio</span><strong>6.000 € + IVA</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="eh-section" style="background:#fff">
+  <div class="container eh-split">
+    <div class="fade-up">
+      <h2 style="font-family:var(--font-serif);font-size:clamp(1.65rem,2.8vw,2.1rem);margin:0 0 1rem">Qué incluye el honorario fijo (da igual el reparto)</h2>
+      <p style="color:var(--gris-texto);line-height:1.7;margin:0">El importe total no depende del precio de tu piso ni de cuántos meses esté en venta. Cambia solo <em>quién</em> paga cada tramo, no <em>cuánto</em> cuesta el servicio.</p>
+      <ul class="eh-checklist">
+        <li>Valoración, estrategia de precio y preparación del anuncio</li>
+        <li>Publicación en Idealista, pisos.com y difusión a compradores cualificados</li>
+        <li>Filtrado de visitas, negociación y seguimiento hasta escritura</li>
+        <li>Panel del vendedor, documentación y FIRMACERT para reservas y arras</li>
+        <li>Pago fraccionado: 50&nbsp;% al contratar y 50&nbsp;% en escritura (según reparto elegido en cada parte)</li>
+      </ul>
+      <p style="margin-top:1.25rem;font-size:.875rem;color:var(--gris-medio)">También ofrecemos modalidades desde 1.999&nbsp;€ + IVA en la parte vendedor (<a href="/vender">planes digital, comercial y clásica</a>). Esta página resume el modelo de <strong>reparto del honorario</strong> cuando quieres decidir tú y el comprador quién paga cada parte.</p>
+    </div>
+    <img src="imagenes/comercial4.jpg" alt="Asesoramiento inmobiliario cercano en Barcelona" loading="lazy" class="fade-up"/>
+  </div>
+  <div class="container">
+    <div class="eh-photos fade-up">
+      <div class="eh-photo-card"><img src="imagenes/contrato1.jpg" alt="" loading="lazy"/><span>Contrato claro · sin letra pequeña</span></div>
+      <div class="eh-photo-card"><img src="imagenes/comercial2.jpg" alt="" loading="lazy"/><span>Equipo implicado, con ganas de hacerlo bien</span></div>
+      <div class="eh-photo-card"><img src="imagenes/familia2.jpg" alt="" loading="lazy"/><span>Tu venta, con tranquilidad para la familia</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="eh-section">
+  <div class="container">
+    <div class="eh-section-head fade-up">
+      <h2>Precio fijo frente a comisión del 3–6&nbsp;%</h2>
+      <p>En un piso de 350.000&nbsp;€, una comisión del 5&nbsp;% puede superar los 17.000&nbsp;€ + IVA. Aquí el techo del servicio es conocido: 6.000&nbsp;€ + IVA en total.</p>
+    </div>
+    <div class="eh-compare fade-up">
+      <table>
+        <thead><tr><th></th><th>NuevaHabitat (fijo)</th><th>Agencia % típica</th></tr></thead>
+        <tbody>
+          <tr><td>Piso 350.000&nbsp;€</td><td class="win">6.000&nbsp;€ + IVA total</td><td>~17.500&nbsp;€ + IVA (5&nbsp;%)</td></tr>
+          <tr><td>Depende del precio</td><td class="win">No</td><td>Sí</td></tr>
+          <tr><td>Reparto vendedor / comprador</td><td class="win">Tú eliges 6k o 3k+3k</td><td>Suele ir todo al vendedor</td></tr>
+          <tr><td>Transparencia en anuncio</td><td class="win">Honorarios explícitos</td><td>Variable</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="eh-section" style="background:#fff">
+  <div class="container">
+    <div class="eh-section-head fade-up"><h2>Preguntas frecuentes</h2></div>
+    <div class="eh-faq fade-up">
+      <details open>
+        <summary>¿En qué somos distintos de otras inmobiliarias?</summary>
+        <p>No cobramos un porcentaje que escala con el precio de tu piso. Trabajamos con <strong>honorario fijo y reducido</strong>, contrato transparente y un equipo en Barcelona que quiere hacer bien el trabajo — no inflar la comisión porque el mercado lo permita.</p>
+      </details>
+      <details>
+        <summary>¿Los 6.000&nbsp;€ incluyen IVA?</summary>
+        <p>No. Los importes son <strong>6.000&nbsp;€ + IVA</strong> en total (o <strong>3.000&nbsp;€ + IVA</strong> por parte en el reparto 50/50). En escritura verás el desglose legal correspondiente.</p>
+      </details>
+      <details>
+        <summary>¿Puedo cambiar de opinión después?</summary>
+        <p>Hasta firmar el contrato de intermediación puedes ajustar el reparto con tu gestor. Una vez acordado con el comprador en la operación, se mantiene para evitar confusiones en visitas y reserva.</p>
+      </details>
+      <details>
+        <summary>¿En qué se diferencia de «solo comprador paga» u otros importes?</summary>
+        <p>Esta landing resume el modelo que muchos propietarios piden en Barcelona: <strong>precio fijo total</strong> y decisión entre asumirlo todo o repartir mitad y mitad. Otros esquemas (solo comprador, importes personalizados) se gestionan en operaciones concretas desde el panel.</p>
+      </details>
+      <details>
+        <summary>¿Cómo empiezo?</summary>
+        <p>Pide una <a href="/valoracion">valoración gratuita</a> o escríbenos por WhatsApp indicando si prefieres opción A (todo vendedor) u opción B (3.000&nbsp;€ + 3.000&nbsp;€).</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="eh-cta fade-up">
+  <h2>Cuéntanos qué reparto prefieres</h2>
+  <p>Te enviamos propuesta con el mismo honorario fijo y el desglose vendedor / comprador que hayas elegido.</p>
+  <a href="#" class="btn btn-gold" id="eh-cta-registro">Solicitar información</a>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top" style="grid-template-columns:1.5fr 2fr 1fr">
+      <div class="footer-brand"><img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat"/><p>Honorarios fijos en Barcelona · tú eliges el reparto con el comprador.</p></div>
+      <div class="footer-col footer-col--servicios"><h4>Venta</h4><ul>
+        <li><a href="/elige-honorarios-venta-barcelona">Elige honorarios</a></li>
+        <li><a href="/vender">Hub vender · planes</a></li>
+        <li><a href="/venta-clasica-barcelona">Clásica</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contacto</h4><ul><li><a href="tel:+34603656587">603 656 587</a></li><li><a href="mailto:info@nuevahabitat.com">info@nuevahabitat.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NuevaHabitat</p><div class="footer-bottom-links"><a href="/privacidad">Privacidad</a><a href="/aviso-legal">Aviso legal</a></div></div>
+  </div>
+</footer>
+
+<div class="whatsapp-float"><div class="whatsapp-tooltip">¿6k vendedor o 3k+3k?</div>
+<a id="eh-wa" href="https://wa.me/34603656587?text=Hola%2C%20quiero%20vender%20en%20Barcelona%20con%20honorarios%20fijos.%20Prefiero%20que%20pague%20todo%20el%20vendedor%20(6.000%20%E2%82%AC%20%2B%20IVA)." class="whatsapp-btn" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div>
+
+<script>
+(function(){
+  const opts = document.querySelectorAll('.eh-option');
+  const summaryText = document.getElementById('eh-summary-text');
+  const rows = document.getElementById('eh-summary-rows');
+  const wa = document.getElementById('eh-wa');
+  const cta = document.getElementById('eh-cta-registro');
+  const copy = {
+    vendedor: {
+      html: 'Honorarios de intermediación: <strong>6.000&nbsp;€ + IVA</strong> cargados en la operación del vendedor. El comprador paga <strong>0&nbsp;€</strong> de honorarios NuevaHabitat.',
+      rows: [['Parte vendedora','6.000 € + IVA'],['Parte compradora','0 €'],['Total servicio','6.000 € + IVA']],
+      wa: 'Hola, quiero vender en Barcelona con honorarios fijos. Prefiero que pague todo el vendedor (6.000 € + IVA).',
+      reg: '/valoracion?origen=elige-honorarios&modo=vendedor'
+    },
+    ambos: {
+      html: 'Reparto <strong>50 / 50</strong>: <strong>3.000&nbsp;€ + IVA</strong> en la parte vendedora y <strong>3.000&nbsp;€ + IVA</strong> en la del comprador. Total del servicio: <strong>6.000&nbsp;€ + IVA</strong>.',
+      rows: [['Parte vendedora','3.000 € + IVA'],['Parte compradora','3.000 € + IVA'],['Total servicio','6.000 € + IVA']],
+      wa: 'Hola, quiero vender en Barcelona con honorarios fijos repartidos: 3.000 € + IVA vendedor y 3.000 € + IVA comprador.',
+      reg: '/valoracion?origen=elige-honorarios&modo=ambos'
+    }
+  };
+  function setMode(mode){
+    opts.forEach(o => o.classList.toggle('is-active', o.dataset.mode === mode));
+    const c = copy[mode] || copy.vendedor;
+    summaryText.innerHTML = c.html;
+    rows.innerHTML = c.rows.map((r,i) => {
+      const cls = i === c.rows.length - 1 ? ' eh-sum-total' : '';
+      return '<div class="eh-sum-row'+cls+'"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>';
+    }).join('');
+    wa.href = 'https://wa.me/34603656587?text=' + encodeURIComponent(c.wa);
+    cta.href = c.reg;
+  }
+  opts.forEach(o => o.addEventListener('click', () => setMode(o.dataset.mode)));
+  setMode('vendedor');
+})();
+</script>
+<script src="js/site-config.js"></script>
+<script src="js/ga-config.js"></script>
+<script src="js/gtag-init.js"></script>
+<script src="js/analytics-events.js"></script>
+<script src="js/seo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
