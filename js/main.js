@@ -858,9 +858,9 @@ window.nhCookiePrefs = function (mode) {
   const SEALS = [
     { src: 'Sello-Confianza-Online.png', alt: 'Sello Confianza Online', cls: '' },
     { src: 'api.jpg', alt: 'Agente de la Propiedad Inmobiliaria — API', cls: '' },
+    { src: 'efqm500.png', alt: 'EFQM 500+ Excelencia', cls: 'footer-trust-tall' },
     { src: 'RGPD.jpg', alt: 'Cumplimiento RGPD', cls: 'footer-trust-wide' },
     { src: 'pyme_innovadora_meic-SP_web.png', alt: 'PYME Innovadora — Ministerio de Ciencia e Innovación', cls: 'footer-trust-wide' },
-    { src: 'efqm500.png', alt: 'EFQM 500+ Excelencia', cls: 'footer-trust-tall' },
     { src: 'banner-consejo.jpg', alt: 'Consejo General de los Colegios de Agentes de la Propiedad Inmobiliaria de España', cls: 'footer-trust-wide' },
   ];
 
