@@ -15,6 +15,10 @@
     "api/**/*.js": {
       "includeFiles": "lib/server/**",
       "maxDuration": 60
+    },
+    "api/google-reviews.js": {
+      "includeFiles": "data/google-reviews.json",
+      "maxDuration": 30
     }
   },
   "cleanUrls": true,

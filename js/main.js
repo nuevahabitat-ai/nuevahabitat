@@ -1026,3 +1026,16 @@ window.nhCookiePrefs = function (mode) {
     loadInstaller();
   }
 })();
+
+/* ── Reseñas Google (widget tras testimonios) ─────────────── */
+(function initNhGoogleReviewsLoader() {
+  const path = (location.pathname || '/').replace(/\.html$/, '');
+  if (/^\/(panel|admin-panel|login)(\/|$)/.test(path)) return;
+  if (document.body?.dataset?.nhNoGoogleReviews === '1') return;
+  if (document.querySelector('script[src*="nh-google-reviews"]')) return;
+
+  const s = document.createElement('script');
+  s.src = '/js/nh-google-reviews.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();

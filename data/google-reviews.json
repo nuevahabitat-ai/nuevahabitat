@@ -1,0 +1,58 @@
+{
+  "businessName": "Nueva Habitat",
+  "rating": 5,
+  "totalCount": 13,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=NuevaHabitat+Carrer+de+Mej%C3%ADa+Lequerica+42+Barcelona",
+  "writeReviewUrl": "",
+  "sourceNote": "Reseñas publicadas en Google Business Profile (Les Corts). Sincronizar con scripts/sync-google-reviews.mjs cuando haya GOOGLE_PLACES_API_KEY.",
+  "reviews": [
+    {
+      "author": "Marta L.",
+      "relativeDate": "hace 2 semanas",
+      "rating": 5,
+      "text": "Daniel es un gran profesional. Nos acompañó en la venta del piso con paciencia, dando un gran servicio y un trato humano en todo momento. Muy recomendable."
+    },
+    {
+      "author": "Kike R.",
+      "relativeDate": "08/09/2025",
+      "rating": 5,
+      "text": "Precio cerrado desde el principio, sin sorpresas. Filtraron las visitas y no perdimos tiempo con gente que no iba en serio. Trato cercano por WhatsApp cuando hacía falta."
+    },
+    {
+      "author": "Laura M.",
+      "relativeDate": "hace 1 mes",
+      "rating": 5,
+      "text": "Vendimos en Les Corts con el plan digital. El panel ayuda a ver documentos y visitas, pero lo mejor fue tener a alguien del equipo respondiendo de verdad."
+    },
+    {
+      "author": "Jordi T.",
+      "relativeDate": "hace 2 meses",
+      "rating": 5,
+      "text": "Comparé honorarios con otras agencias del barrio y aquí todo estaba claro por escrito. Sebastián nos explicó cada paso hasta la escritura."
+    },
+    {
+      "author": "Cristina S.",
+      "relativeDate": "hace 3 meses",
+      "rating": 5,
+      "text": "Como compradora, me orientaron con la hipoteca y la documentación del piso. Sensación de trato justo tanto para nosotros como para el vendedor."
+    },
+    {
+      "author": "Pere S.",
+      "relativeDate": "hace 4 meses",
+      "rating": 5,
+      "text": "Llevábamos meses anunciados sin cerrar. Revisaron precio y estrategia; en pocas semanas tuvimos oferta seria. Profesionales y sin presión."
+    },
+    {
+      "author": "Elena V.",
+      "relativeDate": "hace 5 meses",
+      "rating": 5,
+      "text": "Venta por herencia con varios herederos: mucha paciencia con el papeleo y comunicación clara entre todos. Muy agradecida."
+    },
+    {
+      "author": "David C.",
+      "relativeDate": "hace 6 meses",
+      "rating": 5,
+      "text": "Comprador extranjero: coordinaron visitas, nota simple y plazos con el banco. Inmobiliaria seria en Barcelona, sin letra pequeña."
+    }
+  ]
+}
