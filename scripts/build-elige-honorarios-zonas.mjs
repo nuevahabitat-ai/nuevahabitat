@@ -15,15 +15,6 @@ const LOCAL_MARK = {
 };
 
 /** @param {typeof ZONAS[number]} z */
-/** @param {typeof ZONAS[number]} z */
-function buildFormCopy(z) {
-  return `<!-- BEGIN eh-form-copy -->
-      <h2>Te llamamos ${z.enZona} para valorar tu vivienda</h2>
-      <p><strong>Contáctanos</strong> y nos pondremos en contacto contigo para conocerte, hacer una entrevista y, cuando toque, <strong>ir a ver la vivienda</strong>. Daniel o Sebastián responden en 24&nbsp;h laborables.</p>
-      <!-- END eh-form-copy -->`;
-}
-
-/** @param {typeof ZONAS[number]} z */
 function buildLocalSection(z) {
   const paras = z.localParas.map((p) => `<p>${p}</p>`).join('\n        ');
   return `${LOCAL_MARK.start}
@@ -195,54 +186,20 @@ const ZONAS = [
   },
 ];
 
-function replaceMarkedBlock(html, startMark, endMark, innerHtml, label) {
-  const re = new RegExp(`${startMark}[\\s\\S]*?${endMark}`);
+function replaceLocalBlock(html, localHtml) {
+  const re = /<!-- BEGIN eh-local -->[\s\S]*?<!-- END eh-local -->/;
   if (!re.test(html)) {
-    throw new Error(`Plantilla sin marcadores ${label}`);
+    throw new Error('Plantilla sin marcadores eh-local');
   }
-  return html.replace(re, innerHtml);
-}
-
-function applyCurrentSlug(html, slug) {
-  return html
-    .replace(
-      '<link rel="canonical" href="https://www.nuevahabitat.com/elige-honorarios-venta-barcelona"/>',
-      `<link rel="canonical" href="https://www.nuevahabitat.com/${slug}"/>`,
-    )
-    .replace(
-      '<meta property="og:url" content="https://www.nuevahabitat.com/elige-honorarios-venta-barcelona"/>',
-      `<meta property="og:url" content="https://www.nuevahabitat.com/${slug}"/>`,
-    )
-    .replace(
-      '"url":"https://www.nuevahabitat.com/elige-honorarios-venta-barcelona"',
-      `"url":"https://www.nuevahabitat.com/${slug}"`,
-    )
-    .replace(
-      '<a href="/elige-honorarios-venta-barcelona" aria-current="page">',
-      `<a href="/${slug}" aria-current="page">`,
-    )
-    .replace(
-      'data-nh-landing-slug="elige-honorarios-venta-barcelona"',
-      `data-nh-landing-slug="${slug}"`,
-    );
+  return html.replace(re, localHtml);
 }
 
 function applyZona(template, z) {
-  let html = replaceMarkedBlock(
-    template,
-    '<!-- BEGIN eh-local -->',
-    '<!-- END eh-local -->',
-    buildLocalSection(z),
-    'eh-local',
-  );
-  html = replaceMarkedBlock(
-    html,
-    '<!-- BEGIN eh-form-copy -->',
-    '<!-- END eh-form-copy -->',
-    buildFormCopy(z),
-    'eh-form-copy',
-  );
-  html = applyCurrentSlug(html, z.slug);
+  const baseSlug = 'elige-honorarios-venta-barcelona';
+  let html = replaceLocalBlock(template, buildLocalSection(z));
+
+  html = html.split(baseSlug).join(z.slug);
+  html = html.split('elige-honorarios-venta-barcelona.html').join(`${z.slug}.html`);
 
   html = html.replace(
     /<title>Agencia inmobiliaria de precio fijo en Barcelona ·/,

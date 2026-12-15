@@ -155,44 +155,7 @@
     transition:border-color .2s,background .2s
   }
   a.eh-local-link:last-of-type{margin-bottom:0}
-  a.eh-local-link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(201,162,39,.55)}
-  a.eh-local-link:hover{border-color:var(--eh-accent);background:var(--eh-accent-soft);text-decoration-color:var(--eh-accent)}
-  .eh-form-band__grid{
-    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,400px);gap:2rem;align-items:start;
-    max-width:1020px;margin:0 auto
-  }
-  .eh-form-band__copy h2{font-family:var(--font-serif);font-size:clamp(1.5rem,2.8vw,2.1rem);margin:0 0 1rem;line-height:1.22;color:#fff}
-  .eh-form-band__copy p{margin:0 0 .85rem;line-height:1.68;color:rgba(255,255,255,.78);font-size:.97rem}
-  .eh-form-band__copy p.eh-form-note{font-size:.85rem;opacity:.9;margin-bottom:0}
-  .eh-form{background:#fff;color:var(--eh-ink);border-radius:18px;padding:1.75rem 1.5rem;box-shadow:0 14px 44px rgba(0,0,0,.22)}
-  .eh-form .eh-form-title{font-family:var(--font-serif);font-size:1.35rem;margin:.25rem 0 1rem;line-height:1.25}
-  .eh-form label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-medio);margin:-.35rem 0 .35rem}
-  .eh-form input,.eh-form textarea,.eh-form select{
-    width:100%;padding:.8rem .95rem;border:1.5px solid var(--eh-sand);border-radius:10px;font-size:.9375rem;margin-bottom:.85rem;font-family:inherit
-  }
-  .eh-form textarea{resize:vertical;min-height:76px}
-  .eh-sticky-cta{
-    position:fixed;bottom:env(safe-area-inset-bottom,0);left:0;right:0;z-index:998;padding:.65rem 1rem;
-    background:rgba(246,241,232,.97);backdrop-filter:blur(10px);border-top:1px solid var(--eh-sand);
-    box-shadow:0 -4px 20px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .3s ease;pointer-events:none
-  }
-  .eh-sticky-cta.is-visible{transform:translateY(0);pointer-events:auto}
-  .eh-sticky-cta .btn{width:100%;justify-content:center}
-  .eh-office-band{margin-top:2.75rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.14)}
-  .eh-office-grid{
-    display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:2rem;align-items:stretch;
-    max-width:1020px;margin:0 auto
-  }
-  .eh-office-copy h3{font-family:var(--font-serif);font-size:clamp(1.35rem,2.4vw,1.65rem);margin:0 0 .85rem;color:#fff;line-height:1.25}
-  .eh-office-copy p{color:rgba(255,255,255,.78);line-height:1.68;font-size:.95rem;margin:0 0 1rem}
-  .eh-office-address{font-style:normal;line-height:1.65;color:var(--eh-accent-soft);margin:0 0 1.15rem;font-size:1.02rem}
-  .eh-office-address strong{color:#fff;font-weight:600}
-  .eh-office-meta{font-size:.875rem;color:rgba(255,255,255,.55);margin:0 0 1.25rem;line-height:1.55}
-  .eh-office-actions{display:flex;flex-wrap:wrap;gap:.65rem}
-  .eh-office-actions .btn-outline{border-color:rgba(255,255,255,.4);color:#fff}
-  .eh-office-actions .btn-outline:hover{background:rgba(255,255,255,.08)}
-  .eh-office-map{border-radius:16px;overflow:hidden;border:2px solid rgba(201,162,39,.4);min-height:min(52vw,320px);background:#1a1a1a;box-shadow:0 12px 36px rgba(0,0,0,.35)}
-  .eh-office-map iframe{width:100%;height:100%;min-height:min(52vw,320px);border:0;display:block}
+  a.eh-local-link:hover{border-color:var(--eh-accent);background:var(--eh-accent-soft)}
   .eh-local-note{
     font-size:.8125rem;line-height:1.55;color:var(--gris-medio);margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--eh-sand)
   }
@@ -312,9 +275,6 @@
     .eh-hero-actions{flex-direction:column;width:100%;align-items:stretch}
     .eh-hero-actions .btn{width:100%;justify-content:center;text-align:center}
     .eh-cta .btn{display:inline-flex;width:100%;max-width:22rem;justify-content:center}
-    .eh-form-band__grid,.eh-office-grid{grid-template-columns:1fr}
-    .eh-form input,.eh-form textarea,.eh-form select{font-size:16px}
-    .eh-sticky-cta{bottom:0}
     .eh-band{font-size:.8125rem;line-height:1.45;padding:.75rem 1rem}
     .eh-profile{grid-template-columns:1fr;gap:1.15rem;margin-bottom:2.5rem;padding-bottom:2.5rem}
     .eh-profile--reverse .eh-profile__media,.eh-profile--reverse .eh-profile__body{order:unset}
@@ -327,12 +287,12 @@
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Agencia inmobiliaria de precio fijo en L'Hospitalet de Llobregat · Tú eliges los honorarios","url":"https://www.nuevahabitat.com/elige-honorarios-venta-hospitalet-de-llobregat","description":"Honorarios fijos de intermediación 6.000 € + IVA: todo vendedor o reparto 3.000 € + 3.000 € con el comprador."},{"@type":"Service","name":"Venta con honorarios fijos y reparto elegible","provider":{"@type":"RealEstateAgent","name":"NuevaHabitat","url":"https://www.nuevahabitat.com","telephone":"+34603656587","address":{"@type":"PostalAddress","streetAddress":"Carrer de Mejía Lequerica, 42","addressLocality":"Barcelona","postalCode":"08028","addressCountry":"ES"}},"areaServed":"L'Hospitalet de Llobregat","offers":{"@type":"Offer","price":"6000","priceCurrency":"EUR","description":"6.000 € + IVA total · opción reparto 3.000 € vendedor y 3.000 € comprador (+ IVA cada parte)"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué significa elegir quién paga los honorarios?","acceptedAnswer":{"@type":"Answer","text":"El servicio de intermediación tiene un importe fijo total de 6.000 € + IVA. Puedes asumirlo todo en la parte vendedora o repartir 3.000 € + IVA contigo y 3.000 € + IVA con el comprador."}},{"@type":"Question","name":"¿Es lo mismo que los planes digital o clásica?","acceptedAnswer":{"@type":"Answer","text":"Los planes digital, comercial y clásica definen el tipo de servicio y la cuota del vendedor. Esta página explica el modelo de reparto del honorario total entre vendedor y comprador; lo concretamos en contrato según tu operación."}}]}]}</script>
 </head>
-<body class="eh-page" data-nh-landing-slug="elige-honorarios-venta-hospitalet-de-llobregat">
+<body class="eh-page">
 <nav id="navbar" class="scrolled" style="background:rgba(13,13,13,.97)">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat"/><div class="nav-logo-divider"></div><div class="logo-text"><span class="logo-name">Nueva Habitat</span><span class="logo-sub">L'Hospitalet</span></div></a>
     <ul class="nav-links"><li><a href="/vender">Vender</a></li><li><a href="/venta-clasica-barcelona">Clásica</a></li><li><a href="/elige-honorarios-venta-hospitalet-de-llobregat" aria-current="page">Elige honorarios</a></li></ul>
-    <div class="nav-actions"><a href="#elige" class="btn btn-outline" style="padding:.45rem .9rem;font-size:.875rem">Opciones</a><a href="#valorar" class="nav-cta">Contacto</a></div>
+    <div class="nav-actions"><a href="#elige" class="nav-cta">Ver opciones</a></div>
   </div>
 </nav>
 
@@ -673,63 +633,6 @@
   </div>
 </section>
 
-<section class="eh-section eh-form-band" id="contacto" style="background:var(--eh-ink);color:#fff;padding:clamp(3.5rem,7vw,5rem) 0">
-  <div class="container eh-form-band__grid">
-    <div class="eh-form-band__copy fade-up">
-      <p class="eh-kicker" style="margin-bottom:1rem">Contacto sin compromiso</p>
-      <!-- BEGIN eh-form-copy -->
-      <h2>Te llamamos en L'Hospitalet de Llobregat para valorar tu vivienda</h2>
-      <p><strong>Contáctanos</strong> y nos pondremos en contacto contigo para conocerte, hacer una entrevista y, cuando toque, <strong>ir a ver la vivienda</strong>. Daniel o Sebastián responden en 24&nbsp;h laborables.</p>
-      <!-- END eh-form-copy -->
-    </div>
-    <div class="eh-form fade-up" id="valorar">
-      <span class="eh-kicker" style="color:var(--gris-medio);margin-bottom:.5rem;display:block">Formulario</span>
-      <h3 class="eh-form-title">Solicitar valoración de tu vivienda</h3>
-      <form id="ehLeadForm" onsubmit="return ehLeadSubmit(event)">
-        <label for="eh-nombre">Nombre</label>
-        <input type="text" id="eh-nombre" placeholder="Nombre y apellidos *" required autocomplete="name"/>
-        <label for="eh-tel">Teléfono</label>
-        <input type="tel" id="eh-tel" placeholder="Teléfono *" required autocomplete="tel"/>
-        <label for="eh-email">Email</label>
-        <input type="email" id="eh-email" placeholder="Email (opcional)" autocomplete="email"/>
-        <label for="eh-zona">Dirección de la vivienda</label>
-        <input type="text" id="eh-zona" placeholder="Calle, barrio o municipio"/>
-        <label for="eh-notas">Cuéntanos tu situación</label>
-        <textarea id="eh-notas" rows="3" placeholder="Motivo de la venta, plazos, plantas, metros…"></textarea>
-        <button type="submit" id="eh-lead-btn" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:.25rem">Enviar · te llamamos</button>
-      </form>
-    </div>
-  </div>
-  <div class="container eh-office-band fade-up" id="despacho">
-    <div class="eh-office-grid">
-      <div class="eh-office-copy">
-        <p class="eh-kicker" style="margin-bottom:.85rem">Nuestro despacho</p>
-        <h3>Te esperamos en Les Corts, Barcelona</h3>
-        <p>Si prefieres hablar en persona del reparto de honorarios, la valoración de tu piso o el plan de venta, <strong>te invitamos a visitarnos</strong> en nuestra oficina del distrito de <strong>Les Corts</strong>. Sin cita previa en horario de atención, o con cita si nos escribes antes por teléfono o WhatsApp.</p>
-        <address class="eh-office-address">
-          <strong>Nueva Habitat</strong><br/>
-          Carrer de Mejía Lequerica, 42<br/>
-          08028 Barcelona · Les Corts
-        </address>
-        <p class="eh-office-meta">Metro <strong>L3 Zona Universitària</strong> y <strong>L3 Les Corts</strong> · Aparcamiento en calle según zona azul/verde.</p>
-        <div class="eh-office-actions">
-          <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Carrer+de+Mej%C3%ADa+Lequerica,+42,+08028+Barcelona" target="_blank" rel="noopener">Abrir en Google Maps</a>
-          <a class="btn btn-outline" href="tel:+34603656587">Llamar antes de venir</a>
-        </div>
-      </div>
-      <div class="eh-office-map" aria-label="Mapa del despacho Nueva Habitat en Mejía Lequerica">
-        <iframe
-          title="Mapa — Carrer de Mejía Lequerica 42, Les Corts, Barcelona"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=Carrer+de+Mej%C3%ADa+Lequerica,+42,+08028+Barcelona&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-          allowfullscreen
-        ></iframe>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="eh-section" style="background:#fff">
   <div class="container">
     <div class="eh-section-head fade-up"><h2>Preguntas frecuentes</h2><p>Todo lo que suelen preguntarnos sobre honorarios fijos y reparto vendedor / comprador.</p></div>
@@ -785,19 +688,15 @@
 <section class="eh-cta fade-up">
   <h2>Cuéntanos qué reparto prefieres</h2>
   <p>Te enviamos propuesta con el mismo honorario fijo y el desglose vendedor / comprador que hayas elegido.</p>
-  <a href="#valorar" class="btn btn-gold" id="eh-cta-registro">Ir al formulario</a>
+  <a href="#" class="btn btn-gold" id="eh-cta-registro">Solicitar información</a>
 </section>
-
-<div class="eh-sticky-cta" id="eh-sticky-cta" aria-hidden="true">
-  <a href="#valorar" class="btn btn-gold">Solicitar valoración gratuita</a>
-</div>
 
 <footer>
   <div class="container">
     <div class="footer-top" style="grid-template-columns:1.5fr 2fr 1fr">
       <div class="footer-brand"><img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat"/><p>Honorarios fijos en L'Hospitalet de Llobregat · tú eliges el reparto con el comprador.</p></div>
       <div class="footer-col footer-col--servicios"><h4>Venta · elige honorarios</h4><ul>
-        <li><a href="/elige-honorarios-venta-barcelona">Barcelona</a></li>
+        <li><a href="/elige-honorarios-venta-hospitalet-de-llobregat">Barcelona</a></li>
         <li><a href="/elige-honorarios-venta-eixample-barcelona">l'Eixample</a></li>
         <li><a href="/elige-honorarios-venta-les-corts-barcelona">Les Corts</a></li>
         <li><a href="/elige-honorarios-venta-hospitalet-de-llobregat">L'Hospitalet</a></li>
@@ -844,57 +743,10 @@
       return '<div class="eh-sum-row'+cls+'"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>';
     }).join('');
     wa.href = 'https://wa.me/34603656587?text=' + encodeURIComponent(c.wa);
-    cta.href = '#valorar';
+    cta.href = c.reg;
   }
   opts.forEach(o => o.addEventListener('click', () => setMode(o.dataset.mode)));
   setMode('vendedor');
-})();
-
-async function ehLeadSubmit(e){
-  e.preventDefault();
-  const btn = document.getElementById('eh-lead-btn');
-  if (!btn || typeof nhSubmitLead !== 'function') {
-    window.location.href = '/valoracion?origen=elige-honorarios';
-    return false;
-  }
-  btn.disabled = true;
-  btn.textContent = 'Enviando…';
-  const slug = document.body.dataset.nhLandingSlug || 'elige-honorarios-venta-barcelona';
-  const modo = document.querySelector('.eh-option.is-active')?.dataset.mode || '';
-  const ok = await nhSubmitLead({
-    nombre: document.getElementById('eh-nombre').value,
-    telefono: document.getElementById('eh-tel').value,
-    email: document.getElementById('eh-email').value,
-    mensaje: [
-      document.getElementById('eh-zona')?.value,
-      document.getElementById('eh-notas')?.value,
-    ].filter(Boolean).join(' · '),
-    tipo: 'venta',
-    origen: slug,
-    extra: { landing: slug, cluster: 'elige-honorarios', modo_honorarios: modo || undefined },
-  });
-  btn.disabled = false;
-  btn.textContent = 'Enviar · te llamamos';
-  if (ok) {
-    const q = new URLSearchParams({ origen: slug, landing: slug, cluster: 'elige-honorarios', modo });
-    window.location.href = '/gracias?' + q.toString();
-  }
-  return false;
-}
-
-(function(){
-  const sticky = document.getElementById('eh-sticky-cta');
-  const formEl = document.getElementById('valorar');
-  if (!sticky || !formEl) return;
-  const show = () => {
-    const r = formEl.getBoundingClientRect();
-    const pastHero = window.scrollY > window.innerHeight * 0.45;
-    const formVisible = r.top < window.innerHeight && r.bottom > 0;
-    sticky.classList.toggle('is-visible', pastHero && !formVisible);
-    sticky.setAttribute('aria-hidden', pastHero && !formVisible ? 'false' : 'true');
-  };
-  window.addEventListener('scroll', show, { passive: true });
-  show();
 })();
 </script>
 <script src="js/site-config.js"></script>
@@ -903,8 +755,5 @@ async function ehLeadSubmit(e){
 <script src="js/analytics-events.js"></script>
 <script src="js/seo.js"></script>
 <script src="js/main.js"></script>
-<script defer src="js/supabase.js"></script>
-<script defer src="js/notify.js"></script>
-<script defer src="js/leads.js"></script>
 </body>
 </html>
