@@ -9,7 +9,7 @@
   <meta property="og:url" content="https://www.nuevahabitat.com/nosotros" />
   <meta property="og:title" content="Quiénes somos · Nueva Habitat Barcelona" />
   <meta property="og:description" content="Agentes con vocación inmobiliaria. Servicio justo, claro y transparente — sin honorarios desorbitados ni letra pequeña." />
-  <meta property="og:image" content="https://www.nuevahabitat.com/imagenes/danieljuan/equipo-clientes.jpg" />
+  <meta property="og:image" content="https://www.nuevahabitat.com/imagenes/inmobiliario4.jpg" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="NuevaHabitat" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -19,16 +19,12 @@
   <style>
     :root{--eh-ink:#0d0d0d;--eh-paper:#f6f1e8;--eh-sand:#e8dfd0;--eh-accent:#c9a227;--eh-accent-soft:#f3e6bc}
     .eh-page{background:var(--eh-paper);color:var(--eh-ink)}
-    .eh-hero{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);min-height:88vh;align-items:stretch;background:var(--eh-ink);color:#fff;overflow:hidden}
-    .eh-hero-copy{padding:clamp(5.5rem,9vw,7rem) clamp(1.25rem,4vw,2.75rem) 3rem;align-self:center}
-    .eh-kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--eh-accent-soft);margin-bottom:1.25rem;font-weight:600}
-    .eh-kicker::before{content:'';width:28px;height:2px;background:var(--eh-accent)}
-    .eh-hero h1{font-family:var(--font-serif);font-size:clamp(2rem,4.2vw,3.15rem);line-height:1.12;margin:0 0 1.1rem;font-weight:600}
-    .eh-hero-lead{font-size:1.0625rem;line-height:1.75;color:rgba(255,255,255,.78);margin:0 0 1.75rem}
-    .eh-hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
-    .eh-hero-visual{position:relative;min-height:88vh;display:flex;align-items:stretch;padding:clamp(4rem,7vw,5.5rem) 0 1.5rem}
-    .eh-hero-visual .eh-shot-main{width:100%;height:100%;min-height:calc(88vh - 5rem);object-fit:cover;display:block;border-radius:20px 0 0 20px;border:3px solid rgba(201,162,39,.45);box-shadow:-16px 0 56px rgba(0,0,0,.4)}
-    .eh-band{background:linear-gradient(90deg,var(--eh-accent) 0%,#dbb84a 100%);color:var(--eh-ink);text-align:center;padding:.85rem 1rem;font-weight:600;font-size:.9375rem}
+    .nosotros-hero{min-height:65vh;display:flex;align-items:center;position:relative;overflow:hidden}
+    .nosotros-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+    .nosotros-hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,13,13,.88) 40%,rgba(13,13,13,.4) 100%)}
+    .nosotros-hero-content{position:relative;z-index:2;max-width:680px;padding:140px 0 100px}
+    .nosotros-hero-content h1{font-family:var(--font-serif);font-size:clamp(2.5rem,5vw,4rem);color:var(--blanco);line-height:1.1;margin-bottom:1.25rem}
+    .nosotros-hero-content p{font-size:1.125rem;color:rgba(255,255,255,.8);line-height:1.7;max-width:560px}
     section.eh-section{padding:clamp(3.5rem,7vw,5.5rem) 0}
     .eh-section-head{max-width:720px;margin:0 auto 2.5rem;text-align:center}
     .eh-section-head h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.35rem);margin:0 0 .75rem}
@@ -91,12 +87,7 @@
     .eh-work-bridge{max-width:1040px;margin:2rem auto 0;padding:1.35rem 1.5rem;background:var(--eh-ink);color:#fff;border-radius:14px;font-size:.9375rem;line-height:1.7;border:1px solid rgba(201,162,39,.25);text-align:center}
     .eh-work-bridge strong{color:var(--eh-accent-soft)}
     @media(max-width:768px){
-      .eh-hero{grid-template-columns:1fr;min-height:auto}
-      .eh-hero-copy{padding:5.25rem 0 0}
-      .eh-hero-visual{min-height:auto;padding:1rem 0 1.75rem}
-      .eh-hero-visual .eh-shot-main{min-height:min(58vh,420px);border-radius:16px;width:100%}
-      .eh-hero-actions{flex-direction:column;width:100%}
-      .eh-hero-actions .btn{width:100%;justify-content:center}
+      .nosotros-hero-content{padding:120px 0 72px}
       .eh-manifesto,.eh-split,.eh-split--reverse,.eh-work-grid{grid-template-columns:1fr}
       .eh-split--reverse .eh-split-media,.eh-split--reverse .eh-split-copy{order:unset}
       .eh-section{padding:3rem 0}
@@ -111,7 +102,7 @@
 </head>
 <body class="eh-page">
 
-<nav id="navbar" class="scrolled" style="background:rgba(13,13,13,.97)">
+<nav id="navbar">
   <div class="nav-inner">
     <a href="/" class="nav-logo">
       <img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat" />
@@ -138,22 +129,17 @@
 </nav>
 <nav class="mobile-nav" id="mobileNav"><button class="mobile-nav-close" id="menuClose" type="button">&#x2715;</button><a href="/vender">Vender</a><a href="/comprar">Comprar</a><a href="/inmuebles">Inmuebles</a><a href="/hipotecas">Hipotecas</a><a href="/nosotros">Nosotros</a><a href="/blog">Blog</a><a href="/registro" style="color:var(--oro)">Empezar ahora &#x2192;</a></nav>
 
-<header class="eh-hero">
-  <div class="eh-hero-copy fade-up">
-    <p class="eh-kicker">Quiénes somos</p>
-    <h1>Expertos en Barcelona.<br/>Comprometidos contigo.</h1>
-    <p class="eh-hero-lead">Nueva Habitat une <strong>tecnología y vocación inmobiliaria</strong>: panel digital, Juan y Daniel al frente, y un servicio <strong>justo, claro y transparente</strong> para vendedores y compradores.</p>
-    <div class="eh-hero-actions">
-      <a href="/registro" class="btn btn-gold">Empieza hoy</a>
-      <a href="#equipo" class="btn btn-outline" style="border-color:rgba(255,255,255,.35);color:#fff">Conoce al equipo</a>
+<section class="nosotros-hero">
+  <div class="nosotros-hero-bg" style="background-image:url('imagenes/equipo1.jpg')"></div>
+  <div class="nosotros-hero-overlay"></div>
+  <div class="container">
+    <div class="nosotros-hero-content fade-up">
+      <span class="overline">Quiénes somos</span>
+      <h1>Expertos en Barcelona.<br/>Comprometidos contigo.</h1>
+      <p>NuevaHabitat es una inmobiliaria tecnológica especializada en el área metropolitana de Barcelona. Tecnología y acompañamiento humano al precio más justo.</p>
     </div>
   </div>
-  <div class="eh-hero-visual">
-    <img class="eh-shot-main" src="imagenes/danieljuan/equipo-clientes.jpg" alt="Equipo Nueva Habitat con clientes tras cerrar una operación en Barcelona" width="1200" height="800" loading="eager" decoding="async"/>
-  </div>
-</header>
-
-<p class="eh-band">Precio fijo · Sin comisión % · Panel vendedor y comprador · Barcelona</p>
+</section>
 
 <section class="eh-section" style="padding-bottom:2rem">
   <div class="container">
