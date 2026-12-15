@@ -292,16 +292,13 @@ function applyZona(html, z) {
   html = html.replace('<span class="logo-sub">Barcelona</span>', `<span class="logo-sub">${z.navSub}</span>`);
   html = html.replace(
     /id="iv2500-equipo-intro">[\s\S]*?<\/p>/,
-    `id="iv2500-equipo-intro">No somos un call center: conoces a <strong>Juan</strong> y <strong>Daniel</strong>, socios fundadores, y al equipo que te acompaña ${z.enZona} desde la valoración hasta la <strong>escritura en notaría</strong>. <a href="/nosotros" style="color:var(--eh-accent);font-weight:600">Más sobre nosotros →</a></p>`,
+    `id="iv2500-equipo-intro">En Nueva Habitat lo primero es el <strong>servicio</strong>, la <strong>profesionalidad</strong> y un <strong>trabajo ético</strong>. No somos un call center: conoces a quienes llevan tu operación ${z.enZona}.</p>`,
   );
   html = html.replace(
-    /id="iv2500-equipo-cierre"[^>]*>[\s\S]*?<\/p>/,
-    `id="iv2500-equipo-cierre" class="eh-work-bridge fade-up" style="margin-top:2rem;max-width:1040px;margin-left:auto;margin-right:auto">Si contratas el plan a <strong>2.500&nbsp;€ + IVA</strong> con visitas NH en ${z.enZona}, el compromiso es el mismo: servicio serio, precio fijo y equipo que responde — como en <a href="/nosotros" style="color:var(--eh-accent-soft);font-weight:600">nuestra página del equipo</a>.</p>`,
+    /id="iv2500-equipo-cierre">[\s\S]*?<\/p>/,
+    `id="iv2500-equipo-cierre">Si contratas el plan a 2.500&nbsp;€ + IVA con visitas NH, el compromiso es el mismo: servicio serio, precio fijo y equipo ${z.enZona} que responde cuando lo necesitas.</p>`,
   );
-  html = html.replace(
-    'Especialista en Barcelona y su entorno:',
-    `Especialista en ${z.enZona} y Barcelona:`,
-  );
+  html = html.replaceAll('Conocimiento profundo del mercado barcelonés', `Conocimiento del mercado ${z.enZona}`);
   html = html.replace(
     '<h2>Te llamamos en Barcelona para valorar tu vivienda</h2>',
     `<h2>${z.contactH2}</h2>`,

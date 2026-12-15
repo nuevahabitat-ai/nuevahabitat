@@ -281,8 +281,6 @@
     .eh-profile--landscape .eh-profile__media img{max-height:min(240px,42vh)}
     #servicio-integral.eh-section{padding:2.75rem 0}
     #paneles.eh-section{padding-top:2.25rem;padding-bottom:2.75rem}
-    .iv2500-founder-grid,.iv2500-notaria-grid{grid-template-columns:1fr}
-    .iv2500-founder-card .eh-work-card__media{height:min(70vw,320px)}
     .iv2500-steps-stack{gap:2rem}
     .iv2500-price-banner{margin-bottom:1.35rem;padding:1rem 1.1rem}
     .iv2500-price-banner strong{font-size:1.5rem}
@@ -410,23 +408,6 @@
     .iv2500-panel-card ul{margin:.75rem 0 0;padding:0;list-style:none;display:grid;gap:.4rem}
     .iv2500-panel-card li{font-size:.8125rem;line-height:1.5;color:var(--gris-texto);padding-left:1rem;border-left:2px solid var(--eh-accent)}
     @media(max-width:768px){.iv2500-panels{grid-template-columns:1fr}}
-    .iv2500-founder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem;max-width:1040px;margin:0 auto}
-    .iv2500-founder-card .eh-work-card__media{height:min(42vw,300px)}
-    .iv2500-founder-card .eh-work-card__media img{object-position:center top}
-    .iv2500-founder-lead{margin:0 0 .85rem;font-size:.875rem;line-height:1.65;color:var(--gris-texto)}
-    .iv2500-notaria-head{margin-top:clamp(2.5rem,5vw,3.5rem)}
-    .iv2500-notaria-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem;max-width:1040px;margin:0 auto}
-    .iv2500-notaria-card{
-      background:#fff;border:1px solid var(--eh-sand);border-radius:18px;overflow:hidden;
-      box-shadow:0 12px 36px rgba(13,13,13,.06);display:flex;flex-direction:column;height:100%
-    }
-    .iv2500-notaria-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-    .iv2500-notaria-card__body{padding:1.25rem 1.35rem 1.4rem;flex:1}
-    .iv2500-notaria-card__tag{
-      font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--eh-accent);margin:0 0 .5rem
-    }
-    .iv2500-notaria-card h3{font-family:var(--font-serif);font-size:1.15rem;margin:0 0 .55rem;line-height:1.3}
-    .iv2500-notaria-card p{margin:0;font-size:.875rem;line-height:1.65;color:var(--gris-texto)}
   </style>
   <script type="application/ld+json" id="nh-seo-static">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Inmobiliaria venta 2.500 euros Les Corts Barcelona","url":"https://www.nuevahabitat.com/inmobiliaria-venta-2500-euros-les-corts-barcelona","provider":{"@type":"RealEstateAgent","name":"NuevaHabitat","url":"https://www.nuevahabitat.com"},"offers":{"@type":"Offer","price":2500,"priceCurrency":"EUR","description":"Servicio integral venta · pack 20 visitas · 2.500 € + IVA en escritura pública"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué incluye el plan digital + comercial a 2.500 € + IVA?","acceptedAnswer":{"@type":"Answer","text":"Expediente digital, Idealista y pisos.com, filtro de compradores, negociación hasta escritura y pack de 20 visitas presenciales con comercial NH en Barcelona."}},{"@type":"Question","name":"¿Qué es el pack de 20 visitas?","acceptedAnswer":{"@type":"Answer","text":"Hasta 20 visitas cualificadas en las que un comercial NuevaHabitat enseña el piso, responde dudas y sube el informe al panel en menos de 24 h."}},{"@type":"Question","name":"¿Puedo contratar más visitas si se agota el pack?","acceptedAnswer":{"@type":"Answer","text":"Sí. Pack adicional de 20 visitas por 450 € + IVA mientras el expediente siga activo."}},{"@type":"Question","name":"¿Para qué tipo de inmueble encaja este plan?","acceptedAnswer":{"@type":"Answer","text":"Pisos en precio de mercado en Barcelona ciudad cuando el propietario cree que con unas 20 visitas cualificadas puede cerrar venta sin hacerlas él mismo."}},{"@type":"Question","name":"¿En qué se diferencia del digital puro (1.999 € + IVA)?","acceptedAnswer":{"@type":"Answer","text":"El digital puro: tú abres en visitas cualificadas. Aquí el comercial NH las ejecuta con pack de 20 incluidas."}},{"@type":"Question","name":"¿Y de la venta clásica (3.500 € + IVA)?","acceptedAnswer":{"@type":"Answer","text":"La clásica incluye agente integral en visitas y negociación presencial continua. Este plan mezcla panel digital con comercial en visitas del pack."}},{"@type":"Question","name":"¿Tengo que estar en cada visita?","acceptedAnswer":{"@type":"Answer","text":"No es obligatorio. Facilitas acceso (llaves, portero o lockbox) y decides ofertas con el equipo vía panel."}},{"@type":"Question","name":"¿Por qué solo Barcelona ciudad?","acceptedAnswer":{"@type":"Answer","text":"El comercial desplaza in situ en Barcelona. En otros municipios valora venta digital o clásica."}},{"@type":"Question","name":"¿Cómo y cuándo pago los honorarios?","acceptedAnswer":{"@type":"Answer","text":"Los 2.500 € + IVA del plan digital + comercial se pagan el día de la escritura pública, cuando la venta se cierra con éxito. Pack extra de visitas aparte si lo necesitas."}},{"@type":"Question","name":"¿Tienen panel el vendedor y el comprador?","acceptedAnswer":{"@type":"Answer","text":"Sí. El vendedor gestiona documentación, visitas e informes en su panel. El comprador tiene panel propio con papeles para hipoteca, arras y escritura, con asesoramiento del equipo."}},{"@type":"Question","name":"¿Qué necesito para activar el expediente?","acceptedAnswer":{"@type":"Answer","text":"Nota simple, certificado energético, datos de titularidad y acceso al inmueble. Todo en el panel vendedor."}}]}]}</script>
 </head>
@@ -490,66 +471,69 @@
 <section class="eh-section" id="equipo" style="background:var(--eh-paper)">
   <div class="container">
     <div class="eh-section-head fade-up">
-      <p class="iv2500-kicker-section">Quiénes somos</p>
-      <h2>El equipo detrás de Nueva Habitat</h2>
-      <p id="iv2500-equipo-intro">No somos un call center: conoces a <strong>Juan</strong> y <strong>Daniel</strong>, socios fundadores, y al equipo que te acompaña en Les Corts (Barcelona) desde la valoración hasta la <strong>escritura en notaría</strong>. <a href="/nosotros" style="color:var(--eh-accent);font-weight:600">Más sobre nosotros →</a></p>
+      <h2>Las personas detrás de tu venta</h2>
+      <p id="iv2500-equipo-intro">En Nueva Habitat lo primero es el <strong>servicio</strong>, la <strong>profesionalidad</strong> y un <strong>trabajo ético</strong>. No somos un call center: conoces a quienes llevan tu operación en Les Corts (Barcelona).</p>
     </div>
-    <div class="iv2500-founder-grid fade-up">
-      <article class="eh-work-card iv2500-founder-card">
-        <div class="eh-work-card__media">
+    <div class="eh-profiles">
+      <article class="eh-profile eh-profile--portrait fade-up">
+        <div class="eh-profile__media">
           <img src="imagenes/danieljuan/juan.jpg" alt="Juan — CEO y socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
-          <span class="eh-work-card__tag">Juan · CEO fundador</span>
         </div>
-        <div class="eh-work-card__body">
-          <h3>Mercado barcelonés y estrategia de venta</h3>
-          <p class="iv2500-founder-lead">Especialista en en Les Corts (Barcelona) y Barcelona: valoración honesta, precio de salida y seguimiento del plan <strong>digital + comercial</strong> junto a Daniel.</p>
-          <ul class="eh-work-card__list">
-            <li>Valoración, portales y coordinación del pack de visitas NH</li>
-            <li>Trato directo con vendedores y compradores cualificados</li>
-            <li>Honorarios claros: 2.500&nbsp;€ + IVA solo en escritura</li>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h2>Juan</h2>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Larga trayectoria en el sector inmobiliario y especialista en el área de Barcelona y su entorno. Años de experiencia avalan un trato cercano, dedicación al detalle y máxima profesionalidad en cada expediente.</p>
+          <p>Agente inmobiliario honesto y servicial: te acompaña en todo el proceso de venta — valoración, estrategia, visitas con comercial NH, negociación y cierre — junto con Daniel, con la misma exigencia desde el primer día.</p>
+          <ul class="eh-profile__bullets">
+            <li>Conocimiento del mercado en Les Corts (Barcelona)</li>
+            <li>Trato directo, sin intermediarios innecesarios</li>
+            <li>Honorarios claros y servicio implicado</li>
           </ul>
         </div>
       </article>
-      <article class="eh-work-card iv2500-founder-card">
-        <div class="eh-work-card__media">
+      <article class="eh-profile eh-profile--portrait eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
           <img src="imagenes/danieljuan/daniel.jpg" alt="Daniel — CEO y socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
-          <span class="eh-work-card__tag">Daniel · CEO fundador</span>
         </div>
-        <div class="eh-work-card__body">
-          <h3>Cierres, documentación y notaría</h3>
-          <p class="iv2500-founder-lead">Más de <strong>20 años</strong> en el sector. Experto en <strong>negociación</strong>, <strong>arras</strong>, expediente digital y coordinación con banco y notaría hasta cerrar con éxito.</p>
-          <ul class="eh-work-card__list">
-            <li>Reserva y contrato de arras con FIRMACERT cuando toque</li>
-            <li>Panel vendedor y comprador con checklist documental</li>
-            <li>Gestoría del banco del comprador y cita notarial</li>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h2>Daniel</h2>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Más de <strong>veinte años de experiencia</strong> en el sector inmobiliario. Experto en <strong>cierres</strong> y en la <strong>gestión integral de la venta</strong>, especializado en Barcelona capital y operaciones que exigen rigor documental y coordinación con comprador, banco y notaría.</p>
+          <p>Trabaja codo a codo con Juan para que tu venta avance con seguridad: desde el contrato de intermediación hasta la escritura, con el mismo compromiso ético y moral que define a Nueva Habitat.</p>
+          <ul class="eh-profile__bullets">
+            <li>Negociación, arras y escritura con seguimiento continuo</li>
+            <li>Panel, FIRMACERT y expediente bajo control</li>
+            <li>Precio fijo y honestidad en cada paso</li>
           </ul>
         </div>
       </article>
-    </div>
-    <div class="eh-section-head iv2500-notaria-head fade-up">
-      <p class="iv2500-kicker-section">Hasta la firma</p>
-      <h2>En reunión, en notaría y con tus clientes</h2>
-      <p>Explicamos el plan, resolvemos dudas y vamos contigo en los momentos clave — documentación, arras y día de la escritura. Así se trabaja en Nueva Habitat: personas reales detrás del panel.</p>
-    </div>
-    <div class="iv2500-notaria-grid fade-up">
-      <article class="iv2500-notaria-card">
-        <img src="imagenes/danieljuan/equipo-reunion.jpg" alt="Juan y Daniel con clientes revisando documentación antes de la escritura" width="960" height="600" loading="lazy" decoding="async"/>
-        <div class="iv2500-notaria-card__body">
-          <p class="iv2500-notaria-card__tag">Servicio al cliente</p>
-          <h3>Contigo en cada fase</h3>
-          <p>Reuniones con vendedores y compradores: plazos, pack de visitas, ofertas y papeles. No eres un número de expediente.</p>
+      <article class="eh-profile eh-profile--landscape fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-reunion.jpg" alt="Equipo Nueva Habitat con clientes en reunión y documentación ante notaría" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Servicio al cliente</span>
+          <h2>Contigo en cada fase</h2>
+          <p class="eh-profile__role">Profesionalidad que se nota en las reuniones y en el día a día</p>
+          <p>Vendedores y compradores no son un número de expediente: explicamos el plan <strong>digital + comercial</strong>, el <strong>pack de visitas</strong>, los plazos y la documentación con claridad. Para Nueva Habitat lo principal es que entiendas el proceso y sientas que hay un equipo real detrás del anuncio.</p>
+          <p>Resolución de dudas, seguimiento entre visitas y comunicación constante — ese es el estándar con el que queremos que compares cualquier otra agencia.</p>
         </div>
       </article>
-      <article class="iv2500-notaria-card">
-        <img src="imagenes/danieljuan/equipo-clientes.jpg" alt="Equipo Nueva Habitat y clientes tras cerrar la operación en notaría" width="960" height="600" loading="lazy" decoding="async"/>
-        <div class="iv2500-notaria-card__body">
-          <p class="iv2500-notaria-card__tag">Escritura y confianza</p>
-          <h3>Personas, no comisiones ocultas</h3>
-          <p>Operaciones cerradas con trato humano: el mismo equipo que publica tu piso te acompaña hasta firmar en notaría.</p>
+      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-clientes.jpg" alt="Clientes y equipo Nueva Habitat tras una operación cerrada en notaría" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Ética y confianza</span>
+          <h2>Personas, no comisiones</h2>
+          <p class="eh-profile__role">Buen trabajo moral y técnico</p>
+          <p>Creemos en una inmobiliaria distinta: sin malas prácticas, sin comisiones especulativas y con un trato respetuoso a propietarios, compradores y colaboradores. La foto resume lo que buscamos: operaciones cerradas con confianza y trato humano.</p>
+          <p id="iv2500-equipo-cierre">Si contratas el plan a 2.500&nbsp;€ + IVA con visitas NH, el compromiso es el mismo: servicio serio, precio fijo y equipo en Les Corts (Barcelona) que responde cuando lo necesitas.</p>
         </div>
       </article>
     </div>
-    <p class="eh-work-bridge fade-up" id="iv2500-equipo-cierre" class="eh-work-bridge fade-up" style="margin-top:2rem;max-width:1040px;margin-left:auto;margin-right:auto">Si contratas el plan a <strong>2.500&nbsp;€ + IVA</strong> con visitas NH en en Les Corts (Barcelona), el compromiso es el mismo: servicio serio, precio fijo y equipo que responde — como en <a href="/nosotros" style="color:var(--eh-accent-soft);font-weight:600">nuestra página del equipo</a>.</p>
   </div>
 </section>
 <!-- END iv2500-eh-shell -->
