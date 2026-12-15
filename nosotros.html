@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quiénes somos · Nueva Habitat Barcelona · Precio fijo y vocación inmobiliaria</title>
-  <meta name="description" content="Conoce a Juan, Daniel y el equipo de Nueva Habitat en Barcelona: inmobiliaria diferente, precio fijo cerrado, panel digital y acompañamiento hasta notaría para vendedores y compradores." />
+  <meta name="description" content="Juan, Daniel y el equipo de Nueva Habitat en Barcelona: expediente digital, FIRMACERT, precio fijo y acompañamiento real a vendedores y compradores." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.nuevahabitat.com/nosotros" />
   <meta property="og:title" content="Quiénes somos · Nueva Habitat Barcelona" />
@@ -65,8 +65,11 @@
     .eh-profile--reverse .eh-profile__media{order:2}
     .eh-profile--reverse .eh-profile__body{order:1}
     .eh-profile__media{display:flex;align-items:center;justify-content:center}
-    .eh-profile__media img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
-    .eh-profile--landscape .eh-profile__media img{max-height:360px;object-fit:cover;border-radius:12px;width:100%}
+    .eh-profile__media img{
+      display:block;width:auto;max-width:100%;height:auto;max-height:520px;
+      object-fit:contain;object-position:center;border-radius:0;box-shadow:none
+    }
+    .eh-profile--landscape .eh-profile__media img{max-height:min(480px,72vh);border-radius:12px}
     .eh-profile__tag{display:inline-block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--eh-accent);margin-bottom:.5rem}
     .eh-profile__body h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 .35rem;line-height:1.15}
     .eh-profile__role{font-size:.9375rem;font-weight:600;color:var(--gris-medio);margin:0 0 1rem}
@@ -94,11 +97,11 @@
       .eh-profile{grid-template-columns:1fr}
       .eh-profile--reverse .eh-profile__media,.eh-profile--reverse .eh-profile__body{order:unset}
       .eh-profile--portrait .eh-profile__media img{max-height:min(420px,65vh)}
-      .eh-profile--landscape .eh-profile__media img{max-height:min(260px,45vh)}
+      .eh-profile--landscape .eh-profile__media img{max-height:min(420px,65vh)}
       .nh-stats{grid-template-columns:repeat(2,1fr);gap:1.5rem}
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Nueva Habitat","url":"https://www.nuevahabitat.com/nosotros","image":"https://www.nuevahabitat.com/imagenes/danieljuan/equipo-clientes.jpg","description":"Inmobiliaria en Barcelona con precio fijo, panel digital y acompañamiento a vendedores y compradores hasta notaría.","address":{"@type":"PostalAddress","streetAddress":"Carrer de Mejía Lequerica, 42","addressLocality":"Barcelona","postalCode":"08028","addressCountry":"ES"},"telephone":["+34603656587","+34643877644"],"areaServed":"Barcelona"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Nueva Habitat","url":"https://www.nuevahabitat.com/nosotros","image":"https://www.nuevahabitat.com/imagenes/danieljuan/equipo-clientes.jpg","description":"Inmobiliaria en Barcelona: expediente digital, FIRMACERT, precio fijo y acompañamiento a vendedores y compradores.","address":{"@type":"PostalAddress","streetAddress":"Carrer de Mejía Lequerica, 42","addressLocality":"Barcelona","postalCode":"08028","addressCountry":"ES"},"telephone":["+34603656587","+34643877644"],"areaServed":"Barcelona"}</script>
 </head>
 <body class="eh-page">
 
@@ -136,7 +139,7 @@
     <div class="nosotros-hero-content fade-up">
       <span class="overline">Quiénes somos</span>
       <h1>Expertos en Barcelona.<br/>Comprometidos contigo.</h1>
-      <p>NuevaHabitat es una inmobiliaria tecnológica especializada en el área metropolitana de Barcelona. Tecnología y acompañamiento humano al precio más justo.</p>
+      <p>Inmobiliaria en el área metropolitana de Barcelona con <strong>expediente digital</strong>: ves visitas, documentos y estado del caso en un panel. Para reservas y arras usamos <strong>FIRMACERT</strong> (validez legal eIDAS). Trato cercano y <strong>precio fijo</strong> que conoces al empezar.</p>
     </div>
   </div>
 </section>
@@ -149,19 +152,19 @@
       </div>
       <div class="eh-manifesto-body">
         <h2>Nueva Habitat es una inmobiliaria diferente</h2>
-        <p>Nació con ganas de <strong>salir del modelo tradicional</strong>: malas prácticas, letra pequeña, honorarios que crecen con el precio del piso y clientes que no saben qué están pagando ni por qué.</p>
+        <p>No queremos ser otra agencia con letra pequeña: muchos clientes descubren al final qué pagan y por qué, sobre todo cuando la comisión es un % del precio del piso.</p>
         <div class="eh-pillars">
           <div class="eh-pillar">
             <strong>Buen servicio de verdad</strong>
-            <span>Valoración honesta, portales, filtrado de visitas, negociación y seguimiento hasta escritura — para quien vende y para quien compra.</span>
+            <span>Valoración, portales, visitas filtradas y negociación con seguimiento en panel — tanto si vendes como si compras.</span>
           </div>
           <div class="eh-pillar">
             <strong>Precio fijo y cerrado</strong>
-            <span>Honorarios que <strong>no dependen del valor del inmueble</strong>. Lo acordamos al inicio; sin sorpresas en el día de la firma.</span>
+            <span>Honorarios que <strong>no suben</strong> porque tu vivienda valga más. Lo dejamos claro al contratar; cobro alineado con el cierre de la operación.</span>
           </div>
           <div class="eh-pillar">
             <strong>Contra la especulación inmobiliaria</strong>
-            <span>Rechazamos comisiones desorbitadas y lo poco claro. Apostamos por contratos legibles y trato humano.</span>
+            <span>Menos comisión opaca y más contrato entendible: sabes qué incluye el servicio y quién te atiende.</span>
           </div>
         </div>
       </div>
@@ -178,12 +181,12 @@
       <div class="eh-split-copy">
         <p class="nh-kicker">Nuestra historia</p>
         <h2>Cómo nace Nueva Habitat</h2>
-        <p><strong>Juan</strong> y <strong>Daniel</strong> — agentes especializados en Barcelona — vieron demasiadas operaciones donde el cliente pagaba de más por una comisión % y recibía poco a cambio.</p>
-        <p>Decidieron montar una agencia con otra ética: la misma exigencia profesional del sector, pero con <strong>expediente digital</strong>, <strong>FIRMACERT</strong> para reservas y arras, y un equipo que responde cuando hace falta.</p>
+        <p><strong>Juan</strong> y <strong>Daniel</strong> llevan años en Barcelona y cansaron de ver operaciones donde la comisión % castigaba al que vendía bien y el comprador iba a ciegas con los trámites.</p>
+        <p>Montaron Nueva Habitat con la misma exigencia del sector, pero con herramientas que el cliente entiende: un <strong>panel</strong> donde subes y revisas documentación, citas de visita y estado del caso, y <strong>FIRMACERT</strong> cuando toca formalizar reserva o arras desde el móvil u ordenador, sin perder validez legal.</p>
         <ul class="eh-checklist">
-          <li>Oficinas en Les Corts: Mejía Lequerica, 42</li>
-          <li>Área metropolitana de Barcelona</li>
-          <li>Vendedores y compradores con el mismo estándar de cuidado</li>
+          <li>Oficinas en Les Corts — Mejía Lequerica, 42</li>
+          <li>Barcelona ciudad y área metropolitana</li>
+          <li>Mismo cuidado para quien vende y quien compra</li>
         </ul>
       </div>
     </div>
@@ -198,9 +201,9 @@
       </div>
       <div class="eh-split-copy">
         <p class="nh-kicker">Vocación</p>
-        <h2>Agentes inmobiliarios con vocación, no con prisa</h2>
-        <p>Ser agente inmobiliario, para nosotros, es <strong>ayudar</strong>: explicar, cualificar, proteger al vendedor de visitas vacías y al comprador en hipoteca, arras y notaría.</p>
-        <p>No somos un call center. Somos personas que llevan expedientes de verdad — con panel, documentación validada y compromiso hasta que la operación se cierra con garantías.</p>
+        <h2>Agentes con vocación, sin prisa</h2>
+        <p>Nuestro trabajo es <strong>ordenar el proceso</strong>: decirte qué falta en cada momento (certificado energético, nota simple, oferta, hipoteca…), filtrar visitas que no encajan y negociar sin humo.</p>
+        <p>No delegamos en un call center: llevamos expedientes con nombre y apellidos. El panel no es adorno: es donde ves avances; si algo se atasca, lo vemos los dos.</p>
       </div>
     </div>
   </div>
@@ -211,7 +214,7 @@
     <div class="eh-section-head fade-up">
       <p class="nh-kicker">Qué hacemos</p>
       <h2>Servicios para vender, comprar y alquilar</h2>
-      <p>Un mismo equipo y la misma transparencia; eliges el plan que encaja con tu situación en Barcelona.</p>
+      <p>Un equipo, precio cerrado y el plan que encaje contigo: ¿haces tú las visitas, prefieres comercial en casa o agente integral?</p>
     </div>
     <div class="eh-work-grid fade-up">
       <article class="eh-work-card">
@@ -221,7 +224,7 @@
         </div>
         <div class="eh-work-card__body">
           <h3>Venta digital</h3>
-          <p>Panel, Idealista y pisos.com, filtro de compradores. Tú recibes las visitas cualificadas en casa.</p>
+          <p>Publicamos en Idealista y pisos.com, cualificamos compradores y tú recibes en casa solo visitas con sentido. Panel y expediente digital incluidos.</p>
           <a href="/venta-digital-barcelona" class="btn btn-outline">Ver plan digital</a>
         </div>
       </article>
@@ -232,7 +235,7 @@
         </div>
         <div class="eh-work-card__body">
           <h3>Digital + comercial</h3>
-          <p>Pack de 20 visitas con comercial NH en Barcelona. Honorarios el día de la escritura pública.</p>
+          <p>Pack de 20 visitas con comercial NH en Barcelona. Honorarios cuando la operación se cierra (acto en notaría).</p>
           <a href="/venta-comercial-barcelona" class="btn btn-gold">Ver plan comercial</a>
         </div>
       </article>
@@ -243,7 +246,7 @@
         </div>
         <div class="eh-work-card__body">
           <h3>Venta clásica</h3>
-          <p>Agente integral: visitas, negociación presencial y seguimiento completo hasta notaría.</p>
+          <p>Agente integral en visitas y negociación, con seguimiento de principio a fin del expediente.</p>
           <a href="/venta-clasica-barcelona" class="btn btn-outline">Ver venta clásica</a>
         </div>
       </article>
@@ -254,7 +257,7 @@
         </div>
         <div class="eh-work-card__body">
           <h3>Comprar vivienda</h3>
-          <p>Cartera cualificada, asesoramiento documental, hipoteca y coordinación hasta escritura.</p>
+          <p>Buscamos piso contigo, revisamos documentación, hipoteca y plazos hasta el cierre — no solo enseñamos anuncios.</p>
           <a href="/comprar" class="btn btn-outline">Buscar piso</a>
         </div>
       </article>
@@ -268,7 +271,7 @@
     <div class="nh-stats fade-up">
       <div><strong>+250</strong><span>Familias atendidas en Barcelona</span></div>
       <div><strong>97%</strong><span>Tasa de éxito en cierres</span></div>
-      <div><strong>58</strong><span>Días de media hasta escritura</span></div>
+      <div><strong>58</strong><span>Días de media hasta el cierre</span></div>
       <div><strong>4,9★</strong><span>Valoración media de clientes</span></div>
     </div>
   </div>
@@ -278,7 +281,7 @@
   <div class="container">
     <div class="eh-section-head fade-up">
       <h2>Las personas detrás de Nueva Habitat</h2>
-      <p>Los mismos módulos que verás en nuestras landings de venta: fundadores, reuniones, clientes y notaría. Porque aquí vende la cara, no solo el anuncio.</p>
+      <p>Fotos reales de reuniones, clientes y el día de las llaves. La inmobiliaria la hacen las personas que te atienden por teléfono y en el panel.</p>
     </div>
     <div class="eh-profiles">
       <article class="eh-profile eh-profile--portrait fade-up">
@@ -289,12 +292,12 @@
           <span class="eh-profile__tag">Equipo fundador</span>
           <h2>Juan</h2>
           <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
-          <p>Especialista en el mercado barcelonés: valoración, estrategia de precio, portales y coordinación con el equipo comercial.</p>
-          <p>Trato cercano con vendedores y compradores; honorarios claros desde el primer café.</p>
+          <p>Conoce barrio a barrio: valoración, precio de salida, portales y coordinación con quien hace visitas contigo o por ti.</p>
+          <p>Te explica opciones sin presión; el honorario queda cerrado antes de publicar.</p>
           <ul class="eh-profile__bullets">
-            <li>Conocimiento profundo del mercado barcelonés</li>
-            <li>Trato directo, sin intermediarios innecesarios</li>
-            <li>Precio fijo y servicio implicado</li>
+            <li>Mercado barcelonés, datos y criterio</li>
+            <li>Trato directo con Juan o Daniel</li>
+            <li>Precio fijo, sin % oculto</li>
           </ul>
         </div>
       </article>
@@ -306,12 +309,12 @@
           <span class="eh-profile__tag">Equipo fundador</span>
           <h2>Daniel</h2>
           <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
-          <p>Más de <strong>veinte años</strong> en el sector. Experto en <strong>cierres</strong>, arras, panel, FIRMACERT y coordinación con banco y notaría.</p>
-          <p>Trabaja con Juan para que cada expediente avance con rigor documental y calma.</p>
+          <p>Lleva <strong>más de veinte años</strong> en trámites y cierres: arras, coordinación con banco, nota registral y checklist del <strong>expediente digital</strong>.</p>
+          <p>Con Juan reparte casos para que nada se quede en un cajón: cada paso queda registrado en panel.</p>
           <ul class="eh-profile__bullets">
-            <li>Negociación y escritura con seguimiento continuo</li>
-            <li>Expediente digital bajo control</li>
-            <li>Honestidad en cada paso del proceso</li>
+            <li>Negociación y cierre con calendario claro</li>
+            <li>Documentación ordenada en panel</li>
+            <li>FIRMACERT cuando el trámite lo permite</li>
           </ul>
         </div>
       </article>
@@ -323,7 +326,7 @@
           <span class="eh-profile__tag">Servicio al cliente</span>
           <h2>Contigo en cada fase</h2>
           <p class="eh-profile__role">Profesionalidad en reuniones y en el día a día</p>
-          <p>Explicamos plazos, documentación y ofertas con claridad. Vendedores y compradores no son un número de expediente.</p>
+          <p>En reuniones repasamos plazos, qué documento falta y qué oferta tiene sentido. Hablas con quien lleva tu caso, no con un ticket anónimo.</p>
         </div>
       </article>
       <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
@@ -334,7 +337,7 @@
           <span class="eh-profile__tag">Ética y confianza</span>
           <h2>Personas, no comisiones</h2>
           <p class="eh-profile__role">Operaciones cerradas con trato humano</p>
-          <p>Creemos en una inmobiliaria distinta: respeto a propietarios, compradores y colaboradores — y resultados que se ven en la foto.</p>
+          <p>Muchas operaciones acaban así: familia, equipo y confianza. Eso es lo que buscamos repetir, no solo el anuncio bonito.</p>
         </div>
       </article>
       <article class="eh-profile eh-profile--landscape fade-up">
@@ -344,12 +347,12 @@
         <div class="eh-profile__body">
           <span class="eh-profile__tag">Nuestra vocación</span>
           <h2>Servicio justo, claro y transparente</h2>
-          <p class="eh-profile__role">Hasta la escritura, con todas las garantías</p>
-          <p>Contrato legible, checklist en panel, firma electrónica avanzada cuando toca y equipo en notaría. Eso es lo que entendemos por vocación inmobiliaria.</p>
+          <p class="eh-profile__role">Del panel al día de las llaves</p>
+          <p>Contrato que se entiende, checklist en expediente y <strong>FIRMACERT</strong> para reservas y arras con validez eIDAS. El día del acto vamos contigo; no desaparecemos cuando queda poco.</p>
           <ul class="eh-profile__bullets">
-            <li>Sin honorarios ocultos ni letra pequeña</li>
-            <li>Acompañamiento al comprador y al vendedor</li>
-            <li>Garantías de proceso, no solo promesas</li>
+            <li>Honorarios cerrados, sin letra pequeña</li>
+            <li>Vendedor y comprador con el mismo estándar</li>
+            <li>Proceso trazable en panel, no solo palabras</li>
           </ul>
         </div>
       </article>
@@ -361,7 +364,7 @@
           <span class="eh-profile__tag">Barcelona</span>
           <h2>Tu equipo en Les Corts</h2>
           <p class="eh-profile__role">Carrer de Mejía Lequerica, 42</p>
-          <p>Ven a conocernos, llámanos o empieza online: el mismo equipo te atiende desde la valoración hasta las llaves.</p>
+          <p>Puedes empezar online, llamar o pasarte por Les Corts: quien abre el expediente es quien te acompaña en las fases importantes.</p>
           <p><a href="/vender-les-corts" style="color:var(--eh-accent);font-weight:600">Vender en Les Corts</a> · <a href="/contacto" style="color:var(--eh-accent);font-weight:600">Contacto</a></p>
         </div>
       </article>
@@ -377,15 +380,15 @@
     <div class="eh-faq fade-up">
       <details>
         <summary>¿Por qué decís que sois una inmobiliaria diferente?</summary>
-        <p>Porque cobramos <strong>precio fijo</strong>, no un porcentaje sobre el valor del piso. Porque el vendedor y el comprador tienen <strong>panel</strong> y porque priorizamos claridad frente a letra pequeña y comisiones infladas.</p>
+        <p>Por el <strong>precio fijo</strong> (no % sobre el precio del piso), el <strong>expediente digital</strong> compartido y porque explicamos el servicio antes de contratar, no después.</p>
       </details>
       <details>
         <summary>¿A quién ayudáis: solo vendedores?</summary>
-        <p>A <strong>vendedores y compradores</strong>. Cualificamos demanda, asesoramos en documentación, hipoteca, arras y coordinación con notaría.</p>
+        <p>A <strong>vendedores y compradores</strong>. Filtramos demanda, ordenamos documentación, hipoteca y plazos hasta el cierre.</p>
       </details>
       <details>
         <summary>¿Qué es FIRMACERT?</summary>
-        <p>Firma electrónica avanzada (eIDAS) para reservas y contratos de arras, integrada en nuestro flujo cuando la operación lo requiere.</p>
+        <p>Es la herramienta de <strong>firma electrónica avanzada</strong> que usamos dentro del panel para reservas y arras, con validez legal europea (eIDAS). Evita desplazamientos innecesarios cuando el trámite lo admite; el resto del expediente sigue en el mismo sitio.</p>
       </details>
       <details>
         <summary>¿Dónde estáis?</summary>
@@ -398,7 +401,7 @@
 <section class="eh-cta">
   <div class="container fade-up" style="max-width:640px">
     <h2>¿Hablamos de tu venta o tu compra?</h2>
-    <p>Lunes a sábado, 9–20 h. Un equipo con vocación inmobiliaria y precio cerrado.</p>
+    <p>Lunes a sábado, 9–20 h. Te contamos qué plan encaja y cómo funciona el panel antes de decidir.</p>
     <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center">
       <a href="/registro" class="btn btn-gold btn-lg">Empezar ahora</a>
       <a href="tel:+34603656587" class="btn btn-outline-light btn-lg">603 656 587</a>
