@@ -78,7 +78,7 @@ const ZONAS = [
     asideLabel: 'Por barrio en Barcelona',
     asideLinks: [...BARIO_LINKS, ...commonAside.slice(0, 2)],
     localParas: [
-      'Esta landing resume el plan <strong>digital + comercial</strong> de NuevaHabitat en Barcelona: honorarios <strong>2.500&nbsp;€ + IVA</strong> (50&nbsp;% al contratar y 50&nbsp;% en escritura), publicación en <strong>Idealista</strong> y <strong>pisos.com</strong>, filtro de compradores y un <strong>pack de 20 visitas</strong> con comercial in situ.',
+      'Esta landing resume el <strong>servicio integral de venta</strong> digital + comercial en Barcelona: valoración, foto/vídeo, anuncio, portales, compradores cualificados y <strong>pack de 20 visitas</strong> con comercial in situ. Honorarios <strong>2.500&nbsp;€ + IVA el día de la escritura pública</strong>.',
       'Encaja cuando tu piso está en <strong>precio de mercado</strong> y crees que, con buena difusión y unas veinte visitas cualificadas, puedes cerrar sin abrir tú la puerta en cada cita. Si necesitas más visitas, contratas otro pack de 20 por <strong>450&nbsp;€ + IVA</strong>.',
       'Barcelona no es un mercado único: Eixample, Les Corts, Sants, Gràcia o Poblenou no comparten ritmo ni €/m². Tenemos páginas por barrio con contexto de demanda y enlaces al mismo plan.',
     ],
