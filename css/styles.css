@@ -1781,6 +1781,22 @@ footer {
   gap: 2rem;
   margin-bottom: 2.5rem;
 }
+.nh-planes-grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+@media (max-width: 1280px) {
+  .nh-planes-grid-5 { grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
+}
+@media (max-width: 960px) {
+  .nh-planes-grid-5 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .nh-planes-grid-5 { grid-template-columns: 1fr; }
+}
+.nh-planes-grid-5 .nh-plan-price { font-size: 1.2rem; }
+.nh-planes-grid-5 .nh-plan-body { padding: 1.1rem 1.15rem 1.2rem; }
+.nh-planes-grid-5 .nh-plan-list { font-size: .78rem; }
 .nh-plan-card {
   border: 1px solid var(--crema-dark);
   border-radius: var(--radius-lg);
@@ -2252,6 +2268,16 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
+}
+.nh-svc-planes-nav--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .75rem;
+}
+@media (max-width: 1100px) {
+  .nh-svc-planes-nav--5 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .nh-svc-planes-nav--5 { grid-template-columns: 1fr; }
 }
 .nh-svc-planes-nav a {
   display: block;
