@@ -620,7 +620,7 @@ function writeSavingsCalcJs() {
       Object.entries(NH_PLANS).map(([k, v]) => [k, { totalEur: v.totalEur, label: v.label }])
     )
   );
-  const defaultPlan = 'clasica';
+  const defaultPlan = 'economica';
   const src = `/** Generado por scripts/build-landings.js — no editar a mano */
 (function () {
   const NH_PLANS = ${plansJson};
@@ -642,15 +642,39 @@ function writeSavingsCalcJs() {
     return Math.round(n).toLocaleString('es-ES') + ' €';
   }
 
-  function calc(precio, pct, planKey) {
+  function tradFromCommission(precio, commission) {
+    if (commission && commission.type === 'fixed') {
+      const base = Number(commission.value) || 10000;
+      return {
+        tradVal: Math.round(base * 1.21),
+        tradLabel: base.toLocaleString('es-ES') + ' € + IVA (honorarios fijos)',
+      };
+    }
+    const rate = Number(commission && commission.value) || DEFAULT_PCT;
     const p = Number(precio) || 420000;
-    const rate = Number(pct) || DEFAULT_PCT;
+    return {
+      tradVal: Math.round(p * (rate / 100) * 1.21),
+      tradLabel: rate + '% + IVA sobre precio de venta',
+    };
+  }
+
+  function calc(precio, commission, planKey) {
+    const p = Number(precio) || 420000;
     const nhFee = planFee(planKey);
-    const tradVal = Math.round(p * (rate / 100) * 1.21);
+    const { tradVal, tradLabel } = tradFromCommission(p, commission);
     const saveVal = Math.max(0, tradVal - nhFee);
     const total = tradVal + nhFee;
     const tradPct = Math.min(100, Math.round((tradVal / total) * 100)) || 50;
-    return { p, rate, tradVal, saveVal, tradPct, nhPct: Math.max(8, 100 - tradPct), nhFee, nhLabel: planLabel(planKey) };
+    return {
+      p,
+      tradVal,
+      tradLabel,
+      saveVal,
+      tradPct,
+      nhPct: Math.max(8, 100 - tradPct),
+      nhFee,
+      nhLabel: planLabel(planKey),
+    };
   }
 
   function track(eventName, params) {
@@ -673,28 +697,41 @@ function writeSavingsCalcJs() {
     const hint = root.querySelector('.nh-sc-save-hint');
     const pctBtns = root.querySelectorAll('.nh-sc-pct');
     const planSelect = root.querySelector('#nh-sc-plan');
-    let pct = DEFAULT_PCT;
-    let planKey = planSelect ? planSelect.value : DEFAULT_PLAN;
+    const barAgencyName = root.querySelector('#nh-sc-bar-agency-name, .nh-sc-bar-name--agency');
+    let planKey = root.dataset.nhSavingsPlan || (planSelect ? planSelect.value : DEFAULT_PLAN);
+    let commission = { type: 'pct', value: DEFAULT_PCT };
     let tracked = false;
 
-    if (pctBtns.length) {
-      const active = root.querySelector('.nh-sc-pct.is-active');
-      if (active) pct = Number(active.dataset.pct) || DEFAULT_PCT;
+    function parseCommissionFromBtn(btn) {
+      if (!btn) return { type: 'pct', value: DEFAULT_PCT };
+      if (btn.dataset.fixedEur) {
+        return { type: 'fixed', value: Number(btn.dataset.fixedEur) };
+      }
+      return { type: 'pct', value: Number(btn.dataset.pct) || DEFAULT_PCT };
     }
 
-    function setPct(next) {
-      pct = next;
-      pctBtns.forEach((btn) => {
-        const on = Number(btn.dataset.pct) === pct;
-        btn.classList.toggle('is-active', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (pctBtns.length) {
+      commission = parseCommissionFromBtn(root.querySelector('.nh-sc-pct.is-active'));
+    }
+
+    function setCommission(btn) {
+      pctBtns.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
       });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+      commission = parseCommissionFromBtn(btn);
       upd();
     }
 
     function upd() {
-      if (planSelect) planKey = planSelect.value || DEFAULT_PLAN;
-      const { p, rate, tradVal, saveVal, tradPct, nhPct, nhLabel } = calc(range.value, pct, planKey);
+      if (planSelect) planKey = root.dataset.nhSavingsPlan || planSelect.value || DEFAULT_PLAN;
+      const { p, tradVal, tradLabel, saveVal, tradPct, nhPct, nhLabel } = calc(
+        range.value,
+        commission,
+        planKey,
+      );
       if (label) label.textContent = formatEuro(p);
       if (tradEl) tradEl.textContent = formatEuro(tradVal);
       if (tradInline) tradInline.textContent = formatEuro(tradVal);
@@ -706,7 +743,8 @@ function writeSavingsCalcJs() {
       if (barNh) barNh.style.width = nhPct + '%';
       if (barNhAmt) barNhAmt.textContent = nhLabel;
       if (nhBreakdown) nhBreakdown.textContent = nhLabel;
-      if (hint) hint.textContent = 'respecto a agencia al ' + rate + '% + IVA';
+      if (barAgencyName) barAgencyName.textContent = 'Agencia · ' + tradLabel;
+      if (hint) hint.textContent = 'respecto a ' + tradLabel;
       range.setAttribute('aria-valuenow', String(p));
     }
 
@@ -718,17 +756,17 @@ function writeSavingsCalcJs() {
           event_category: 'conversion',
           calculator_type: 'savings_vs_agency',
           precio: Number(range.value),
-          comision_pct: pct,
+          commission_type: commission.type,
         });
       }
     });
 
     pctBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        setPct(Number(btn.dataset.pct) || DEFAULT_PCT);
+        setCommission(btn);
         track('calculator_commission_change', {
           event_category: 'engagement',
-          comision_pct: pct,
+          commission_type: commission.type,
           precio: Number(range.value),
         });
       });
@@ -1268,4 +1306,8 @@ function main() {
   console.log('Updated js/landings.js and content/landings-index.json');
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { writeSavingsCalcJs, main };

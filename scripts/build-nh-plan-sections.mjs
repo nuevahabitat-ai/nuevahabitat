@@ -9,12 +9,12 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 
 const PLANS = {
   digital: {
-    kicker: "Plan 100 % digital · Barcelona",
+    kicker: "Plan 100 % digital · España (página Barcelona)",
     headIntro:
-      "Desde el contrato hasta la escritura: Nueva Habitat cualifica compradores, agenda visitas en tus franjas y tú abres la puerta.",
+      "Mismos honorarios en 39 ciudades. En Barcelona: Nueva Habitat cualifica compradores, agenda visitas en tus franjas y tú abres la puerta.",
     priceBannerStrong: "1.999 € + IVA",
     priceBannerText:
-      "Honorarios fijos · <strong>50 % al contratar</strong> (Stripe) y <strong>50 % en escritura</strong>. Expediente digital en Barcelona y área.",
+      "Honorarios fijos · <strong>50 % al contratar</strong> (Stripe) y <strong>50 % en escritura</strong>. Cobertura nacional; esta landing profundiza en Barcelona.",
     badge: "Incluido · 1.999 € + IVA",
     capLabel: "Venta 100 % digital · Nueva Habitat",
     pagoBox:

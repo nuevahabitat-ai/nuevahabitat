@@ -4529,6 +4529,13 @@ a.blog-card:hover .blog-card-img img{transform:scale(1.04)}
   flex-wrap: wrap;
   margin-top: .65rem;
 }
+.nh-sc-pct-row--fixed {
+  margin-top: .5rem;
+}
+.nh-sc-pct-row--fixed .nh-sc-pct {
+  flex: 1 1 45%;
+  min-width: 7rem;
+}
 .nh-sc-pct {
   flex: 1;
   min-width: 3.5rem;

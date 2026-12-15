@@ -1,0 +1,132 @@
+/* Cobertura España + rejilla barrios (SEO internos) */
+.nh-zonas-section {
+  padding: 4.5rem 0;
+  background: var(--cream, #f5f0e8);
+  color: var(--charcoal, #1a1a1a);
+}
+.nh-zonas-section .container {
+  max-width: 1120px;
+}
+.nh-zonas-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold, #c9a962);
+  margin: 0 0 0.5rem;
+}
+.nh-zonas-section h2 {
+  font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 500;
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+.nh-zonas-lead {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 46rem;
+  margin: 0 0 2rem;
+  opacity: 0.92;
+}
+.nh-cobertura-es {
+  background: linear-gradient(135deg, #0d0d0d 0%, #1e1a14 100%);
+  color: #f5f0e8;
+  border-radius: 12px;
+  padding: 2rem 2rem 1.75rem;
+  margin-bottom: 3rem;
+  border: 1px solid rgba(201, 169, 98, 0.25);
+}
+.nh-cobertura-es h3 {
+  font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.65rem;
+  margin: 0 0 0.75rem;
+  color: #fff;
+}
+.nh-cobertura-es p {
+  margin: 0 0 1.25rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  max-width: 40rem;
+}
+.nh-ciudades-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  margin-bottom: 1.25rem;
+}
+.nh-ciudades-chips a {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 169, 98, 0.45);
+  color: #e8dcc8;
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.nh-ciudades-chips a:hover {
+  background: rgba(201, 169, 98, 0.15);
+  border-color: var(--gold, #c9a962);
+}
+.nh-cobertura-es .btn {
+  margin-top: 0.25rem;
+}
+.nh-barrio-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 1.25rem 1rem;
+}
+a.nh-barrio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  padding: 0.5rem 0.25rem 0.75rem;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+a.nh-barrio-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+.nh-barrio-card__avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold, #c9a962);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  margin-bottom: 0.65rem;
+}
+.nh-barrio-card__name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+.nh-barrio-card__cta {
+  font-size: 0.72rem;
+  color: var(--gold-dark, #9a7b3c);
+  letter-spacing: 0.02em;
+}
+.nh-zonas-footnote {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+.nh-zonas-footnote a {
+  color: var(--gold-dark, #9a7b3c);
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .nh-barrio-card__avatar {
+    width: 76px;
+    height: 76px;
+  }
+  .nh-cobertura-es {
+    padding: 1.5rem 1.25rem;
+  }
+}
