@@ -5,20 +5,282 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Inmobiliaria venta 2.500 euros Poblenou Barcelona · pack visitas · NuevaHabitat</title>
   <meta name="description" content="Inmobiliaria en Poblenou (Barcelona): venta 2.500 € + IVA digital + comercial, pack 20 visitas NH. 22@, vivienda familiar y primera línea. Idealista y pisos.com."/>
-  <meta name="keywords" content="inmobiliaria venta 2500 euros poblenou barcelona, vender piso poblenou sin visitas, agencia inmobiliaria poblenou precio fijo"/>
+  <meta name="keywords" content="inmobiliaria venta 2500 euros poblenou barcelona, vender piso poblenou sin visitas, agencia inmobiliaria poblenou precio fijo"/>/>
   <link rel="canonical" href="https://www.nuevahabitat.com/inmobiliaria-venta-2500-euros-poblenou-barcelona"/>
   <meta property="og:title" content="Inmobiliaria venta 2.500 € Poblenou · NuevaHabitat"/>
-  <meta property="og:image" content="https://www.nuevahabitat.com/imagenes/interior5.jpg"/>
+  <meta property="og:image" content="https://www.nuevahabitat.com/imagenes/familia14.jpg"/>
   <link rel="stylesheet" href="css/styles.css"/>
   <link rel="icon" type="image/png" href="imagenes/Logo/logosinfondo2.png"/>
   <style>
-    :root{--eh-ink:#0d0d0d;--eh-paper:#f6f1e8;--eh-sand:#e8dfd0;--eh-accent:#c9a227;--eh-accent-soft:#f3e6bc}
-    .eh-kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--eh-accent-soft);font-weight:600}
+    :root{
+      --eh-ink:#0d0d0d;
+      --eh-paper:#f6f1e8;
+      --eh-sand:#e8dfd0;
+      --eh-accent:#c9a227;
+      --eh-accent-soft:#f3e6bc;
+    }
+    .eh-page{background:var(--eh-paper);color:var(--eh-ink)}
+    .eh-hero{
+      display:grid;grid-template-columns:minmax(0,38%) minmax(0,62%);min-height:92vh;align-items:stretch;
+      background:var(--eh-ink);color:#fff;overflow:hidden;
+    }
+    .eh-hero-copy{
+      padding:clamp(5.5rem,9vw,7rem) clamp(1.25rem,4vw,2.75rem) 3rem;
+      max-width:100%;align-self:center;z-index:2
+    }
+    .eh-kicker{
+      display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--eh-accent-soft);margin-bottom:1.25rem;font-weight:600
+    }
     .eh-kicker::before{content:'';width:28px;height:2px;background:var(--eh-accent)}
-    .eh-section{padding:clamp(3.5rem,7vw,5.5rem) 0}
-    .eh-section-head{max-width:720px;margin:0 auto 2.5rem;text-align:center}
-    .eh-section-head h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.35rem);margin:0 0 .75rem}
-    .eh-section-head p{color:var(--gris-texto);line-height:1.7;margin:0;font-size:1rem}
+    .eh-hero h1{
+      font-family:var(--font-serif);font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.12;margin:0 0 1.1rem;font-weight:600
+    }
+    .eh-hero-lead{font-size:1.0625rem;line-height:1.75;color:rgba(255,255,255,.78);margin:0 0 1.75rem}
+    .eh-hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+    .eh-hero-note{font-size:.8125rem;color:rgba(255,255,255,.55);margin-top:1.25rem;max-width:38ch;line-height:1.55}
+    .eh-hero-visual{
+      position:relative;min-height:92vh;display:flex;align-items:stretch;
+      padding:clamp(4.25rem,7vw,5.5rem) 0 clamp(1.5rem,3vw,2rem) 0;
+    }
+    .eh-hero-visual .eh-shot-main{
+      width:100%;height:100%;min-height:calc(92vh - 5.5rem);object-fit:cover;display:block;
+      border-radius:20px 0 0 20px;border:3px solid rgba(201,162,39,.45);
+      box-shadow:-16px 0 56px rgba(0,0,0,.4)
+    }
+    .eh-band{
+      background:linear-gradient(90deg,var(--eh-accent) 0%,#dbb84a 100%);
+      color:var(--eh-ink);text-align:center;padding:.85rem 1rem;font-weight:600;font-size:.9375rem
+    }
+  section.eh-section{padding:clamp(3.5rem,7vw,5.5rem) 0}
+  .eh-section-head{max-width:720px;margin:0 auto 2.5rem;text-align:center}
+  .eh-section-head h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.35rem);margin:0 0 .75rem}
+  .eh-section-head p{color:var(--gris-texto);line-height:1.7;margin:0;font-size:1rem}
+  .eh-picker{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;max-width:920px;margin:0 auto 2rem
+  }
+  .eh-option{
+    cursor:pointer;text-align:left;background:#fff;border:2px solid var(--eh-sand);border-radius:18px;padding:1.75rem 1.5rem;
+    transition:border-color .2s,box-shadow .2s,transform .15s;position:relative
+  }
+  .eh-option:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .eh-option.is-active{border-color:var(--eh-accent);box-shadow:0 0 0 4px var(--eh-accent-soft)}
+  .eh-option input{position:absolute;opacity:0;pointer-events:none}
+  .eh-option-tag{
+    font-size:.6875rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--gris-medio);margin-bottom:.5rem;display:block
+  }
+  .eh-option h3{font-family:var(--font-serif);font-size:1.35rem;margin:0 0 .65rem;line-height:1.25}
+  .eh-option .eh-price{font-size:1.75rem;font-weight:700;color:var(--eh-ink);margin-bottom:.35rem}
+  .eh-option .eh-price small{font-size:.875rem;font-weight:500;color:var(--gris-medio)}
+  .eh-option p{font-size:.9rem;color:var(--gris-texto);line-height:1.6;margin:0}
+  .eh-summary{
+    max-width:920px;margin:0 auto;background:var(--eh-ink);color:#fff;border-radius:20px;padding:1.75rem 2rem;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:center
+  }
+  .eh-summary h3{font-family:var(--font-serif);font-size:1.35rem;margin:0 0 .5rem}
+  .eh-summary p{margin:0;font-size:.9375rem;line-height:1.65;color:rgba(255,255,255,.75)}
+  .eh-summary-amounts{display:grid;gap:.65rem}
+  .eh-sum-row{
+    display:flex;justify-content:space-between;gap:1rem;padding:.65rem .85rem;background:rgba(255,255,255,.06);
+    border-radius:10px;font-size:.9375rem
+  }
+  .eh-sum-row strong{color:var(--eh-accent-soft)}
+  .eh-sum-total{border-top:1px solid rgba(255,255,255,.15);padding-top:.75rem;margin-top:.25rem;font-weight:600}
+  .eh-split{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center
+  }
+  .eh-split img{width:100%;border-radius:16px;object-fit:cover;min-height:320px;max-height:480px}
+  .eh-checklist{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.75rem}
+  .eh-checklist li{
+    padding-left:1.65rem;position:relative;font-size:.9375rem;line-height:1.55;color:var(--gris-texto)
+  }
+  .eh-checklist li::before{
+    content:'✓';position:absolute;left:0;top:0;color:#166534;font-weight:700;width:1.25rem;height:1.25rem;
+    background:#ecfdf5;border-radius:50%;display:grid;place-items:center;font-size:.7rem
+  }
+  .eh-photos{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem
+  }
+  .eh-photo-card{position:relative;border-radius:14px;overflow:hidden;min-height:220px}
+  .eh-photo-card img{width:100%;height:100%;object-fit:cover;display:block}
+  .eh-photo-card span{
+    position:absolute;left:0;right:0;bottom:0;padding:1rem;font-size:.8125rem;font-weight:600;color:#fff;
+    background:linear-gradient(transparent,rgba(0,0,0,.75))
+  }
+  .eh-compare{
+    background:#fff;border-radius:18px;border:1px solid var(--eh-sand);overflow:hidden;max-width:880px;margin:0 auto
+  }
+  .eh-compare table{width:100%;border-collapse:collapse;font-size:.9375rem}
+  .eh-compare th,.eh-compare td{padding:1rem 1.15rem;text-align:left;border-bottom:1px solid var(--eh-sand)}
+  .eh-compare th{background:var(--eh-ink);color:#fff;font-weight:600}
+  .eh-compare tr:last-child td{border-bottom:0}
+  .eh-compare .win{background:#f0fdf4;font-weight:600}
+  .eh-compare--desktop{display:block}
+  .eh-compare-mobile{display:none;gap:.85rem;max-width:520px;margin:0 auto}
+  .eh-cmp-card{
+    background:#fff;border:1px solid var(--eh-sand);border-radius:14px;padding:1.1rem 1.2rem;
+    box-shadow:0 4px 18px rgba(13,13,13,.05)
+  }
+  .eh-cmp-card h3{font-family:var(--font-serif);font-size:1rem;margin:0 0 .75rem;line-height:1.35;color:var(--eh-ink)}
+  .eh-cmp-line{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;
+    font-size:.875rem;line-height:1.45;padding:.55rem 0;border-top:1px solid var(--eh-sand)
+  }
+  .eh-cmp-line:first-of-type{border-top:0;padding-top:0}
+  .eh-cmp-label{font-weight:600;color:var(--gris-medio);font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em;flex:0 0 38%}
+  .eh-cmp-val{color:var(--gris-texto);text-align:right;flex:1}
+  .eh-cmp-val.win{color:#166534;font-weight:600;background:#f0fdf4;border-radius:8px;padding:.35rem .5rem;margin:-.35rem 0}
+  .eh-local-grid{
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;align-items:start;
+    max-width:1020px;margin:0 auto
+  }
+  .eh-local-main h2{
+    font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 1rem;line-height:1.22
+  }
+  .eh-local-main p{font-size:.97rem;line-height:1.72;color:var(--gris-texto);margin:0 0 1rem}
+  .eh-local-main p:last-of-type{margin-bottom:0}
+  .eh-local-aside{
+    background:#fff;border:1px solid var(--eh-sand);border-radius:16px;padding:1.35rem 1.4rem
+  }
+  .eh-local-aside__label{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--gris-medio);margin:0 0 1rem
+  }
+  a.eh-local-link{
+    display:block;padding:.85rem 1rem;margin-bottom:.65rem;border-radius:12px;background:var(--eh-paper);
+    font-weight:600;font-size:.9rem;color:var(--eh-ink);text-decoration:none;border:1px solid transparent;
+    transition:border-color .2s,background .2s
+  }
+  a.eh-local-link:last-of-type{margin-bottom:0}
+  a.eh-local-link:hover{border-color:var(--eh-accent);background:var(--eh-accent-soft)}
+  .eh-local-note{
+    font-size:.8125rem;line-height:1.55;color:var(--gris-medio);margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--eh-sand)
+  }
+  .eh-faq{max-width:760px;margin:0 auto;display:grid;gap:1rem}
+  .eh-faq details{background:#fff;border:1px solid var(--eh-sand);border-radius:12px;padding:1rem 1.15rem}
+  .eh-faq summary{cursor:pointer;font-weight:600;list-style:none}
+  .eh-faq summary::-webkit-details-marker{display:none}
+  .eh-faq p{margin:.75rem 0 0;font-size:.9375rem;line-height:1.65;color:var(--gris-texto)}
+  .eh-faq-wide{max-width:920px}
+  .eh-work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.35rem;margin-top:2rem}
+  .eh-work-card{
+    background:#fff;border:1px solid var(--eh-sand);border-radius:16px;overflow:hidden;
+    box-shadow:0 12px 40px rgba(13,13,13,.06);display:flex;flex-direction:column;height:100%
+  }
+  .eh-work-card__media{position:relative;height:220px;overflow:hidden;background:var(--eh-ink)}
+  .eh-work-card__media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.02)}
+  .eh-work-card__media::after{
+    content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,13,13,.55) 100%);
+    pointer-events:none
+  }
+  .eh-work-card__tag{
+    position:absolute;left:1rem;bottom:1rem;z-index:1;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:700;color:#fff;background:rgba(13,13,13,.72);padding:.35rem .65rem;border-radius:6px;border:1px solid rgba(255,255,255,.15)
+  }
+  .eh-work-card__body{padding:1.5rem 1.5rem 1.65rem;flex:1;display:flex;flex-direction:column}
+  .eh-work-card__body h3{font-family:var(--font-serif);font-size:1.2rem;margin:0 0 .75rem;line-height:1.3;color:var(--eh-ink)}
+  .eh-work-card__list{margin:0;padding:0;list-style:none;display:grid;gap:.55rem;flex:1}
+  .eh-work-card__list li{
+    font-size:.875rem;line-height:1.55;color:var(--gris-texto);padding-left:1rem;position:relative
+  }
+  .eh-work-card__list li::before{content:'';position:absolute;left:0;top:.55rem;width:5px;height:5px;border-radius:50%;background:var(--eh-accent)}
+  .eh-work-bridge{
+    margin-top:1.5rem;padding:1.35rem 1.5rem;background:var(--eh-ink);color:#fff;border-radius:14px;
+    font-size:.9375rem;line-height:1.7;border:1px solid rgba(201,162,39,.25)
+  }
+  .eh-work-bridge strong{color:var(--eh-accent-soft)}
+  .lc-testimonios{padding:clamp(3.5rem,7vw,5rem) 0;background:var(--eh-paper)}
+  .lc-testimonios-lead{max-width:560px;margin:.75rem auto 0;font-size:.9375rem;color:var(--gris-texto);line-height:1.65}
+  .testimonio-card--rich{padding:0;overflow:hidden;display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--eh-sand)}
+  .testimonio-card__cover{aspect-ratio:16/10;overflow:hidden;background:var(--eh-ink)}
+  .testimonio-card__cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .testimonio-card__body{padding:1.35rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1}
+  .testimonio-card--rich .testimonio-text{flex:1;font-size:.9rem}
+  .testimonio-card--rich .testimonio-autor img{width:72px;height:72px;border:2px solid var(--eh-sand)}
+  .testimonios .testimonio-card--rich{opacity:1!important;transform:none!important;visibility:visible!important}
+  .eh-manifesto{
+    display:grid;grid-template-columns:.95fr 1.05fr;gap:0;align-items:stretch;background:#fff;
+    border-radius:22px;overflow:hidden;border:1px solid var(--eh-sand);max-width:1040px;margin:0 auto
+  }
+  .eh-manifesto-img{min-height:320px}
+  .eh-manifesto-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:inherit}
+  .eh-manifesto-body{padding:clamp(2rem,4vw,3rem)}
+  .eh-manifesto-body h2{font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 1rem;line-height:1.2}
+  .eh-manifesto-body>p{font-size:1rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1.5rem}
+  .eh-pillars{display:grid;gap:1rem}
+  .eh-pillar{
+    padding:1rem 1.1rem;border-radius:12px;background:var(--eh-paper);border-left:4px solid var(--eh-accent)
+  }
+  .eh-pillar strong{display:block;font-size:.9375rem;margin-bottom:.25rem;color:var(--eh-ink)}
+  .eh-pillar span{font-size:.875rem;line-height:1.55;color:var(--gris-texto)}
+  .eh-profiles{max-width:1040px;margin:0 auto}
+  .eh-profile{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:2.25rem 2.75rem;
+    align-items:center;margin-bottom:3.25rem;padding-bottom:3.25rem;border-bottom:1px solid var(--eh-sand)
+  }
+  .eh-profile:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+  .eh-profile--reverse .eh-profile__media{order:2}
+  .eh-profile--reverse .eh-profile__body{order:1}
+  .eh-profile__media{
+    overflow:visible;border-radius:0;background:transparent;border:none;
+    display:flex;align-items:center;justify-content:center;min-height:0;padding:0
+  }
+  .eh-profile__media img{
+    display:block;width:100%;height:auto;max-height:520px;object-fit:contain;object-position:center;
+    border:none;border-radius:0;box-shadow:none
+  }
+  .eh-profile--portrait .eh-profile__media{min-height:0}
+  .eh-profile--landscape .eh-profile__media{min-height:0}
+  .eh-profile--landscape .eh-profile__media img{max-height:360px}
+  .eh-profile__tag{
+    display:inline-block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+    color:var(--eh-accent);margin-bottom:.5rem
+  }
+  .eh-profile__body h2{
+    font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 .35rem;line-height:1.15
+  }
+  .eh-profile__role{font-size:.9375rem;font-weight:600;color:var(--gris-medio);margin:0 0 1rem}
+  .eh-profile__body p{font-size:.9375rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1rem}
+  .eh-profile__body p:last-child{margin-bottom:0}
+  .eh-profile__bullets{margin:.75rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
+  .eh-profile__bullets li{
+    font-size:.875rem;line-height:1.55;color:var(--gris-texto);padding-left:1rem;border-left:2px solid var(--eh-accent)
+  }
+  .eh-cta{background:var(--eh-ink);color:#fff;text-align:center;padding:4rem 1.5rem}
+  .eh-cta h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 1rem;color:#fff}
+  .eh-cta p{color:rgba(255,255,255,.72);max-width:540px;margin:0 auto 1.5rem;line-height:1.65}
+  /* Móvil: mismo corte que styles.css (768px) en toda la landing */
+  @media(max-width:768px){
+    .eh-local-grid{grid-template-columns:1fr}
+    .eh-hero{grid-template-columns:1fr;min-height:auto}
+    .eh-hero-copy{max-width:100%;margin:0;padding:5.25rem 0 0}
+    .eh-hero-visual{min-height:auto;padding:1rem 0 1.75rem}
+    .eh-hero-visual .eh-shot-main{min-height:min(62vh,440px);border-radius:16px;width:100%}
+    .eh-picker,.eh-summary,.eh-split,.eh-manifesto{grid-template-columns:1fr}
+    .eh-manifesto-img{min-height:200px}
+    .eh-manifesto-body{padding:1.5rem 1.25rem}
+    .eh-work-grid{grid-template-columns:1fr}
+    .eh-photos{grid-template-columns:1fr}
+    .eh-photo-card{min-height:200px}
+    .eh-section{padding:3rem 0}
+    .eh-section-head{margin-bottom:1.75rem;padding:0 .15rem}
+    .eh-option{padding:1.35rem 1.15rem}
+    .eh-summary{padding:1.35rem 1.2rem}
+    .eh-work-bridge{font-size:.875rem;padding:1.1rem 1.15rem}
+    .eh-compare--desktop{display:none}
+    .eh-compare-mobile{display:grid}
+    .eh-hero-actions{flex-direction:column;width:100%;align-items:stretch}
+    .eh-hero-actions .btn{width:100%;justify-content:center;text-align:center}
+    .eh-cta .btn{display:inline-flex;width:100%;max-width:22rem;justify-content:center}
+    .eh-band{font-size:.8125rem;line-height:1.45;padding:.75rem 1rem}
+    .eh-profile{grid-template-columns:1fr;gap:1.15rem;margin-bottom:2.5rem;padding-bottom:2.5rem}
+    .eh-profile--reverse .eh-profile__media,.eh-profile--reverse .eh-profile__body{order:unset}
+    .eh-profile__media{min-height:auto}
+    .eh-profile--portrait .eh-profile__media{min-height:0}
+    .eh-profile--portrait .eh-profile__media img{max-height:min(420px,65vh)}
+    .eh-profile--landscape .eh-profile__media{min-height:0}
+    .eh-profile--landscape .eh-profile__media img{max-height:min(240px,42vh)}
+  }
+  
     .eh-form-band__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,400px);gap:2rem;align-items:start;max-width:1020px;margin:0 auto}
     .eh-form-band__copy h2{font-family:var(--font-serif);font-size:clamp(1.5rem,2.8vw,2.1rem);margin:0 0 1rem;line-height:1.22;color:#fff}
     .eh-form-band__copy p{margin:0 0 .85rem;line-height:1.68;color:rgba(255,255,255,.78);font-size:.97rem}
@@ -39,10 +301,6 @@
     .eh-office-map{border-radius:16px;overflow:hidden;border:2px solid rgba(201,162,39,.4);min-height:min(52vw,320px);background:#1a1a1a}
     .eh-office-map iframe{width:100%;height:100%;min-height:min(52vw,320px);border:0;display:block}
     .eh-faq{max-width:920px;margin:0 auto;display:grid;gap:1rem}
-    .eh-faq details{background:#fff;border:1px solid var(--eh-sand);border-radius:12px;padding:1rem 1.15rem}
-    .eh-faq summary{cursor:pointer;font-weight:600;list-style:none}
-    .eh-faq summary::-webkit-details-marker{display:none}
-    .eh-faq p{margin:.75rem 0 0;font-size:.9375rem;line-height:1.65;color:var(--gris-texto)}
     .eh-sticky-cta{position:fixed;bottom:env(safe-area-inset-bottom,0);left:0;right:0;z-index:998;padding:.65rem 1rem;background:rgba(246,241,232,.97);backdrop-filter:blur(10px);border-top:1px solid var(--eh-sand);box-shadow:0 -4px 20px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .3s ease;pointer-events:none}
     .eh-sticky-cta.is-visible{transform:translateY(0);pointer-events:auto}
     .eh-sticky-cta .btn{width:100%;justify-content:center}
@@ -50,23 +308,11 @@
       .eh-form-band__grid,.eh-office-grid{grid-template-columns:1fr}
       .eh-form input,.eh-form textarea{font-size:16px}
     }
-  
-    .eh-local-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;align-items:start;max-width:1020px;margin:0 auto}
-    .eh-local-main h2{font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 1rem;line-height:1.22}
-    .eh-local-main p{font-size:.97rem;line-height:1.72;color:var(--gris-texto);margin:0 0 1rem}
-    .eh-local-main p:last-of-type{margin-bottom:0}
-    .eh-local-aside{background:#fff;border:1px solid var(--eh-sand);border-radius:16px;padding:1.35rem 1.4rem}
-    .eh-local-aside__label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--gris-medio);margin:0 0 1rem}
-    a.eh-local-link{display:block;padding:.85rem 1rem;margin-bottom:.65rem;border-radius:12px;background:var(--eh-paper);font-weight:600;font-size:.9rem;color:var(--eh-ink);text-decoration:none;border:1px solid transparent;transition:border-color .2s,background .2s}
-    a.eh-local-link:last-of-type{margin-bottom:0}
-    a.eh-local-link:hover{border-color:var(--eh-accent);background:var(--eh-accent-soft)}
-    .eh-local-note{font-size:.8125rem;line-height:1.55;color:var(--gris-medio);margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--eh-sand)}
-    @media(max-width:768px){.eh-local-grid{grid-template-columns:1fr}}
 
   </style>
   <script type="application/ld+json" id="nh-seo-static">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Inmobiliaria venta 2.500 euros Poblenou Barcelona","url":"https://www.nuevahabitat.com/inmobiliaria-venta-2500-euros-poblenou-barcelona","provider":{"@type":"RealEstateAgent","name":"NuevaHabitat","url":"https://www.nuevahabitat.com"},"offers":{"@type":"Offer","price":2500,"priceCurrency":"EUR","description":"Honorarios fijos + IVA · pack 20 visitas · 50 % al contratar y 50 % en escritura"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué incluye el plan digital + comercial a 2.500 € + IVA?","acceptedAnswer":{"@type":"Answer","text":"Expediente digital, Idealista y pisos.com, filtro de compradores, negociación hasta escritura y pack de 20 visitas presenciales con comercial NH en Barcelona."}},{"@type":"Question","name":"¿Qué es el pack de 20 visitas?","acceptedAnswer":{"@type":"Answer","text":"Hasta 20 visitas cualificadas en las que un comercial NuevaHabitat enseña el piso, responde dudas y sube el informe al panel en menos de 24 h."}},{"@type":"Question","name":"¿Puedo contratar más visitas si se agota el pack?","acceptedAnswer":{"@type":"Answer","text":"Sí. Pack adicional de 20 visitas por 450 € + IVA mientras el expediente siga activo."}},{"@type":"Question","name":"¿Para qué tipo de inmueble encaja este plan?","acceptedAnswer":{"@type":"Answer","text":"Pisos en precio de mercado en Barcelona ciudad cuando el propietario cree que con unas 20 visitas cualificadas puede cerrar venta sin hacerlas él mismo."}},{"@type":"Question","name":"¿En qué se diferencia del digital puro (1.999 € + IVA)?","acceptedAnswer":{"@type":"Answer","text":"El digital puro: tú abres en visitas cualificadas. Aquí el comercial NH las ejecuta con pack de 20 incluidas."}},{"@type":"Question","name":"¿Y de la venta clásica (3.500 € + IVA)?","acceptedAnswer":{"@type":"Answer","text":"La clásica incluye agente integral en visitas y negociación presencial continua. Este plan mezcla panel digital con comercial en visitas del pack."}},{"@type":"Question","name":"¿Tengo que estar en cada visita?","acceptedAnswer":{"@type":"Answer","text":"No es obligatorio. Facilitas acceso (llaves, portero o lockbox) y decides ofertas con el equipo vía panel."}},{"@type":"Question","name":"¿Por qué solo Barcelona ciudad?","acceptedAnswer":{"@type":"Answer","text":"El comercial desplaza in situ en Barcelona. En otros municipios valora venta digital o clásica."}},{"@type":"Question","name":"¿Cómo y cuándo pago los honorarios?","acceptedAnswer":{"@type":"Answer","text":"50 % al contratar con Stripe y 50 % en escritura. El pack extra de visitas se contrata aparte si lo necesitas."}},{"@type":"Question","name":"¿Qué necesito para activar el expediente?","acceptedAnswer":{"@type":"Answer","text":"Nota simple, certificado energético, datos de titularidad y acceso al inmueble. Todo en el panel vendedor."}}]}]}</script>
 </head>
-<body data-nh-landing-slug="inmobiliaria-venta-2500-euros-poblenou-barcelona">
+<body class="eh-page" data-nh-landing-slug="inmobiliaria-venta-2500-euros-poblenou-barcelona">
 <nav id="navbar" class="scrolled" style="background:rgba(13,13,13,.97)">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat"/><div class="nav-logo-divider"></div><div class="logo-text"><span class="logo-name">Nueva Habitat</span><span class="logo-sub">Poblenou</span></div></a>
@@ -75,20 +321,124 @@
   </div>
 </nav>
 
-<section class="nh-svc-hero">
-  <div class="nh-svc-hero-bg" style="background-image:url('imagenes/interior5.jpg')"></div>
-  <div class="nh-svc-hero-overlay"></div>
-  <div class="container nh-svc-hero-inner fade-up">
-    <div class="hero-badge">Poblenou · 2.500 € + IVA · visitas NH</div>
-    <h1>Inmobiliaria en Poblenou: venta 2.500 € + IVA y comercial en visitas</h1>
-    <div class="nh-svc-price-chip"><strong>2.500 € + IVA</strong> · <span>50&nbsp;% contrato + 50&nbsp;% escritura</span></div>
-    <p>Mismo panel, Idealista y pisos.com y misma cualificación de compradores que el plan <strong>1.999 € + IVA</strong>. Un <strong>comercial NuevaHabitat</strong> enseña el piso in situ mientras tú sigues tu vida.</p>
-    <div class="nh-svc-hero-actions">
-      <a href="/registro?tipo=vender&amp;plan=digital_comercial_bcn" class="btn btn-gold">Contratar en Barcelona</a>
-      <a href="/venta-digital-barcelona" class="btn btn-outline-light">Ver plan más económico</a>
+
+<!-- BEGIN iv2500-eh-shell -->
+<header class="eh-hero">
+  <div class="eh-hero-copy fade-up">
+    <p class="eh-kicker">Nueva Habitat · Agencia distinta</p>
+    <h1 id="iv2500-h1">Inmobiliaria en Poblenou: venta 2.500 € + IVA y comercial en visitas</h1>
+    <p class="eh-hero-lead" id="iv2500-lead">Servicio <strong>integral</strong> (digital y presencial): mismo panel, Idealista y pisos.com y misma cualificación de compradores que el plan 1.999&nbsp;€ + IVA, más un <strong>pack de 20 visitas</strong> con comercial NuevaHabitat en Barcelona. Tras agotarlo: <strong>+20 visitas por 450&nbsp;€ + IVA</strong>. Honorarios fijos: <strong>2.500&nbsp;€ + IVA</strong> (50&nbsp;% al contratar y 50&nbsp;% en escritura).</p>
+    <div class="eh-hero-actions">
+      <a href="/registro?tipo=vender&amp;plan=digital_comercial_bcn" class="btn btn-gold">Contratar plan 2.500&nbsp;€</a>
+      <a href="#valorar" class="btn btn-outline" style="border-color:rgba(255,255,255,.35);color:#fff">Valoración sin compromiso</a>
+    </div>
+    <p class="eh-hero-note" id="iv2500-note">Ideal si tu piso está en precio de mercado en Barcelona ciudad y crees que, con unas veinte visitas cualificadas, puedes cerrar sin abrir tú la puerta en cada cita.</p>
+  </div>
+  <div class="eh-hero-visual">
+    <img class="eh-shot-main" id="iv2500-hero-img" src="imagenes/familia14.jpg" alt="Familia en un nuevo comienzo tras vender con tranquilidad en Barcelona" width="960" height="1280" loading="eager" decoding="async"/>
+  </div>
+</header>
+
+<p class="eh-band">2.500&nbsp;€ + IVA · Pack 20 visitas NH · Digital + comercial solo Barcelona ciudad</p>
+
+<section class="eh-section" style="padding-bottom:2rem">
+  <div class="container">
+    <article class="eh-manifesto fade-up">
+      <div class="eh-manifesto-img">
+        <img src="imagenes/familia1.jpg" alt="Familia en su hogar en Barcelona" loading="lazy" width="520" height="640"/>
+      </div>
+      <div class="eh-manifesto-body">
+        <h2>Nueva Habitat es una inmobiliaria diferente</h2>
+        <p>Nació con ganas de <strong>salir del modelo tradicional</strong>: malas prácticas, letra pequeña y honorarios que crecen con el precio del inmueble como si fuera una comisión especulativa. Nosotros apostamos por lo contrario: <strong>trato claro, equipo implicado y un importe fijo</strong> que conoces antes de firmar.</p>
+        <div class="eh-pillars">
+          <div class="eh-pillar">
+            <strong>Buen servicio de verdad</strong>
+            <span>Valoración honesta, portales, filtrado de visitas, negociación y seguimiento hasta escritura. Con comercial NH en el pack de visitas si no quieres enseñar el piso tú mismo.</span>
+          </div>
+          <div class="eh-pillar">
+            <strong>Precio fijo y reducido</strong>
+            <span><strong>2.500&nbsp;€ + IVA</strong> por la venta digital + comercial en Barcelona — muy por debajo de un 3–6&nbsp;% sobre el precio de tu piso. Incluye <strong>pack de 20 visitas</strong> presenciales; ampliable con otro pack de 20 por <strong>450&nbsp;€ + IVA</strong>.</span>
+          </div>
+          <div class="eh-pillar">
+            <strong>Contra las comisiones infladas</strong>
+            <span>En Nueva Habitat el honorario no es un porcentaje oculto: es un precio cerrado. Así evitas sorpresas y vendes con expediente digital y tranquilidad para la familia.</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="eh-section" id="equipo" style="background:var(--eh-paper)">
+  <div class="container">
+    <div class="eh-section-head fade-up">
+      <h2>Las personas detrás de tu venta</h2>
+      <p id="iv2500-equipo-intro">En Nueva Habitat lo primero es el <strong>servicio</strong>, la <strong>profesionalidad</strong> y un <strong>trabajo ético</strong>. No somos un call center: conoces a quienes llevan tu operación en Poblenou (Barcelona).</p>
+    </div>
+    <div class="eh-profiles">
+      <article class="eh-profile eh-profile--portrait fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/juan.jpg" alt="Juan — CEO y socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h2>Juan</h2>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Larga trayectoria en el sector inmobiliario y especialista en el área de Barcelona y su entorno. Años de experiencia avalan un trato cercano, dedicación al detalle y máxima profesionalidad en cada expediente.</p>
+          <p>Agente inmobiliario honesto y servicial: te acompaña en todo el proceso de venta — valoración, estrategia, visitas con comercial NH, negociación y cierre — junto con Daniel, con la misma exigencia desde el primer día.</p>
+          <ul class="eh-profile__bullets">
+            <li>Conocimiento del mercado en Poblenou (Barcelona)</li>
+            <li>Trato directo, sin intermediarios innecesarios</li>
+            <li>Honorarios claros y servicio implicado</li>
+          </ul>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--portrait eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/daniel.jpg" alt="Daniel — CEO y socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h2>Daniel</h2>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Más de <strong>veinte años de experiencia</strong> en el sector inmobiliario. Experto en <strong>cierres</strong> y en la <strong>gestión integral de la venta</strong>, especializado en Barcelona capital y operaciones que exigen rigor documental y coordinación con comprador, banco y notaría.</p>
+          <p>Trabaja codo a codo con Juan para que tu venta avance con seguridad: desde el contrato de intermediación hasta la escritura, con el mismo compromiso ético y moral que define a Nueva Habitat.</p>
+          <ul class="eh-profile__bullets">
+            <li>Negociación, arras y escritura con seguimiento continuo</li>
+            <li>Panel, FIRMACERT y expediente bajo control</li>
+            <li>Precio fijo y honestidad en cada paso</li>
+          </ul>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--landscape fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-reunion.jpg" alt="Equipo Nueva Habitat con clientes en reunión y documentación ante notaría" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Servicio al cliente</span>
+          <h2>Contigo en cada fase</h2>
+          <p class="eh-profile__role">Profesionalidad que se nota en las reuniones y en el día a día</p>
+          <p>Vendedores y compradores no son un número de expediente: explicamos el plan <strong>digital + comercial</strong>, el <strong>pack de visitas</strong>, los plazos y la documentación con claridad. Para Nueva Habitat lo principal es que entiendas el proceso y sientas que hay un equipo real detrás del anuncio.</p>
+          <p>Resolución de dudas, seguimiento entre visitas y comunicación constante — ese es el estándar con el que queremos que compares cualquier otra agencia.</p>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-clientes.jpg" alt="Clientes y equipo Nueva Habitat tras una operación cerrada" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Ética y confianza</span>
+          <h2>Personas, no comisiones</h2>
+          <p class="eh-profile__role">Buen trabajo moral y técnico</p>
+          <p>Creemos en una inmobiliaria distinta: sin malas prácticas, sin comisiones especulativas y con un trato respetuoso a propietarios, compradores y colaboradores. La foto resume lo que buscamos: operaciones cerradas con confianza y trato humano.</p>
+          <p id="iv2500-equipo-cierre">Si contratas el plan a 2.500&nbsp;€ + IVA con visitas NH, el compromiso es el mismo: servicio serio, precio fijo y equipo en Poblenou (Barcelona) que responde cuando lo necesitas.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
+<!-- END iv2500-eh-shell -->
+
 
 <section class="lc-section" style="background:var(--negro);padding:2.5rem 0">
   <div class="container nh-svc-planes-nav">
@@ -273,6 +623,74 @@
     <p style="color:var(--gris-texto);line-height:1.75">Primer <strong>50&nbsp;%</strong> al contratar con tarjeta (Stripe). Segundo <strong>50&nbsp;%</strong> en escritura. Reservas y arras con <strong>FIRMACERT</strong> (firma electrónica avanzada eIDAS), incluido en el servicio.</p>
   </div>
 </section>
+
+<!-- BEGIN iv2500-work-photos -->
+<section class="eh-section" id="como-trabajamos" style="background:#fff">
+  <div class="container">
+    <div class="eh-section-head fade-up">
+      <h2>Digital + comercial: cómo repartimos el trabajo</h2>
+      <p>Misma base tecnológica que el plan 1.999&nbsp;€ + IVA; un comercial NH ejecuta el pack de visitas presenciales en Barcelona mientras tú sigues el expediente en el panel.</p>
+    </div>
+    <div class="eh-work-grid fade-up">
+      <article class="eh-work-card">
+        <div class="eh-work-card__media">
+          <img src="imagenes/inmobiliario4.jpg" alt="Gestión digital del expediente de venta" loading="lazy" width="640" height="400"/>
+          <span class="eh-work-card__tag">Expediente digital</span>
+        </div>
+        <div class="eh-work-card__body">
+          <h3>Panel, portales y negociación</h3>
+          <ul class="eh-work-card__list">
+            <li>Valoración, precio de salida y publicación en Idealista y pisos.com</li>
+            <li>Filtro de compradores antes de agendar</li>
+            <li>Negociación, arras y coordinación hasta escritura</li>
+            <li>Documentación, FIRMACERT y pagos 50&nbsp;% + 50&nbsp;%</li>
+          </ul>
+        </div>
+      </article>
+      <article class="eh-work-card">
+        <div class="eh-work-card__media">
+          <img src="imagenes/comercial1.jpg" alt="Comercial Nueva Habitat en visita al piso en Barcelona" loading="lazy" width="640" height="400"/>
+          <span class="eh-work-card__tag">Pack visitas NH</span>
+        </div>
+        <div class="eh-work-card__body">
+          <h3>Comercial en el piso (hasta 20 visitas)</h3>
+          <ul class="eh-work-card__list">
+            <li>El comercial enseña el inmueble y cualifica interés en persona</li>
+            <li>Informe en panel en menos de 24&nbsp;h tras cada visita</li>
+            <li>Tú no necesitas estar en casa en cada cita</li>
+            <li>Pack extra de 20 visitas por 450&nbsp;€ + IVA si lo necesitas</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <p class="eh-work-bridge fade-up">Por <strong>2.500&nbsp;€ + IVA</strong> unes tecnología y presencia profesional sin pagar comisión % ni el paquete integral de la venta clásica (3.500&nbsp;€ + IVA).</p>
+  </div>
+</section>
+
+<section class="eh-section" style="background:var(--eh-paper)">
+  <div class="container eh-split">
+    <div class="fade-up">
+      <h2 style="font-family:var(--font-serif);font-size:clamp(1.65rem,2.8vw,2.1rem);margin:0 0 1rem">Qué incluye el plan a 2.500&nbsp;€ + IVA</h2>
+      <p style="color:var(--gris-texto);line-height:1.7;margin:0">El importe no depende del precio de tu piso ni de cuántos meses esté en venta. Incluye expediente digital completo y <strong>pack de 20 visitas</strong> con comercial NH en Barcelona ciudad.</p>
+      <ul class="eh-checklist">
+        <li>Panel vendedor, documentación y publicación Idealista + pisos.com</li>
+        <li>Cualificación de compradores y calendario de visitas</li>
+        <li>Hasta 20 visitas presenciales con comercial NuevaHabitat</li>
+        <li>Negociación, arras y seguimiento hasta escritura</li>
+        <li>50&nbsp;% al contratar (Stripe) y 50&nbsp;% en escritura</li>
+      </ul>
+    </div>
+    <img src="imagenes/inmobiliario5.jpg" alt="Comercial Nueva Habitat visita piso en Barcelona" loading="lazy" class="fade-up" width="800" height="600"/>
+  </div>
+  <div class="container">
+    <div class="eh-photos fade-up">
+      <div class="eh-photo-card"><img src="imagenes/contrato1.jpg" alt="Contrato de intermediación claro" loading="lazy"/><span>Contrato claro · sin letra pequeña</span></div>
+      <div class="eh-photo-card"><img src="imagenes/comercial4.jpg" alt="Equipo comercial implicado" loading="lazy"/><span>Comercial NH en visitas cualificadas</span></div>
+      <div class="eh-photo-card"><img src="imagenes/familia3.jpg" alt="Familia tranquila tras la venta" loading="lazy"/><span>Tu venta, con tranquilidad para la familia</span></div>
+    </div>
+  </div>
+</section>
+<!-- END iv2500-work-photos -->
 
 <section class="testimonios lc-testimonios" id="testimonios" data-nh-testimonials="1">
   <div class="container">

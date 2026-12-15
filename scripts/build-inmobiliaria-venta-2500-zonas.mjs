@@ -13,20 +13,6 @@ const BASE_SLUG = 'venta-comercial-barcelona';
 
 const LOCAL_MARK = { start: '<!-- BEGIN iv2500-local -->', end: '<!-- END iv2500-local -->' };
 
-const LOCAL_CSS = `
-    .eh-local-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;align-items:start;max-width:1020px;margin:0 auto}
-    .eh-local-main h2{font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 1rem;line-height:1.22}
-    .eh-local-main p{font-size:.97rem;line-height:1.72;color:var(--gris-texto);margin:0 0 1rem}
-    .eh-local-main p:last-of-type{margin-bottom:0}
-    .eh-local-aside{background:#fff;border:1px solid var(--eh-sand);border-radius:16px;padding:1.35rem 1.4rem}
-    .eh-local-aside__label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--gris-medio);margin:0 0 1rem}
-    a.eh-local-link{display:block;padding:.85rem 1rem;margin-bottom:.65rem;border-radius:12px;background:var(--eh-paper);font-weight:600;font-size:.9rem;color:var(--eh-ink);text-decoration:none;border:1px solid transparent;transition:border-color .2s,background .2s}
-    a.eh-local-link:last-of-type{margin-bottom:0}
-    a.eh-local-link:hover{border-color:var(--eh-accent);background:var(--eh-accent-soft)}
-    .eh-local-note{font-size:.8125rem;line-height:1.55;color:var(--gris-medio);margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--eh-sand)}
-    @media(max-width:768px){.eh-local-grid{grid-template-columns:1fr}}
-`;
-
 const BARIO_LINKS = [
   { href: '/inmobiliaria-venta-2500-euros-eixample-barcelona', label: "Inmobiliaria venta 2.500 € · l'Eixample" },
   { href: '/inmobiliaria-venta-2500-euros-les-corts-barcelona', label: 'Inmobiliaria venta 2.500 € · Les Corts' },
@@ -73,6 +59,7 @@ const localNote =
 const ZONAS = [
   {
     slug: 'inmobiliaria-venta-2500-euros-barcelona',
+    heroImg: 'imagenes/familia13.jpg',
     pageTitle: 'Inmobiliaria venta 2.500 euros Barcelona · pack 20 visitas · NuevaHabitat',
     metaDesc:
       'Inmobiliaria en Barcelona con venta integral digital + comercial por 2.500 € + IVA: pack de 20 visitas presenciales, Idealista y pisos.com. Sin comisión % sobre el precio.',
@@ -99,6 +86,7 @@ const ZONAS = [
   },
   {
     slug: 'inmobiliaria-venta-2500-euros-eixample-barcelona',
+    heroImg: 'imagenes/familia3.jpg',
     pageTitle: "Inmobiliaria venta 2.500 euros l'Eixample Barcelona · pack visitas · NuevaHabitat",
     metaDesc:
       "Inmobiliaria en l'Eixample (Barcelona): venta digital + comercial 2.500 € + IVA, pack 20 visitas con comercial NH. Idealista, pisos.com y panel vendedor.",
@@ -129,6 +117,7 @@ const ZONAS = [
   },
   {
     slug: 'inmobiliaria-venta-2500-euros-les-corts-barcelona',
+    heroImg: 'imagenes/lescorts1.jpg',
     pageTitle: 'Inmobiliaria venta 2.500 euros Les Corts Barcelona · pack visitas · NuevaHabitat',
     metaDesc:
       'Inmobiliaria en Les Corts: venta digital + comercial 2.500 € + IVA, pack 20 visitas NH. Zona Universitària, Maternitat y Pedralbes. Idealista y pisos.com.',
@@ -159,6 +148,7 @@ const ZONAS = [
   },
   {
     slug: 'inmobiliaria-venta-2500-euros-sants-barcelona',
+    heroImg: 'imagenes/familia6.jpg',
     pageTitle: 'Inmobiliaria venta 2.500 euros Sants Barcelona · pack visitas · NuevaHabitat',
     metaDesc:
       'Inmobiliaria en Sants (Barcelona): venta 2.500 € + IVA digital + comercial, pack 20 visitas NH. Sants-Badal, Hostafrancs y la Bordeta. Sin comisión %.',
@@ -189,6 +179,7 @@ const ZONAS = [
   },
   {
     slug: 'inmobiliaria-venta-2500-euros-gracia-barcelona',
+    heroImg: 'imagenes/familia10.jpg',
     pageTitle: 'Inmobiliaria venta 2.500 euros Gràcia Barcelona · pack visitas · NuevaHabitat',
     metaDesc:
       'Inmobiliaria en Gràcia: venta digital + comercial 2.500 € + IVA, pack 20 visitas con comercial NH. Vila de Gràcia, Camp d\'en Grassot y La Salut.',
@@ -219,6 +210,7 @@ const ZONAS = [
   },
   {
     slug: 'inmobiliaria-venta-2500-euros-poblenou-barcelona',
+    heroImg: 'imagenes/familia14.jpg',
     pageTitle: 'Inmobiliaria venta 2.500 euros Poblenou Barcelona · pack visitas · NuevaHabitat',
     metaDesc:
       'Inmobiliaria en Poblenou (Barcelona): venta 2.500 € + IVA digital + comercial, pack 20 visitas NH. 22@, vivienda familiar y primera línea. Idealista y pisos.com.',
@@ -251,10 +243,6 @@ const ZONAS = [
 
 /** @param {string} html @param {typeof ZONAS[number]} z */
 function applyZona(html, z) {
-  if (!html.includes('.eh-local-grid')) {
-    html = html.replace('</style>', `${LOCAL_CSS}\n  </style>`);
-  }
-
   html = html.replace(/<title>[^<]+<\/title>/, `<title>${z.pageTitle}</title>`);
   html = html.replace(
     /meta name="description" content="[^"]+"/,
@@ -269,6 +257,21 @@ function applyZona(html, z) {
   html = html.replace(
     /property="og:title" content="[^"]+"/,
     `property="og:title" content="${z.ogTitle}"`,
+  );
+  if (z.heroImg) {
+    html = html.replace(
+      /property="og:image" content="[^"]+"/,
+      `property="og:image" content="https://www.nuevahabitat.com/${z.heroImg}"`,
+    );
+    html = html.replace(
+      /id="iv2500-hero-img" src="[^"]+"/,
+      `id="iv2500-hero-img" src="${z.heroImg}"`,
+    );
+  }
+
+  html = html.replace(
+    /<meta name="keywords" content="[^"]+"/,
+    `<meta name="keywords" content="${z.keywords}"/>`,
   );
 
   html = html.replace(
@@ -285,15 +288,17 @@ function applyZona(html, z) {
     `"name":"${z.serviceJsonName}"`,
   );
 
-  html = html.replace(
-    '<div class="hero-badge">Exclusivo Barcelona · inmueble en ciudad</div>',
-    `<div class="hero-badge">${z.heroBadge}</div>`,
-  );
-  html = html.replace(
-    '<h1>Digital de verdad, pero sin que tú hagas las visitas</h1>',
-    `<h1>${z.h1}</h1>`,
-  );
+  html = html.replace(/<h1 id="iv2500-h1">[\s\S]*?<\/h1>/, `<h1 id="iv2500-h1">${z.h1}</h1>`);
   html = html.replace('<span class="logo-sub">Barcelona</span>', `<span class="logo-sub">${z.navSub}</span>`);
+  html = html.replace(
+    /id="iv2500-equipo-intro">[\s\S]*?<\/p>/,
+    `id="iv2500-equipo-intro">En Nueva Habitat lo primero es el <strong>servicio</strong>, la <strong>profesionalidad</strong> y un <strong>trabajo ético</strong>. No somos un call center: conoces a quienes llevan tu operación ${z.enZona}.</p>`,
+  );
+  html = html.replace(
+    /id="iv2500-equipo-cierre">[\s\S]*?<\/p>/,
+    `id="iv2500-equipo-cierre">Si contratas el plan a 2.500&nbsp;€ + IVA con visitas NH, el compromiso es el mismo: servicio serio, precio fijo y equipo ${z.enZona} que responde cuando lo necesitas.</p>`,
+  );
+  html = html.replaceAll('Conocimiento profundo del mercado barcelonés', `Conocimiento del mercado ${z.enZona}`);
   html = html.replace(
     '<h2>Te llamamos en Barcelona para valorar tu vivienda</h2>',
     `<h2>${z.contactH2}</h2>`,
