@@ -1001,7 +1001,7 @@ window.nhCookiePrefs = function (mode) {
       swUrl: '/sw-site.js',
       storageKey: 'nh_pwa_dismiss_web',
       title: 'Instala NuevaHabitat en tu móvil',
-      hint: 'Accede a tu expediente, visitas y documentos como una app',
+      hint: 'Acceso rápido en tu pantalla de inicio, como una app',
       mobileOnly: true,
       delayMs: 1200,
     });
@@ -1014,7 +1014,7 @@ window.nhCookiePrefs = function (mode) {
       return;
     }
     const s = document.createElement('script');
-    s.src = '/js/nh-pwa-install.js';
+    s.src = '/js/nh-pwa-install.js?v=20261215';
     s.onload = bootPwa;
     s.onerror = () => {};
     document.head.appendChild(s);
@@ -1035,7 +1035,7 @@ window.nhCookiePrefs = function (mode) {
   if (document.querySelector('script[src*="nh-google-reviews"]')) return;
 
   const s = document.createElement('script');
-  s.src = '/js/nh-google-reviews.js';
+  s.src = '/js/nh-google-reviews.js?v=20261215';
   s.defer = true;
   document.head.appendChild(s);
 })();

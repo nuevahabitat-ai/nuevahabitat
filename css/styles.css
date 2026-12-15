@@ -4359,10 +4359,36 @@ a.blog-card:hover .blog-card-img img{transform:scale(1.04)}
 
 @media (max-width: 768px) {
   body.nh-pwa-install-open {
-    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px) + 7.5rem);
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px) + 8.75rem);
   }
   body.nh-pwa-install-open .whatsapp-float {
-    bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 7.25rem);
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 8.5rem);
+  }
+  body.nh-pwa-install-open #cookie-banner:not(.hidden) {
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 9.5rem);
+    max-height: min(30vh, 168px);
+  }
+  body.nh-pwa-install-open.cookie-banner-open .whatsapp-float {
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 16.5rem);
+  }
+  #fundadores,
+  #resenas-google,
+  #planes-venta,
+  #planes-alquiler,
+  #testimonios {
+    scroll-margin-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+  }
+  .nh-home-fundadores .eh-profile {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .nh-home-fundadores .eh-section-head {
+    margin-bottom: 1.75rem;
+    padding: 0 0.15rem;
+  }
+  .nh-greviews__foot {
+    padding: 0 1rem;
+    line-height: 1.5;
   }
 }
 

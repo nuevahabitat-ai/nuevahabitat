@@ -1,5 +1,5 @@
 /* Service Worker — Web pública NuevaHabitat (clientes) */
-const CACHE = 'nh-web-v6';
+const CACHE = 'nh-web-v7';
 const SHELL = [
   '/',
   '/index.html',

@@ -6,6 +6,7 @@
 
   const STYLES = `
 .nh-greviews{padding:clamp(3.25rem,6vw,4.75rem) 0;background:#fff;border-top:1px solid var(--crema-dark)}
+.nh-greviews--from-testimonios{background:var(--crema);border-top:none}
 .nh-greviews__title{font-family:var(--font-serif);font-size:clamp(1.5rem,2.8vw,2rem);text-align:center;margin:0 0 2rem;color:var(--negro)}
 .nh-greviews__layout{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:2rem;align-items:stretch}
 .nh-greviews__summary{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.25rem .75rem}
@@ -36,10 +37,16 @@
 .nh-greviews__foot{text-align:center;margin-top:1.5rem}
 .nh-greviews__foot a{color:var(--oro);font-weight:600;font-size:.875rem}
 @media(max-width:900px){
-  .nh-greviews__layout{grid-template-columns:1fr}
+  .nh-greviews{padding:3.25rem 0}
+  .nh-greviews__layout{grid-template-columns:1fr;gap:1.25rem}
   .nh-greviews__summary{padding-bottom:0}
-  .nh-greviews__nav--prev{left:4px}
-  .nh-greviews__nav--next{right:4px}
+  .nh-greviews__title{margin-bottom:1.35rem;padding:0 .25rem}
+  .nh-greviews__carousel{padding:0 .15rem}
+  .nh-greviews__card{flex:0 0 min(300px,calc(100vw - 2.75rem))}
+  .nh-greviews__track{padding:.25rem .35rem 1rem;margin:0 -.15rem}
+  .nh-greviews__nav{width:40px;height:40px;min-width:40px;min-height:40px}
+  .nh-greviews__nav--prev{left:2px}
+  .nh-greviews__nav--next{right:2px}
 }`;
 
   const G_PATHS = `<path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.5 15.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.1 0 9.8-2 13.3-5.2l-6.1-5.1C29.2 35.8 26.7 36 24 36c-5.2 0-9.6-3.4-11.2-8.1l-6.6 5.1C9.7 39.7 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.9 2.6-2.7 4.8-5.1 6.2l6.1 5.1c3.6-3.3 6-8.2 6-13.8 0-1.3-.1-2.7-.4-3.5z"/>`;
@@ -77,7 +84,8 @@
       document.querySelector('[data-nh-testimonials]') ||
       document.querySelector('.testimonios');
     if (anchor && anchor.parentNode) {
-      anchor.parentNode.insertBefore(section, anchor.nextSibling);
+      section.classList.add('nh-greviews--from-testimonios');
+      anchor.replaceWith(section);
     } else {
       const footer = document.querySelector('footer');
       if (footer && footer.parentNode) footer.parentNode.insertBefore(section, footer);

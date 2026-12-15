@@ -169,31 +169,45 @@
     .lc-nh-eco-card--dark .lc-nh-eco-link{color:var(--oro-claro)}
     #ecosistema-vendedor,#ecosistema-comprador{scroll-margin-top:100px}
     @media(max-width:768px){.lc-nh-eco-dual{grid-template-columns:1fr}}
-    .nh-home-fundadores{background:var(--crema);padding:clamp(3.5rem,6vw,5rem) 0}
-    .nh-home-fundadores .section-subtitle{max-width:40rem;margin-left:auto;margin-right:auto}
-    .nh-fund-split{align-items:center;gap:2.5rem;margin:2.5rem 0}
-    .nh-fund-split img{border-radius:var(--radius-lg);width:100%;height:auto;display:block;object-fit:cover;max-height:420px}
-    .nh-fund-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem;margin:2.5rem 0}
-    .nh-fund-pillar{background:#fff;border-radius:var(--radius-md);padding:1.25rem 1.35rem;border-left:4px solid var(--oro);box-shadow:var(--shadow-sm)}
-    .nh-fund-pillar strong{display:block;font-size:.9375rem;color:var(--negro);margin-bottom:.35rem}
-    .nh-fund-pillar p{font-size:.875rem;color:var(--gris-texto);line-height:1.6;margin:0}
-    .nh-fund-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:2.25rem 2.5rem;align-items:center;padding:2.75rem 0;border-top:1px solid var(--crema-dark)}
-    .nh-fund-profile--rev .nh-fund-profile__media{order:2}
-    .nh-fund-profile--rev .nh-fund-profile__body{order:1}
-    .nh-fund-profile__media{display:flex;align-items:center;justify-content:center}
-    .nh-fund-profile__media img{display:block;width:auto;max-width:100%;height:auto;max-height:min(480px,72vh);object-fit:contain}
-    .nh-fund-tag{font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--oro);margin:0 0 .45rem}
-    .nh-fund-profile__body h3{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.15rem);margin:0 0 .35rem;line-height:1.15}
-    .nh-fund-role{font-size:.9375rem;font-weight:600;color:var(--gris-medio);margin:0 0 1rem}
-    .nh-fund-profile__body p{font-size:.9375rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1rem}
-    .nh-fund-bullets{margin:.5rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
-    .nh-fund-bullets li{font-size:.875rem;line-height:1.55;color:var(--gris-texto);padding-left:.85rem;border-left:2px solid var(--oro)}
-    .nh-fund-rows{display:grid;gap:2.5rem;margin-top:1rem}
-    .nh-fund-cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2.5rem}
-    @media(max-width:900px){
-      .nh-fund-pillars{grid-template-columns:1fr}
-      .nh-fund-profile{grid-template-columns:1fr}
-      .nh-fund-profile--rev .nh-fund-profile__media,.nh-fund-profile--rev .nh-fund-profile__body{order:unset}
+    .nh-home-fundadores{
+      --eh-ink:var(--negro);--eh-paper:var(--crema);--eh-sand:var(--crema-dark);--eh-accent:var(--oro);--eh-accent-soft:#d4aa6e;
+      background:var(--crema);padding:clamp(3.5rem,6vw,5rem) 0
+    }
+    .nh-home-fundadores .eh-section-head{max-width:720px;margin:0 auto 2.5rem;text-align:center}
+    .nh-home-fundadores .eh-section-head h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.35rem);margin:0 0 .75rem}
+    .nh-home-fundadores .eh-section-head p{color:var(--gris-texto);line-height:1.7;margin:0;font-size:1rem}
+    .nh-home-fundadores .eh-manifesto{display:grid;grid-template-columns:.95fr 1.05fr;gap:0;align-items:stretch;background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--eh-sand);max-width:1040px;margin:0 auto}
+    .nh-home-fundadores .eh-manifesto-img{min-height:320px}
+    .nh-home-fundadores .eh-manifesto-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:inherit}
+    .nh-home-fundadores .eh-manifesto-body{padding:clamp(2rem,4vw,3rem)}
+    .nh-home-fundadores .eh-manifesto-body h3{font-family:var(--font-serif);font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 1rem;line-height:1.2}
+    .nh-home-fundadores .eh-manifesto-body>p{font-size:.97rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1rem}
+    .nh-home-fundadores .eh-pillars{display:grid;gap:1rem;margin-top:1.25rem}
+    .nh-home-fundadores .eh-pillar{padding:1rem 1.1rem;border-radius:12px;background:var(--eh-paper);border-left:4px solid var(--eh-accent)}
+    .nh-home-fundadores .eh-pillar strong{display:block;font-size:.9375rem;margin-bottom:.25rem;color:var(--eh-ink)}
+    .nh-home-fundadores .eh-pillar span{font-size:.875rem;line-height:1.55;color:var(--gris-texto)}
+    .nh-home-fundadores .eh-profiles{max-width:1040px;margin:3rem auto 0}
+    .nh-home-fundadores .eh-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:2.25rem 2.75rem;align-items:center;margin-bottom:3.25rem;padding-bottom:3.25rem;border-bottom:1px solid var(--eh-sand)}
+    .nh-home-fundadores .eh-profile:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+    .nh-home-fundadores .eh-profile--reverse .eh-profile__media{order:2}
+    .nh-home-fundadores .eh-profile--reverse .eh-profile__body{order:1}
+    .nh-home-fundadores .eh-profile__media{display:flex;align-items:center;justify-content:center;overflow:visible;background:transparent;border:none;padding:0}
+    .nh-home-fundadores .eh-profile__media img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;object-position:center}
+    .nh-home-fundadores .eh-profile--landscape .eh-profile__media img{max-height:360px;border-radius:12px}
+    .nh-home-fundadores .eh-profile__tag{display:inline-block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--eh-accent);margin-bottom:.5rem}
+    .nh-home-fundadores .eh-profile__body h3{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 .35rem;line-height:1.15}
+    .nh-home-fundadores .eh-profile__role{font-size:.9375rem;font-weight:600;color:var(--gris-medio);margin:0 0 1rem}
+    .nh-home-fundadores .eh-profile__body p{font-size:.9375rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1rem}
+    .nh-home-fundadores .eh-profile__bullets{margin:.75rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
+    .nh-home-fundadores .eh-profile__bullets li{font-size:.875rem;line-height:1.55;color:var(--gris-texto);padding-left:1rem;border-left:2px solid var(--eh-accent)}
+    .nh-home-fundadores .nh-fund-cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2.5rem}
+    @media(max-width:768px){
+      .nh-home-fundadores .eh-manifesto,.nh-home-fundadores .eh-profile{grid-template-columns:1fr}
+      .nh-home-fundadores .eh-manifesto-img{min-height:200px}
+      .nh-home-fundadores .eh-manifesto-body{padding:1.5rem 1.25rem}
+      .nh-home-fundadores .eh-profile--reverse .eh-profile__media,.nh-home-fundadores .eh-profile--reverse .eh-profile__body{order:unset}
+      .nh-home-fundadores .eh-profile--portrait .eh-profile__media img{max-height:min(420px,65vh)}
+      .nh-home-fundadores .eh-profile--landscape .eh-profile__media img{max-height:min(240px,42vh)}
     }
 /* NH_ECOSYSTEM_HUB_STYLES_END */
     .lc-compare{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm)}
@@ -483,102 +497,100 @@
   </div>
 </section>
 
-<!-- ═══ SOCIOS FUNDADORES (home) ═══ -->
+<!-- ═══ SOCIOS FUNDADORES (home) — módulos eh-* como landings ═══ -->
 <section class="nh-home-fundadores" id="fundadores">
   <div class="container">
-    <div class="section-header nh-planes-intro fade-up">
+    <div class="eh-section-head fade-up">
       <span class="overline">Quiénes somos</span>
-      <h2 class="section-title">Daniel y Sebastián, socios fundadores</h2>
-      <p class="section-subtitle">Nueva Habitat nació en Les Corts con una idea sencilla: vender o comprar en Barcelona con trato humano, precio justo para las dos partes y sin letra pequeña al final. No somos una macro agencia; somos personas que llevan tu operación de principio a fin.</p>
+      <h2>Daniel y Sebastián, socios fundadores</h2>
+      <p>Nueva Habitat nació en Les Corts con trato humano, precio justo para las dos partes y sin letra pequeña. No somos una macro agencia: somos personas que llevan tu operación de principio a fin.</p>
     </div>
 
-    <div class="lc-nh-split nh-fund-split fade-up">
-      <div class="lc-nh-split-media">
-        <img src="imagenes/danieljuan/foto1.png" alt="Daniel y Sebastián revisando una operación con un cliente en Les Corts" loading="lazy" width="800" height="600"/>
+    <article class="eh-manifesto fade-up">
+      <div class="eh-manifesto-img">
+        <img src="imagenes/danieljuan/foto1.png" alt="Daniel y Sebastián con clientes tras cerrar una operación en Barcelona" loading="lazy" width="520" height="640"/>
       </div>
-      <div>
-        <span class="overline">Nuestra historia</span>
-        <h3 class="section-title" style="font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 1rem">Cómo nace Nueva Habitat</h3>
-        <p style="color:var(--gris-texto);line-height:1.75;margin:0 0 1rem;font-size:.97rem"><strong>Daniel</strong> y <strong>Sebastián</strong> llevan años en el mercado barcelonés. Abrieron esta agencia cuando vieron demasiadas operaciones donde el vendedor pagaba de más por una comisión en %, el comprador iba perdido y nadie explicaba qué pasaba entre visita y visita.</p>
-        <p style="color:var(--gris-texto);line-height:1.75;margin:0;font-size:.97rem">Quisieron hacer lo contrario: contrato que se entiende, honorario fijo acordado al empezar, visitas que filtramos nosotros y asesoramiento en <strong>cada fase</strong> — valoración, publicación, ofertas, hipoteca, cierre — sin desaparecer cuando quedan dos semanas.</p>
-      </div>
-    </div>
-
-    <div class="nh-fund-pillars fade-up">
-      <div class="nh-fund-pillar">
-        <strong>Trato humano</strong>
-        <p>Hablas con quien lleva tu caso. Sin call center, sin ticket anónimo y sin prometer lo imposible solo para firmar el encargo.</p>
-      </div>
-      <div class="nh-fund-pillar">
-        <strong>Servicio justo, claro y transparente</strong>
-        <p>Precio fijo que no sube si tu piso vale más. Lo mismo para vendedor y comprador: mismas reglas, misma claridad, sin comisiones ocultas.</p>
-      </div>
-      <div class="nh-fund-pillar">
-        <strong>Respeto por tu tiempo</strong>
-        <p>Horarios razonables y citas que valen la pena. Cualificamos antes de llamar a tu puerta; respondemos cuando toca, sin presión ni mensajes a deshoras.</p>
-      </div>
-    </div>
-
-    <article class="nh-fund-profile fade-up">
-      <div class="nh-fund-profile__media">
-        <img src="imagenes/juancardenas.jpg" alt="Sebastián Cárdenas — socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
-      </div>
-      <div class="nh-fund-profile__body">
-        <p class="nh-fund-tag">Equipo fundador</p>
-        <h3>Sebastián</h3>
-        <p class="nh-fund-role">CEO y socio fundador · Nueva Habitat</p>
-        <p>Sebastián es, para muchos clientes, la primera voz de Nueva Habitat: la reunión inicial, el WhatsApp del día a día, la visita que encaja o la llamada para decir «este comprador no tiene sentido todavía». Conoce Barcelona en detalle y le importa que entiendas el plan antes de publicar.</p>
-        <p>Su vocación es el <strong>trato cercano sin postureo</strong>: decirte si el precio es realista, filtrar curiosos para que no vivan en tu salón y cuidar también al comprador que confía en nosotros para no equivocarse de piso. Cree que una inmobiliaria justa no puede ganar solo a costa de una de las dos partes.</p>
-        <p>Trabaja codo a codo con Daniel: Sebastián en estrategia, visitas y comunicación constante; Daniel cuando el expediente exige rigor en trámites y cierre. Los dos con el mismo estándar ético.</p>
-        <ul class="nh-fund-bullets">
-          <li>Valoración y estrategia con honestidad</li>
-          <li>Visitas cualificadas y negociación sin presión</li>
-          <li>Disponibilidad real, sin horarios abusivos</li>
-        </ul>
+      <div class="eh-manifesto-body">
+        <h3>Cómo nace Nueva Habitat</h3>
+        <p><strong>Daniel</strong> y <strong>Sebastián</strong> llevan años en el mercado barcelonés. Abrieron la agencia cuando vieron demasiadas operaciones donde el vendedor pagaba de más por una comisión en %, el comprador iba perdido y nadie explicaba qué pasaba entre visita y visita.</p>
+        <p>Quisieron lo contrario: contrato que se entiende, honorario fijo al empezar, visitas filtradas y acompañamiento en cada fase — valoración, publicación, ofertas, hipoteca y cierre.</p>
+        <div class="eh-pillars">
+          <div class="eh-pillar">
+            <strong>Trato humano</strong>
+            <span>Hablas con quien lleva tu caso. Sin call center ni prometer lo imposible solo para firmar el encargo.</span>
+          </div>
+          <div class="eh-pillar">
+            <strong>Servicio justo, claro y transparente</strong>
+            <span>Precio fijo que no sube si tu piso vale más. Mismas reglas para vendedor y comprador.</span>
+          </div>
+          <div class="eh-pillar">
+            <strong>Respeto por tu tiempo</strong>
+            <span>Citas que valen la pena. Cualificamos antes de llamar a tu puerta; sin mensajes a deshoras.</span>
+          </div>
+        </div>
       </div>
     </article>
 
-    <article class="nh-fund-profile nh-fund-profile--rev fade-up">
-      <div class="nh-fund-profile__media">
-        <img src="imagenes/danieljuan/daniel.jpg" alt="Daniel Hernández — socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
-      </div>
-      <div class="nh-fund-profile__body">
-        <p class="nh-fund-tag">Equipo fundador</p>
-        <h3>Daniel</h3>
-        <p class="nh-fund-role">CEO y socio fundador · Nueva Habitat</p>
-        <p>Daniel acumula más de veinte años en el sector. Ha vivido operaciones que se enredan por un papel, un plazo del banco o una oferta mal explicada — y sabe lo que cuesta arreglarlo cuando nadie ha guiado al comprador o al vendedor a tiempo.</p>
-        <p>Su vocación es <strong>sostener el proceso</strong> cuando aparecen los nervios: arras, hipoteca, documentación, cita con el notario. Explica en lenguaje claro, sin jeroglíficos, y defiende que las dos partes lleguen al final con las mismas garantías y sin sorpresas en el honorario.</p>
-        <p>Con Sebastián comparten casos y criterios. Si empezaste hablando con uno, no te encontrarás con un desconocido el día importante: es el mismo equipo, con roles complementarios.</p>
-        <ul class="nh-fund-bullets">
-          <li>Trámites y cierre con calendario entendible</li>
-          <li>Equilibrio entre vendedor y comprador</li>
-          <li>Compromiso hasta el día de las llaves</li>
-        </ul>
-      </div>
-    </article>
+    <div class="eh-profiles">
+      <article class="eh-profile eh-profile--portrait fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/juan.jpg" alt="Sebastián Cárdenas — socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h3>Sebastián</h3>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Sebastián es, para muchos clientes, la primera voz de Nueva Habitat: reunión inicial, WhatsApp del día a día, visitas y honestidad sobre si el precio encaja antes de publicar.</p>
+          <p>Trato cercano sin postureo: filtra curiosos, cuida al comprador y defiende un honorario justo para las dos partes. Coordina estrategia y visitas con Daniel en trámites y cierre.</p>
+          <ul class="eh-profile__bullets">
+            <li>Valoración y estrategia con honestidad</li>
+            <li>Visitas cualificadas y negociación sin presión</li>
+            <li>Disponibilidad real, sin horarios abusivos</li>
+          </ul>
+        </div>
+      </article>
 
-    <div class="nh-fund-rows">
-      <div class="lc-nh-split nh-fund-split fade-up">
-        <div class="lc-nh-split-media">
-          <img src="imagenes/danieljuan/equipo-reunion.jpg" alt="Equipo Nueva Habitat en reunión con clientes" loading="lazy" width="960" height="600"/>
+      <article class="eh-profile eh-profile--portrait eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/daniel.jpg" alt="Daniel Hernández — socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
         </div>
-        <div>
-          <span class="overline">En cada fase</span>
-          <h3 class="section-title" style="font-size:clamp(1.25rem,2.2vw,1.65rem);margin:0 0 .75rem">Asesoramiento cuando lo necesitas</h3>
-          <p style="color:var(--gris-texto);line-height:1.75;margin:0;font-size:.97rem">En mesa repasamos plazos, documentos y ofertas. Tanto si vendes como si compras, sales sabiendo el siguiente paso — no con más dudas que al entrar. Vender o comprar casa suele coincidir con un momento vital; lo tratamos como eso, no como «una operación más».</p>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h3>Daniel</h3>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Daniel acumula más de veinte años en el sector. Sostiene el proceso cuando aparecen los nervios: arras, hipoteca, documentación y notaría.</p>
+          <p>Explica en lenguaje claro y defiende que vendedor y comprador lleguen al final con las mismas garantías. Si empezaste con Sebastián, el equipo es el mismo el día importante.</p>
+          <ul class="eh-profile__bullets">
+            <li>Trámites y cierre con calendario entendible</li>
+            <li>Equilibrio entre vendedor y comprador</li>
+            <li>Compromiso hasta el día de las llaves</li>
+          </ul>
         </div>
-      </div>
-      <div class="lc-nh-split nh-fund-split fade-up" style="grid-template-columns:1fr 1.05fr">
-        <div>
-          <span class="overline">Nuestra vocación</span>
-          <h3 class="section-title" style="font-size:clamp(1.25rem,2.2vw,1.65rem);margin:0 0 .75rem">Personas, no solo comisiones</h3>
-          <p style="color:var(--gris-texto);line-height:1.75;margin:0 0 1rem;font-size:.97rem">Muchos clientes llegan por recomendación. Nos importa que la operación acabe bien y que recuerdes el trato — el día en notaría, la familia con las llaves, el comprador que por fin encuentra piso.</p>
-          <p style="color:var(--gris-texto);line-height:1.75;margin:0;font-size:.97rem">Eso es lo que entendemos por gestión justa: transparencia desde el primer café, mismo respeto para quien vende y quien compra, y equipo que no se esconde cuando la cosa se pone seria.</p>
+      </article>
+
+      <article class="eh-profile eh-profile--landscape fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-reunion.jpg" alt="Equipo Nueva Habitat en reunión con clientes" width="960" height="600" loading="lazy" decoding="async"/>
         </div>
-        <div class="lc-nh-split-media">
-          <img src="imagenes/danieljuan/equipo-clientes.jpg" alt="Clientes y equipo Nueva Habitat tras cerrar una operación" loading="lazy" width="960" height="600"/>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">En cada fase</span>
+          <h3>Asesoramiento cuando lo necesitas</h3>
+          <p class="eh-profile__role">Reuniones con plazos y documentos claros</p>
+          <p>En mesa repasamos ofertas y siguientes pasos. Tanto si vendes como si compras, sales sabiendo qué toca — no con más dudas que al entrar.</p>
         </div>
-      </div>
+      </article>
+
+      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-clientes.jpg" alt="Clientes y equipo Nueva Habitat tras cerrar una operación" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Nuestra vocación</span>
+          <h3>Personas, no solo comisiones</h3>
+          <p class="eh-profile__role">Gestión justa en Barcelona</p>
+          <p>Transparencia desde el primer café, mismo respeto para quien vende y quien compra, y equipo que no se esconde cuando la operación se pone seria.</p>
+        </div>
+      </article>
     </div>
 
     <div class="nh-fund-cta fade-up">
@@ -1008,7 +1020,7 @@
 <!-- ═══════════════════════════════════════════════════════
      TESTIMONIOS
 ════════════════════════════════════════════════════════ -->
-<section class="testimonios">
+<section class="testimonios" id="testimonios">
   <div class="container">
     <div class="text-center section-header">
       <span class="overline">Lo que dicen nuestros clientes</span>
@@ -1971,7 +1983,7 @@ document.getElementById('homeLeadForm')?.addEventListener('submit', async functi
 <script src="js/gtag-init.js"></script>
 <script src="js/analytics-events.js"></script>
 <script src="js/seo.js"></script>
-<script src="js/main.js?v=20261104e"></script>
+<script src="js/main.js?v=20261215"></script>
 </body>
 </html>
 

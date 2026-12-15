@@ -66,8 +66,8 @@
     .eh-profile--reverse .eh-profile__body{order:1}
     .eh-profile__media{display:flex;align-items:center;justify-content:center}
     .eh-profile__media img{
-      display:block;width:auto;max-width:100%;height:auto;max-height:520px;
-      object-fit:contain;object-position:center;border-radius:0;box-shadow:none
+      display:block;width:100%;height:auto;max-height:520px;
+      object-fit:contain;object-position:center;border:none;border-radius:0;box-shadow:none
     }
     .eh-profile--landscape .eh-profile__media img{max-height:min(480px,72vh);border-radius:12px}
     .eh-profile__tag{display:inline-block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--eh-accent);margin-bottom:.5rem}
@@ -91,6 +91,7 @@
     .eh-work-bridge strong{color:var(--eh-accent-soft)}
     @media(max-width:768px){
       .nosotros-hero-content{padding:120px 0 72px}
+      .eh-section,.eh-cta,#resenas-google{scroll-margin-top:calc(4.5rem + env(safe-area-inset-top,0px))}
       .eh-manifesto,.eh-split,.eh-split--reverse,.eh-work-grid{grid-template-columns:1fr}
       .eh-split--reverse .eh-split-media,.eh-split--reverse .eh-split-copy{order:unset}
       .eh-section{padding:3rem 0}
@@ -287,7 +288,7 @@
     <div class="eh-profiles">
       <article class="eh-profile eh-profile--portrait fade-up">
         <div class="eh-profile__media">
-          <img src="imagenes/juancardenas.jpg" alt="Sebastián Cárdenas — socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
+          <img src="imagenes/danieljuan/juan.jpg" alt="Sebastián Cárdenas — socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
         </div>
         <div class="eh-profile__body">
           <span class="eh-profile__tag">Equipo fundador</span>
