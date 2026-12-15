@@ -3,191 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiénes somos · NuevaHabitat Barcelona</title>
-  <meta name="description" content="Equipo joven de NuevaHabitat: tecnología e inmobiliaria clásica en Barcelona. Expertos en trámites, firma electrónica FIRMACERT y precio fijo." />
-  
-  <!-- SEO & Open Graph -->
-  <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="https://www.nuevahabitat.com/nosotros" />
-  <meta property="og:title"       content="Quiénes somos · NuevaHabitat Barcelona" />
-  <meta property="og:description" content="Conoce al equipo de NuevaHabitat. Expertos inmobiliarios en Barcelona comprometidos con la transparencia y el precio fijo." />
-  <meta property="og:image"       content="https://www.nuevahabitat.com/imagenes/inmobiliario4.jpg" />
-  <meta property="og:locale"      content="es_ES" />
-  <meta property="og:site_name"   content="NuevaHabitat" />
-  <meta name="twitter:card"       content="summary_large_image" />
-  <meta name="twitter:title"      content="Quiénes somos · NuevaHabitat Barcelona" />
-  <meta name="twitter:description" content="Conoce al equipo de NuevaHabitat. Expertos inmobiliarios en Barcelona comprometidos con la transparencia y el precio fijo." />
-  <meta name="twitter:image"      content="https://www.nuevahabitat.com/imagenes/inmobiliario4.jpg" />
-  <link rel="canonical"           href="https://www.nuevahabitat.com/nosotros" />
-<link rel="stylesheet" href="css/styles.css" />
+  <title>Quiénes somos · Nueva Habitat Barcelona · Precio fijo y vocación inmobiliaria</title>
+  <meta name="description" content="Conoce a Juan, Daniel y el equipo de Nueva Habitat en Barcelona: inmobiliaria diferente, precio fijo cerrado, panel digital y acompañamiento hasta notaría para vendedores y compradores." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.nuevahabitat.com/nosotros" />
+  <meta property="og:title" content="Quiénes somos · Nueva Habitat Barcelona" />
+  <meta property="og:description" content="Agentes con vocación inmobiliaria. Servicio justo, claro y transparente — sin honorarios desorbitados ni letra pequeña." />
+  <meta property="og:image" content="https://www.nuevahabitat.com/imagenes/danieljuan/equipo-clientes.jpg" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="NuevaHabitat" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://www.nuevahabitat.com/nosotros" />
+  <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" type="image/png" href="imagenes/Logo/logosinfondo1.png" />
   <style>
-    .nosotros-hero {
-      min-height: 65vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .nosotros-hero-bg {
-      position: absolute; inset: 0;
-      background-size: cover; background-position: center;
-    }
-    .nosotros-hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(13,13,13,.88) 40%, rgba(13,13,13,.4) 100%);
-    }
-    .nosotros-hero-content {
-      position: relative; z-index: 2;
-      max-width: 680px;
-      padding: 140px 0 100px;
-    }
-    .nosotros-hero-content h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      color: var(--blanco);
-      line-height: 1.1;
-      margin-bottom: 1.25rem;
-    }
-    .nosotros-hero-content p {
-      font-size: 1.125rem;
-      color: rgba(255,255,255,.8);
-      line-height: 1.7;
-      max-width: 560px;
-    }
-    .manifesto {
-      padding: 100px 0;
-      background: var(--crema);
-    }
-    .manifesto-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: center;
-    }
-    .manifesto-img {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      aspect-ratio: 4/5;
-    }
-    .manifesto-img img { width:100%;height:100%;object-fit:cover; }
-    .valores-grid {
-      padding: 100px 0;
-      background: var(--negro);
-    }
-    .valores-cards {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 2rem;
-      margin-top: 4rem;
-    }
-    .valor-card {
-      background: rgba(255,255,255,.04);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-      transition: var(--transition);
-    }
-    .valor-card:hover {
-      border-color: rgba(184,147,106,.3);
-      background: rgba(184,147,106,.05);
-    }
-    .valor-card-icon {
-      width: 52px; height: 52px;
-      background: rgba(184,147,106,.15);
-      border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--oro);
-      margin-bottom: 1.5rem;
-    }
-    .valor-card h3 {
-      font-size: 1.25rem;
-      color: var(--blanco);
-      margin-bottom: .6rem;
-    }
-    .valor-card p { font-size:.875rem; color:rgba(255,255,255,.6); line-height:1.7; }
-    .equipo {
-      padding: 100px 0;
-      background: var(--blanco);
-    }
-    .equipo-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .equipo-text p {
-      font-size: 1rem;
-      color: var(--gris-texto);
-      line-height: 1.75;
-      margin-bottom: 1rem;
-    }
-    .equipo-tramites {
-      list-style: none;
-      margin-top: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: .65rem;
-    }
-    .equipo-tramites li {
-      display: flex;
-      align-items: flex-start;
-      gap: .65rem;
-      font-size: .9375rem;
-      color: var(--gris-texto);
-      line-height: 1.5;
-    }
-    .equipo-tramites li svg { color: var(--oro); flex-shrink: 0; margin-top: .15rem; }
-    .equipo-fotos {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    .equipo-foto {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      aspect-ratio: 4/5;
-    }
-    .equipo-foto:first-child { margin-top: 2rem; }
-    .equipo-foto img { width: 100%; height: 100%; object-fit: cover; }
-    .numeros {
-      padding: 80px 0;
-      background: var(--crema);
-    }
-    .numeros-grid {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 2rem;
-      text-align: center;
-    }
-    .numero-item .num {
-      font-family: var(--font-serif);
-      font-size: 3.5rem;
-      font-weight: 700;
-      color: var(--negro);
-      line-height: 1;
-      margin-bottom: .35rem;
-    }
-    .numero-item .num span { color: var(--oro); }
-    .numero-item p { font-size:.875rem; color:var(--gris-texto); }
-    @media(max-width:1024px) {
-      .manifesto-inner { gap:3rem; }
-      .valores-cards   { grid-template-columns:1fr 1fr; }
-      .equipo-inner    { gap: 3rem; }
-      .numeros-grid    { grid-template-columns:1fr 1fr; gap:2.5rem; }
-    }
-    @media(max-width:768px) {
-      .manifesto-inner { grid-template-columns:1fr; }
-      .valores-cards   { grid-template-columns:1fr; }
-      .equipo-inner    { grid-template-columns:1fr; }
-      .equipo-fotos    { grid-template-columns:1fr; }
-      .equipo-foto:first-child { margin-top: 0; }
+    :root{--eh-ink:#0d0d0d;--eh-paper:#f6f1e8;--eh-sand:#e8dfd0;--eh-accent:#c9a227;--eh-accent-soft:#f3e6bc}
+    .eh-page{background:var(--eh-paper);color:var(--eh-ink)}
+    .eh-hero{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);min-height:88vh;align-items:stretch;background:var(--eh-ink);color:#fff;overflow:hidden}
+    .eh-hero-copy{padding:clamp(5.5rem,9vw,7rem) clamp(1.25rem,4vw,2.75rem) 3rem;align-self:center}
+    .eh-kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--eh-accent-soft);margin-bottom:1.25rem;font-weight:600}
+    .eh-kicker::before{content:'';width:28px;height:2px;background:var(--eh-accent)}
+    .eh-hero h1{font-family:var(--font-serif);font-size:clamp(2rem,4.2vw,3.15rem);line-height:1.12;margin:0 0 1.1rem;font-weight:600}
+    .eh-hero-lead{font-size:1.0625rem;line-height:1.75;color:rgba(255,255,255,.78);margin:0 0 1.75rem}
+    .eh-hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+    .eh-hero-visual{position:relative;min-height:88vh;display:flex;align-items:stretch;padding:clamp(4rem,7vw,5.5rem) 0 1.5rem}
+    .eh-hero-visual .eh-shot-main{width:100%;height:100%;min-height:calc(88vh - 5rem);object-fit:cover;display:block;border-radius:20px 0 0 20px;border:3px solid rgba(201,162,39,.45);box-shadow:-16px 0 56px rgba(0,0,0,.4)}
+    .eh-band{background:linear-gradient(90deg,var(--eh-accent) 0%,#dbb84a 100%);color:var(--eh-ink);text-align:center;padding:.85rem 1rem;font-weight:600;font-size:.9375rem}
+    section.eh-section{padding:clamp(3.5rem,7vw,5.5rem) 0}
+    .eh-section-head{max-width:720px;margin:0 auto 2.5rem;text-align:center}
+    .eh-section-head h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.35rem);margin:0 0 .75rem}
+    .eh-section-head p{color:var(--gris-texto);line-height:1.7;margin:0;font-size:1rem}
+    .nh-kicker{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--eh-accent);margin:0 0 .5rem}
+    .eh-manifesto{display:grid;grid-template-columns:.95fr 1.05fr;gap:0;align-items:stretch;background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--eh-sand);max-width:1040px;margin:0 auto}
+    .eh-manifesto-img{min-height:320px}
+    .eh-manifesto-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:inherit}
+    .eh-manifesto-body{padding:clamp(2rem,4vw,3rem)}
+    .eh-manifesto-body h2{font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 1rem;line-height:1.2}
+    .eh-manifesto-body>p{font-size:1rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1.25rem}
+    .eh-pillars{display:grid;gap:1rem}
+    .eh-pillar{padding:1rem 1.1rem;border-radius:12px;background:var(--eh-paper);border-left:4px solid var(--eh-accent)}
+    .eh-pillar strong{display:block;font-size:.9375rem;margin-bottom:.25rem;color:var(--eh-ink)}
+    .eh-pillar span{font-size:.875rem;line-height:1.55;color:var(--gris-texto)}
+    .eh-split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;max-width:1040px;margin:0 auto}
+    .eh-split--reverse{grid-template-columns:.95fr 1.05fr}
+    .eh-split--reverse .eh-split-media{order:2}
+    .eh-split--reverse .eh-split-copy{order:1}
+    .eh-split img,.eh-split-media img{width:100%;border-radius:16px;object-fit:cover;min-height:280px;max-height:420px;display:block}
+    .eh-split-copy h2{font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 1rem;line-height:1.22}
+    .eh-split-copy p{font-size:.97rem;line-height:1.72;color:var(--gris-texto);margin:0 0 1rem}
+    .eh-checklist{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.65rem}
+    .eh-checklist li{padding-left:1.65rem;position:relative;font-size:.9375rem;line-height:1.55;color:var(--gris-texto)}
+    .eh-checklist li::before{content:'✓';position:absolute;left:0;top:0;color:#166534;font-weight:700;width:1.25rem;height:1.25rem;background:#ecfdf5;border-radius:50%;display:grid;place-items:center;font-size:.7rem}
+    .eh-work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.35rem;margin-top:2rem;max-width:1040px;margin-left:auto;margin-right:auto}
+    .eh-work-card{background:#fff;border:1px solid var(--eh-sand);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(13,13,13,.06);display:flex;flex-direction:column;height:100%}
+    .eh-work-card__media{position:relative;height:200px;overflow:hidden;background:var(--eh-ink)}
+    .eh-work-card__media img{width:100%;height:100%;object-fit:cover;display:block}
+    .eh-work-card__tag{position:absolute;left:1rem;bottom:1rem;z-index:1;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#fff;background:rgba(13,13,13,.75);padding:.35rem .65rem;border-radius:6px}
+    .eh-work-card__body{padding:1.35rem 1.4rem 1.5rem;flex:1;display:flex;flex-direction:column}
+    .eh-work-card__body h3{font-family:var(--font-serif);font-size:1.15rem;margin:0 0 .5rem;line-height:1.3}
+    .eh-work-card__body p{font-size:.875rem;line-height:1.6;color:var(--gris-texto);margin:0 0 1rem;flex:1}
+    .eh-work-card__body a.btn{margin-top:auto;align-self:flex-start}
+    .eh-profiles{max-width:1040px;margin:0 auto}
+    .eh-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:2.25rem 2.75rem;align-items:center;margin-bottom:3.25rem;padding-bottom:3.25rem;border-bottom:1px solid var(--eh-sand)}
+    .eh-profile:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+    .eh-profile--reverse .eh-profile__media{order:2}
+    .eh-profile--reverse .eh-profile__body{order:1}
+    .eh-profile__media{display:flex;align-items:center;justify-content:center}
+    .eh-profile__media img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+    .eh-profile--landscape .eh-profile__media img{max-height:360px;object-fit:cover;border-radius:12px;width:100%}
+    .eh-profile__tag{display:inline-block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--eh-accent);margin-bottom:.5rem}
+    .eh-profile__body h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 .35rem;line-height:1.15}
+    .eh-profile__role{font-size:.9375rem;font-weight:600;color:var(--gris-medio);margin:0 0 1rem}
+    .eh-profile__body p{font-size:.9375rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1rem}
+    .eh-profile__bullets{margin:.75rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
+    .eh-profile__bullets li{font-size:.875rem;line-height:1.55;color:var(--gris-texto);padding-left:1rem;border-left:2px solid var(--eh-accent)}
+    .nh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;max-width:920px;margin:0 auto;text-align:center}
+    .nh-stats strong{display:block;font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.5rem);color:var(--eh-ink);line-height:1.1}
+    .nh-stats span{font-size:.8125rem;color:var(--gris-texto);line-height:1.45;display:block;margin-top:.35rem}
+    .eh-faq{max-width:760px;margin:0 auto;display:grid;gap:1rem}
+    .eh-faq details{background:#fff;border:1px solid var(--eh-sand);border-radius:12px;padding:1rem 1.15rem}
+    .eh-faq summary{cursor:pointer;font-weight:600;list-style:none}
+    .eh-faq summary::-webkit-details-marker{display:none}
+    .eh-faq p{margin:.75rem 0 0;font-size:.9375rem;line-height:1.65;color:var(--gris-texto)}
+    .eh-cta{background:var(--eh-ink);color:#fff;text-align:center;padding:4rem 1.5rem}
+    .eh-cta h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 1rem;color:#fff}
+    .eh-cta p{color:rgba(255,255,255,.72);max-width:560px;margin:0 auto 1.5rem;line-height:1.65}
+    .eh-work-bridge{max-width:1040px;margin:2rem auto 0;padding:1.35rem 1.5rem;background:var(--eh-ink);color:#fff;border-radius:14px;font-size:.9375rem;line-height:1.7;border:1px solid rgba(201,162,39,.25);text-align:center}
+    .eh-work-bridge strong{color:var(--eh-accent-soft)}
+    @media(max-width:768px){
+      .eh-hero{grid-template-columns:1fr;min-height:auto}
+      .eh-hero-copy{padding:5.25rem 0 0}
+      .eh-hero-visual{min-height:auto;padding:1rem 0 1.75rem}
+      .eh-hero-visual .eh-shot-main{min-height:min(58vh,420px);border-radius:16px;width:100%}
+      .eh-hero-actions{flex-direction:column;width:100%}
+      .eh-hero-actions .btn{width:100%;justify-content:center}
+      .eh-manifesto,.eh-split,.eh-split--reverse,.eh-work-grid{grid-template-columns:1fr}
+      .eh-split--reverse .eh-split-media,.eh-split--reverse .eh-split-copy{order:unset}
+      .eh-section{padding:3rem 0}
+      .eh-profile{grid-template-columns:1fr}
+      .eh-profile--reverse .eh-profile__media,.eh-profile--reverse .eh-profile__body{order:unset}
+      .eh-profile--portrait .eh-profile__media img{max-height:min(420px,65vh)}
+      .eh-profile--landscape .eh-profile__media img{max-height:min(260px,45vh)}
+      .nh-stats{grid-template-columns:repeat(2,1fr);gap:1.5rem}
     }
   </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Nueva Habitat","url":"https://www.nuevahabitat.com/nosotros","image":"https://www.nuevahabitat.com/imagenes/danieljuan/equipo-clientes.jpg","description":"Inmobiliaria en Barcelona con precio fijo, panel digital y acompañamiento a vendedores y compradores hasta notaría.","address":{"@type":"PostalAddress","streetAddress":"Carrer de Mejía Lequerica, 42","addressLocality":"Barcelona","postalCode":"08028","addressCountry":"ES"},"telephone":["+34603656587","+34643877644"],"areaServed":"Barcelona"}</script>
 </head>
-<body>
+<body class="eh-page">
 
-<nav id="navbar">
+<nav id="navbar" class="scrolled" style="background:rgba(13,13,13,.97)">
   <div class="nav-inner">
     <a href="/" class="nav-logo">
       <img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat" />
@@ -202,197 +126,296 @@
       <li><a href="/comprar">Comprar</a></li>
       <li><a href="/inmuebles">Inmuebles</a></li>
       <li><a href="/hipotecas">Hipotecas</a></li>
-      <li><a href="/nosotros" style="color:var(--oro)">Nosotros</a></li>
+      <li><a href="/nosotros" aria-current="page" style="color:var(--oro)">Nosotros</a></li>
       <li><a href="/blog">Blog</a></li>
     </ul>
     <div class="nav-actions">
-      <span class="nav-tels"><a href="tel:+34603656587" class="nh-call-link nav-tel" data-nh-call="header">603 656 587</a> · <a href="tel:+34643877644" class="nh-call-link nav-tel" data-nh-call="header">643 877 644</a></span>
+      <span class="nav-tels"><a href="tel:+34603656587" class="nh-call-link nav-tel">603 656 587</a> · <a href="tel:+34643877644" class="nh-call-link nav-tel">643 877 644</a></span>
       <a href="/registro" class="nav-cta">Empezar ahora</a>
-      <button class="nav-hamburger" id="menuBtn"><span></span><span></span><span></span></button>
+      <button class="nav-hamburger" id="menuBtn" type="button" aria-label="Menú"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
-<nav class="mobile-nav" id="mobileNav"><button class="mobile-nav-close" id="menuClose">&#x2715;</button><a href="/vender">Vender</a><a href="/comprar">Comprar</a><a href="/inmuebles">Inmuebles</a><a href="/hipotecas">Hipotecas</a><a href="/nosotros">Nosotros</a><a href="/blog">Blog</a><a href="/registro" style="color:var(--oro)">Empezar ahora &#x2192;</a></nav>
+<nav class="mobile-nav" id="mobileNav"><button class="mobile-nav-close" id="menuClose" type="button">&#x2715;</button><a href="/vender">Vender</a><a href="/comprar">Comprar</a><a href="/inmuebles">Inmuebles</a><a href="/hipotecas">Hipotecas</a><a href="/nosotros">Nosotros</a><a href="/blog">Blog</a><a href="/registro" style="color:var(--oro)">Empezar ahora &#x2192;</a></nav>
 
-<!-- HERO -->
-<section class="nosotros-hero">
-  <div class="nosotros-hero-bg" style="background-image:url('imagenes/equipo1.jpg')"></div>
-  <div class="nosotros-hero-overlay"></div>
-  <div class="container">
-    <div class="nosotros-hero-content fade-up">
-      <span class="overline">Quiénes somos</span>
-      <h1>Expertos en Barcelona.<br/>Comprometidos contigo.</h1>
-      <p>NuevaHabitat es una inmobiliaria tecnológica especializada en el área metropolitana de Barcelona. Tecnología y acompañamiento humano al precio más justo.</p>
+<header class="eh-hero">
+  <div class="eh-hero-copy fade-up">
+    <p class="eh-kicker">Quiénes somos</p>
+    <h1>Expertos en Barcelona.<br/>Comprometidos contigo.</h1>
+    <p class="eh-hero-lead">Nueva Habitat une <strong>tecnología y vocación inmobiliaria</strong>: panel digital, Juan y Daniel al frente, y un servicio <strong>justo, claro y transparente</strong> para vendedores y compradores.</p>
+    <div class="eh-hero-actions">
+      <a href="/registro" class="btn btn-gold">Empieza hoy</a>
+      <a href="#equipo" class="btn btn-outline" style="border-color:rgba(255,255,255,.35);color:#fff">Conoce al equipo</a>
     </div>
+  </div>
+  <div class="eh-hero-visual">
+    <img class="eh-shot-main" src="imagenes/danieljuan/equipo-clientes.jpg" alt="Equipo Nueva Habitat con clientes tras cerrar una operación en Barcelona" width="1200" height="800" loading="eager" decoding="async"/>
+  </div>
+</header>
+
+<p class="eh-band">Precio fijo · Sin comisión % · Panel vendedor y comprador · Barcelona</p>
+
+<section class="eh-section" style="padding-bottom:2rem">
+  <div class="container">
+    <article class="eh-manifesto fade-up">
+      <div class="eh-manifesto-img">
+        <img src="imagenes/familia1.jpg" alt="Familia en su hogar en Barcelona" loading="lazy" width="520" height="640"/>
+      </div>
+      <div class="eh-manifesto-body">
+        <h2>Nueva Habitat es una inmobiliaria diferente</h2>
+        <p>Nació con ganas de <strong>salir del modelo tradicional</strong>: malas prácticas, letra pequeña, honorarios que crecen con el precio del piso y clientes que no saben qué están pagando ni por qué.</p>
+        <div class="eh-pillars">
+          <div class="eh-pillar">
+            <strong>Buen servicio de verdad</strong>
+            <span>Valoración honesta, portales, filtrado de visitas, negociación y seguimiento hasta escritura — para quien vende y para quien compra.</span>
+          </div>
+          <div class="eh-pillar">
+            <strong>Precio fijo y cerrado</strong>
+            <span>Honorarios que <strong>no dependen del valor del inmueble</strong>. Lo acordamos al inicio; sin sorpresas en el día de la firma.</span>
+          </div>
+          <div class="eh-pillar">
+            <strong>Contra la especulación inmobiliaria</strong>
+            <span>Rechazamos comisiones desorbitadas y lo poco claro. Apostamos por contratos legibles y trato humano.</span>
+          </div>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<!-- MANIFIESTO -->
-<section class="manifesto">
+<section class="eh-section" id="historia" style="background:#fff">
   <div class="container">
-    <div class="manifesto-inner">
-      <div class="manifesto-img fade-up">
-        <img src="imagenes/inmobiliario1.jpg" alt="Equipo NuevaHabitat" loading="lazy" />
+    <div class="eh-split fade-up">
+      <div class="eh-split-media">
+        <img src="imagenes/danieljuan/foto1.png" alt="Equipo Nueva Habitat revisando documentación de una operación inmobiliaria" loading="lazy" width="800" height="600"/>
       </div>
-      <div class="fade-up fade-up-delay-1">
-        <span class="overline">Nuestra historia</span>
-        <h2 class="section-title" style="margin-bottom:1.5rem">Nacimos para cambiar<br/>las reglas del sector</h2>
-        <p class="section-subtitle" style="max-width:100%;margin-bottom:1.5rem">
-          Cansados de ver cómo las comisiones porcentuales encarecían injustamente las operaciones inmobiliarias en Barcelona, decidimos crear un modelo diferente: precio fijo, transparente y cobrado solo al éxito.
-        </p>
-        <p style="font-size:.9375rem;color:var(--gris-texto);line-height:1.75;margin-bottom:1.5rem">
-          Combinamos la calidez del acompañamiento humano con la eficiencia de una plataforma digital propia que da al cliente control total sobre su expediente, calendario de visitas y documentación.
-        </p>
-        <p style="font-size:.9375rem;color:var(--gris-texto);line-height:1.75;margin-bottom:1rem">
-          Operamos en Barcelona y su área metropolitana. Cada familia que ayudamos es un paso más hacia un mercado inmobiliario más justo.
-        </p>
-        <p style="font-size:.9375rem;color:var(--gris-texto);line-height:1.75;margin-bottom:2rem">
-          Nuestras oficinas están en Les Corts (Mejía Lequerica, 42). Si quieres vender tu piso en el distrito, conoce nuestro servicio local: <a href="/vender-les-corts" style="color:var(--oro);font-weight:500">vender en Les Corts</a>.
-        </p>
-        <div style="display:flex;gap:1rem;flex-wrap:wrap">
-          <a href="/registro" class="btn btn-gold">Empieza hoy</a>
-          <a href="tel:+34603656587" class="btn btn-outline">Habla con nosotros</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NÚMEROS -->
-<section class="numeros">
-  <div class="container">
-    <div class="numeros-grid">
-      <div class="numero-item fade-up">
-        <div class="num">+<span>250</span></div>
-        <p>Familias atendidas en Barcelona</p>
-      </div>
-      <div class="numero-item fade-up fade-up-delay-1">
-        <div class="num"><span>97</span>%</div>
-        <p>Tasa de éxito en cierres</p>
-      </div>
-      <div class="numero-item fade-up fade-up-delay-2">
-        <div class="num"><span>58</span></div>
-        <p>Días de media hasta la escritura</p>
-      </div>
-      <div class="numero-item fade-up fade-up-delay-3">
-        <div class="num"><span>4.9</span>⭐</div>
-        <p>Valoración media de clientes</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- VALORES -->
-<section class="valores-grid">
-  <div class="container">
-    <div class="text-center">
-      <span class="overline">Lo que nos mueve</span>
-      <h2 class="section-title light">Nuestros valores</h2>
-    </div>
-    <div class="valores-cards">
-      <div class="valor-card fade-up">
-        <div class="valor-card-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
-        <h3>Transparencia</h3>
-        <p>Precio fijo desde el inicio. Sin comisiones ocultas ni revisiones de última hora. Lo que acordamos es lo que cobras.</p>
-      </div>
-      <div class="valor-card fade-up fade-up-delay-1">
-        <div class="valor-card-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        </div>
-        <h3>Acompañamiento real</h3>
-        <p>Un agente dedicado desde la primera conversación hasta la firma. No eres un número en una base de datos.</p>
-      </div>
-      <div class="valor-card fade-up fade-up-delay-2">
-        <div class="valor-card-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        </div>
-        <h3>Tecnología útil</h3>
-        <p>Nuestro panel digital no es un adorno. Es la herramienta que te da control real sobre tu operación en tiempo real.</p>
-      </div>
-      <div class="valor-card fade-up">
-        <div class="valor-card-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
-        <h3>Precio justo</h3>
-        <p>El precio de una vivienda no debería determinar cuánto pagas a tu inmobiliaria. Precio fijo para todos, siempre.</p>
-      </div>
-      <div class="valor-card fade-up fade-up-delay-1">
-        <div class="valor-card-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-        </div>
-        <h3>Compromiso</h3>
-        <p>Solo cobramos cuando escrituramos. Nuestro éxito depende del tuyo. Eso alinea perfectamente nuestros incentivos.</p>
-      </div>
-      <div class="valor-card fade-up fade-up-delay-2">
-        <div class="valor-card-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-        </div>
-        <h3>Excelencia</h3>
-        <p>Reportaje fotográfico, asesoría jurídica completa y comunicación fluida en cada operación.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EQUIPO -->
-<section class="equipo">
-  <div class="container">
-    <div class="equipo-inner">
-      <div class="equipo-text fade-up">
-        <span class="overline">El equipo</span>
-        <h2 class="section-title">Un equipo joven que une tecnología e inmobiliaria clásica</h2>
-        <p>En NuevaHabitat somos un equipo joven y dinámico que combina lo mejor de dos mundos: la agilidad y transparencia de la tecnología digital con el know-how del sistema inmobiliario tradicional.</p>
-        <p>Somos expertos en todos los trámites inmobiliarios — valoración, negociación, arras, escritura y gestión documental — para que tú no tengas que preocuparte por nada.</p>
-        <ul class="equipo-tramites">
-          <li>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Valoración y tasación de inmuebles
-          </li>
-          <li>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Contratos de arras y reservas
-          </li>
-          <li>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Escritura pública y coordinación con notaría
-          </li>
-          <li>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Firma electrónica avanzada con FIRMACERT (eIDAS Art. 26)
-          </li>
-          <li>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Gestión hipotecaria y documentación completa
-          </li>
+      <div class="eh-split-copy">
+        <p class="nh-kicker">Nuestra historia</p>
+        <h2>Cómo nace Nueva Habitat</h2>
+        <p><strong>Juan</strong> y <strong>Daniel</strong> — agentes especializados en Barcelona — vieron demasiadas operaciones donde el cliente pagaba de más por una comisión % y recibía poco a cambio.</p>
+        <p>Decidieron montar una agencia con otra ética: la misma exigencia profesional del sector, pero con <strong>expediente digital</strong>, <strong>FIRMACERT</strong> para reservas y arras, y un equipo que responde cuando hace falta.</p>
+        <ul class="eh-checklist">
+          <li>Oficinas en Les Corts: Mejía Lequerica, 42</li>
+          <li>Área metropolitana de Barcelona</li>
+          <li>Vendedores y compradores con el mismo estándar de cuidado</li>
         </ul>
       </div>
-      <div class="equipo-fotos fade-up fade-up-delay-1">
-        <div class="equipo-foto">
-          <img src="imagenes/equipo1.jpg" alt="Equipo NuevaHabitat en reunión" loading="lazy" />
-        </div>
-        <div class="equipo-foto">
-          <img src="imagenes/equipo2.jpg" alt="Equipo NuevaHabitat trabajando" loading="lazy" />
-        </div>
+    </div>
+  </div>
+</section>
+
+<section class="eh-section" style="background:var(--eh-paper)">
+  <div class="container">
+    <div class="eh-split eh-split--reverse fade-up">
+      <div class="eh-split-media">
+        <img src="imagenes/danieljuan/foto2.png" alt="Juan y Daniel con el equipo Nueva Habitat en reunión" loading="lazy" width="800" height="600"/>
+      </div>
+      <div class="eh-split-copy">
+        <p class="nh-kicker">Vocación</p>
+        <h2>Agentes inmobiliarios con vocación, no con prisa</h2>
+        <p>Ser agente inmobiliario, para nosotros, es <strong>ayudar</strong>: explicar, cualificar, proteger al vendedor de visitas vacías y al comprador en hipoteca, arras y notaría.</p>
+        <p>No somos un call center. Somos personas que llevan expedientes de verdad — con panel, documentación validada y compromiso hasta que la operación se cierra con garantías.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-final">
-  <div class="cta-bg" style="background-image:url('imagenes/interior4.jpg')"></div>
-  <div class="cta-overlay"></div>
+<section class="eh-section" id="servicios" style="background:#fff">
   <div class="container">
-    <div class="cta-content fade-up">
-      <span class="overline" style="color:var(--oro-claro);justify-content:center;display:flex">Hablemos</span>
-      <h2 class="section-title light">¿Tienes alguna pregunta?</h2>
-      <p class="section-subtitle light">Nuestro equipo está disponible de lunes a sábado de 9 a 20h.</p>
-      <div class="cta-buttons">
-        <a href="/registro" class="btn btn-gold btn-lg">Empezar ahora</a>
-        <a href="tel:+34603656587" class="btn btn-outline-light btn-lg">603 656 587 · 643 877 644</a>
-      </div>
+    <div class="eh-section-head fade-up">
+      <p class="nh-kicker">Qué hacemos</p>
+      <h2>Servicios para vender, comprar y alquilar</h2>
+      <p>Un mismo equipo y la misma transparencia; eliges el plan que encaja con tu situación en Barcelona.</p>
+    </div>
+    <div class="eh-work-grid fade-up">
+      <article class="eh-work-card">
+        <div class="eh-work-card__media">
+          <img src="imagenes/inmobiliario4.jpg" alt="Venta digital con panel Nueva Habitat" loading="lazy"/>
+          <span class="eh-work-card__tag">1.999 € + IVA</span>
+        </div>
+        <div class="eh-work-card__body">
+          <h3>Venta digital</h3>
+          <p>Panel, Idealista y pisos.com, filtro de compradores. Tú recibes las visitas cualificadas en casa.</p>
+          <a href="/venta-digital-barcelona" class="btn btn-outline">Ver plan digital</a>
+        </div>
+      </article>
+      <article class="eh-work-card">
+        <div class="eh-work-card__media">
+          <img src="imagenes/inmobiliario5.jpg" alt="Comercial Nueva Habitat en visita" loading="lazy"/>
+          <span class="eh-work-card__tag">2.500 € + IVA</span>
+        </div>
+        <div class="eh-work-card__body">
+          <h3>Digital + comercial</h3>
+          <p>Pack de 20 visitas con comercial NH en Barcelona. Honorarios el día de la escritura pública.</p>
+          <a href="/venta-comercial-barcelona" class="btn btn-gold">Ver plan comercial</a>
+        </div>
+      </article>
+      <article class="eh-work-card">
+        <div class="eh-work-card__media">
+          <img src="imagenes/comercial4.jpg" alt="Venta clásica con equipo integral" loading="lazy"/>
+          <span class="eh-work-card__tag">3.500 € + IVA</span>
+        </div>
+        <div class="eh-work-card__body">
+          <h3>Venta clásica</h3>
+          <p>Agente integral: visitas, negociación presencial y seguimiento completo hasta notaría.</p>
+          <a href="/venta-clasica-barcelona" class="btn btn-outline">Ver venta clásica</a>
+        </div>
+      </article>
+      <article class="eh-work-card">
+        <div class="eh-work-card__media">
+          <img src="imagenes/alquiler-proceso-03-expediente-documentacion.jpg" alt="Panel comprador Nueva Habitat" loading="lazy"/>
+          <span class="eh-work-card__tag">Compradores</span>
+        </div>
+        <div class="eh-work-card__body">
+          <h3>Comprar vivienda</h3>
+          <p>Cartera cualificada, asesoramiento documental, hipoteca y coordinación hasta escritura.</p>
+          <a href="/comprar" class="btn btn-outline">Buscar piso</a>
+        </div>
+      </article>
+    </div>
+    <p class="eh-work-bridge fade-up">¿Vas a <strong>alquilar</strong> o necesitas <strong>administración de fincas</strong>? También te acompañamos — <a href="/alquiler-integral" style="color:var(--eh-accent-soft)">alquiler integral</a> · <a href="/administracion-alquileres" style="color:var(--eh-accent-soft)">administración</a>.</p>
+  </div>
+</section>
+
+<section class="eh-section" style="background:var(--eh-paper)">
+  <div class="container">
+    <div class="nh-stats fade-up">
+      <div><strong>+250</strong><span>Familias atendidas en Barcelona</span></div>
+      <div><strong>97%</strong><span>Tasa de éxito en cierres</span></div>
+      <div><strong>58</strong><span>Días de media hasta escritura</span></div>
+      <div><strong>4,9★</strong><span>Valoración media de clientes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="eh-section" id="equipo">
+  <div class="container">
+    <div class="eh-section-head fade-up">
+      <h2>Las personas detrás de Nueva Habitat</h2>
+      <p>Los mismos módulos que verás en nuestras landings de venta: fundadores, reuniones, clientes y notaría. Porque aquí vende la cara, no solo el anuncio.</p>
+    </div>
+    <div class="eh-profiles">
+      <article class="eh-profile eh-profile--portrait fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/juan.jpg" alt="Juan — CEO y socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h2>Juan</h2>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Especialista en el mercado barcelonés: valoración, estrategia de precio, portales y coordinación con el equipo comercial.</p>
+          <p>Trato cercano con vendedores y compradores; honorarios claros desde el primer café.</p>
+          <ul class="eh-profile__bullets">
+            <li>Conocimiento profundo del mercado barcelonés</li>
+            <li>Trato directo, sin intermediarios innecesarios</li>
+            <li>Precio fijo y servicio implicado</li>
+          </ul>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--portrait eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/daniel.jpg" alt="Daniel — CEO y socio fundador de Nueva Habitat" width="680" height="850" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Equipo fundador</span>
+          <h2>Daniel</h2>
+          <p class="eh-profile__role">CEO y socio fundador · Nueva Habitat</p>
+          <p>Más de <strong>veinte años</strong> en el sector. Experto en <strong>cierres</strong>, arras, panel, FIRMACERT y coordinación con banco y notaría.</p>
+          <p>Trabaja con Juan para que cada expediente avance con rigor documental y calma.</p>
+          <ul class="eh-profile__bullets">
+            <li>Negociación y escritura con seguimiento continuo</li>
+            <li>Expediente digital bajo control</li>
+            <li>Honestidad en cada paso del proceso</li>
+          </ul>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--landscape fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-reunion.jpg" alt="Equipo Nueva Habitat con clientes en reunión y documentación" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Servicio al cliente</span>
+          <h2>Contigo en cada fase</h2>
+          <p class="eh-profile__role">Profesionalidad en reuniones y en el día a día</p>
+          <p>Explicamos plazos, documentación y ofertas con claridad. Vendedores y compradores no son un número de expediente.</p>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-clientes.jpg" alt="Clientes y equipo Nueva Habitat tras una operación cerrada" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Ética y confianza</span>
+          <h2>Personas, no comisiones</h2>
+          <p class="eh-profile__role">Operaciones cerradas con trato humano</p>
+          <p>Creemos en una inmobiliaria distinta: respeto a propietarios, compradores y colaboradores — y resultados que se ven en la foto.</p>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--landscape fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/equipo-notaria-llaves.jpg" alt="Nueva Habitat en notaría con compradores entregando llaves" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Nuestra vocación</span>
+          <h2>Servicio justo, claro y transparente</h2>
+          <p class="eh-profile__role">Hasta la escritura, con todas las garantías</p>
+          <p>Contrato legible, checklist en panel, firma electrónica avanzada cuando toca y equipo en notaría. Eso es lo que entendemos por vocación inmobiliaria.</p>
+          <ul class="eh-profile__bullets">
+            <li>Sin honorarios ocultos ni letra pequeña</li>
+            <li>Acompañamiento al comprador y al vendedor</li>
+            <li>Garantías de proceso, no solo promesas</li>
+          </ul>
+        </div>
+      </article>
+      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
+        <div class="eh-profile__media">
+          <img src="imagenes/danieljuan/foto3.png" alt="Oficinas Nueva Habitat en Les Corts Barcelona" width="960" height="600" loading="lazy" decoding="async"/>
+        </div>
+        <div class="eh-profile__body">
+          <span class="eh-profile__tag">Barcelona</span>
+          <h2>Tu equipo en Les Corts</h2>
+          <p class="eh-profile__role">Carrer de Mejía Lequerica, 42</p>
+          <p>Ven a conocernos, llámanos o empieza online: el mismo equipo te atiende desde la valoración hasta las llaves.</p>
+          <p><a href="/vender-les-corts" style="color:var(--eh-accent);font-weight:600">Vender en Les Corts</a> · <a href="/contacto" style="color:var(--eh-accent);font-weight:600">Contacto</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="eh-section" id="faq" style="background:#fff">
+  <div class="container">
+    <div class="eh-section-head fade-up">
+      <h2>Preguntas frecuentes sobre Nueva Habitat</h2>
+    </div>
+    <div class="eh-faq fade-up">
+      <details>
+        <summary>¿Por qué decís que sois una inmobiliaria diferente?</summary>
+        <p>Porque cobramos <strong>precio fijo</strong>, no un porcentaje sobre el valor del piso. Porque el vendedor y el comprador tienen <strong>panel</strong> y porque priorizamos claridad frente a letra pequeña y comisiones infladas.</p>
+      </details>
+      <details>
+        <summary>¿A quién ayudáis: solo vendedores?</summary>
+        <p>A <strong>vendedores y compradores</strong>. Cualificamos demanda, asesoramos en documentación, hipoteca, arras y coordinación con notaría.</p>
+      </details>
+      <details>
+        <summary>¿Qué es FIRMACERT?</summary>
+        <p>Firma electrónica avanzada (eIDAS) para reservas y contratos de arras, integrada en nuestro flujo cuando la operación lo requiere.</p>
+      </details>
+      <details>
+        <summary>¿Dónde estáis?</summary>
+        <p>Barcelona — oficinas en <strong>Les Corts</strong> (Mejía Lequerica, 42). Operamos en la ciudad y área metropolitana según el servicio.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="eh-cta">
+  <div class="container fade-up" style="max-width:640px">
+    <h2>¿Hablamos de tu venta o tu compra?</h2>
+    <p>Lunes a sábado, 9–20 h. Un equipo con vocación inmobiliaria y precio cerrado.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center">
+      <a href="/registro" class="btn btn-gold btn-lg">Empezar ahora</a>
+      <a href="tel:+34603656587" class="btn btn-outline-light btn-lg">603 656 587</a>
     </div>
   </div>
 </section>
@@ -401,32 +424,30 @@
   <div class="container">
     <div class="footer-top" style="grid-template-columns:2fr 1fr 1fr">
       <div class="footer-brand">
-        <img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat" />
-        <p>Inmobiliaria tecnológica especializada en el área metropolitana de Barcelona. Precio fijo y cobro solo en escritura.</p>
+        <img src="imagenes/Logo/logosinfondo2.png" alt="NuevaHabitat"/>
+        <p>Inmobiliaria tecnológica en Barcelona. Precio fijo y cobro alineado con el éxito de tu operación.</p>
       </div>
       <div class="footer-col">
         <h4>Servicios</h4>
         <ul>
           <li><a href="/vender">Vender</a></li>
           <li><a href="/comprar">Comprar</a></li>
-          <li><a href="/vender-les-corts">Vender en Les Corts</a></li>
+          <li><a href="/venta-comercial-barcelona">Digital + comercial</a></li>
           <li><a href="/inmuebles">Inmuebles</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Contacto</h4>
         <ul>
-          <li><a href="tel:+34603656587">603 656 587</a> · <a href="tel:+34643877644">643 877 644</a></li>
-          <li><a href="mailto:info@nuevahabitat.com">info@nuevahabitat.com</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Carrer+de+Mej%C3%ADa+Lequerica,+42,+08028+Barcelona" target="_blank" rel="noopener" style="font-size:.8125rem;line-height:1.5;color:rgba(255,255,255,.55)">Carrer de Mejía Lequerica, 42, Les Corts, 08028 Barcelona</a></li>
+          <li><a href="tel:+34603656587">603 656 587</a></li>
+          <li><a href="tel:+34643877644">643 877 644</a></li>
+          <li><a href="mailto:info@nuevahabitat.com">info@nuevahabitat.com</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <p>© 2026 NuevaHabitat.</p>
-      <div class="footer-bottom-links">
-        <a href="/privacidad">Privacidad</a>
-        <a href="/aviso-legal">Aviso legal</a>
-      </div>
+      <div class="footer-bottom-links"><a href="/privacidad">Privacidad</a><a href="/aviso-legal">Aviso legal</a></div>
     </div>
   </div>
 </footer>
@@ -438,47 +459,19 @@
   </a>
 </div>
 
-
-<!-- ═══ MOBILE BOTTOM NAV ═══ -->
 <nav class="mbn" id="mbn">
-  <a href="/" class="mbn-tab" data-tab="inicio" aria-label="Inicio">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-    </svg>
-    <span>Inicio</span>
-  </a>
-  <a href="/inmuebles" class="mbn-tab" data-tab="inmuebles" aria-label="Inmuebles">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-      <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35"/>
-    </svg>
-    <span>Inmuebles</span>
-  </a>
-  <a href="/vender" class="mbn-tab" data-tab="vender" aria-label="Vender">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/>
-    </svg>
-    <span>Vender</span>
-  </a>
-  <a href="/comprar" class="mbn-tab" data-tab="comprar" aria-label="Comprar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
-    </svg>
-    <span>Comprar</span>
-  </a>
-  <a href="/login" class="mbn-tab" data-tab="cuenta" aria-label="Mi cuenta">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-    </svg>
-    <span>Cuenta</span>
-  </a>
+  <a href="/" class="mbn-tab" data-tab="inicio" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg><span>Inicio</span></a>
+  <a href="/inmuebles" class="mbn-tab" data-tab="inmuebles" aria-label="Inmuebles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35"/></svg><span>Inmuebles</span></a>
+  <a href="/vender" class="mbn-tab" data-tab="vender" aria-label="Vender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg><span>Vender</span></a>
+  <a href="/comprar" class="mbn-tab" data-tab="comprar" aria-label="Comprar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg><span>Comprar</span></a>
+  <a href="/login" class="mbn-tab" data-tab="cuenta" aria-label="Mi cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg><span>Cuenta</span></a>
 </nav>
 
-<!-- ═══ COOKIE BANNER ═══ -->
 <div id="cookie-banner">
-  <p>Usamos cookies propias y de terceros para mejorar tu experiencia. Puedes aceptar todas o solo las necesarias. <a href="/cookies">Más información</a>.</p>
+  <p>Usamos cookies propias y de terceros para mejorar tu experiencia. <a href="/cookies">Más información</a>.</p>
   <div class="cookie-btns">
-    <button class="cookie-btn-accept" id="cookie-accept">Aceptar todo</button>
-    <button class="cookie-btn-reject" id="cookie-reject">Solo necesarias</button>
+    <button class="cookie-btn-accept" id="cookie-accept" type="button">Aceptar todo</button>
+    <button class="cookie-btn-reject" id="cookie-reject" type="button">Solo necesarias</button>
   </div>
 </div>
 <script src="js/site-config.js"></script>
@@ -488,6 +481,3 @@
 <script src="js/main.js"></script>
 </body>
 </html>
-
-
-
