@@ -4378,14 +4378,6 @@ a.blog-card:hover .blog-card-img img{transform:scale(1.04)}
   #testimonios {
     scroll-margin-top: calc(4.5rem + env(safe-area-inset-top, 0px));
   }
-  .nh-home-fundadores .eh-profile {
-    margin-bottom: 2.5rem;
-    padding-bottom: 2.5rem;
-  }
-  .nh-home-fundadores .eh-section-head {
-    margin-bottom: 1.75rem;
-    padding: 0 0.15rem;
-  }
   .nh-greviews__foot {
     padding: 0 1rem;
     line-height: 1.5;

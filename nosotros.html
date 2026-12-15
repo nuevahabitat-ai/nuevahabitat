@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://www.nuevahabitat.com/nosotros" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/eh-equipo.css" />
   <link rel="icon" type="image/png" href="imagenes/Logo/logosinfondo1.png" />
   <style>
     :root{--eh-ink:#0d0d0d;--eh-paper:#f6f1e8;--eh-sand:#e8dfd0;--eh-accent:#c9a227;--eh-accent-soft:#f3e6bc}
@@ -59,23 +60,6 @@
     .eh-work-card__body h3{font-family:var(--font-serif);font-size:1.15rem;margin:0 0 .5rem;line-height:1.3}
     .eh-work-card__body p{font-size:.875rem;line-height:1.6;color:var(--gris-texto);margin:0 0 1rem;flex:1}
     .eh-work-card__body a.btn{margin-top:auto;align-self:flex-start}
-    .eh-profiles{max-width:1040px;margin:0 auto}
-    .eh-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:2.25rem 2.75rem;align-items:center;margin-bottom:3.25rem;padding-bottom:3.25rem;border-bottom:1px solid var(--eh-sand)}
-    .eh-profile:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
-    .eh-profile--reverse .eh-profile__media{order:2}
-    .eh-profile--reverse .eh-profile__body{order:1}
-    .eh-profile__media{display:flex;align-items:center;justify-content:center}
-    .eh-profile__media img{
-      display:block;width:100%;height:auto;max-height:520px;
-      object-fit:contain;object-position:center;border:none;border-radius:0;box-shadow:none
-    }
-    .eh-profile--landscape .eh-profile__media img{max-height:min(520px,78vh);width:100%;object-fit:contain;border-radius:12px}
-    .eh-profile__tag{display:inline-block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--eh-accent);margin-bottom:.5rem}
-    .eh-profile__body h2{font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 .35rem;line-height:1.15}
-    .eh-profile__role{font-size:.9375rem;font-weight:600;color:var(--gris-medio);margin:0 0 1rem}
-    .eh-profile__body p{font-size:.9375rem;line-height:1.75;color:var(--gris-texto);margin:0 0 1rem}
-    .eh-profile__bullets{margin:.75rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
-    .eh-profile__bullets li{font-size:.875rem;line-height:1.55;color:var(--gris-texto);padding-left:1rem;border-left:2px solid var(--eh-accent)}
     .nh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;max-width:920px;margin:0 auto;text-align:center}
     .nh-stats strong{display:block;font-family:var(--font-serif);font-size:clamp(1.75rem,3vw,2.5rem);color:var(--eh-ink);line-height:1.1}
     .nh-stats span{font-size:.8125rem;color:var(--gris-texto);line-height:1.45;display:block;margin-top:.35rem}
@@ -95,10 +79,6 @@
       .eh-manifesto,.eh-split,.eh-split--reverse,.eh-work-grid{grid-template-columns:1fr}
       .eh-split--reverse .eh-split-media,.eh-split--reverse .eh-split-copy{order:unset}
       .eh-section{padding:3rem 0}
-      .eh-profile{grid-template-columns:1fr}
-      .eh-profile--reverse .eh-profile__media,.eh-profile--reverse .eh-profile__body{order:unset}
-      .eh-profile--portrait .eh-profile__media img{max-height:min(420px,65vh)}
-      .eh-profile--landscape .eh-profile__media img{max-height:min(420px,65vh)}
       .nh-stats{grid-template-columns:repeat(2,1fr);gap:1.5rem}
     }
   </style>
@@ -279,11 +259,11 @@
   </div>
 </section>
 
-<section class="eh-section" id="equipo">
+<section class="eh-section eh-section--equipo" id="equipo" style="background:var(--eh-paper)">
   <div class="container">
     <div class="eh-section-head fade-up">
       <h2>Las personas detrás de Nueva Habitat</h2>
-      <p>Sebastián y Daniel fundaron Nueva Habitat con la misma idea: que vender o comprar en Barcelona no sea un juego en el que solo gana la agencia. Abajo te contamos cómo trabaja cada uno — distinto en estilo, igual en vocación.</p>
+      <p>En Nueva Habitat lo primero es el <strong>servicio</strong>, la <strong>profesionalidad</strong> y un <strong>trabajo ético</strong>. No somos un call center: conoces a Sebastián, a Daniel y al equipo que te acompaña hasta notaría.</p>
     </div>
     <div class="eh-profiles">
       <article class="eh-profile eh-profile--portrait fade-up">
@@ -324,72 +304,43 @@
       </article>
       <article class="eh-profile eh-profile--landscape fade-up">
         <div class="eh-profile__media">
-          <img src="imagenes/danieljuan/foto1.png" alt="Sebastián y Daniel con clientes tras la firma en notaría — entrega de llaves" width="960" height="600" loading="lazy" decoding="async"/>
-        </div>
-        <div class="eh-profile__body">
-          <span class="eh-profile__tag">Notaría y documentación</span>
-          <h2>Del expediente a la firma</h2>
-          <p class="eh-profile__role">Te preparamos la cita con notaría, no solo el anuncio</p>
-          <p>Antes de ir al protocolo revisamos contigo la documentación que pide el notario: nota simple actualizada, certificados, arras, cancelación de hipoteca si toca, y que comprador y vendedor entiendan qué van a firmar. Nada de llegar al día de la escritura con una carpeta a medias.</p>
-          <p>Cuando la operación cierra, suele ser en un despacho como este: firmas, llaves y la sensación de que alguien del equipo ha estado en cada trámite — desde la primera valoración hasta el bolígrafo final.</p>
-          <ul class="eh-profile__bullets">
-            <li>Checklist previo a notaría para vendedor y comprador</li>
-            <li>Coordinación con el notario y con el banco</li>
-            <li>Mismo interlocutor que llevó visitas y negociación</li>
-          </ul>
-        </div>
-      </article>
-      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
-        <div class="eh-profile__media">
-          <img src="imagenes/danieljuan/equipo-reunion.jpg" alt="Equipo Nueva Habitat con clientes en reunión de documentación previa a notaría" width="960" height="600" loading="lazy" decoding="async"/>
+          <img src="imagenes/danieljuan/equipo-reunion.jpg" alt="Equipo Nueva Habitat con clientes en reunión y documentación ante notaría" width="960" height="600" loading="lazy" decoding="async"/>
         </div>
         <div class="eh-profile__body">
           <span class="eh-profile__tag">Servicio al cliente</span>
           <h2>Contigo en cada fase</h2>
-          <p class="eh-profile__role">Profesionalidad en reuniones y en el día a día</p>
-          <p>En mesa repasamos papeles, plazos y ofertas — arras pendientes, hipoteca del comprador, fecha orientativa de escritura. Tanto si vendes como si compras, sales sabiendo el <strong>siguiente paso concreto</strong>, no con más dudas que cuando entraste.</p>
-          <p>Muchas operaciones se desbaratan por silencio: nadie avisa de que falta un certificado o de que el banco ha cambiado el plazo. Nuestro trabajo incluye esas llamadas que evitan llegar a notaría con sorpresas.</p>
+          <p class="eh-profile__role">Profesionalidad que se nota en las reuniones y en el día a día</p>
+          <p>En mesa vemos papeles, plazos y ofertas. Tanto si vendes como si compras, sales sabiendo el siguiente paso — no con más dudas que cuando entraste.</p>
+          <p>Antes de notaría repasamos arras, hipoteca, certificados y fechas con el banco. Muchas operaciones se rompen por silencio: nuestro trabajo incluye esas llamadas que evitan llegar al protocolo con una carpeta a medias.</p>
         </div>
       </article>
-      <article class="eh-profile eh-profile--landscape fade-up">
+      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
         <div class="eh-profile__media">
-          <img src="imagenes/danieljuan/equipo-clientes.jpg" alt="Clientes y equipo Nueva Habitat tras cerrar una operación en notaría" width="960" height="600" loading="lazy" decoding="async"/>
+          <img src="imagenes/danieljuan/equipo-clientes.jpg" alt="Clientes y equipo Nueva Habitat tras una operación cerrada en notaría" width="960" height="600" loading="lazy" decoding="async"/>
         </div>
         <div class="eh-profile__body">
           <span class="eh-profile__tag">Ética y confianza</span>
           <h2>Personas, no comisiones</h2>
-          <p class="eh-profile__role">Operaciones cerradas con trato humano</p>
-          <p>La mayoría de nuestros clientes llegan por recomendación. Nos importa que la operación acabe bien en notaría y que te acuerdes del trato — el día en que recibes las llaves, la herencia cerrada o el piso que por fin es tuyo — no solo del precio del metro cuadrado.</p>
-          <p>Vendedores y compradores comparten mesa en el cierre; nosotros cuidamos que las dos partes hayan entendido honorarios, plazos y responsabilidades desde el principio, sin comisión oculta que aparezca el último día.</p>
+          <p class="eh-profile__role">Buen trabajo moral y técnico</p>
+          <p>Creemos en una inmobiliaria distinta: sin malas prácticas, sin comisiones especulativas y con un trato respetuoso a propietarios, compradores y colaboradores. La foto resume lo que buscamos: operaciones cerradas con confianza y trato humano.</p>
+          <p>Vendedor y comprador comparten mesa en el cierre; nosotros cuidamos que ambos hayan entendido honorarios fijos, plazos y responsabilidades desde el primer café — sin letra pequeña el último día.</p>
         </div>
       </article>
-      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
+      <article class="eh-profile eh-profile--landscape fade-up">
         <div class="eh-profile__media">
-          <img src="imagenes/danieljuan/equipo-notaria-llaves.jpg" alt="Nueva Habitat en notaría con compradores y entrega de llaves" width="960" height="600" loading="lazy" decoding="async"/>
+          <img src="imagenes/danieljuan/equipo-notaria-llaves.jpg" alt="Nueva Habitat en notaría con compradores entregando llaves tras la escritura" width="960" height="600" loading="lazy" decoding="async"/>
         </div>
         <div class="eh-profile__body">
           <span class="eh-profile__tag">Nuestra vocación</span>
-          <h2>Servicio justo, claro y transparente</h2>
-          <p class="eh-profile__role">Hasta el día de las llaves</p>
-          <p>Cuando una operación termina en notaría, solemos estar ahí — comprador, vendedor y equipo. No es un eslógan: es cómo cerramos la mayoría de expedientes que empezamos en Les Corts.</p>
-          <p>Te explicamos qué firma cada uno, qué entra en el acta y qué pasa después con el registro. Si es tu primera compra o una venta por herencia con varios herederos, el contexto importa tanto como el precio.</p>
+          <h2>Un servicio inmobiliario justo, claro y transparente</h2>
+          <p class="eh-profile__role">En Nueva Habitat esto es vocación, no solo una transacción</p>
+          <p>Creemos en una inmobiliaria donde el propietario y el comprador entienden cada paso: precio <strong>fijo y cerrado</strong>, contrato legible, documentación ordenada y un equipo que responde hasta que las llaves cambian de manos en notaría.</p>
+          <p>Sin comisiones ocultas sobre el precio del piso, sin letra pequeña y sin promesas vacías: acompañamiento real, con profesionales que llevan años cerrando operaciones en Barcelona. Te explicamos qué firma cada uno y qué ocurre después en el registro.</p>
           <ul class="eh-profile__bullets">
-            <li>Contratos legibles, sin trampas en la letra pequeña</li>
-            <li>Mismo respeto para quien vende y quien compra</li>
-            <li>Acompañamiento real en arras, hipoteca y escritura</li>
+            <li>Honorarios transparentes: precio fijo acordado al empezar</li>
+            <li>Trato honesto a vendedor y comprador en todo el proceso</li>
+            <li>Coordinación con banco, gestoría y notaría hasta el cierre</li>
           </ul>
-        </div>
-      </article>
-      <article class="eh-profile eh-profile--landscape eh-profile--reverse fade-up">
-        <div class="eh-profile__media">
-          <img src="imagenes/danieljuan/foto3.png" alt="Oficinas Nueva Habitat en Les Corts Barcelona" width="960" height="600" loading="lazy" decoding="async"/>
-        </div>
-        <div class="eh-profile__body">
-          <span class="eh-profile__tag">Barcelona</span>
-          <h2>Tu equipo en Les Corts</h2>
-          <p class="eh-profile__role">Carrer de Mejía Lequerica, 42</p>
-          <p>Puedes llamarnos, pasarte por Mejía Lequerica o empezar desde la web. En los tres casos hablas con el mismo equipo — no con un departamento que te deriva a otro.</p>
-          <p><a href="/vender-les-corts" style="color:var(--eh-accent);font-weight:600">Vender en Les Corts</a> · <a href="/contacto" style="color:var(--eh-accent);font-weight:600">Contacto</a></p>
         </div>
       </article>
     </div>

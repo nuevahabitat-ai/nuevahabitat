@@ -1,0 +1,193 @@
+/**
+ * Módulo equipo fundador — mismo CSS que landings iv2500 (venta-comercial-barcelona).
+ * Usar en: /nosotros#equipo, home #fundadores, bloque #equipo en landings.
+ */
+:root {
+  --eh-ink: #0d0d0d;
+  --eh-paper: #f6f1e8;
+  --eh-sand: #e8dfd0;
+  --eh-accent: #c9a227;
+  --eh-accent-soft: #f3e6bc;
+}
+
+section.eh-section--equipo {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+
+.eh-section--equipo .eh-section-head {
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.eh-section--equipo .eh-section-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  margin: 0 0 0.75rem;
+}
+
+.eh-section--equipo .eh-section-head p {
+  color: var(--gris-texto);
+  line-height: 1.7;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.eh-section--equipo .eh-profiles {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.eh-section--equipo .eh-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 2.25rem 2.75rem;
+  align-items: center;
+  margin-bottom: 3.25rem;
+  padding-bottom: 3.25rem;
+  border-bottom: 1px solid var(--eh-sand);
+}
+
+.eh-section--equipo .eh-profile:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.eh-section--equipo .eh-profile--reverse .eh-profile__media {
+  order: 2;
+}
+
+.eh-section--equipo .eh-profile--reverse .eh-profile__body {
+  order: 1;
+}
+
+.eh-section--equipo .eh-profile__media {
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0;
+}
+
+.eh-section--equipo .eh-profile__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  object-position: center;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.eh-section--equipo .eh-profile--portrait .eh-profile__media {
+  min-height: 0;
+}
+
+.eh-section--equipo .eh-profile--landscape .eh-profile__media {
+  min-height: 0;
+}
+
+.eh-section--equipo .eh-profile--landscape .eh-profile__media img {
+  max-height: 360px;
+}
+
+.eh-section--equipo .eh-profile__tag {
+  display: inline-block;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--eh-accent);
+  margin-bottom: 0.5rem;
+}
+
+.eh-section--equipo .eh-profile__body h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  margin: 0 0 0.35rem;
+  line-height: 1.15;
+}
+
+.eh-section--equipo .eh-profile__role {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--gris-medio);
+  margin: 0 0 1rem;
+}
+
+.eh-section--equipo .eh-profile__body p {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--gris-texto);
+  margin: 0 0 1rem;
+}
+
+.eh-section--equipo .eh-profile__body p:last-child {
+  margin-bottom: 0;
+}
+
+.eh-section--equipo .eh-profile__bullets {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.eh-section--equipo .eh-profile__bullets li {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--gris-texto);
+  padding-left: 1rem;
+  border-left: 2px solid var(--eh-accent);
+}
+
+@media (max-width: 768px) {
+  .eh-section--equipo {
+    padding: 3rem 0;
+  }
+
+  .eh-section--equipo .eh-section-head {
+    margin-bottom: 1.75rem;
+    padding: 0 0.15rem;
+  }
+
+  .eh-section--equipo .eh-profile {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .eh-section--equipo .eh-profile--reverse .eh-profile__media,
+  .eh-section--equipo .eh-profile--reverse .eh-profile__body {
+    order: unset;
+  }
+
+  .eh-section--equipo .eh-profile__media {
+    min-height: auto;
+  }
+
+  .eh-section--equipo .eh-profile--portrait .eh-profile__media {
+    min-height: 0;
+  }
+
+  .eh-section--equipo .eh-profile--portrait .eh-profile__media img {
+    max-height: min(420px, 65vh);
+  }
+
+  .eh-section--equipo .eh-profile--landscape .eh-profile__media {
+    min-height: 0;
+  }
+
+  .eh-section--equipo .eh-profile--landscape .eh-profile__media img {
+    max-height: min(240px, 42vh);
+  }
+}
