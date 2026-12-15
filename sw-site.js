@@ -1,5 +1,5 @@
 /* Service Worker — Web pública NuevaHabitat (clientes) */
-const CACHE = 'nh-web-v9';
+const CACHE = 'nh-web-v10';
 const SHELL = [
   '/',
   '/index.html',
@@ -7,6 +7,7 @@ const SHELL = [
   '/login.html',
   '/css/styles.css',
   '/css/eh-equipo.css',
+  '/css/nh-servicio-5pasos.css',
   '/js/main.js',
   '/js/nh-pwa-install.js',
   '/imagenes/Logo/logosinfondo2.png',

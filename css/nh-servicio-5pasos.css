@@ -1,0 +1,296 @@
+/**
+ * Cinco pasos + cabecera plan (landings venta Barcelona).
+ * Requiere variables --eh-* en página o en :root global.
+ */
+:root {
+  --eh-ink: #0d0d0d;
+  --eh-paper: #f6f1e8;
+  --eh-sand: #e8dfd0;
+  --eh-accent: #c9a227;
+  --eh-accent-soft: #f3e6bc;
+}
+
+section.eh-section--plan {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+
+.eh-section--plan .eh-section-head {
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.eh-section--plan .eh-section-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  margin: 0 0 0.75rem;
+}
+
+.eh-section--plan .eh-section-head p {
+  color: var(--gris-texto);
+  line-height: 1.7;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.iv2500-kicker-section {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--eh-accent);
+  margin: 0 0 0.5rem;
+}
+
+.iv2500-price-banner {
+  max-width: 1040px;
+  margin: 0 auto 1.75rem;
+  padding: 1.15rem 1.35rem;
+  background: var(--eh-paper);
+  border: 1px solid var(--eh-sand);
+  border-radius: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.iv2500-price-banner strong {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--eh-ink);
+}
+
+.iv2500-price-banner p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--gris-texto);
+  max-width: 36rem;
+}
+
+.iv2500-steps-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 3.75rem);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.iv2500-step-module {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  column-gap: clamp(1.25rem, 3vw, 2rem);
+  row-gap: 1rem;
+  align-items: start;
+  grid-template-areas: "intro visual" "detail visual";
+}
+
+.iv2500-step-module--visual-first {
+  grid-template-areas: "visual intro" "visual detail";
+}
+
+.iv2500-step-intro { grid-area: intro; }
+.iv2500-step-detail { grid-area: detail; }
+.iv2500-step-visual { grid-area: visual; align-self: start; }
+
+.iv2500-step-badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--eh-accent);
+  background: var(--eh-accent-soft);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  margin: 0 0 0.85rem;
+}
+
+.iv2500-step-intro h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  margin: 0 0 0.75rem;
+  line-height: 1.22;
+}
+
+.iv2500-step-lead {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--gris-texto);
+}
+
+.iv2500-how {
+  background: var(--eh-paper);
+  border: 1px solid var(--eh-sand);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.iv2500-how h4 {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gris-medio);
+}
+
+.iv2500-how ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: iv2500how;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.iv2500-how li {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--gris-texto);
+  position: relative;
+  padding-left: 2.15rem;
+  counter-increment: iv2500how;
+}
+
+.iv2500-how li::before {
+  content: counter(iv2500how);
+  position: absolute;
+  left: 0;
+  top: 0.12rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--eh-accent);
+  color: var(--eh-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.iv2500-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.iv2500-checks li {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--gris-texto);
+  padding-left: 1.35rem;
+  position: relative;
+}
+
+.iv2500-checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #166534;
+  font-weight: 700;
+}
+
+.iv2500-step-visual {
+  background: #fff;
+  border: 1px solid var(--eh-sand);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 44px rgba(13, 13, 13, 0.08);
+  position: relative;
+}
+
+.iv2500-step-visual img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.iv2500-visual-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  background: var(--eh-ink);
+  color: var(--eh-accent-soft);
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+}
+
+.iv2500-visual-cap {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--gris-medio);
+  border-top: 1px solid var(--eh-sand);
+}
+
+.iv2500-visual-cap strong {
+  display: block;
+  color: var(--eh-ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.iv2500-pago-box {
+  max-width: 1040px;
+  margin: 2rem auto 0;
+  padding: 1.35rem 1.5rem;
+  background: var(--eh-ink);
+  color: #fff;
+  border-radius: 16px;
+  text-align: center;
+  line-height: 1.65;
+  font-size: 0.9375rem;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+}
+
+.iv2500-pago-box strong {
+  color: var(--eh-accent-soft);
+}
+
+@media (max-width: 900px) {
+  .iv2500-step-module,
+  .iv2500-step-module--visual-first {
+    grid-template-columns: 1fr;
+    grid-template-areas: "intro" "visual" "detail";
+    row-gap: 1.1rem;
+    padding-bottom: 2.25rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid rgba(13, 13, 13, 0.08);
+  }
+
+  .iv2500-steps-stack .iv2500-step-module:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .iv2500-step-visual img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 520px) {
+  .iv2500-price-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
