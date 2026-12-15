@@ -149,6 +149,69 @@ section.eh-section--equipo {
   border-left: 2px solid var(--eh-accent);
 }
 
+/* Módulo vocación (split texto + foto notaría) entre fundadores y bloques landscape */
+.eh-section--equipo .eh-equipo-vocacion {
+  max-width: 1040px;
+  margin: 0 auto 3.25rem;
+  padding-bottom: 3.25rem;
+  border-bottom: 1px solid var(--eh-sand);
+}
+
+.eh-section--equipo .eh-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.eh-section--equipo .eh-split--reverse {
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.eh-section--equipo .eh-split--reverse .eh-split-media {
+  order: 2;
+}
+
+.eh-section--equipo .eh-split--reverse .eh-split-copy {
+  order: 1;
+}
+
+.eh-section--equipo .eh-split-media img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  min-height: 280px;
+  max-height: 420px;
+  display: block;
+}
+
+.eh-section--equipo .eh-equipo-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--eh-accent);
+  margin: 0 0 0.5rem;
+}
+
+.eh-section--equipo .eh-split-copy h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  margin: 0 0 1rem;
+  line-height: 1.22;
+}
+
+.eh-section--equipo .eh-split-copy p {
+  font-size: 0.97rem;
+  line-height: 1.72;
+  color: var(--gris-texto);
+  margin: 0 0 1rem;
+}
+
+.eh-section--equipo .eh-split-copy p:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 768px) {
   .eh-section--equipo {
     padding: 3rem 0;
@@ -189,5 +252,21 @@ section.eh-section--equipo {
 
   .eh-section--equipo .eh-profile--landscape .eh-profile__media img {
     max-height: min(240px, 42vh);
+  }
+
+  .eh-section--equipo .eh-equipo-vocacion {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .eh-section--equipo .eh-split,
+  .eh-section--equipo .eh-split--reverse {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .eh-section--equipo .eh-split--reverse .eh-split-media,
+  .eh-section--equipo .eh-split--reverse .eh-split-copy {
+    order: unset;
   }
 }
