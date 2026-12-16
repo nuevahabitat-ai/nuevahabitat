@@ -18,6 +18,20 @@
       "venderHref": null,
       "heroImg": "imagenes/familia13.jpg",
       "navSub": "Barcelona",
+      "equipo": {
+        "intro": "Aquí no delegamos tu venta en un call center: <strong>Sebastián</strong> y <strong>Daniel</strong> responden, valoran y te acompañan hasta notaría en Barcelona ciudad.",
+        "workLine": "<strong>Cómo trabajamos en Barcelona:</strong> primero entendemos tu caso (herencia, inquilino, varios propietarios), luego afinamos precio y ficha, y el comercial NH hace las visitas del pack mientras tú sigues ofertas en el panel.",
+        "sebastian": [
+          "Sebastián suele ser quien te llama al principio: te dice si conviene publicar ya o ajustar algo antes, sin rodeos.",
+          "Coordina con el comercial para que cada visita del pack tenga sentido — tu tiempo y el del comprador cuentan."
+        ],
+        "daniel": [
+          "Daniel entra a fondo cuando llega la oferta, el banco o los nervios de arras: te explica el siguiente paso con calma.",
+          "Si vendes y compras a la vez, os ayuda a encajar fechas para que nadie quede colgado en el último momento."
+        ],
+        "testimonialLead": "Familias y particulares en Barcelona que eligieron el plan digital + comercial: comercial en visitas, panel claro y honorarios fijos.",
+        "testimonialQuote": "Moví el precio en la <a href=\"#calc-ahorro\">calculadora</a> con el 3&nbsp;% + IVA y vi la diferencia frente a los 2.500&nbsp;€. Luego lo hablamos con Sebastián y cuadró con lo que nos habían ofrecido otras agencias."
+      },
       "neighbors": [
         { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" },
         { "href": "/inmobiliaria-venta-2500-euros-les-corts-barcelona", "label": "Inmobiliaria · Les Corts" }
@@ -68,6 +82,20 @@
       "venderHref": "/vender-eixample",
       "heroImg": "imagenes/eixample1.jpg",
       "navSub": "l'Eixample",
+      "equipo": {
+        "intro": "En l'Eixample hablas con <strong>Sebastián</strong> y <strong>Daniel</strong> de verdad — mismas personas de la valoración al cierre, no un 900.",
+        "workLine": "<strong>Cómo trabajamos en l'Eixample:</strong> miramos manzana, orientación y finca antes de quemar visitas; el anuncio y el comercial cuentan la misma historia en cada cita del pack.",
+        "sebastian": [
+          "Conoce el ritmo del Eixample: edificios con y sin ascensor, compradores que comparan tres calles el mismo fin de semana.",
+          "Te ayuda a decidir precio de salida sin prometer milagros — mejor una ficha honesta que veinte visitas que se enfrían."
+        ],
+        "daniel": [
+          "Cuando hay varias ofertas o comunidad con derrama en curso, ordena prioridades y plazos contigo.",
+          "Sigue la parte fina: arras, documentación y coordinación con notaría y banco del comprador."
+        ],
+        "testimonialLead": "Vendedores del Eixample que quisieron delegar visitas sin pagar comisión sobre el precio de cierre.",
+        "testimonialQuote": "Usamos la calculadora con nuestro precio objetivo y el 3&nbsp;% — la diferencia con el plan fijo era clara. Daniel nos guió en las arras sin líos."
+      },
       "neighbors": [
         { "href": "/inmobiliaria-venta-2500-euros-les-corts-barcelona", "label": "Inmobiliaria · Les Corts" },
         { "href": "/inmobiliaria-venta-2500-euros-gracia-barcelona", "label": "Inmobiliaria · Gràcia" }
@@ -118,6 +146,20 @@
       "venderHref": "/vender-les-corts",
       "heroImg": "imagenes/lescorts1.jpg",
       "navSub": "Les Corts",
+      "equipo": {
+        "intro": "Tenemos despacho en <strong>Les Corts</strong>: <strong>Sebastián</strong> y <strong>Daniel</strong> pueden quedar contigo cerca de Mejía Lequerica cuando lo necesites.",
+        "workLine": "<strong>Cómo trabajamos en Les Corts:</strong> desde Zona Universitària a Pedralbes, adaptamos el mensaje al comprador (familia, inversor, profesional) y al estado real del edificio.",
+        "sebastian": [
+          "Conoce el mix del distrito: bloques de alquiler, pisos familiares y operaciones con garaje o trastero que hay que explicar bien.",
+          "Arma el calendario de visitas del pack con portería, lockbox o inquilino — sin improvisar en cada cita."
+        ],
+        "daniel": [
+          "Muy cómodo con herencias y varios titulares: el panel deja ver ofertas y documentos a todos.",
+          "Te acompaña si el comprador pide última revisión de comunidad o plaza de parking antes de firmar."
+        ],
+        "testimonialLead": "Propietarios en Les Corts que valoraron poder pasar por el despacho y delegar visitas en el comercial NH.",
+        "testimonialQuote": "La <a href=\"#calc-ahorro\">calculadora</a> nos quitó dudas frente al 3&nbsp;% antes de firmar. Cerca del despacho, Sebastián revisó el precio con nosotros en persona."
+      },
       "neighbors": [
         { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" },
         { "href": "/inmobiliaria-venta-2500-euros-sants-barcelona", "label": "Inmobiliaria · Sants" }
@@ -169,6 +211,20 @@
       "venderHref": "/vender-sants",
       "heroImg": "imagenes/sants1.jpg",
       "navSub": "Sants",
+      "equipo": {
+        "intro": "En Sants y alrededores, <strong>Sebastián</strong> y <strong>Daniel</strong> llevan tu expediente con el mismo trato que en el resto de Barcelona — precio fijo y panel compartido.",
+        "workLine": "<strong>Cómo trabajamos en Sants:</strong> Hostafrancs, la Bordeta o Sants-Badal no se venden igual; ajustamos ficha y visitas a ruido de vías, ascensor o inquilino si lo hay.",
+        "sebastian": [
+          "Suele ser quien te dice «este comprador aún no trae hipoteca clara» antes de gastar otra visita del pack.",
+          "Coordina horarios si trabajas fuera y no puedes abrir: para eso está el comercial NH."
+        ],
+        "daniel": [
+          "Te ayuda cuando la venta encadena con una compra en otro barrio — fechas de arras alineadas.",
+          "Revisa papeles de comunidad y certificados para que la oferta no se caiga a última hora."
+        ],
+        "testimonialLead": "Vendedores en Sants que no querían hacer visitas entre semana y apostaron por el pack con comercial NH.",
+        "testimonialQuote": "Comparé en la calculadora el 3&nbsp;% con los 2.500&nbsp;€ + IVA y encajó con lo que buscábamos. Las visitas las hizo el comercial; nosotros vimos los informes en el panel."
+      },
       "neighbors": [
         { "href": "/inmobiliaria-venta-2500-euros-les-corts-barcelona", "label": "Inmobiliaria · Les Corts" },
         { "href": "/inmobiliaria-venta-2500-euros-gracia-barcelona", "label": "Inmobiliaria · Gràcia" }
@@ -220,6 +276,20 @@
       "venderHref": "/vender-gracia",
       "heroImg": "imagenes/gracia1.jpg",
       "navSub": "Gràcia",
+      "equipo": {
+        "intro": "En Gràcia, <strong>Sebastián</strong> y <strong>Daniel</strong> conocen el tono del barrio: pisos con carácter, escaleras y compradores exigentes — sin vender humo.",
+        "workLine": "<strong>Cómo trabajamos en Gràcia:</strong> patio, terraza o planta sin ascensor se explican en la ficha y en la visita; así el pack de 20 citas sirve de verdad.",
+        "sebastian": [
+          "Te orienta si el precio compite con Eixample o Sarrià en la cabeza del comprador — mejor alinear expectativas al inicio.",
+          "Trabaja con el comercial para que entienda la distribución real del piso, no solo los metros del anuncio."
+        ],
+        "daniel": [
+          "Entra cuando hay dudas de terraza, licencia o comunidad: transparencia antes que sorpresa en arras.",
+          "Si vendéis entre varios, el panel evita malentendidos sobre qué oferta aceptáis."
+        ],
+        "testimonialLead": "Vendedores en la Vila de Gràcia y alrededores que buscaban visitas filtradas y honorarios que no subieran con el precio.",
+        "testimonialQuote": "Probé la <a href=\"#calc-ahorro\">calculadora</a> con el 3&nbsp;% y nuestro piso en mente; luego Sebastián afinó el precio con nosotros. Cierre sin comisión porcentual, como acordamos."
+      },
       "neighbors": [
         { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" },
         { "href": "/inmobiliaria-venta-2500-euros-sants-barcelona", "label": "Inmobiliaria · Sants" }
@@ -271,6 +341,20 @@
       "venderHref": "/vender-poblenou",
       "heroImg": "imagenes/poblenou1.jpeg",
       "navSub": "Poblenou",
+      "equipo": {
+        "intro": "En Poblenou, <strong>Sebastián</strong> y <strong>Daniel</strong> entienden lofts, obra nueva y finca clásica — y compradores que vienen del 22@ o de fuera de la ciudad.",
+        "workLine": "<strong>Cómo trabajamos en Poblenou:</strong> dejamos claro en qué subzona está el piso (22@, Rambla, Vila Olímpica) y preparamos al comercial para visitas con compradores que ya han filtrado online.",
+        "sebastian": [
+          "Ayuda a que foto, vídeo y precio cuadren antes de publicar — aquí mucha gente descarta en el móvil antes de pedir visita.",
+          "Si no vives en el piso o estás fuera, coordina acceso y ritmo del pack sin que tengas que volar cada semana."
+        ],
+        "daniel": [
+          "Cuando el comprador es empresa o extranjero, unifica mensajes con banco, comunidad y plazos de escritura.",
+          "Te acompaña si hay dudas sobre cuotas de finca nueva o documentación de garaje en arras."
+        ],
+        "testimonialLead": "Vendedores en Poblenou y 22@ que delegaron visitas y siguieron la negociación desde el panel.",
+        "testimonialQuote": "Con la calculadora vimos el ahorro frente al 3&nbsp;% + IVA; después Daniel nos llevó arras y escritura con un solo hilo de contacto. El comercial hizo las visitas del pack."
+      },
       "neighbors": [
         { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" },
         { "href": "/inmobiliaria-venta-2500-euros-gracia-barcelona", "label": "Inmobiliaria · Gràcia" }
