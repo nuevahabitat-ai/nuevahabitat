@@ -1,0 +1,314 @@
+{
+  "examplePriceEur": 420000,
+  "gaps": [
+    "Precio medio €/m² por barrio (informe externo fechado: Idealista, Municipio o similar).",
+    "Plazo medio de venta (días en mercado) por barrio con fuente y fecha.",
+    "Stock o absorción por micro-zona si se quiere citar en comparativas de mercado."
+  ],
+  "zones": [
+    {
+      "slug": "inmobiliaria-venta-2500-euros-barcelona",
+      "barrioName": "Barcelona",
+      "areaServed": "Barcelona ciudad",
+      "title": "Inmobiliaria en Barcelona con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Barcelona: plan digital + comercial 2.500 € + IVA, pack 20 visitas NH. Sin comisión %. Pide valoración gratuita.",
+      "ogTitle": "Inmobiliaria en Barcelona · 2.500 € + IVA | NuevaHabitat",
+      "ogDescription": "Precio fijo, comercial en visitas y expediente digital en Barcelona ciudad.",
+      "h1": "Inmobiliaria en Barcelona",
+      "venderHref": null,
+      "heroImg": "imagenes/familia13.jpg",
+      "navSub": "Barcelona",
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" },
+        { "href": "/inmobiliaria-venta-2500-euros-les-corts-barcelona", "label": "Inmobiliaria · Les Corts" }
+      ],
+      "localH2": "Inmobiliaria en Barcelona: servicio integral a precio fijo",
+      "localParagraphs": [
+        "Esta página es el <strong>hub</strong> del plan <strong>digital + comercial</strong> de Nueva Hábitat en <strong>Barcelona ciudad</strong>: mismos honorarios (<strong>2.500&nbsp;€ + IVA</strong> en escritura), <strong>pack de 20 visitas</strong> con comercial NH y expediente online. No es un anuncio suelto en portal ni una comisión porcentual sobre el precio de cierre.",
+        "Barcelona mezcla edificios de principios de siglo, bloques de los años 60–80 y obra nueva en diagonal. El comprador suele preguntar por ascensor, estado de fachadas comunitarias, certificado energético y si el piso está al día con la comunidad. En la valoración revisamos esos puntos antes de publicar, para que la ficha no genere visitas que acaban en «no encaja».",
+        "El perfil de comprador habitual en ciudad varía por distrito: familias que buscan patio o tres habitaciones reales, parejas jóvenes con hipoteca preconcedida, inversores que miran rendimiento y expensas, y compradores que venden en otra zona y necesitan encadenar operaciones. Cualificamos solvencia y encaje antes de consumir visitas del pack.",
+        "Los bloqueos más frecuentes al vender en Barcelona no son solo de precio: <strong>inquilino en curso</strong> (contrato y comunicaciones), <strong>ITE o patología de fachada</strong> pendiente en el edificio, <strong>cédula de habitabilidad</strong> o documentación de obra en pisos reformados, y varios titulares con distinto criterio de salida. Te decimos qué documento conviene tener listo para no frenar arras.",
+        "El plan incluye valoración, foto y vídeo, anuncio en <strong>Idealista</strong> y <strong>pisos.com</strong>, difusión a compradores de cartera, negociación, reserva, arras con firma electrónica y coordinación hasta escritura. El comercial NH ejecuta las visitas incluidas; tú sigues ofertas e informes en el panel sin estar en cada cita.",
+        "Si el piso está en precio de mercado y la ficha es clara, el pack de <strong>20 visitas cualificadas</strong> suele bastar para testar demanda real. Cuando se agota, puedes contratar otro pack de <strong>20 visitas por 450&nbsp;€ + IVA</strong> sin cambiar el modelo de honorarios fijos del plan.",
+        "Desde aquí enlazamos a páginas por barrio (Eixample, Les Corts, Sants, Gràcia, Poblenou) con matices locales — tipos de vivienda, comprador y fricciones habituales en cada zona. El producto y el precio son los mismos en toda la ciudad.",
+        "Para comparar alternativas: el plan <strong>100&nbsp;% digital (1.999&nbsp;€ + IVA)</strong> si puedes abrir tú en visitas filtradas; <strong>venta integral (3.500&nbsp;€ + IVA)</strong> o <strong>clásica (6.000&nbsp;€ + IVA)</strong> si quieres agente en más fases. Esta landing es para quien prioriza comercial en visitas con coste contenido."
+      ],
+      "faqs": [
+        {
+          "q": "¿Qué es exactamente la inmobiliaria a 2.500 € + IVA en Barcelona?",
+          "a": "Es venta integral <strong>digital + comercial</strong>: expediente online, portales, filtro de compradores, negociación hasta escritura y <strong>pack de 20 visitas</strong> con comercial NH en Barcelona ciudad. Honorarios fijos, no un porcentaje sobre el precio de venta."
+        },
+        {
+          "q": "¿Puedo usar esta página si mi piso no está en el Eixample?",
+          "a": "Sí. Es el hub de ciudad. Si quieres contexto de barrio, entra en la landing de tu distrito (Eixample, Les Corts, Sants, Gràcia o Poblenou) con el mismo plan y enlaces al registro."
+        },
+        {
+          "q": "¿Cuándo pago los 2.500 € + IVA?",
+          "a": "En la <strong>escritura pública</strong> cuando la venta cierra con éxito. El pack extra de visitas, si lo contratas, se factura aparte según condiciones del expediente."
+        },
+        {
+          "q": "¿Qué pasa si mi edificio tiene ITE o derramas pendientes?",
+          "a": "Lo revisamos en valoración. Conviene reflejar el estado real en la ficha y en la comunidad para que el comprador no descarte la operación en el último momento. Te orientamos sobre documentación habitual en Barcelona."
+        },
+        {
+          "q": "¿Cómo pido valoración sin compromiso?",
+          "a": "Usa el formulario <strong>#valorar</strong> o WhatsApp con Daniel o Sebastián. Te llamamos en horario comercial para ver si el plan encaja con tu piso y tu disponibilidad para las visitas."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-eixample-barcelona",
+      "barrioName": "l'Eixample",
+      "areaServed": "Eixample, Barcelona",
+      "title": "Inmobiliaria en l'Eixample con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en l'Eixample: 2.500 € + IVA, pack 20 visitas NH y portales. Precio fijo. Valoración gratuita en Barcelona.",
+      "ogTitle": "Inmobiliaria en l'Eixample · NuevaHabitat",
+      "ogDescription": "Digital + comercial con comercial en visitas. Honorarios fijos en l'Eixample.",
+      "h1": "Inmobiliaria en l'Eixample",
+      "venderHref": "/vender-eixample",
+      "heroImg": "imagenes/eixample1.jpg",
+      "navSub": "l'Eixample",
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-les-corts-barcelona", "label": "Inmobiliaria · Les Corts" },
+        { "href": "/inmobiliaria-venta-2500-euros-gracia-barcelona", "label": "Inmobiliaria · Gràcia" }
+      ],
+      "localH2": "Inmobiliaria en l'Eixample: tipologías y comprador",
+      "localParagraphs": [
+        "En el <strong>Eixample</strong> conviven la <strong>Dreta</strong> y la <strong>Esquerra</strong>, la trama de l'Eixample clásico, el entorno de la <strong>Sagrada Família</strong>, <strong>Sant Antoni</strong> y tramos de <strong>Gran Via</strong> o <strong>Diagonal</strong>. Hay pisos de techos altos con hilera de balcones, reformas integrales en fincas sin ascensor y pisos más recientes con parking comunitario. Cada tipología atrae un comprador distinto.",
+        "El comprador en l'Eixample suele comparar en el mismo fin de semana varias manzanas: pregunta por ruido de vía, orientación, estado de la finca y si el precio incluye plaza o trastero. Familias buscan tres habitaciones reales; inversores miran expensas y posible alquiler; compradores internacionales piden claridad en la comunidad y en la documentación.",
+        "Al vender aquí aparecen fricciones repetidas: fincas con <strong>ascensor pequeño o en obras</strong>, certificado energético justo tras reforma, vecinos con derrama de fachada en curso, o pisos con <strong>protección oficial</strong> que limitan el perfil de comprador. En la valoración alineamos precio y mensaje del anuncio con esa realidad.",
+        "Si hay <strong>inquilino</strong>, el calendario de visitas del pack debe coordinarse con preaviso legal y con el comercial NH para no generar conflictos con el contrato. Si el piso está vacío, el lockbox o la llave en portería agilizan las 20 visitas incluidas.",
+        "El plan <strong>2.500&nbsp;€ + IVA</strong> cubre valoración, marketing, publicación en <strong>Idealista</strong> y <strong>pisos.com</strong>, negociación y cierre, más <strong>20 visitas cualificadas</strong> con comercial. Tú no necesitas recibir a cada comprador en el salón si prefieres delegar esa parte.",
+        "Micro-zona importa: una misma calle puede cambiar valor percibido por planta baja, interior de manzana o vista a patio de luces. Ajustamos el copy del anuncio y la estrategia de respuesta a ofertas con datos de cierres que manejamos en expedientes reales del distrito, sin publicar medias de mercado sin fuente.",
+        "Enlazamos con la guía <a href=\"/vender-eixample\">vender en l'Eixample</a> para contexto de barrio y con el <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub de Barcelona</a> para comparar planes. Mismo equipo (Sebastián y Daniel) y mismo panel en todo el proceso.",
+        "Si tras las visitas incluidas necesitas más citas, el <strong>pack adicional de 20 visitas (450&nbsp;€ + IVA)</strong> mantiene el comercial NH sin pasar a un modelo de comisión porcentual."
+      ],
+      "faqs": [
+        {
+          "q": "¿El plan cubre todo el Eixample (Dreta, Esquerra, Sagrada Família…)?",
+          "a": "Sí, <strong>Barcelona ciudad</strong> dentro del distrito. El comercial NH visita in situ. La estrategia de anuncio se adapta a tu calle y planta, no a un texto genérico de ciudad."
+        },
+        {
+          "q": "¿Qué pasa si mi piso está en finca sin ascensor?",
+          "a": "Es habitual en el Eixample. Lo reflejamos con transparencia en la ficha y filtramos compradores que descartan esa condición antes de consumir una visita del pack."
+        },
+        {
+          "q": "¿Puedo vender con inquilino en el Eixample?",
+          "a": "Depende del contrato y plazos. Revisamos la situación en valoración y planificamos visitas con el comercial respetando la normativa aplicable y lo acordado con el inquilino."
+        },
+        {
+          "q": "¿Cuántas visitas incluye la inmobiliaria en l'Eixample?",
+          "a": "Hasta <strong>20 visitas cualificadas</strong> con comercial NH. Ampliación: otro pack de 20 por <strong>450&nbsp;€ + IVA</strong> si el expediente sigue activo."
+        },
+        {
+          "q": "¿En qué se diferencia de publicar solo en Idealista?",
+          "a": "Además del anuncio, hay <strong>cartera de compradores</strong>, filtro financiero, negociación, arras, gestión documental y comercial en las visitas del pack — con honorarios <strong>fijos</strong> en escritura."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-les-corts-barcelona",
+      "barrioName": "Les Corts",
+      "areaServed": "Les Corts, Barcelona",
+      "title": "Inmobiliaria en Les Corts con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Les Corts: 2.500 € + IVA, 20 visitas con comercial NH. Despacho en el distrito. Pide valoración.",
+      "ogTitle": "Inmobiliaria en Les Corts · NuevaHabitat",
+      "ogDescription": "Venta digital + comercial con precio fijo en Les Corts, Barcelona.",
+      "h1": "Inmobiliaria en Les Corts",
+      "venderHref": "/vender-les-corts",
+      "heroImg": "imagenes/lescorts1.jpg",
+      "navSub": "Les Corts",
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" },
+        { "href": "/inmobiliaria-venta-2500-euros-sants-barcelona", "label": "Inmobiliaria · Sants" }
+      ],
+      "localH2": "Inmobiliaria en Les Corts: zonas y expedientes",
+      "localParagraphs": [
+        "<strong>Les Corts</strong> agrupa la <strong>Zona Universitària</strong>, <strong>Maternitat-Sant Ramon</strong>, el tejido cercano al <strong>Camp Nou</strong> y viviendas de mayor ticket hacia <strong>Pedralbes</strong>. Hay bloques de alquiler para estudiantes, pisos familiares en calles tranquilas y chalets adosados en el límite con Sarrià.",
+        "El comprador habitual mezcla familias consolidadas, profesores o personal universitario, y quien busca metro directo y servicios. En Pedralbes entran perfiles que comparan con Sarrià y que exigen parking y calidades en la comunidad. El mensaje del anuncio debe coincidir con ese público.",
+        "Problemas frecuentes al vender: comunidades con obras de ascensor, derramas por eficiencia energética, pisos con uso turístico previo que el comprador pregunta, o documentación de garaje y trastero desligada del vivienda. Revisamos nota simple y estatutos antes de publicar.",
+        "Nueva Hábitat tiene despacho en <strong>Mejía Lequerica (Les Corts)</strong>. Las visitas del pack las hace el comercial NH con informe en panel; Sebastián y Daniel siguen valoración, ofertas y cierre contigo.",
+        "El servicio <strong>2.500&nbsp;€ + IVA</strong> incluye integración con compradores cualificados de la plataforma, no solo portales. Eso reduce curiosos que comparan Les Corts con L'Hospitalet el mismo día sin intención clara.",
+        "Si vendes por herencia o con varios hermanos, el panel centraliza ofertas y documentos para que todos vean el avance. El comercial NH mantiene el ritmo de visitas sin que cada heredero tenga que coincidir en casa.",
+        "Antes de la primera visita alineamos precio de salida, texto del anuncio y argumentario para el comercial NH: garaje, terraza, ITE en curso o reforma reciente. Esa preparación reduce visitas que se enfrían porque la expectativa no coincidía con la ficha.",
+        "Consulta también <a href=\"/vender-les-corts\">vender en Les Corts</a> y el <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub Barcelona</a>. Barrios vecinos en el mismo plan: <a href=\"/inmobiliaria-venta-2500-euros-eixample-barcelona\">Eixample</a> y <a href=\"/inmobiliaria-venta-2500-euros-sants-barcelona\">Sants</a>.",
+        "Pack extra de visitas disponible (<strong>450&nbsp;€ + IVA</strong> cada 20) si la demanda supera las incluidas."
+      ],
+      "faqs": [
+        {
+          "q": "¿Por qué contratar inmobiliaria en Les Corts si tenéis oficina aquí?",
+          "a": "Conoces el distrito en valoración y visitas, pero el plan es <strong>nacional en metodología</strong>: panel, portales, cartera y precio fijo. La proximidad sirve para reuniones presenciales cuando lo necesitas."
+        },
+        {
+          "q": "¿Visitáis pisos en Zona Universitària con inquilinos estudiantes?",
+          "a": "Sí, si el contrato y los plazos lo permiten. Planificamos con el comercial NH y filtramos compradores que buscan inversión frente a uso propio."
+        },
+        {
+          "q": "¿El pack de 20 visitas sirve en Pedralbes?",
+          "a": "Sí, dentro de <strong>Les Corts</strong>. El comprador suele ser exigente; por eso insistimos en cualificación previa y ficha completa antes de cada cita."
+        },
+        {
+          "q": "¿Qué documentos piden más los compradores en Les Corts?",
+          "a": "Nota simple actualizada, certificado energético, últimas actas de comunidad, ITE si aplica al edificio y, si hay parking, escritura o asignación de plaza."
+        },
+        {
+          "q": "¿Cómo contrato el plan desde Les Corts?",
+          "a": "Registro online con plan <strong>digital + comercial</strong> o contacto por WhatsApp/teléfono. Tras valoración, activamos expediente y publicación."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-sants-barcelona",
+      "barrioName": "Sants",
+      "areaServed": "Sants-Montjuïc, Barcelona",
+      "title": "Inmobiliaria en Sants con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Sants: 2.500 € + IVA y pack 20 visitas NH. Sants-Badal, Hostafrancs, la Bordeta. Valoración gratis.",
+      "ogTitle": "Inmobiliaria en Sants · NuevaHabitat",
+      "ogDescription": "Comercial en visitas y honorarios fijos en Sants, Barcelona.",
+      "h1": "Inmobiliaria en Sants",
+      "venderHref": "/vender-sants",
+      "heroImg": "imagenes/sants1.jpg",
+      "navSub": "Sants",
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-les-corts-barcelona", "label": "Inmobiliaria · Les Corts" },
+        { "href": "/inmobiliaria-venta-2500-euros-gracia-barcelona", "label": "Inmobiliaria · Gràcia" }
+      ],
+      "localH2": "Inmobiliaria en Sants: barrios internos y venta",
+      "localParagraphs": [
+        "<strong>Sants</strong> incluye <strong>Sants-Badal</strong>, <strong>Hostafrancs</strong>, la <strong>Bordeta</strong> y parte del tejido hacia <strong>Plaza de Sants</strong>. Predominan pisos de 70–95&nbsp;m² en bloques del siglo XX, muchos sin ascensor o con ascensor añadido, y algunas fincas rehabilitadas cerca del mercado.",
+        "El comprador suele buscar buena conexión en metro y rodalies, comercio de proximidad y precio por habitación más racional que en el Eixample. Familias jóvenes y parejas con hipoteca preaprobada son frecuentes; también quien vende en Sants para comprar en otro distrito y necesita sincronizar fechas.",
+        "Fricciones habituales: <strong>ruido de vías</strong> en ciertas calles, comunidades con ascensor en proyecto (derrama), reformas sin licencia que el comprador detecta en la visita, o pisos con inquilino de larga duración. Anticipamos esas objeciones en la ficha y en la cualificación.",
+        "Con <strong>2.500&nbsp;€ + IVA</strong> no pagas comisión sobre el precio final: el comercial NH usa las <strong>20 visitas</strong> para enseñar el piso, responder dudas técnicas y subir feedback al panel. Tú decides si aceptar, rechazar o contraofertar.",
+        "Sants compite en la cabeza del comprador con <strong>Les Corts</strong> y <strong>L'Hospitalet</strong>. Por eso el filtro previo — hipoteca, entrada, intención de compra en semanas — protege el pack de visitas.",
+        "En valoración revisamos planta real frente a anuncio portal (metros útiles, orientación, ruido) para que el comercial NH no tenga que «corregir» expectativas en cada cita del pack.",
+        "Enlace útil: <a href=\"/vender-sants\">guía vender en Sants</a>, hub <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">Barcelona 2.500&nbsp;€</a> y barrios <a href=\"/inmobiliaria-venta-2500-euros-les-corts-barcelona\">Les Corts</a> / <a href=\"/inmobiliaria-venta-2500-euros-gracia-barcelona\">Gràcia</a>.",
+        "Si trabajas en horario intensivo y no puedes abrir en tardes, este plan encaja mejor que el digital puro solo cuando quieres delegar todas las visitas presenciales.",
+        "Ampliación de visitas: segundo pack de 20 por <strong>450&nbsp;€ + IVA</strong> sin cambiar honorarios del plan principal."
+      ],
+      "faqs": [
+        {
+          "q": "¿La inmobiliaria en Sants incluye Hostafrancs y la Bordeta?",
+          "a": "Sí, dentro del distrito <strong>Sants-Montjuïc</strong> en Barcelona ciudad. El comercial NH se desplaza a la dirección del inmueble cualificado."
+        },
+        {
+          "q": "¿Qué tipo de piso encaja mejor con el pack de 20 visitas?",
+          "a": "Pisos en <strong>precio de mercado</strong> bien presentados, donde unas veinte citas serias permiten elegir comprador sin meses de puerta abierta."
+        },
+        {
+          "q": "¿Ayudáis si hay reclamación de ocupación o okupación?",
+          "a": "No es el foco del plan estándar. En valoración vemos si la situación permite venta libre; si no, te orientamos sobre pasos legales previos antes de marketing."
+        },
+        {
+          "q": "¿Los honorarios son solo en escritura?",
+          "a": "Los <strong>2.500&nbsp;€ + IVA</strong> del plan se pagan al cerrar en notaría. Visitas extra se facturan como pack adicional si las contratas."
+        },
+        {
+          "q": "¿Puedo combinar este plan con venta y compra?",
+          "a": "Sí. Muchos vendedores en Sants compran después en otro barrio: coordinamos plazos de arras y escritura con el equipo para reducir solapamientos."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-gracia-barcelona",
+      "barrioName": "Gràcia",
+      "areaServed": "Gràcia, Barcelona",
+      "title": "Inmobiliaria en Gràcia con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Gràcia: 2.500 € + IVA, comercial en 20 visitas. Vila de Gràcia y zona. Pide valoración hoy.",
+      "ogTitle": "Inmobiliaria en Gràcia · NuevaHabitat",
+      "ogDescription": "Plan digital + comercial con precio fijo en Gràcia, Barcelona.",
+      "h1": "Inmobiliaria en Gràcia",
+      "venderHref": "/vender-gracia",
+      "heroImg": "imagenes/gracia1.jpg",
+      "navSub": "Gràcia",
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" },
+        { "href": "/inmobiliaria-venta-2500-euros-sants-barcelona", "label": "Inmobiliaria · Sants" }
+      ],
+      "localH2": "Inmobiliaria en Gràcia: vida de barrio y venta",
+      "localParagraphs": [
+        "<strong>Gràcia</strong> concentra la <strong>Vila de Gràcia</strong>, <strong>Camp d'en Grassot</strong>, <strong>La Salut</strong> y el entorno del <strong>Park Güell</strong>. Hay pisos en edificios estrechos con balcones, áticos con terraza y plantas bajas con patio que el comprador valora mucho — pero también muchas escaleras si no hay ascensor.",
+        "El comprador en Gràcia suele buscar carácter de barrio, proximidad a plazas y comercio local, y tolera menos metros a cambio de ubicación. Perfil familiar y creativo-profesional es común; comparan varias calles dentro del propio distrito antes de ofertar.",
+        "Al vender aparecen objeciones sobre <strong>licencias de terraza</strong>, obras en patios comunitarios, vecindario nocturno en ciertas plazas, o fincas protegidas. También pisos con habitaciones repartidas en plantas sin ascensor donde el comercial NH debe explicar bien la distribución en cada visita.",
+        "El plan <strong>digital + comercial</strong> a <strong>2.500&nbsp;€ + IVA</strong> deja el marketing profesional y las negociaciones en el equipo, mientras el comercial consume las <strong>20 visitas</strong> incluidas con informe en panel.",
+        "Gràcia compite con Eixample y Sarrià en la mente del comprador. Cualificar hipoteca y motivación evita visitas «de domingo» que no avanzan a oferta.",
+        "En pisos con patio o terraza, la valoración fija el guion de visita: uso permitido, estado de la cubierta comunitaria y si hay elementos que el banco del comprador pueda cuestionar en la tasación.",
+        "Más contexto en <a href=\"/vender-gracia\">vender en Gràcia</a>, hub <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">inmobiliaria Barcelona</a> y vecinos <a href=\"/inmobiliaria-venta-2500-euros-eixample-barcelona\">Eixample</a> / <a href=\"/inmobiliaria-venta-2500-euros-sants-barcelona\">Sants</a>.",
+        "Si tu piso tiene terraza o patio, la sesión foto y el guion del comercial en visita destacan ese activo — suele ser el argumento que desbloquea segunda visita.",
+        "Segundo pack de visitas disponible (<strong>450&nbsp;€ + IVA</strong>) sin comisión porcentual sobre el precio de venta."
+      ],
+      "faqs": [
+        {
+          "q": "¿El comercial NH conoce Gràcia calle a calle?",
+          "a": "Sí, trabajamos <strong>Barcelona ciudad</strong> con informes por visita. El comercial usa la ficha preparada por el equipo y la valoración previa para responder en cada cita."
+        },
+        {
+          "q": "¿Vendéis pisos en fincas sin ascensor en Gràcia?",
+          "a": "Es habitual. Filtramos compradores que descartan plantas altas antes de agendar, para proteger el pack de 20 visitas."
+        },
+        {
+          "q": "¿Qué pasa si hay obras en la plaza o licencia de terraza pendiente?",
+          "a": "Lo tratamos en valoración. La transparencia en anuncio y en visita reduce ofertas que caen en due diligence."
+        },
+        {
+          "q": "¿Incluye negociación de ofertas en Gràcia?",
+          "a": "Sí, negociación y seguimiento hasta arras y escritura forman parte del servicio integral, no solo las visitas del pack."
+        },
+        {
+          "q": "¿Cómo se compara con una agencia al 3 %?",
+          "a": "Ver el bloque <strong>ejemplo comparativo</strong> en esta página: honorarios fijos <strong>2.500&nbsp;€ + IVA</strong> frente a comisión porcentual + IVA sobre un precio de ejemplo."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-poblenou-barcelona",
+      "barrioName": "Poblenou",
+      "areaServed": "Sant Martí (Poblenou), Barcelona",
+      "title": "Inmobiliaria en Poblenou con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Poblenou: 2.500 € + IVA, 20 visitas NH. 22@, vivienda y primera línea. Valoración sin compromiso.",
+      "ogTitle": "Inmobiliaria en Poblenou · NuevaHabitat",
+      "ogDescription": "Digital + comercial en Poblenou con honorarios fijos.",
+      "h1": "Inmobiliaria en Poblenou",
+      "venderHref": "/vender-poblenou",
+      "heroImg": "imagenes/poblenou1.jpeg",
+      "navSub": "Poblenou",
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" },
+        { "href": "/inmobiliaria-venta-2500-euros-gracia-barcelona", "label": "Inmobiliaria · Gràcia" }
+      ],
+      "localH2": "Inmobiliaria en Poblenou: 22@, playa y tipologías",
+      "localParagraphs": [
+        "<strong>Poblenou</strong> mezcla el <strong>22@</strong> tecnológico, la <strong>Vila Olímpica</strong>, la Rambla del Poblenou de barrio y edificios industriales reconvertidos. Hay lofts, pisos en bloques nuevos con piscina comunitaria y vivienda clásica de planta estrecha cerca del mercado.",
+        "El comprador combina teletrabajo en distrito digital, familias que buscan playa a pie y inversores que miran alquiler en zonas de demanda. Comparan Poblenou con el Born o Diagonal Mar según presupuesto; el anuncio debe dejar claro en qué subzona está el piso.",
+        "Problemas frecuentes: comunidades de obra nueva con cuotas de mantenimiento altas, terrazas sin regularizar, ruído de locales en planta baja, o ITE en naves reconvertidas. Si hay <strong>inquilino</strong> tecnológico en contrato temporal, las visitas del pack se coordinan con calendario pactado.",
+        "Con <strong>2.500&nbsp;€ + IVA</strong> y <strong>20 visitas</strong> con comercial NH puedes testar demanda real sin pagar comisión sobre el precio de cierre. Ideal si no vives en el piso o estás en el extranjero.",
+        "La foto y vídeo profesionales importan en Poblenou: muchos compradores preseleccionan online antes de pedir visita. El filtro posterior confirma solvencia.",
+        "Si el comprador viene del 22@ o de extranjero, el panel y el equipo unifican idioma del anuncio, documentos de comunidad y calendario de visitas para no dispersar mensajes entre comercial, vendedor y Daniel o Sebastián.",
+        "Enlaces: <a href=\"/vender-poblenou\">vender en Poblenou</a>, <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub inmobiliaria Barcelona</a>, vecinos <a href=\"/inmobiliaria-venta-2500-euros-eixample-barcelona\">Eixample</a> y <a href=\"/inmobiliaria-venta-2500-euros-gracia-barcelona\">Gràcia</a>.",
+        "Si el activo es obra nueva, el comercial NH insiste en estado de acabados y garantías en visita; si es finca antigua, en altura útil y orientación.",
+        "Pack adicional de visitas: <strong>450&nbsp;€ + IVA</strong> por 20 citas más mientras el expediente esté activo."
+      ],
+      "faqs": [
+        {
+          "q": "¿Cubrís todo Poblenou y la Vila Olímpica?",
+          "a": "Sí, dentro de <strong>Barcelona ciudad</strong> y el ámbito de <strong>Poblenou / Sant Martí</strong> donde el comercial puede desplazarse in situ."
+        },
+        {
+          "q": "¿Sirve para lofts del 22@?",
+          "a": "Sí, si el precio y la documentación son coherentes. El comprador suele pedir claridad en comunidad, IBI y gastos de finca."
+        },
+        {
+          "q": "¿Qué incluye el comercial en cada visita del pack?",
+          "a": "Presentación del inmueble, respuesta a preguntas técnicas habituales, y <strong>informe en panel</strong> con nivel de interés en menos de 24 h."
+        },
+        {
+          "q": "¿Puedo vender si tengo hipoteca pendiente?",
+          "a": "Es habitual. Coordinamos con el banco en fase de arras y escritura dentro del servicio integral del plan."
+        },
+        {
+          "q": "¿Por qué precio fijo y no 3 %?",
+          "a": "Porque el honorario no escala con el precio del piso. En esta página mostramos un <strong>ejemplo numérico</strong> 3 % + IVA frente a <strong>2.500&nbsp;€ + IVA</strong> sobre un precio de venta ilustrativo."
+        }
+      ]
+    }
+  ]
+}

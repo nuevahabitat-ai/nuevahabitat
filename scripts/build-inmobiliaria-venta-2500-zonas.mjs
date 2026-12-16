@@ -1,6 +1,7 @@
 /**
  * Landings SEO «inmobiliaria venta 2500 euros» (plan digital + comercial) por barrio.
- * Plantilla: venta-comercial-barcelona.html
+ * Datos: data/inmobiliaria-2500-barcelona-seo.json
+ * Plantilla: inmobiliaria-venta-2500-euros-barcelona.html (shell iv2500)
  * Uso: node scripts/build-inmobiliaria-venta-2500-zonas.mjs
  */
 import fs from 'fs';
@@ -8,37 +9,77 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TEMPLATE = path.join(ROOT, 'venta-comercial-barcelona.html');
-const BASE_SLUG = 'venta-comercial-barcelona';
+const TEMPLATE = path.join(ROOT, 'inmobiliaria-venta-2500-euros-barcelona.html');
+const DATA = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'data', 'inmobiliaria-2500-barcelona-seo.json'), 'utf8'),
+);
 
 const LOCAL_MARK = { start: '<!-- BEGIN iv2500-local -->', end: '<!-- END iv2500-local -->' };
+const FAQ_MARK = { start: '<!-- BEGIN iv2500-faq -->', end: '<!-- END iv2500-faq -->' };
 
-const BARIO_LINKS = [
-  { href: '/inmobiliaria-venta-2500-euros-eixample-barcelona', label: "Inmobiliaria venta 2.500 € · l'Eixample" },
-  { href: '/inmobiliaria-venta-2500-euros-les-corts-barcelona', label: 'Inmobiliaria venta 2.500 € · Les Corts' },
-  { href: '/inmobiliaria-venta-2500-euros-sants-barcelona', label: 'Inmobiliaria venta 2.500 € · Sants' },
-  { href: '/inmobiliaria-venta-2500-euros-gracia-barcelona', label: 'Inmobiliaria venta 2.500 € · Gràcia' },
-  { href: '/inmobiliaria-venta-2500-euros-poblenou-barcelona', label: 'Inmobiliaria venta 2.500 € · Poblenou' },
-];
+const BARIO_HUB_LINKS = DATA.zones
+  .filter((z) => z.slug !== 'inmobiliaria-venta-2500-euros-barcelona')
+  .map((z) => ({
+    href: `/${z.slug}`,
+    label: `Inmobiliaria · ${z.barrioName}`,
+  }));
 
-/** @param {typeof ZONAS[number]} z */
+function feeExampleHtml(priceEur) {
+  const pct = Math.round(priceEur * 0.03 * 1.21);
+  const nh = Math.round(2500 * 1.21);
+  const save = pct - nh;
+  const fmt = (n) => n.toLocaleString('es-ES');
+  return `<div class="iv2500-fee-example fade-up" id="ejemplo-honorarios">
+      <p class="iv2500-fee-example__kicker">Ejemplo comparativo (IVA incluido)</p>
+      <p>Sobre un <strong>precio de venta de ${fmt(priceEur)} €</strong> — cifra <strong>ilustrativa</strong>, no es la valoración de tu inmueble:</p>
+      <ul class="iv2500-fee-example__list">
+        <li>Comisión agencia <strong>3&nbsp;% + IVA</strong> ≈ <strong>${fmt(pct)} €</strong></li>
+        <li>Plan Nueva Hábitat <strong>2.500&nbsp;€ + IVA</strong> ≈ <strong>${fmt(nh)} €</strong></li>
+        <li>Diferencia orientativa ≈ <strong>${fmt(save)} €</strong> a favor del vendedor en este ejemplo</li>
+      </ul>
+      <p class="iv2500-fee-example__note">Honorarios NH solo en escritura al cerrar; el ejemplo no incluye packs extra de visitas.</p>
+    </div>`;
+}
+
 function buildLocalSection(z) {
-  const paras = z.localParas.map((p) => `<p>${p}</p>`).join('\n        ');
-  const asideLinks = z.asideLinks
-    .map((l) => `<a class="eh-local-link" href="${l.href}">${l.label}</a>`)
-    .join('\n        ');
+  const paras = z.localParagraphs.map((p) => `        <p>${p}</p>`).join('\n');
+  const asideLinks = [];
+  if (z.venderHref) {
+    asideLinks.push(
+      `<a class="eh-local-link" href="${z.venderHref}">Guía barrio · ${z.barrioName}</a>`,
+    );
+  }
+  if (z.slug !== 'inmobiliaria-venta-2500-euros-barcelona') {
+    asideLinks.push(
+      `<a class="eh-local-link" href="/inmobiliaria-venta-2500-euros-barcelona">Hub inmobiliaria Barcelona 2.500 €</a>`,
+    );
+  } else {
+    for (const l of BARIO_HUB_LINKS) {
+      asideLinks.push(`<a class="eh-local-link" href="${l.href}">${l.label}</a>`);
+    }
+  }
+  for (const n of z.neighbors) {
+    asideLinks.push(`<a class="eh-local-link" href="${n.href}">${n.label}</a>`);
+  }
+  asideLinks.push(
+    `<a class="eh-local-link" href="/venta-comercial-barcelona">Plan digital + comercial</a>`,
+  );
+  const asideHtml = asideLinks.join('\n        ');
+  const example = feeExampleHtml(DATA.examplePriceEur);
+
   return `${LOCAL_MARK.start}
 <section class="eh-section eh-local" id="mercado-local" style="background:#fff;padding-top:1rem">
   <div class="container">
     <div class="eh-local-grid fade-up">
       <article class="eh-local-main">
         <h2>${z.localH2}</h2>
-        ${paras}
+${paras}
+${example}
       </article>
       <aside class="eh-local-aside">
-        <p class="eh-local-aside__label">${z.asideLabel}</p>
-        ${asideLinks}
-        <p class="eh-local-note">${z.localNote}</p>
+        <p class="eh-local-aside__label">Enlaces ${z.barrioName}</p>
+        ${asideHtml}
+        <p class="eh-local-note">Mismo producto: <strong>2.500&nbsp;€ + IVA</strong>, expediente digital, <strong>pack de 20 visitas</strong> con comercial NH y pack extra de 20 por <strong>450&nbsp;€ + IVA</strong>. Solo viviendas en <strong>Barcelona ciudad</strong>.</p>
       </aside>
     </div>
   </div>
@@ -46,312 +87,321 @@ function buildLocalSection(z) {
 ${LOCAL_MARK.end}`;
 }
 
-const commonAside = [
-  { href: '/venta-comercial-barcelona', label: 'Ficha del plan digital + comercial' },
-  { href: '/venta-digital-barcelona', label: 'Plan 100 % digital · 1.999 € + IVA' },
-  { href: '/inmobiliaria-venta-2500-euros-barcelona', label: 'Hub inmobiliaria venta 2.500 € Barcelona' },
-];
+function buildFaqSection(z) {
+  const items = z.faqs
+    .map(
+      (f, i) => `      <details${i === 0 ? ' open' : ''}>
+        <summary>${f.q}</summary>
+        <p>${f.a}</p>
+      </details>`,
+    )
+    .join('\n');
+  return `${FAQ_MARK.start}
+<section class="eh-section" id="faq" style="background:var(--eh-paper)">
+  <div class="container">
+    <div class="eh-section-head fade-up">
+      <h2>Preguntas frecuentes · ${z.barrioName}</h2>
+      <p>Plan digital + comercial: pack de 20 visitas, precio fijo y expediente online.</p>
+    </div>
+    <div class="eh-faq fade-up">
+${items}
+    </div>
+  </div>
+</section>
+${FAQ_MARK.end}`;
+}
 
-const localNote =
-  'Mismo producto: <strong>2.500&nbsp;€ + IVA</strong>, expediente digital, <strong>pack de 20 visitas</strong> con comercial NH y pack extra de 20 por <strong>450&nbsp;€ + IVA</strong>. Solo viviendas en <strong>Barcelona ciudad</strong>.';
+function buildJsonLd(z) {
+  const url = `https://www.nuevahabitat.com/${z.slug}`;
+  const crumbs = [
+    { name: 'Inicio', item: 'https://www.nuevahabitat.com/' },
+    { name: 'Vender', item: 'https://www.nuevahabitat.com/vender' },
+    {
+      name: 'Inmobiliaria 2.500 € Barcelona',
+      item: 'https://www.nuevahabitat.com/inmobiliaria-venta-2500-euros-barcelona',
+    },
+  ];
+  if (z.slug !== 'inmobiliaria-venta-2500-euros-barcelona') {
+    crumbs.push({ name: z.barrioName, item: url });
+  }
+  const faqEntities = z.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
+  }));
 
-/** @type {Array<Record<string, unknown>>} */
-const ZONAS = [
-  {
-    slug: 'inmobiliaria-venta-2500-euros-barcelona',
-    heroImg: 'imagenes/familia13.jpg',
-    pageTitle: 'Inmobiliaria venta 2.500 euros Barcelona · pack 20 visitas · NuevaHabitat',
-    metaDesc:
-      'Inmobiliaria en Barcelona con venta integral digital + comercial por 2.500 € + IVA: pack de 20 visitas presenciales, Idealista y pisos.com. Sin comisión % sobre el precio.',
-    keywords:
-      'inmobiliaria venta 2500 euros barcelona, inmobiliaria barcelona precio fijo visitas, vender piso sin hacer visitas barcelona, agencia inmobiliaria pack visitas barcelona',
-    ogTitle: 'Inmobiliaria venta 2.500 euros Barcelona · NuevaHabitat',
-    serviceJsonName: 'Inmobiliaria venta 2.500 euros Barcelona · digital + comercial',
-    navSub: 'Barcelona · 2.500 €',
-    heroBadge: 'Inmobiliaria Barcelona · pack 20 visitas NH',
-    h1: 'Inmobiliaria en Barcelona: venta por 2.500 € + IVA sin que tú hagas las visitas',
-    enZona: 'en Barcelona ciudad',
-    contactH2: 'Te llamamos en Barcelona para valorar tu vivienda',
-    testimonioLoc: 'Barcelona',
-    zonaPlaceholder: 'Calle y barrio en Barcelona',
-    localH2: 'Vender en Barcelona con inmobiliaria a precio fijo y comercial en visitas',
-    asideLabel: 'Por barrio en Barcelona',
-    asideLinks: [...BARIO_LINKS, ...commonAside.slice(0, 2)],
-    localParas: [
-      'Esta landing resume el <strong>servicio integral de venta</strong> digital + comercial en Barcelona: valoración, foto/vídeo, anuncio, portales, compradores cualificados y <strong>pack de 20 visitas</strong> con comercial in situ. Honorarios <strong>2.500&nbsp;€ + IVA el día de la escritura pública</strong>.',
-      'Encaja cuando tu piso está en <strong>precio de mercado</strong> y crees que, con buena difusión y unas veinte visitas cualificadas, puedes cerrar sin abrir tú la puerta en cada cita. Si necesitas más visitas, contratas otro pack de 20 por <strong>450&nbsp;€ + IVA</strong>.',
-      'Barcelona no es un mercado único: Eixample, Les Corts, Sants, Gràcia o Poblenou no comparten ritmo ni €/m². Tenemos páginas por barrio con contexto de demanda y enlaces al mismo plan.',
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'RealEstateAgent',
+        '@id': 'https://www.nuevahabitat.com/#organization',
+        name: 'NuevaHabitat',
+        url: 'https://www.nuevahabitat.com',
+        telephone: '+34603656587',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Carrer de Mejía Lequerica, 42',
+          addressLocality: 'Barcelona',
+          postalCode: '08028',
+          addressCountry: 'ES',
+        },
+      },
+      {
+        '@type': 'Service',
+        name: `Inmobiliaria en ${z.barrioName} · 2.500 € + IVA`,
+        url,
+        provider: { '@id': 'https://www.nuevahabitat.com/#organization' },
+        areaServed: { '@type': 'Place', name: z.areaServed },
+        offers: {
+          '@type': 'Offer',
+          price: 2500,
+          priceCurrency: 'EUR',
+          description:
+            'Plan digital + comercial · pack 20 visitas · 2.500 € + IVA en escritura pública',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: c.name,
+          item: c.item,
+        })),
+      },
+      { '@type': 'FAQPage', mainEntity: faqEntities },
     ],
-    localNote,
-  },
-  {
-    slug: 'inmobiliaria-venta-2500-euros-eixample-barcelona',
-    heroImg: 'imagenes/familia3.jpg',
-    pageTitle: "Inmobiliaria venta 2.500 euros l'Eixample Barcelona · pack visitas · NuevaHabitat",
-    metaDesc:
-      "Inmobiliaria en l'Eixample (Barcelona): venta digital + comercial 2.500 € + IVA, pack 20 visitas con comercial NH. Idealista, pisos.com y panel vendedor.",
-    keywords:
-      "inmobiliaria venta 2500 euros eixample barcelona, vender piso eixample sin visitas, agencia inmobiliaria eixample precio fijo",
-    ogTitle: "Inmobiliaria venta 2.500 € l'Eixample · NuevaHabitat",
-    serviceJsonName: "Inmobiliaria venta 2.500 euros l'Eixample Barcelona",
-    navSub: "l'Eixample",
-    heroBadge: "l'Eixample · 2.500 € + IVA · visitas NH",
-    h1: "Vender en l'Eixample con inmobiliaria: 2.500 € + IVA y comercial en las visitas",
-    enZona: "en l'Eixample (Barcelona)",
-    contactH2: "Te llamamos para valorar tu piso en l'Eixample",
-    testimonioLoc: "l'Eixample",
-    zonaPlaceholder: "Calle y zona en l'Eixample, Barcelona",
-    localH2: "Inmobiliaria en l'Eixample: mercado y plan con pack de visitas",
-    asideLabel: "Enlaces en l'Eixample",
-    asideLinks: [
-      { href: '/vender-como-particular-eixample-barcelona', label: 'Vender piso en l\'Eixample' },
-      { href: '/inmobiliaria-precio-fijo-barcelona', label: 'Inmobiliaria precio fijo Barcelona' },
-      ...commonAside,
-    ],
-    localParas: [
-      "En <strong>l'Eixample</strong> el comprador compara el mismo día Dreta, Esquerra, Sagrada Família o Sant Antoni: rangos orientativos <strong>3.800–6.500&nbsp;€/m²</strong> en 2026 según planta, ascensor y calle. Un piso bien situado en precio de mercado suele generar interés si la ficha es clara.",
-      'El plan <strong>2.500&nbsp;€ + IVA</strong> incluye <strong>20 visitas cualificadas</strong> con comercial NH: tú no tienes que recibir a cada comprador en casa. Tras agotar el pack, puedes ampliar con <strong>20 visitas más por 450&nbsp;€ + IVA</strong>.',
-      'Micro-zona importa: orientación, ruido de Gran Via o Diagonal, y si el perfil es familia o inversión. Ajustamos precio de salida a cierres reales en tu manzana, no al anuncio más optimista del distrito.',
-    ],
-    localNote,
-  },
-  {
-    slug: 'inmobiliaria-venta-2500-euros-les-corts-barcelona',
-    heroImg: 'imagenes/lescorts1.jpg',
-    pageTitle: 'Inmobiliaria venta 2.500 euros Les Corts Barcelona · pack visitas · NuevaHabitat',
-    metaDesc:
-      'Inmobiliaria en Les Corts: venta digital + comercial 2.500 € + IVA, pack 20 visitas NH. Zona Universitària, Maternitat y Pedralbes. Idealista y pisos.com.',
-    keywords:
-      'inmobiliaria venta 2500 euros les corts barcelona, vender piso les corts comercial visitas, agencia les corts precio fijo',
-    ogTitle: 'Inmobiliaria venta 2.500 € Les Corts · NuevaHabitat',
-    serviceJsonName: 'Inmobiliaria venta 2.500 euros Les Corts Barcelona',
-    navSub: 'Les Corts',
-    heroBadge: 'Les Corts · 2.500 € + IVA · visitas NH',
-    h1: 'Inmobiliaria en Les Corts: venta 2.500 € + IVA con comercial en visitas',
-    enZona: 'en Les Corts (Barcelona)',
-    contactH2: 'Te llamamos para valorar tu vivienda en Les Corts',
-    testimonioLoc: 'Les Corts',
-    zonaPlaceholder: 'Calle y zona en Les Corts, Barcelona',
-    localH2: 'Vender en Les Corts con inmobiliaria a precio fijo y visitas NH',
-    asideLabel: 'Enlaces en Les Corts',
-    asideLinks: [
-      { href: '/vender-como-particular-les-corts-barcelona', label: 'Vender piso en Les Corts' },
-      { href: '/inmobiliaria-precio-fijo-les-corts-barcelona', label: 'Inmobiliaria precio fijo Les Corts' },
-      ...commonAside,
-    ],
-    localParas: [
-      '<strong>Les Corts</strong> mezcla <strong>Zona Universitària</strong>, vivienda familiar en Maternitat-Sant Ramon y ticket alto en <strong>Pedralbes</strong>. Rangos orientativos <strong>3.400–5.200&nbsp;€/m²</strong>; confundir perfiles alarga la venta.',
-      'Nuestro despacho está en el propio distrito (Mejía Lequerica). El plan <strong>digital + comercial</strong> combina panel online con <strong>pack de 20 visitas</strong> presenciales; el comercial enseña el piso y tú sigues ofertas en el panel.',
-      'Quien compra aquí compara con Sarrià-Sant Gervasi o Esplugues. Si tu piso está bien valorado, unas veinte visitas cualificadas pueden bastar para elegir comprador sin comisión % sobre el precio de cierre.',
-    ],
-    localNote,
-  },
-  {
-    slug: 'inmobiliaria-venta-2500-euros-sants-barcelona',
-    heroImg: 'imagenes/familia6.jpg',
-    pageTitle: 'Inmobiliaria venta 2.500 euros Sants Barcelona · pack visitas · NuevaHabitat',
-    metaDesc:
-      'Inmobiliaria en Sants (Barcelona): venta 2.500 € + IVA digital + comercial, pack 20 visitas NH. Sants-Badal, Hostafrancs y la Bordeta. Sin comisión %.',
-    keywords:
-      'inmobiliaria venta 2500 euros sants barcelona, vender piso sants sin hacer visitas, agencia inmobiliaria sants precio fijo',
-    ogTitle: 'Inmobiliaria venta 2.500 € Sants · NuevaHabitat',
-    serviceJsonName: 'Inmobiliaria venta 2.500 euros Sants Barcelona',
-    navSub: 'Sants',
-    heroBadge: 'Sants · 2.500 € + IVA · visitas NH',
-    h1: 'Inmobiliaria en Sants: 2.500 € + IVA y comercial en el pack de visitas',
-    enZona: 'en Sants (Barcelona)',
-    contactH2: 'Te llamamos para valorar tu piso en Sants',
-    testimonioLoc: 'Sants',
-    zonaPlaceholder: 'Calle y zona en Sants, Barcelona',
-    localH2: 'Vender en Sants: demanda, precio y plan inmobiliario fijo',
-    asideLabel: 'Enlaces en Sants',
-    asideLinks: [
-      { href: '/vender-como-particular-sants-barcelona', label: 'Vender piso en Sants' },
-      { href: '/vender-la-bordeta-barcelona', label: 'Vender en la Bordeta' },
-      ...commonAside,
-    ],
-    localParas: [
-      '<strong>Sants</strong> atrae familias que buscan metro directo, comercio de barrio y precio por m² más contenido que el Eixample. Orientativamente <strong>3.200–4.500&nbsp;€/m²</strong> según subzona (Sants-Badal, Hostafrancs, Bordeta).',
-      'El servicio <strong>2.500&nbsp;€ + IVA</strong> es integral: expediente digital, portales y negociación hasta escritura, más <strong>20 visitas</strong> con comercial. Ideal si trabajas fuera o no quieres mezclar visitas comerciales con tu día a día.',
-      'Compradores suelen llegar con hipoteca preaprobada pero comparan con L’Hospitalet o Les Corts el mismo fin de semana. La cualificación antes de cada visita evita perder citas en curiosos.',
-    ],
-    localNote,
-  },
-  {
-    slug: 'inmobiliaria-venta-2500-euros-gracia-barcelona',
-    heroImg: 'imagenes/familia10.jpg',
-    pageTitle: 'Inmobiliaria venta 2.500 euros Gràcia Barcelona · pack visitas · NuevaHabitat',
-    metaDesc:
-      'Inmobiliaria en Gràcia: venta digital + comercial 2.500 € + IVA, pack 20 visitas con comercial NH. Vila de Gràcia, Camp d\'en Grassot y La Salut.',
-    keywords:
-      'inmobiliaria venta 2500 euros gracia barcelona, vender piso gracia comercial visitas, agencia gracia barcelona precio fijo',
-    ogTitle: 'Inmobiliaria venta 2.500 € Gràcia · NuevaHabitat',
-    serviceJsonName: 'Inmobiliaria venta 2.500 euros Gràcia Barcelona',
-    navSub: 'Gràcia',
-    heroBadge: 'Gràcia · 2.500 € + IVA · visitas NH',
-    h1: 'Inmobiliaria en Gràcia: 2.500 € + IVA con comercial en las visitas',
-    enZona: 'en Gràcia (Barcelona)',
-    contactH2: 'Te llamamos para valorar tu vivienda en Gràcia',
-    testimonioLoc: 'Gràcia',
-    zonaPlaceholder: 'Calle y zona en Gràcia, Barcelona',
-    localH2: 'Vender en Gràcia con inmobiliaria fija y pack de visitas',
-    asideLabel: 'Enlaces en Gràcia',
-    asideLinks: [
-      { href: '/vender-como-particular-gracia-barcelona', label: 'Vender piso en Gràcia' },
-      { href: '/vender-camp-den-grassot-barcelona', label: 'Vender en Camp d\'en Grassot' },
-      ...commonAside,
-    ],
-    localParas: [
-      '<strong>Gràcia</strong> mantiene demanda estable por vida de barrio, terrazas y proximidad al centro. Rangos habituales <strong>3.600–5.000&nbsp;€/m²</strong>; plazas pequeñas y sin ascensor penalizan si el precio no es realista.',
-      'Con <strong>2.500&nbsp;€ + IVA</strong> publicamos en los portales principales y un comercial NH ejecuta hasta <strong>20 visitas</strong> incluidas. Si el piso genera más interés del previsto, amplías visitas sin cambiar el modelo de honorarios fijos.',
-      'En Gràcia el comprador valora ruido, planta y luminosidad en calles estrechas. El informe post-visita en el panel te permite decidir ofertas sin estar en cada cita.',
-    ],
-    localNote,
-  },
-  {
-    slug: 'inmobiliaria-venta-2500-euros-poblenou-barcelona',
-    heroImg: 'imagenes/familia14.jpg',
-    pageTitle: 'Inmobiliaria venta 2.500 euros Poblenou Barcelona · pack visitas · NuevaHabitat',
-    metaDesc:
-      'Inmobiliaria en Poblenou (Barcelona): venta 2.500 € + IVA digital + comercial, pack 20 visitas NH. 22@, vivienda familiar y primera línea. Idealista y pisos.com.',
-    keywords:
-      'inmobiliaria venta 2500 euros poblenou barcelona, vender piso poblenou sin visitas, agencia inmobiliaria poblenou precio fijo',
-    ogTitle: 'Inmobiliaria venta 2.500 € Poblenou · NuevaHabitat',
-    serviceJsonName: 'Inmobiliaria venta 2.500 euros Poblenou Barcelona',
-    navSub: 'Poblenou',
-    heroBadge: 'Poblenou · 2.500 € + IVA · visitas NH',
-    h1: 'Inmobiliaria en Poblenou: venta 2.500 € + IVA y comercial en visitas',
-    enZona: 'en Poblenou (Barcelona)',
-    contactH2: 'Te llamamos para valorar tu piso en Poblenou',
-    testimonioLoc: 'Poblenou',
-    zonaPlaceholder: 'Calle y zona en Poblenou, Barcelona',
-    localH2: 'Vender en Poblenou: mercado 22@ y plan con visitas NH',
-    asideLabel: 'Enlaces en Poblenou',
-    asideLinks: [
-      { href: '/vender-como-particular-poblenou-barcelona', label: 'Vender piso en Poblenou' },
-      { href: '/vender-piso-sin-portales-poblenou-barcelona', label: 'Vender en Poblenou sin portales' },
-      ...commonAside,
-    ],
-    localParas: [
-      '<strong>Poblenou</strong> combina <strong>22@</strong>, vivienda de barrio y operaciones con ticket alto cerca del mar. €/m² muy variables entre Provencals, la Vila Olímpica y interior; orientativamente <strong>3.800–5.800&nbsp;€/m²</strong>.',
-      'El plan inmobiliario <strong>digital + comercial</strong> cuesta <strong>2.500&nbsp;€ + IVA</strong> e incluye <strong>pack de 20 visitas</strong>. El comercial cualifica interés en persona; tú revisas resúmenes en el panel y decides negociación.',
-      'Perfil comprador mezcla familias locales y profesionales del distrito tecnológico. Ajustar precio a cierres recientes en tu manzana acorta plazos frente a anuncios genéricos de “Barcelona mar”.',
-    ],
-    localNote,
-  },
-];
+  };
+  return JSON.stringify(graph);
+}
 
-/** @param {string} html @param {typeof ZONAS[number]} z */
+function fixEquipo(html, enZona) {
+  return html.replace(
+    /id="iv2500-equipo-intro">[\s\S]*?<\/p>/,
+    `id="iv2500-equipo-intro">En Nueva Habitat conoces a <strong>Sebastián</strong> y a <strong>Daniel</strong> — no un call center. Llevamos tu operación ${enZona} con el mismo equipo hasta escritura.</p>`,
+  );
+}
+
+function injectMobileCta(html) {
+  const navTels = `<span class="nav-tels"><a href="tel:+34603656587" class="nh-call-link nav-tel" data-nh-call="header">603 656 587</a> · <a href="tel:+34643877644" class="nh-call-link nav-tel" data-nh-call="header">643 877 644</a></span>`;
+  if (!html.includes('nav-tels')) {
+    html = html.replace(/<div class="nav-actions">/, `<div class="nav-actions">${navTels}`);
+  }
+  const wa = `<a href="https://wa.me/34603656587?text=${encodeURIComponent('Hola, vengo de la web — me interesa la inmobiliaria 2.500 € en Barcelona.')}" class="btn btn-outline eh-hero-wa" style="border-color:rgba(255,255,255,.35);color:#fff" target="_blank" rel="noopener">WhatsApp</a>`;
+  if (!html.includes('eh-hero-wa')) {
+    html = html.replace(
+      '<a href="#valorar" class="btn btn-outline" style="border-color:rgba(255,255,255,.35);color:#fff">Valoración sin compromiso</a>',
+      `${wa}\n      <a href="#valorar" class="btn btn-outline" style="border-color:rgba(255,255,255,.35);color:#fff">Valoración sin compromiso</a>`,
+    );
+  }
+  if (!html.includes('data-nh-cluster')) {
+    html = html.replace(
+      /<body class="eh-page"([^>]*)>/,
+      '<body class="eh-page" data-nh-cluster="inmobiliaria-2500"$1>',
+    );
+  }
+  if (!html.includes('landing-tools.js')) {
+    html = html.replace(
+      '<script src="js/main.js"></script>',
+      '<script src="js/landing-tools.js"></script>\n<script src="js/main.js"></script>',
+    );
+  }
+  return html;
+}
+
 function applyZona(html, z) {
-  html = html.replace(/<title>[^<]+<\/title>/, `<title>${z.pageTitle}</title>`);
+  const url = `https://www.nuevahabitat.com/${z.slug}`;
+  html = html.replace(/<title>[^<]+<\/title>/, `<title>${z.title}</title>`);
   html = html.replace(
-    /meta name="description" content="[^"]+"/,
+    /meta name="description" content="[^"]*"/,
     `meta name="description" content="${z.metaDesc}"`,
   );
-  if (!html.includes('name="keywords"')) {
+  html = html.replace(
+    /meta name="keywords" content="[^"]*"\s*\/?>\s*\/?>/,
+    `meta name="keywords" content="${z.slug.replace(/-/g, ' ')}" />`,
+  );
+  html = html.replace(
+    /meta name="keywords" content="[^"]*"\s*\/>/,
+    `meta name="keywords" content="${z.slug.replace(/-/g, ' ')}" />`,
+  );
+  if (!html.includes('property="og:description"')) {
     html = html.replace(
-      /<meta name="description" content="[^"]+"\/>/,
-      (m) => `${m}\n  <meta name="keywords" content="${z.keywords}"/>`,
+      /property="og:image" content="[^"]+"/,
+      (m) =>
+        `property="og:description" content="${z.ogDescription}" />\n  <meta ${m.replace('<meta ', '')}`,
+    );
+  } else {
+    html = html.replace(
+      /property="og:description" content="[^"]+"/,
+      `property="og:description" content="${z.ogDescription}"`,
     );
   }
   html = html.replace(
     /property="og:title" content="[^"]+"/,
     `property="og:title" content="${z.ogTitle}"`,
   );
-  if (z.heroImg) {
+  html = html.replace(/link rel="canonical" href="[^"]+"/, `link rel="canonical" href="${url}"`);
+  html = html.replace(
+    /property="og:url" content="[^"]+"/,
+    `property="og:url" content="${url}"`,
+  );
+  if (!html.includes('property="og:url"')) {
     html = html.replace(
-      /property="og:image" content="[^"]+"/,
-      `property="og:image" content="https://www.nuevahabitat.com/${z.heroImg}"`,
-    );
-    html = html.replace(
-      /id="iv2500-hero-img" src="[^"]+"/,
-      `id="iv2500-hero-img" src="${z.heroImg}"`,
+      /property="og:description" content="[^"]+"/,
+      (m) => `${m}\n  <meta property="og:url" content="${url}"`,
     );
   }
-
   html = html.replace(
-    /<meta name="keywords" content="[^"]+"/,
-    `<meta name="keywords" content="${z.keywords}"/>`,
-  );
-
-  html = html.replace(
-    `href="https://www.nuevahabitat.com/${BASE_SLUG}"`,
-    `href="https://www.nuevahabitat.com/${z.slug}"`,
-  );
-  html = html.replace(`data-nh-landing-slug="${BASE_SLUG}"`, `data-nh-landing-slug="${z.slug}"`);
-  html = html.replace(
-    `"url":"https://www.nuevahabitat.com/${BASE_SLUG}"`,
-    `"url":"https://www.nuevahabitat.com/${z.slug}"`,
+    /href="https:\/\/www\.nuevahabitat\.com\/inmobiliaria-venta-2500-euros-barcelona"/,
+    `href="${url}"`,
   );
   html = html.replace(
-    '"name":"Venta digital + comercial Barcelona · NuevaHabitat"',
-    `"name":"${z.serviceJsonName}"`,
+    /property="og:image" content="[^"]+"/,
+    `property="og:image" content="https://www.nuevahabitat.com/${z.heroImg}"`,
+  );
+  html = html.replace(
+    /id="iv2500-hero-img" src="[^"]+"/,
+    `id="iv2500-hero-img" src="${z.heroImg}"`,
+  );
+  html = html.replace(
+    /<script type="application\/ld\+json" id="nh-seo-static">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json" id="nh-seo-static">${buildJsonLd(z)}</script>`,
   );
 
   html = html.replace(/<h1 id="iv2500-h1">[\s\S]*?<\/h1>/, `<h1 id="iv2500-h1">${z.h1}</h1>`);
-  html = html.replace('<span class="logo-sub">Barcelona</span>', `<span class="logo-sub">${z.navSub}</span>`);
   html = html.replace(
-    /id="iv2500-equipo-intro">[\s\S]*?<\/p>/,
-    `id="iv2500-equipo-intro">En Nueva Habitat lo primero es el <strong>servicio</strong>, la <strong>profesionalidad</strong> y un <strong>trabajo ético</strong>. No somos un call center: conoces a quienes llevan tu operación ${z.enZona}.</p>`,
-  );
-  html = html.replace(
-    /id="iv2500-equipo-cierre">[\s\S]*?<\/p>/,
-    `id="iv2500-equipo-cierre">Si contratas el plan a 2.500&nbsp;€ + IVA con visitas NH, el compromiso es el mismo: servicio serio, precio fijo y equipo ${z.enZona} que responde cuando lo necesitas.</p>`,
-  );
-  html = html.replaceAll('Conocimiento profundo del mercado barcelonés', `Conocimiento del mercado ${z.enZona}`);
-  html = html.replace(
-    '<h2>Te llamamos en Barcelona para valorar tu vivienda</h2>',
-    `<h2>${z.contactH2}</h2>`,
-  );
-  html = html.replaceAll('Vendedores · Barcelona', `Vendedores · ${z.testimonioLoc}`);
-  html = html.replace(
-    'placeholder="Calle y barrio en Barcelona"',
-    `placeholder="${z.zonaPlaceholder}"`,
-  );
-  html = html.replace(
-    'Comercial NH coordina la visita, enseña el inmueble y devuelve feedback al panel. Solo viviendas en <strong>Barcelona</strong>.',
-    `Comercial NH coordina la visita, enseña el inmueble y devuelve feedback al panel. Viviendas ${z.enZona}.`,
+    '<span class="logo-sub">Barcelona · 2.500 €</span>',
+    `<span class="logo-sub">${z.navSub}</span>`,
   );
 
-  html = html.replace(`const slug = '${BASE_SLUG}';`, `const slug = '${z.slug}';`);
+  const enZona =
+    z.slug === 'inmobiliaria-venta-2500-euros-barcelona'
+      ? 'en Barcelona ciudad'
+      : `en ${z.barrioName} (Barcelona)`;
+  html = fixEquipo(html, enZona);
+  html = injectMobileCta(html);
+
   html = html.replace(
-    `window.location.href = '/valoracion?origen=${BASE_SLUG}';`,
+    `data-nh-landing-slug="inmobiliaria-venta-2500-euros-barcelona"`,
+    `data-nh-landing-slug="${z.slug}"`,
+  );
+  html = html.replace(
+    `const slug = 'inmobiliaria-venta-2500-euros-barcelona';`,
+    `const slug = '${z.slug}';`,
+  );
+  html = html.replace(
+    `window.location.href = '/valoracion?origen=inmobiliaria-venta-2500-euros-barcelona';`,
     `window.location.href = '/valoracion?origen=${z.slug}';`,
   );
 
   if (html.includes(LOCAL_MARK.start)) {
-    const re = new RegExp(
-      `${LOCAL_MARK.start}[\\s\\S]*?${LOCAL_MARK.end}\\n?`,
-      'm',
+    html = html.replace(
+      new RegExp(`${LOCAL_MARK.start}[\\s\\S]*?${LOCAL_MARK.end}\\n?`, 'm'),
+      buildLocalSection(z),
     );
-    html = html.replace(re, '');
+  } else {
+    const anchor = '\n\n<section class="lc-section nh-svc-portals"';
+    const idx = html.indexOf(anchor);
+    if (idx === -1) throw new Error('Anchor nh-svc-portals not found');
+    html = html.slice(0, idx) + `\n\n${buildLocalSection(z)}` + html.slice(idx);
   }
 
-  const anchor = '\n\n<section class="lc-section nh-svc-portals"';
-  const idx = html.indexOf(anchor);
-  if (idx === -1) throw new Error('Anchor nh-svc-portals not found');
-  html = html.slice(0, idx) + `\n\n${buildLocalSection(z)}` + html.slice(idx);
-
-  const footerHub =
-    z.slug === 'inmobiliaria-venta-2500-euros-barcelona'
-      ? ''
-      : `<li><a href="/inmobiliaria-venta-2500-euros-barcelona">Inmobiliaria 2.500 € Barcelona</a></li>`;
-  if (footerHub && !html.includes('Inmobiliaria 2.500 € Barcelona')) {
+  if (html.includes(FAQ_MARK.start)) {
     html = html.replace(
-      '<li><a href="/vender">Hub vender</a></li></ul></div>',
-      `${footerHub}<li><a href="/vender">Hub vender</a></li></ul></div>`,
+      new RegExp(`${FAQ_MARK.start}[\\s\\S]*?${FAQ_MARK.end}\\n?`, 'm'),
+      buildFaqSection(z),
+    );
+  } else {
+    html = html.replace(
+      /<section class="eh-section" id="faq"[\s\S]*?<\/section>\s*/,
+      buildFaqSection(z) + '\n\n',
     );
   }
 
   return html;
 }
 
+function ensureTemplateStyles(html) {
+  if (html.includes('iv2500-fee-example')) return html;
+  const css = `
+    .iv2500-fee-example{margin-top:1.5rem;padding:1.25rem 1.35rem;background:var(--eh-paper);border:1px solid var(--eh-sand);border-radius:14px}
+    .iv2500-fee-example__kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--gris-medio);margin:0 0 .5rem}
+    .iv2500-fee-example__list{margin:.75rem 0;padding-left:1.2rem;line-height:1.65;color:var(--gris-texto)}
+    .iv2500-fee-example__note{font-size:.85rem;color:var(--gris-medio);margin:.75rem 0 0}
+    @media(max-width:640px){.eh-hero-copy{padding-top:4.75rem}.eh-hero-visual .eh-shot-main{min-height:min(52vh,380px)}}
+  `;
+  return html.replace('</style>', `${css}\n  </style>`);
+}
+
+const IV2500_LINKS_MARK = '<!-- BEGIN nh-iv2500-links -->';
+
+function clusterLinksHtml() {
+  const links = DATA.zones.map((z) => {
+    const label =
+      z.slug === 'inmobiliaria-venta-2500-euros-barcelona'
+        ? 'Barcelona'
+        : z.barrioName;
+    return `<a href="/${z.slug}">${label}</a>`;
+  });
+  return `${IV2500_LINKS_MARK}
+<section class="lc-section nh-iv2500-links" style="background:var(--crema);padding:2rem 0">
+  <div class="container fade-up" style="max-width:920px;margin:0 auto;text-align:center">
+    <p style="margin:0 0 .75rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--gris-medio)">Inmobiliaria en Barcelona · 2.500 € + IVA</p>
+    <p style="margin:0;line-height:1.85;color:var(--gris-texto);font-size:.9rem">${links.join(' · ')}</p>
+  </div>
+</section>
+<!-- END nh-iv2500-links -->`;
+}
+
+function injectClusterLinks(relativePath) {
+  const filePath = path.join(ROOT, relativePath);
+  if (!fs.existsSync(filePath)) return;
+  let html = fs.readFileSync(filePath, 'utf8');
+  if (html.includes(IV2500_LINKS_MARK)) return;
+  const block = clusterLinksHtml();
+  if (html.includes('<footer>')) {
+    html = html.replace('<footer>', `${block}\n\n<footer>`);
+  } else {
+    return;
+  }
+  fs.writeFileSync(filePath, html, 'utf8');
+  console.log('Injected iv2500 links →', relativePath);
+}
+
+function patchLandingsIndex() {
+  const indexPath = path.join(ROOT, 'content', 'landings-index.json');
+  if (!fs.existsSync(indexPath)) return;
+  const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+  const landings = index.landings || [];
+  for (const z of DATA.zones) {
+    if (!landings.find((l) => l.slug === z.slug)) {
+      landings.push({
+        slug: z.slug,
+        cluster: 'intencion',
+        indexable: true,
+        priority: 0.9,
+      });
+    }
+  }
+  index.landings = landings;
+  index.updated = new Date().toISOString();
+  fs.writeFileSync(indexPath, JSON.stringify(index, null, 2), 'utf8');
+  console.log('Updated content/landings-index.json');
+}
+
 function main() {
-  const template = fs.readFileSync(TEMPLATE, 'utf8');
-  for (const z of ZONAS) {
+  let template = fs.readFileSync(TEMPLATE, 'utf8');
+  template = ensureTemplateStyles(template);
+  for (const z of DATA.zones) {
+    let html = applyZona(template, z);
     const out = path.join(ROOT, `${z.slug}.html`);
-    fs.writeFileSync(out, applyZona(template, z), 'utf8');
+    fs.writeFileSync(out, html, 'utf8');
     console.log('Wrote', path.basename(out));
+  }
+  patchLandingsIndex();
+  for (const rel of ['index.html', 'vender.html', 'venta-comercial-barcelona.html', 'blog.html']) {
+    injectClusterLinks(rel);
   }
 }
 

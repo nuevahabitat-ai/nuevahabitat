@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T11:51:28.133Z",
+  "updated": "2026-12-16T16:34:36.561Z",
   "landings": [
     {
       "slug": "vender-piso-ciutat-vella-barcelona",
@@ -2820,6 +2820,42 @@
       "cluster": "alquileres",
       "indexable": true,
       "priority": 0.86
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-barcelona",
+      "cluster": "intencion",
+      "indexable": true,
+      "priority": 0.9
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-eixample-barcelona",
+      "cluster": "intencion",
+      "indexable": true,
+      "priority": 0.9
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-les-corts-barcelona",
+      "cluster": "intencion",
+      "indexable": true,
+      "priority": 0.9
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-sants-barcelona",
+      "cluster": "intencion",
+      "indexable": true,
+      "priority": 0.9
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-gracia-barcelona",
+      "cluster": "intencion",
+      "indexable": true,
+      "priority": 0.9
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-poblenou-barcelona",
+      "cluster": "intencion",
+      "indexable": true,
+      "priority": 0.9
     }
   ]
 }
