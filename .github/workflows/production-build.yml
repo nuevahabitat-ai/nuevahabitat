@@ -26,6 +26,8 @@ jobs:
         run: node scripts/test-kelify-barrio.mjs
       - name: Test del teléfono real de Kelify (enlace /out/ de WhatsApp)
         run: node scripts/test-kelify-contact.mjs
+      - name: Test del relay de descubrimiento de Fotocasa
+        run: node scripts/test-fotocasa-relay.mjs
       - name: Comprobar archivos clave de producción
         run: |
           test -f acceso-alquileres.html
