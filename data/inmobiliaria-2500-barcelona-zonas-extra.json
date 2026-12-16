@@ -1,0 +1,551 @@
+{
+  "zones": [
+    {
+      "slug": "inmobiliaria-venta-2500-euros-horta-barcelona",
+      "barrioName": "Horta",
+      "areaServed": "Horta-Guinardó, Barcelona",
+      "title": "Inmobiliaria en Horta con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Horta: 2.500 € + IVA, pack 20 visitas NH y portales. Precio fijo en Barcelona. Valoración gratuita.",
+      "ogTitle": "Inmobiliaria en Horta · NuevaHabitat",
+      "ogDescription": "Digital + comercial en Horta con honorarios fijos y comercial en visitas.",
+      "h1": "Inmobiliaria en Horta",
+      "venderHref": "/vender-horta",
+      "heroImg": "imagenes/horta1.jpg",
+      "navSub": "Horta",
+      "equipo": {
+        "intro": "En Horta hablas con <strong>Sebastián</strong> y <strong>Daniel</strong> como en el resto de Barcelona — mismo plan, mismo panel, sin cambiar de interlocutor a mitad de venta.",
+        "workLine": "<strong>Cómo trabajamos en Horta:</strong> calles en pendiente, fincas sin ascensor y pisos con vistas al valle se explican en la ficha antes del pack de visitas, para no gastar citas a quien ya descarta subir escaleras.",
+        "sebastian": [
+          "Conoce el contraste entre el barrio de Horta, la Clota y el Guinardó alto: el comprador no siempre sabe en qué «Horta» está el piso.",
+          "Te ayuda a fijar un precio coherente con la realidad del edificio — no con el anuncio vecino que lleva meses sin vender."
+        ],
+        "daniel": [
+          "Si vendes por mudanza o herencia entre hermanos, centraliza ofertas en el panel para que todos vean lo mismo.",
+          "Revisa comunidad, ITE y certificado energético antes de que el banco del comprador lo pida en arras."
+        ],
+        "testimonialLead": "Propietarios en Horta-Guinardó que delegaron las visitas en el comercial NH y siguieron la negociación con el equipo de Les Corts.",
+        "testimonialQuote": "Con la <a href=\"#calc-ahorro\">calculadora</a> comparé el 3&nbsp;% con los 2.500&nbsp;€. Sebastián nos explicó el pack de visitas en un piso con muchas plantas sin ascensor — filtraron bien."
+      },
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-gracia-barcelona", "label": "Inmobiliaria · Gràcia" },
+        { "href": "/inmobiliaria-venta-2500-euros-nou-barris-barcelona", "label": "Inmobiliaria · Nou Barris" }
+      ],
+      "localH2": "Inmobiliaria en Horta: barrio residencial y comprador",
+      "localParagraphs": [
+        "<strong>Horta</strong> y el distrito <strong>Horta-Guinardó</strong> mezclan casas adosadas, bloques de los años 70 en la <strong>Clota</strong>, el núcleo del barrio junto al mercado y zonas más verdes hacia el <strong>Parc del Laberint</strong> o el <strong>Velódromo</strong>. Hay pisos familiares con terraza y plantas altas sin ascensor que piden una ficha muy clara.",
+        "El comprador suele buscar tranquilidad, metro (L5) y precio por habitación más razonable que en el Eixample. Familias con hijos y parejas que vienen de alquilar en el mismo distrito son frecuentes; también quien vende para comprar más cerca del trabajo en otra zona de Barcelona.",
+        "Al vender aquí aparecen dudas sobre <strong>accesibilidad</strong> (escaleras, calle empinada), <strong>ruido</strong> en calles con tráfico de banlieue, obras en finca antigua sin ascensor y vecindario muy consolidado que conoce cada edificio del barrio.",
+        "El plan <strong>digital + comercial</strong> a <strong>2.500&nbsp;€ + IVA</strong> incluye valoración, foto/vídeo, <strong>Idealista</strong> y <strong>pisos.com</strong>, filtro de compradores y <strong>pack de 20 visitas</strong> con comercial NH. Honorarios fijos en escritura, no un porcentaje sobre tu precio de cierre.",
+        "En Horta el comercial NH debe explicar bien planta y orientación: muchas visitas se caen porque el comprador subestimó las escaleras o esperaba ascensor. Cualificamos antes de agendar.",
+        "Si hay <strong>inquilino</strong>, coordinamos visitas con el contrato en regla. Si el piso está vacío, portería o llave en sitio acelera el consumo del pack.",
+        "En valoración alineamos anuncio y precio con el estado real: reforma sin licencia, terraza sin regularizar o derrama de ascensor son temas que conviene anticipar.",
+        "Muchos vendedores en Horta combinan este plan con una compra en otro distrito: el panel y Daniel o Sebastián ayudan a encajar fechas para no quedar en el aire entre tu venta y la siguiente operación.",
+        "Más contexto en <a href=\"/vender-horta\">vender en Horta</a>, el <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub Barcelona 2.500&nbsp;€</a> y barrios vecinos <a href=\"/inmobiliaria-venta-2500-euros-gracia-barcelona\">Gràcia</a> y <a href=\"/inmobiliaria-venta-2500-euros-nou-barris-barcelona\">Nou Barris</a>.",
+        "Pack extra de <strong>20 visitas por 450&nbsp;€ + IVA</strong> si necesitas más citas cualificadas sin volver a una comisión porcentual."
+      ],
+      "faqs": [
+        {
+          "q": "¿La inmobiliaria en Horta cubre todo Horta-Guinardó?",
+          "a": "Sí, dentro de <strong>Barcelona ciudad</strong> en el ámbito del distrito. El comercial NH se desplaza al inmueble cualificado."
+        },
+        {
+          "q": "¿Vendéis pisos en fincas sin ascensor en pendiente?",
+          "a": "Es habitual. Filtramos compradores que descartan escaleras antes de incluirlos en el pack de 20 visitas."
+        },
+        {
+          "q": "¿Cuándo pago los 2.500 € + IVA?",
+          "a": "En la <strong>escritura pública</strong> cuando la venta cierra. El pack adicional de visitas se factura aparte si lo contratas."
+        },
+        {
+          "q": "¿Incluye negociación hasta arras y escritura?",
+          "a": "Sí, es venta integral: no solo las visitas del pack, sino expediente, portales, ofertas y coordinación hasta cierre."
+        },
+        {
+          "q": "¿Cómo comparo con una agencia al 3 %?",
+          "a": "Usa la <strong>calculadora</strong> de esta página con tu precio orientativo y el 3&nbsp;% + IVA frente a <strong>2.500&nbsp;€ + IVA</strong>."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-sant-marti-barcelona",
+      "barrioName": "Sant Martí",
+      "areaServed": "Sant Martí, Barcelona",
+      "title": "Inmobiliaria en Sant Martí con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Sant Martí: 2.500 € + IVA, 20 visitas con comercial NH. Poblenou, La Verneda y más. Valoración gratis.",
+      "ogTitle": "Inmobiliaria en Sant Martí · NuevaHabitat",
+      "ogDescription": "Precio fijo y pack de visitas en el distrito de Sant Martí, Barcelona.",
+      "h1": "Inmobiliaria en Sant Martí",
+      "venderHref": "/vender-sant-marti",
+      "heroImg": "imagenes/interior11.jpg",
+      "navSub": "Sant Martí",
+      "equipo": {
+        "intro": "Sant Martí es grande; con <strong>Sebastián</strong> y <strong>Daniel</strong> concretamos en qué parte del distrito está tu piso y qué comprador buscas.",
+        "workLine": "<strong>Cómo trabajamos en Sant Martí:</strong> de la Verneda al 22@ o el Clot, el anuncio debe situar el inmueble en el mapa mental del comprador antes de abrir el pack de visitas.",
+        "sebastian": [
+          "Te dice con franqueza si el precio compite con Poblenou o con municipios del litoral según la calle concreta.",
+          "Coordina con el comercial NH cuando el piso no está en primera línea de playa pero sí a diez minutos — hay que contarlo bien."
+        ],
+        "daniel": [
+          "Útil en ventas con varios titulares o herencia en bloques de los años 60.",
+          "Sigue arras y banco cuando el comprador viene con hipoteca preconcedida en la misma semana."
+        ],
+        "testimonialLead": "Vendedores en Sant Martí que no querían hacer visitas entre semana en bloques con portería estricta.",
+        "testimonialQuote": "La <a href=\"#calc-ahorro\">calculadora</a> y el plan fijo nos convencieron; el comercial hizo las visitas en La Verneda y vimos los informes en el panel."
+      },
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-poblenou-barcelona", "label": "Inmobiliaria · Poblenou" },
+        { "href": "/inmobiliaria-venta-2500-euros-diagonal-mar-barcelona", "label": "Inmobiliaria · Diagonal Mar" }
+      ],
+      "localH2": "Inmobiliaria en Sant Martí: un distrito, muchos barrios",
+      "localParagraphs": [
+        "<strong>Sant Martí</strong> agrupa <strong>Poblenou</strong>, <strong>La Verneda</strong>, el <strong>Clot</strong>, <strong>El Besòs</strong>, <strong>Diagonal Mar</strong>, <strong>Provençals del Poblenou</strong> y más. No se vende igual un piso del 22@ que un bloque de la Rambla de Guipúscoa: el comprador cambia y el mensaje del anuncio también.",
+        "Hay obra nueva con piscina, vivienda de los 80 junto al metro y antigua industrial reconvertida. Familias, parejas con teletrabajo hacia el litoral e inversores conviven en la demanda según la calle.",
+        "Fricciones habituales: <strong>comunidades con cuotas altas</strong> en fincas nuevas, locales en planta baja que generan dudas, <strong>ruido</strong> en ejes muy transitados, o compradores que comparan Sant Martí con Badalona el mismo día.",
+        "Con <strong>2.500&nbsp;€ + IVA</strong> y el <strong>pack de 20 visitas</strong> con comercial NH puedes delegar enseñanzas presenciales mientras sigues ofertas en el panel. Sin comisión % sobre el precio final.",
+        "Cualificamos hipoteca y plazo antes de visita: en un distrito tan amplio, una cita mal enfocada quema parte del pack sin aportar datos.",
+        "Foto y vídeo profesionales ayudan cuando el comprador viene de fuera del distrito y no conoce la micro-zona.",
+        "Antes de la primera visita del pack repasamos contigo el «guion» del comercial: ascensor, parking, ruido y orientación, para que cada cita de las veinte aporte información útil y no solo curiosos.",
+        "En Sant Martí también aparecen ventas por traslado laboral hacia el 22@ o el litoral: cualificamos compradores que buscan vivir cerca del trabajo y no solo «piso barato en Barcelona».",
+        "Consulta <a href=\"/vender-sant-marti\">vender en Sant Martí</a>, el <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub inmobiliaria</a> y vecinos <a href=\"/inmobiliaria-venta-2500-euros-poblenou-barcelona\">Poblenou</a> y <a href=\"/inmobiliaria-venta-2500-euros-diagonal-mar-barcelona\">Diagonal Mar</a>.",
+        "Si el ritmo de demanda supera las 20 visitas incluidas, segundo pack de <strong>20 por 450&nbsp;€ + IVA</strong>.",
+        "Mismo equipo Sebastián y Daniel que en el resto de Barcelona: valoración honesta, comercial en visitas y cierre documentado."
+      ],
+      "faqs": [
+        {
+          "q": "¿Sirve si mi piso está en La Verneda y no en Poblenou?",
+          "a": "Sí. Cubrimos <strong>Sant Martí</strong> en Barcelona ciudad; el comercial NH acude a la dirección del expediente."
+        },
+        {
+          "q": "¿Qué incluye el pack de 20 visitas?",
+          "a": "Hasta <strong>20 visitas cualificadas</strong> con comercial in situ e informe en panel, normalmente en menos de 24&nbsp;h."
+        },
+        {
+          "q": "¿Puedo vender un piso con inquilino en Sant Martí?",
+          "a": "Depende del contrato. En valoración vemos si las visitas del pack son viables dentro de la normativa aplicable."
+        },
+        {
+          "q": "¿Publicáis en Idealista y pisos.com?",
+          "a": "Sí, además de difusión a compradores cualificados de la plataforma Nueva Hábitat."
+        },
+        {
+          "q": "¿En qué se diferencia del plan digital 1.999 €?",
+          "a": "En el digital tú abres en visitas filtradas. Aquí el <strong>comercial NH</strong> las ejecuta dentro del pack incluido en los 2.500&nbsp;€ + IVA."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-sarria-barcelona",
+      "barrioName": "Sarrià",
+      "areaServed": "Sarrià-Sant Gervasi, Barcelona",
+      "title": "Inmobiliaria en Sarrià con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Sarrià: honorarios fijos 2.500 € + IVA, pack 20 visitas NH. Barcelona. Pide valoración.",
+      "ogTitle": "Inmobiliaria en Sarrià · NuevaHabitat",
+      "ogDescription": "Venta digital + comercial en Sarrià con precio cerrado.",
+      "h1": "Inmobiliaria en Sarrià",
+      "venderHref": "/vender-sarria",
+      "heroImg": "imagenes/eixample5.jpg",
+      "navSub": "Sarrià",
+      "equipo": {
+        "intro": "En Sarrià el comprador es exigente; <strong>Sebastián</strong> y <strong>Daniel</strong> preparan ficha y visitas con ese nivel de detalle.",
+        "workLine": "<strong>Cómo trabajamos en Sarrià:</strong> parking, calidades de finca y estado de reforma se cuentan antes del pack — aquí una visita mal preparada cuesta caro en tiempo y percepción.",
+        "sebastian": [
+          "Conoce el contraste entre Sarrià pueblo, Sant Gervasi y zonas límite con Les Corts.",
+          "Te orienta si el precio compite con Pedralbes o con el Eixample alto sin mezclar públicos distintos."
+        ],
+        "daniel": [
+          "Fuerte en operaciones con hipoteca grande y documentación de comunidad exigente.",
+          "Acompaña arras cuando hay varios compradores interesados tras las visitas del pack."
+        ],
+        "testimonialLead": "Vendedores en Sarrià que buscaban honorarios fijos en operaciones con ticket alto.",
+        "testimonialQuote": "Con ticket alto, el 3&nbsp;% dolía; la <a href=\"#calc-ahorro\">calculadora</a> lo dejó claro. Daniel cerró arras; el comercial hizo las visitas con mucho detalle."
+      },
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-les-corts-barcelona", "label": "Inmobiliaria · Les Corts" },
+        { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" }
+      ],
+      "localH2": "Inmobiliaria en Sarrià: ticket alto y comprador selecto",
+      "localParagraphs": [
+        "<strong>Sarrià</strong> — dentro de <strong>Sarrià-Sant Gervasi</strong> — mezcla casas unifamiliares, pisos señoriales, bloques reformados y áticos con terraza. La cercanía a <strong>Zona Universitària</strong> y a Les Corts atrae familias consolidadas y compradores internacionales.",
+        "El comprador pregunta por parking (comunitario o vinculado), calidades, ITE de finca y gastos de comunidad antes de segunda visita. Comparan con Pedralbes, Les Corts alta y tramos del Eixample.",
+        "Al vender suele haber <strong>expectativa de precio elevada</strong>: el plan fijo a <strong>2.500&nbsp;€ + IVA</strong> interesa cuando una comisión del 3&nbsp;% sobre un ticket alto sería muy superior a honorarios cerrados.",
+        "Incluye expediente digital, portales, filtro, negociación, arras y <strong>pack de 20 visitas</strong> con comercial NH. Tú ves informes y ofertas sin estar en cada cita.",
+        "Las visitas del pack deben estar muy cualificadas: solvencia, intención de compra y encaje con la finca. Filtramos antes de agendar.",
+        "Reformas integrales, terrazas y plantas de parking desglosadas en escritura son temas que revisamos en valoración.",
+        "Si el comprador pide segunda visita con arquitecto o tasador, el equipo coordina calendario sin improvisar sobre el pack de veinte citas incluidas.",
+        "En Sarrià no hace falta pagar un porcentaje creciente cuando el piso es caro: por eso muchos propietarios miran la calculadora de esta página antes de firmar encargo con otra agencia.",
+        "El trato con Sebastián y Daniel es continuo: misma persona en la llamada inicial, en las dudas de oferta y en la notaría, sin derivaciones a un departamento comercial genérico.",
+        "Publicamos en portales y en cartera interna para no depender solo del tráfico aleatorio de Idealista.",
+        "Enlace: <a href=\"/vender-sarria\">guía Sarrià</a>, <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub Barcelona</a>, vecinos <a href=\"/inmobiliaria-venta-2500-euros-les-corts-barcelona\">Les Corts</a> y <a href=\"/inmobiliaria-venta-2500-euros-eixample-barcelona\">Eixample</a>.",
+        "Segundo pack de visitas <strong>450&nbsp;€ + IVA</strong> disponible sin cambiar el modelo de honorarios fijos.",
+        "Sebastián y Daniel mantienen el mismo trato ético y precio acordado desde la primera llamada hasta notaría."
+      ],
+      "faqs": [
+        {
+          "q": "¿Tiene sentido el plan 2.500 € en pisos de Sarrià con precio alto?",
+          "a": "Muchos vendedores lo eligen precisamente porque el honorario <strong>no sube</strong> con el precio de venta, frente a una comisión porcentual + IVA."
+        },
+        {
+          "q": "¿El comercial NH conoce fincas de parking vinculadas?",
+          "a": "Sí, con ficha preparada en valoración. Es uno de los puntos que más preguntan en visita."
+        },
+        {
+          "q": "¿Incluye fotografía profesional?",
+          "a": "Sí, valoración con foto y vídeo forman parte del servicio integral del plan."
+        },
+        {
+          "q": "¿Puedo contratar más visitas si hay mucha demanda?",
+          "a": "Sí, <strong>pack adicional de 20 visitas por 450&nbsp;€ + IVA</strong>."
+        },
+        {
+          "q": "¿Cómo empiezo en Sarrià?",
+          "a": "Formulario <strong>#valorar</strong>, WhatsApp o registro con plan <strong>digital + comercial Barcelona</strong>."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-sant-andreu-barcelona",
+      "barrioName": "Sant Andreu",
+      "areaServed": "Sant Andreu, Barcelona",
+      "title": "Inmobiliaria en Sant Andreu con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Sant Andreu: 2.500 € + IVA y pack 20 visitas NH. Precio fijo. Valoración sin compromiso.",
+      "ogTitle": "Inmobiliaria en Sant Andreu · NuevaHabitat",
+      "ogDescription": "Comercial en visitas y honorarios fijos en Sant Andreu.",
+      "h1": "Inmobiliaria en Sant Andreu",
+      "venderHref": "/vender-sant-andreu",
+      "heroImg": "imagenes/barcelona5.jpg",
+      "navSub": "Sant Andreu",
+      "equipo": {
+        "intro": "Sant Andreu tiene mucha vida de barrio; <strong>Sebastián</strong> y <strong>Daniel</strong> adaptan el tono de la venta a compradores locales y de otros distritos.",
+        "workLine": "<strong>Cómo trabajamos en Sant Andreu:</strong> desde el centro histórico hasta La Sagrera o el Bon Pastor, dejamos claro en la ficha dónde está el piso y qué metro lo sirve.",
+        "sebastian": [
+          "Útil cuando vendes y compras: encaja plazos con el equipo sin perder el hilo del pack de visitas.",
+          "Filtra curiosos que mezclan Sant Andreu con municipios del río Besòs sin presupuesto claro."
+        ],
+        "daniel": [
+          "Te acompaña si hay derrama de finca o obra en el edificio que el comprador descubre tarde.",
+          "Ordena documentación de comunidad para compradores con hipoteca de entidad grande."
+        ],
+        "testimonialLead": "Familias en Sant Andreu que valoraron el precio fijo y el comercial en visitas entre semana.",
+        "testimonialQuote": "Probamos la <a href=\"#calc-ahorro\">calculadora</a> y contratamos el plan. Sebastián nos ayudó con el precio; las visitas las hizo el comercial sin faltar al trabajo."
+      },
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-nou-barris-barcelona", "label": "Inmobiliaria · Nou Barris" },
+        { "href": "/inmobiliaria-venta-2500-euros-sant-marti-barcelona", "label": "Inmobiliaria · Sant Martí" }
+      ],
+      "localH2": "Inmobiliaria en Sant Andreu: tradición y nuevas conexiones",
+      "localParagraphs": [
+        "<strong>Sant Andreu</strong> combina el casco histórico, la zona de <strong>La Sagrera</strong> (con la estación AVE), el <strong>Bon Pastor</strong> y tejidos residenciales consolidados. Predominan pisos de 70–100&nbsp;m² en bloques del siglo XX y algunas promociones recientes.",
+        "El comprador busca metro y rodalies, comercio de proximidad y, cada vez más, buena conexión con la Sagrera. Familias jóvenes y quien sube desde Nou Barris o baja desde Sant Martí son perfiles comunes.",
+        "Problemas frecuentes: <strong>obras de infraestructura</strong> en el entorno (el comprador pregunta por ruido futuro), fincas con ascensor en proyecto, pisos con inquilino de larga duración o herencias con varios hermanos.",
+        "El plan a <strong>2.500&nbsp;€ + IVA</strong> ofrece comercial NH en el <strong>pack de 20 visitas</strong>, portales y expediente completo hasta escritura.",
+        "Cualificamos compradores que realmente buscan en Sant Andreu y no solo «cerca de Barcelona barato» sin encaje.",
+        "La foto y el título del anuncio deben mencionar barrio interno y línea de metro cercana — reduce visitas perdidas.",
+        "Si vendes por herencia en un bloque muy conocido en el barrio, la discreción y el filtro previo evitan visitas de vecinos sin intención real de comprar.",
+        "Tras cada visita del pack recibes contexto en el panel; si una oferta encaja, Daniel o Sebastián te llaman para decidir con calma, sin presión para aceptar la primera propuesta.",
+        "Sant Andreu conecta bien con la Sagrera: si el comprador viene por trabajo o estudio, el comercial NH lo recuerda en visita para alinear expectativas de desplazamiento diario.",
+        "El segundo pack de visitas sigue disponible si la demanda supera las veinte citas incluidas, sin volver a un modelo de comisión porcentual.",
+        "Más en <a href=\"/vender-sant-andreu\">vender en Sant Andreu</a>, <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub</a>, vecinos <a href=\"/inmobiliaria-venta-2500-euros-nou-barris-barcelona\">Nou Barris</a> y <a href=\"/inmobiliaria-venta-2500-euros-sant-marti-barcelona\">Sant Martí</a>.",
+        "Ampliación de visitas: <strong>450&nbsp;€ + IVA</strong> cada 20 citas adicionales.",
+        "Honorarios NH en escritura al cerrar; sin sorpresas de comisión sobre el precio de venta."
+      ],
+      "faqs": [
+        {
+          "q": "¿Cubrís Bon Pastor y La Sagrera?",
+          "a": "Sí, dentro del distrito <strong>Sant Andreu</strong> en Barcelona ciudad."
+        },
+        {
+          "q": "¿Qué pasa si tengo varios herederos?",
+          "a": "El panel centraliza ofertas y documentos para que todos los titulares vean el avance."
+        },
+        {
+          "q": "¿El plan incluye arras con firma electrónica?",
+          "a": "Sí, reserva y arras con soporte digital forman parte del servicio integral hasta escritura."
+        },
+        {
+          "q": "¿Solo vivienda particular?",
+          "a": "El plan está pensado para <strong>vivienda habitual o segunda residencia</strong> en Barcelona ciudad; casos especiales se ven en valoración."
+        },
+        {
+          "q": "¿Por qué elegir precio fijo aquí?",
+          "a": "Porque conoces el coste del servicio desde el inicio; la <strong>calculadora</strong> compara con comisión % + IVA sobre tu precio orientativo."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-sant-antoni-barcelona",
+      "barrioName": "Sant Antoni",
+      "areaServed": "Sant Antoni, Barcelona",
+      "title": "Inmobiliaria en Sant Antoni con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Sant Antoni: 2.500 € + IVA, pack visitas NH. Mercat de Sant Antoni. Valoración gratuita.",
+      "ogTitle": "Inmobiliaria en Sant Antoni · NuevaHabitat",
+      "ogDescription": "Digital + comercial en Sant Antoni con honorarios fijos.",
+      "h1": "Inmobiliaria en Sant Antoni",
+      "venderHref": "/vender-sant-antoni",
+      "heroImg": "imagenes/eixample2.jpg",
+      "navSub": "Sant Antoni",
+      "equipo": {
+        "intro": "Sant Antoni vive de calle y mercado; <strong>Sebastián</strong> y <strong>Daniel</strong> venden con ese mismo tono directo, sin promesas vacías.",
+        "workLine": "<strong>Cómo trabajamos en Sant Antoni:</strong> ruido de ocio, fincas sin ascensor y pisos recién reformados tras el mercado — lo dejamos claro en ficha y en visita del pack.",
+        "sebastian": [
+          "Conoce compradores que vienen del Eixample Esquerra buscando precio por m² más racional.",
+          "Coordina visitas si vives en el piso y trabajas en horario de oficina: el comercial NH cubre las tardes."
+        ],
+        "daniel": [
+          "Te ayuda con comunidades pequeñas donde todos los vecinos opinan sobre la operación.",
+          "Sigue ofertas cuando hay varios interesados tras las primeras visitas del pack."
+        ],
+        "testimonialLead": "Vendedores junto al Mercat de Sant Antoni que delegaron visitas en fincas sin ascensor.",
+        "testimonialQuote": "La calculadora con el 3&nbsp;% nos convenció. Daniel explicó arras; Sebastián afinó el precio antes de publicar en Sant Antoni."
+      },
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-eixample-barcelona", "label": "Inmobiliaria · l'Eixample" },
+        { "href": "/inmobiliaria-venta-2500-euros-poble-sec-barcelona", "label": "Inmobiliaria · Poble-sec" }
+      ],
+      "localH2": "Inmobiliaria en Sant Antoni: Eixample joven y demanda constante",
+      "localParagraphs": [
+        "<strong>Sant Antoni</strong> — en el límite del <strong>Eixample Esquerra</strong> y cerca del <strong>Raval</strong> — mezcla edificios de principios de XX, reformas integrales tras la reapertura del <strong>Mercat de Sant Antoni</strong> y mucha vida de barrio. Pisos medianos, balcones a la calle y plantas sin ascensor son la norma.",
+        "El comprador suele ser pareja joven, familia que busca tres habitaciones «reales» o inversor que mira alquiler. Comparan con el Eixample proper, Poble-sec y partes del Gòtic.",
+        "Fricciones: <strong>ruido</strong> en calles de ocio, falta de ascensor, obras en finca, certificado energético justo tras reforma, o vecinos muy organizados en comunidades pequeñas.",
+        "<strong>2.500&nbsp;€ + IVA</strong> con <strong>pack de 20 visitas</strong> y comercial NH encaja si no quieres abrir en cada cita pero sí seguir la negociación en el panel.",
+        "Filtramos compradores sin entrada clara: en Sant Antoni el volumen de curiosos puede ser alto si el precio del anuncio no es realista.",
+        "Una buena sesión foto/vídeo destaca reforma y distribución en pisos alargados típicos del Eixample.",
+        "Sant Antoni atrae compradores que vienen del mercado los domingos: el comercial NH recuerda en visita horarios y ruidos habituales para que no haya sorpresas tras la oferta.",
+        "Si compartes piso con inquilino o familiar, planificamos el pack de visitas con respeto a la convivencia y al contrato vigente.",
+        "El plan no sustituye una valoración técnica de mercado con datos públicos fechados — eso sigue en manos de la valoración NH — pero sí te ahorra comisión porcentual si el precio de salida es coherente.",
+        "Puedes pedir valoración sin compromiso antes de decidir si activamos el plan en Sant Antoni.",
+        "Enlaces: <a href=\"/vender-sant-antoni\">vender en Sant Antoni</a>, <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub</a>, <a href=\"/inmobiliaria-venta-2500-euros-eixample-barcelona\">Eixample</a> y <a href=\"/inmobiliaria-venta-2500-euros-poble-sec-barcelona\">Poble-sec</a>.",
+        "Pack extra de visitas sin comisión %: <strong>450&nbsp;€ + IVA</strong> por 20 citas más.",
+        "Mismo producto y honorarios fijos que en el resto de landings inmobiliaria 2.500&nbsp;€ de Barcelona."
+      ],
+      "faqs": [
+        {
+          "q": "¿Es lo mismo que vender en el Eixample?",
+          "a": "El <strong>plan y precio</strong> son los mismos en Barcelona ciudad. Esta página añade contexto de <strong>Sant Antoni</strong>; el mercado y el comprador tienen matices propios."
+        },
+        {
+          "q": "¿Visitáis pisos en fincas sin ascensor?",
+          "a": "Sí. El comercial NH lo indica en la visita; cualificamos antes a quien descarta escaleras."
+        },
+        {
+          "q": "¿Cuándo se pagan los honorarios?",
+          "a": "Los <strong>2.500&nbsp;€ + IVA</strong> en <strong>escritura</strong> al cerrar con éxito."
+        },
+        {
+          "q": "¿Incluye negociación de ofertas?",
+          "a": "Sí, servicio integral hasta arras y escritura, no solo publicar y visitar."
+        },
+        {
+          "q": "¿Cómo comparo con el 3 %?",
+          "a": "Sección <strong>#calc-ahorro</strong>: introduce tu precio orientativo y revisa la diferencia con IVA incluido."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-poble-sec-barcelona",
+      "barrioName": "Poble-sec",
+      "areaServed": "Poble-sec, Barcelona",
+      "title": "Inmobiliaria en Poble-sec con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Poble-sec: 2.500 € + IVA, 20 visitas NH. Montjuïc y Parallel. Valoración gratis.",
+      "ogTitle": "Inmobiliaria en Poble-sec · NuevaHabitat",
+      "ogDescription": "Precio fijo y comercial en visitas en Poble-sec.",
+      "h1": "Inmobiliaria en Poble-sec",
+      "venderHref": "/vender-poble-sec",
+      "heroImg": "imagenes/poblesec1.jpg",
+      "navSub": "Poble-sec",
+      "equipo": {
+        "intro": "Poble-sec es intenso y diversidad; <strong>Sebastián</strong> y <strong>Daniel</strong> te ayudan a vender sin convertir tu casa en paso de visitas sin filtro.",
+        "workLine": "<strong>Cómo trabajamos en Poble-sec:</strong> locales en bajos, vida nocturna en ciertas calles y pisos entre Paral·lel y Montjuïc — la ficha debe decir la verdad para que el pack de visitas sirva.",
+        "sebastian": [
+          "Filtra compradores que confunden Poble-sec con turismo de playa o con el Port.",
+          "Coordina visitas en edificios con portería estricta o horarios limitados."
+        ],
+        "daniel": [
+          "Útil cuando hay protección oficial o inquilino: vemos si el plan estándar encaja en valoración.",
+          "Te acompaña en arras si el comprador pide última revisión de licencias de reforma."
+        ],
+        "testimonialLead": "Vendedores en Poble-sec cerca de Paral·lel que eligieron comercial NH y precio fijo.",
+        "testimonialQuote": "Movimos el precio en la <a href=\"#calc-ahorro\">calculadora</a>. Las visitas del pack fueron con comercial; nosotros seguimos ofertas con Daniel."
+      },
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-sants-barcelona", "label": "Inmobiliaria · Sants" },
+        { "href": "/inmobiliaria-venta-2500-euros-sant-antoni-barcelona", "label": "Inmobiliaria · Sant Antoni" }
+      ],
+      "localH2": "Inmobiliaria en Poble-sec: Montjuïc, Paral·lel y vida urbana",
+      "localParagraphs": [
+        "<strong>Poble-sec</strong>, entre <strong>Paral·lel</strong>, <strong>Montjuïc</strong> y Sants-Montjuïc, tiene edificios bajos, balcones a la calle, bajos comerciales activos y pisos reformados para jóvenes profesionales. El comprador valora teatro, restauración y metro rápido.",
+        "Perfil habitual: pareja sin hijos, pequeña familia, inversor de alquiler. Comparan con Sant Antoni, parte del Raval y Sants.",
+        "Al vender aparecen objeciones por <strong>ruido nocturno</strong>, pisos en planta baja junto a local, falta de ascensor, obras en fachada y dudas sobre licencias de reforma en cocinas abiertas.",
+        "El plan <strong>digital + comercial</strong> a precio fijo (<strong>2.500&nbsp;€ + IVA</strong>) pone al comercial NH en las <strong>20 visitas</strong> incluidas con informe en panel.",
+        "Cualificar solvencia es clave: muchos «turistas inmobiliarios» de fin de semana no avanzan a oferta.",
+        "Si el piso tiene vistas a Montjuïc o terraza interior, la foto profesional marca diferencia en el pre-filtro online.",
+        "Poble-sec mezcla vida cultural y residencial: explicamos al comprador el equilibrio entre animación y hogar para que la visita del pack termine en interés serio, no en «muy bonito pero…».",
+        "Cuando hay dudas sobre protección o limitaciones urbanísticas, las tratamos antes de activar portales para no malgastar las veinte visitas incluidas.",
+        "Muchos vendedores en Poble-sec trabajan en hospital o sector cultural: delegar visitas de tarde en el comercial NH les permite seguir su rutina mientras el expediente avanza en el panel.",
+        "Las ofertas y contraofertas las ves en tiempo real en el panel; Sebastián o Daniel te explican implicaciones antes de aceptar.",
+        "Si necesitas vender con urgencia moderada, el pack de veinte visitas cualificadas suele dar señal clara de demanda en pocas semanas cuando el precio es realista.",
+        "Consulta <a href=\"/vender-poble-sec\">vender en Poble-sec</a>, <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub</a>, <a href=\"/inmobiliaria-venta-2500-euros-sants-barcelona\">Sants</a> y <a href=\"/inmobiliaria-venta-2500-euros-sant-antoni-barcelona\">Sant Antoni</a>.",
+        "Más visitas: segundo pack <strong>450&nbsp;€ + IVA</strong>.",
+        "Sebastián y Daniel: mismo equipo humano que en el resto del servicio inmobiliaria 2.500&nbsp;€."
+      ],
+      "faqs": [
+        {
+          "q": "¿Incluye pisos cerca del Teatre Grec o del MNAC?",
+          "a": "Sí, en el ámbito de <strong>Poble-sec</strong> y Sants-Montjuïc dentro de Barcelona ciudad."
+        },
+        {
+          "q": "¿Qué incluye cada visita del pack?",
+          "a": "Comercial NH en casa, atención al comprador e <strong>informe en panel</strong> con interés y notas."
+        },
+        {
+          "q": "¿Puedo vender si hay local en el bajo del edificio?",
+          "a": "Lo documentamos en valoración. La transparencia en visita reduce ofertas que caen después."
+        },
+        {
+          "q": "¿Honorarios solo si vendo?",
+          "a": "Los <strong>2.500&nbsp;€ + IVA</strong> del plan se pagan al cerrar en escritura con éxito."
+        },
+        {
+          "q": "¿Relación con el plan comercial general?",
+          "a": "Es el mismo producto que <a href=\"/venta-comercial-barcelona\">venta digital + comercial</a>; esta URL añade enfoque SEO <strong>inmobiliaria en Poble-sec</strong>."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-nou-barris-barcelona",
+      "barrioName": "Nou Barris",
+      "areaServed": "Nou Barris, Barcelona",
+      "title": "Inmobiliaria en Nou Barris con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Nou Barris: 2.500 € + IVA, pack 20 visitas NH. Precio fijo en Barcelona. Valoración.",
+      "ogTitle": "Inmobiliaria en Nou Barris · NuevaHabitat",
+      "ogDescription": "Comercial en visitas y honorarios fijos en Nou Barris.",
+      "h1": "Inmobiliaria en Nou Barris",
+      "venderHref": "/vender-nou-barris",
+      "heroImg": "imagenes/noubarris1.jpg",
+      "navSub": "Nou Barris",
+      "equipo": {
+        "intro": "En Nou Barris la venta suele ser sensible al precio; <strong>Sebastián</strong> y <strong>Daniel</strong> priorizan honestidad antes que publicar alto.",
+        "workLine": "<strong>Cómo trabajamos en Nou Barris:</strong> Verdum, Roquetes, Torre Baró o Vilapicina no son el mismo mercado — situamos el piso y al comprador en el mapa antes del pack.",
+        "sebastian": [
+          "Te dice si conviene ajustar expectativa antes de gastar las 20 visitas.",
+          "Coordina acceso en bloques con portería y normas estrictas de comunidad."
+        ],
+        "daniel": [
+          "Experiencia con herencias y varios titulares en pisos de herencia popular.",
+          "Sigue hipoteca del comprador cuando el banco tarda más de lo habitual."
+        ],
+        "testimonialLead": "Vendedores en Nou Barris que buscaban comisión clara y visitas filtradas.",
+        "testimonialQuote": "El 3&nbsp;% + IVA en la <a href=\"#calc-ahorro\">calculadora</a> era mucho más que 2.500&nbsp;€. El comercial hizo las visitas; cerramos con Daniel."
+      },
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-horta-barcelona", "label": "Inmobiliaria · Horta" },
+        { "href": "/inmobiliaria-venta-2500-euros-sant-andreu-barcelona", "label": "Inmobiliaria · Sant Andreu" }
+      ],
+      "localH2": "Inmobiliaria en Nou Barris: diversidad urbana y comprador práctico",
+      "localParagraphs": [
+        "<strong>Nou Barris</strong> incluye <strong>Verdum</strong>, <strong>Roquetes</strong>, <strong>Torre Baró</strong>, <strong>Vilapicina</strong>, <strong>Trinitat Nova</strong> y otros barrios con bloques del siglo XX, algo de obra nueva y fuerte vivienda pública en parte del distrito. Cada zona tiene ritmo de demanda distinto.",
+        "El comprador busca metro, precio accesible y metros útiles reales. Familias que suben desde municipios cercanos y compradores de primera vivienda son habituales.",
+        "Fricciones: <strong>protección oficial</strong> (limita comprador), fincas con ascensor en obras, calles en pendiente, percepción de seguridad o aislamiento en cotas altas, y comparación constante con precios de barrios colindantes.",
+        "El plan a <strong>2.500&nbsp;€ + IVA</strong> fija el coste del servicio: portales, filtro, negociación, <strong>pack de 20 visitas</strong> con comercial NH y panel online.",
+        "Valoración realista es especialmente importante: un precio fuera de mercado agota el pack sin ofertas serias.",
+        "Documentación de comunidad y estado del edificio tranquilizan al comprador con hipoteca ajustada.",
+        "En barrios en altura o con acceso complicado, el comercial NH confirma en visita qué esperar del entorno — mejor una ficha honesta que rebajar precio después de diez citas.",
+        "Si varios hermanos heredan el mismo piso, el panel y las llamadas con Daniel ordenan quién firma qué y cuándo, sin perder compradores interesados del pack.",
+        "En Nou Barris la calculadora suele ser el primer paso: comparar 3&nbsp;% + IVA con 2.500&nbsp;€ + IVA ayuda a decidir si el plan fijo encaja antes de firmar con una agencia tradicional.",
+        "Si el edificio tiene ITE o derrama anunciada, lo reflejamos en la ficha para filtrar compradores que descartarían el inmueble en cualquier caso.",
+        "Enlaces: <a href=\"/vender-nou-barris\">vender en Nou Barris</a>, <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub</a>, <a href=\"/inmobiliaria-venta-2500-euros-horta-barcelona\">Horta</a> y <a href=\"/inmobiliaria-venta-2500-euros-sant-andreu-barcelona\">Sant Andreu</a>.",
+        "Visitas adicionales: pack de <strong>20 por 450&nbsp;€ + IVA</strong>.",
+        "Trato cercano de Sebastián y Daniel sin comisión oculta sobre el precio de cierre."
+      ],
+      "faqs": [
+        {
+          "q": "¿Vendéis en Torre Baró o Trinitat Nova?",
+          "a": "Dentro de <strong>Nou Barris</strong> y Barcelona ciudad, sí, cuando el expediente encaja con el plan estándar. Casos especiales se ven en valoración."
+        },
+        {
+          "q": "¿Qué pasa con vivienda protegida?",
+          "a": "Restringe el perfil de comprador. Lo analizamos antes de activar marketing y visitas del pack."
+        },
+        {
+          "q": "¿Incluye filtro de compradores con hipoteca?",
+          "a": "Sí, cualificamos solvencia y encaje antes de agendar citas del pack."
+        },
+        {
+          "q": "¿Puedo ver el ahorro vs 3 %?",
+          "a": "Sí, en la <strong>calculadora #calc-ahorro</strong> con tu precio estimado."
+        },
+        {
+          "q": "¿Solo Barcelona ciudad?",
+          "a": "Este plan <strong>digital + comercial 2.500&nbsp;€</strong> es para vivienda en Barcelona capital; otros municipios tienen otros planes."
+        }
+      ]
+    },
+    {
+      "slug": "inmobiliaria-venta-2500-euros-diagonal-mar-barcelona",
+      "barrioName": "Diagonal Mar",
+      "areaServed": "Diagonal Mar i el Front Marítim del Poblenou, Barcelona",
+      "title": "Inmobiliaria en Diagonal Mar con precio fijo | NuevaHabitat",
+      "metaDesc": "Inmobiliaria en Diagonal Mar: 2.500 € + IVA, pack 20 visitas NH. Obra nueva y playa. Valoración.",
+      "ogTitle": "Inmobiliaria en Diagonal Mar · NuevaHabitat",
+      "ogDescription": "Honorarios fijos y comercial en visitas en Diagonal Mar.",
+      "h1": "Inmobiliaria en Diagonal Mar",
+      "venderHref": "/vender-diagonal-mar-barcelona",
+      "heroImg": "imagenes/barcelona7.webp",
+      "navSub": "Diagonal Mar",
+      "equipo": {
+        "intro": "En Diagonal Mar el comprador compra «ubicación y finca»; <strong>Sebastián</strong> y <strong>Daniel</strong> preparan ficha y visitas con ese nivel de exigencia.",
+        "workLine": "<strong>Cómo trabajamos en Diagonal Mar:</strong> obra nueva, vistas al mar, parking y gastos de comunidad se explican al detalle antes de consumir el pack de visitas.",
+        "sebastian": [
+          "Compara tu activo con Poblenou y Vila Olímpica sin mezclar precios de tipologías distintas.",
+          "Útil si vendes desde el extranjero: coordina acceso y ritmo del pack sin que viajes cada semana."
+        ],
+        "daniel": [
+          "Sigue compradores con hipoteca internacional o dos titulares en el extranjero.",
+          "Revisa cuotas de finca nueva y actas antes de que el banco las pida en arras."
+        ],
+        "testimonialLead": "Propietarios en Diagonal Mar con piso de obra nueva que delegaron visitas en el comercial NH.",
+        "testimonialQuote": "Honorarios fijos en un piso caro: la <a href=\"#calc-ahorro\">calculadora</a> frente al 3&nbsp;% fue decisiva. Visitas del pack impecables; cierre con Daniel."
+      },
+      "neighbors": [
+        { "href": "/inmobiliaria-venta-2500-euros-poblenou-barcelona", "label": "Inmobiliaria · Poblenou" },
+        { "href": "/inmobiliaria-venta-2500-euros-sant-marti-barcelona", "label": "Inmobiliaria · Sant Martí" }
+      ],
+      "localH2": "Inmobiliaria en Diagonal Mar: playa, centro comercial y obra nueva",
+      "localParagraphs": [
+        "<strong>Diagonal Mar</strong> concentra promociones recientes junto al <strong>centro comercial</strong>, el parque y el acceso a la playa y el foro. Hay pisos con vistas, parking en finca, piscina comunitaria y demanda de familias y expatriados.",
+        "El comprador compara con <strong>Poblenou</strong>, <strong>Vila Olímpica</strong> y barrios de la <strong>Diagonal</strong>. Pregunta por gastos de comunidad, estado de zonas comunes, posición de la planta y ruido de la Ronda Litoral.",
+        "Al vender: <strong>cuotas elevadas</strong>, rentabilidad esperada, terrazas con viento, obras pendientes en urbanización y compradores que negocian duro tras visitar muchas fincas similares.",
+        "<strong>2.500&nbsp;€ + IVA</strong> con honorarios fijos interesa cuando el 3&nbsp;% + IVA sobre un precio alto sería muy superior — la calculadora de esta página ayuda a visualizarlo sin publicar datos de mercado inventados.",
+        "El comercial NH en el <strong>pack de 20 visitas</strong> enseña parking, trastero y calidades; el informe llega al panel para decidir ofertas.",
+        "Fotografía y vídeo de calidad son casi obligatorios: la competencia online en la zona es alta.",
+        "Compradores internacionales suelen pedir claridad en inglés sobre gastos y comunidad: coordinamos mensaje del anuncio y visita del pack para que todos entiendan lo mismo.",
+        "Si tienes plaza de parking y trastero vinculados, los destacamos en ficha y en cada visita — en Diagonal Mar suele ser el detalle que desbloquea la segunda cita.",
+        "Obra nueva o semi-nueva exige paciencia con compradores que comparan cinco fincas iguales: el informe tras cada visita del pack te dice quién vuelve en serio.",
+        "Más en <a href=\"/vender-diagonal-mar-barcelona\">vender en Diagonal Mar</a>, <a href=\"/inmobiliaria-venta-2500-euros-barcelona\">hub</a>, <a href=\"/inmobiliaria-venta-2500-euros-poblenou-barcelona\">Poblenou</a> y <a href=\"/inmobiliaria-venta-2500-euros-sant-marti-barcelona\">Sant Martí</a>.",
+        "Pack extra <strong>450&nbsp;€ + IVA</strong> por 20 visitas más si la demanda lo pide.",
+        "Sebastián y Daniel acompañan hasta escritura con el mismo compromiso de transparencia en todo Barcelona."
+      ],
+      "faqs": [
+        {
+          "q": "¿Diagonal Mar es lo mismo que Poblenou?",
+          "a": "Es un barrio concreto dentro del distrito de <strong>Sant Martí</strong>. Esta landing habla de Diagonal Mar; tenemos también página de <strong>Poblenou</strong>."
+        },
+        {
+          "q": "¿Sirve para áticos con vistas al mar?",
+          "a": "Sí, con ficha y precio coherentes. El comercial NH destaca vistas y terraza en visita del pack."
+        },
+        {
+          "q": "¿Incluye coordinación con comunidad de obra nueva?",
+          "a": "Revisamos actas y gastos en valoración para anticipar preguntas del comprador y del banco."
+        },
+        {
+          "q": "¿Cuándo pago los honorarios NH?",
+          "a": "En <strong>escritura</strong> al cerrar. Visitas extra, si las pides, se facturan como pack adicional."
+        },
+        {
+          "q": "¿Cómo comparo honorarios con otra agencia?",
+          "a": "Usa <strong>#calc-ahorro</strong> con 3&nbsp;% (u otra comisión) + IVA frente a <strong>2.500&nbsp;€ + IVA</strong>."
+        }
+      ]
+    }
+  ]
+}

@@ -10,9 +10,21 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEMPLATE = path.join(ROOT, 'inmobiliaria-venta-2500-euros-barcelona.html');
-const DATA = JSON.parse(
+const DATA_BASE = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'data', 'inmobiliaria-2500-barcelona-seo.json'), 'utf8'),
 );
+const EXTRA_ZONES_PATH = path.join(
+  ROOT,
+  'data',
+  'inmobiliaria-2500-barcelona-zonas-extra.json',
+);
+const EXTRA_ZONES = fs.existsSync(EXTRA_ZONES_PATH)
+  ? JSON.parse(fs.readFileSync(EXTRA_ZONES_PATH, 'utf8')).zones || []
+  : [];
+const DATA = {
+  ...DATA_BASE,
+  zones: [...DATA_BASE.zones, ...EXTRA_ZONES],
+};
 
 const LOCAL_MARK = { start: '<!-- BEGIN iv2500-local -->', end: '<!-- END iv2500-local -->' };
 const CALC_MARK = { start: '<!-- BEGIN iv2500-calc -->', end: '<!-- END iv2500-calc -->' };
@@ -477,7 +489,7 @@ function clusterLinksHtml() {
 <section class="lc-section nh-iv2500-links" style="background:var(--crema);padding:2rem 0">
   <div class="container fade-up" style="max-width:920px;margin:0 auto;text-align:center">
     <p style="margin:0 0 .75rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--gris-medio)">Inmobiliaria en Barcelona · 2.500 € + IVA</p>
-    <p style="margin:0;line-height:1.85;color:var(--gris-texto);font-size:.9rem">${links.join(' · ')}</p>
+    <p style="margin:0;line-height:1.85;color:var(--gris-texto);font-size:.85rem">${links.join(' · ')}</p>
   </div>
 </section>
 <!-- END nh-iv2500-links -->`;
@@ -487,15 +499,21 @@ function injectClusterLinks(relativePath) {
   const filePath = path.join(ROOT, relativePath);
   if (!fs.existsSync(filePath)) return;
   let html = fs.readFileSync(filePath, 'utf8');
-  if (html.includes(IV2500_LINKS_MARK)) return;
   const block = clusterLinksHtml();
-  if (html.includes('<footer>')) {
-    html = html.replace('<footer>', `${block}\n\n<footer>`);
-  } else {
+  if (html.includes(IV2500_LINKS_MARK)) {
+    html = html.replace(
+      /<!-- BEGIN nh-iv2500-links -->[\s\S]*?<!-- END nh-iv2500-links -->/,
+      block.trim(),
+    );
+    fs.writeFileSync(filePath, html, 'utf8');
+    console.log('Updated iv2500 links →', relativePath);
     return;
   }
-  fs.writeFileSync(filePath, html, 'utf8');
-  console.log('Injected iv2500 links →', relativePath);
+  if (html.includes('<footer>')) {
+    html = html.replace('<footer>', `${block}\n\n<footer>`);
+    fs.writeFileSync(filePath, html, 'utf8');
+    console.log('Injected iv2500 links →', relativePath);
+  }
 }
 
 function patchLandingsIndex() {
