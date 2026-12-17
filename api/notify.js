@@ -60,6 +60,7 @@ import { adminAgentHealth, runAdminAgentChat } from '../lib/server/admin-agent.j
 import { deleteVendedorPermanent } from '../lib/server/vendedores-delete-api.js';
 import { handleKelifyRelay } from './_kelify-relay.js';
 import { handleFotocasaRelay } from './_fotocasa-relay.js';
+import { handleYaencontreRelay } from './_yaencontre-relay.js';
 
 function normLeadEmail(e) {
   return String(e || '').trim().toLowerCase();
@@ -2420,6 +2421,7 @@ export default async function handler(req, res) {
   // Relay de Kelify (Vercel no está bloqueado por el WAF; el captador sí).
   if (action === 'kelify-relay') return handleKelifyRelay(req, res, body);
   if (action === 'fotocasa-relay') return handleFotocasaRelay(req, res, body);
+  if (action === 'yaencontre-relay') return handleYaencontreRelay(req, res, body);
   if (action === 'insert-lead') return handleInsertLead(req, res, body);
   if (action === 'resend-inbound-webhook') return handleResendInboundWebhook(req, res);
   if (action === 'admin-sync-inbound-leads') return handleAdminSyncInboundLeads(req, res, body);

@@ -1,7 +1,8 @@
 /**
  * POST /api/import-particular
- * Importa datos básicos desde URL Kelify / Idealista / Fotocasa / Habitaclia (best-effort).
+ * Importa datos básicos desde URL Kelify / Idealista / Fotocasa / Habitaclia / Yaencontre (best-effort).
  */
+import { parseYaencontreFicha } from './_yaencontre-parse.js';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
@@ -26,6 +27,7 @@ function detectFuente(url) {
   if (u.includes('idealista.com')) return 'idealista';
   if (u.includes('fotocasa.es')) return 'fotocasa';
   if (u.includes('habitaclia.com')) return 'habitaclia';
+  if (u.includes('yaencontre.com')) return 'yaencontre';
   return 'otro';
 }
 
@@ -638,6 +640,10 @@ function parseFromHtml(html, fuente, url) {
   if (fuente === 'fotocasa') {
     return parseFotocasa(html, url);
   }
+  if (fuente === 'yaencontre') {
+    // Parser completo vive en el relay (JS puro, sin red): JSON-LD + DOM + teléfono.
+    return parseYaencontreFicha(html, url);
+  }
   if (fuente === 'habitaclia') {
     return parseHabitaclia(html, url);
   }
@@ -777,6 +783,7 @@ export {
   parseFotocasa,
   parseHabitaclia,
   parseIdealista,
+  parseYaencontreFicha,
   extractFotocasaListing,
   parseFromHtml,
   listingIdFromFotocasaUrl,
