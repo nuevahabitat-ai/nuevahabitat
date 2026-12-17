@@ -28,6 +28,8 @@ jobs:
         run: node scripts/test-kelify-contact.mjs
       - name: Test del relay de descubrimiento de Fotocasa
         run: node scripts/test-fotocasa-relay.mjs
+      - name: Test del relay + parser de Yaencontre
+        run: node scripts/test-yaencontre-relay.mjs
       - name: Comprobar archivos clave de producción
         run: |
           test -f acceso-alquileres.html
