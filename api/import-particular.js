@@ -46,10 +46,43 @@ function emptyResult(fuente, url) {
     municipio: 'Barcelona',
     contacto_nombre: '',
     telefono: '',
+    /** Cómo se obtuvo el teléfono (p.ej. "html", "tel-link", "json-phone") o '' */
+    telefono_via: '',
     email: '',
     descripcion: '',
     imagen_url: '',
+    /** "venta" | "alquiler" */
+    tipo_operacion: '',
+    /** "piso" | "local" (u otros si se detectan) */
+    tipo_inmueble: '',
+    /** "particular" | "profesional" | "agencia" */
+    publicado_por: '',
   };
+}
+
+/** "venta" | "alquiler" a partir de la URL del anuncio/listado. */
+function tipoOperacionFromUrl(url) {
+  const u = String(url || '').toLowerCase();
+  if (/\/alquiler\//.test(u) || /\balquiler\b|\barrendamiento\b/.test(u)) return 'alquiler';
+  if (/\/comprar\//.test(u) || /\bventa\b|\bcomprar\b/.test(u)) return 'venta';
+  return '';
+}
+
+/** "local" | "piso" a partir de la URL o del buildingType de Fotocasa. */
+function tipoInmuebleFromUrl(url) {
+  const u = String(url || '').toLowerCase();
+  if (/\/local(?:es)?\b|\/local-comercial\b|\/nave(?:s)?\b|\/oficina(?:s)?\b/.test(u)) return 'local';
+  if (/\/vivienda(?:s)?\b/.test(u)) return 'piso';
+  return '';
+}
+
+function tipoInmuebleFromBuilding(buildingType, subtype, url) {
+  const bt = String(buildingType || '').toLowerCase();
+  const st = String(subtype || '').toLowerCase();
+  if (/business|commercial|local|industrial|warehouse/.test(bt)) return 'local';
+  if (/flat|apartment|house|chalet|duplex|attic|penthouse|studio/.test(bt)) return 'piso';
+  if (st) return 'piso';
+  return tipoInmuebleFromUrl(url);
 }
 
 function parseJsonLd(html) {
@@ -430,12 +463,29 @@ function pickDescription(descriptions) {
     || Object.values(descriptions).find(v => typeof v === 'string' && v.length > 40) || '';
 }
 
-function buildFotocasaTitle(listing) {
+function buildFotocasaTitle(listing, { tipoInmueble = '', operacion = '' } = {}) {
   const addr = listing.address || {};
   const barrio = trimText(addr.neighborhood || addr.upperLevel || '');
   const distrito = trimText(addr.district || '');
-  const tipo = listing.buildingSubtype === 'Flat' || listing.buildingType === 'Flat' ? 'Piso' : 'Vivienda';
+  const bt = String(listing.buildingType || '').toLowerCase();
+  const st = String(listing.buildingSubtype || '').toLowerCase();
+  let tipo;
+  if (tipoInmueble === 'local' || /business|commercial|local/.test(bt)) {
+    tipo = 'Local';
+  } else if (/attic/.test(st)) {
+    tipo = 'Ático';
+  } else if (/duplex/.test(st)) {
+    tipo = 'Dúplex';
+  } else if (/flat/.test(bt) || /flat/.test(st)) {
+    tipo = 'Piso';
+  } else if (/house|chalet/.test(bt)) {
+    tipo = 'Casa';
+  } else {
+    tipo = 'Vivienda';
+  }
+  const op = operacion === 'alquiler' ? 'de alquiler' : (operacion === 'venta' ? 'en venta' : '');
   const parts = [tipo];
+  if (op) parts.push(op);
   if (barrio) parts.push(`en ${barrio}`);
   if (distrito && distrito !== barrio) parts.push(`(${distrito})`);
   const built = parts.join(' ');
@@ -474,6 +524,13 @@ function parseFotocasa(html, url) {
   const listingId = listingIdFromFotocasaUrl(url);
   const listing = listingId ? extractFotocasaListing(html, listingId) : null;
 
+  // Tipo de operación / inmueble: primero por URL (fiable), luego por listing.
+  out.tipo_operacion = tipoOperacionFromUrl(url)
+    || (listing && (listing.transactionTypeId === 3 || listing.periodicityId === 3) ? 'alquiler' : '')
+    || (listing ? 'venta' : '');
+  out.tipo_inmueble = tipoInmuebleFromUrl(url)
+    || (listing ? tipoInmuebleFromBuilding(listing.buildingType, listing.buildingSubtype, url) : '');
+
   if (listing) {
     const addr = listing.address || {};
     const feats = listing.features || {};
@@ -482,15 +539,25 @@ function parseFotocasa(html, url) {
     out.m2 = feats.surface != null ? Number(feats.surface) : null;
     out.habitaciones = feats.rooms != null ? parseInt(feats.rooms, 10) : null;
     out.banos = feats.bathrooms != null ? parseInt(feats.bathrooms, 10) : null;
-    out.telefono = trimText(listing.phone || listing.agency?.phone || '');
+    out.tipo_inmueble = tipoInmuebleFromBuilding(listing.buildingType, listing.buildingSubtype, url) || out.tipo_inmueble;
+    const phoneRaw = trimText(listing.phone || listing.agency?.phone || '');
+    out.telefono = phoneRaw;
+    if (phoneRaw) out.telefono_via = 'html-json';
     out.contacto_nombre = trimText(listing.contactName || listing.clientName || listing.agency?.name || '');
     out.email = trimText(listing.clientContactEmail || listing.clientEmail || listing.agency?.email || '');
+    // Publicado por: en las fichas de Fotocasa, "Anuncio Particular" (bloque
+    // re-FormContactDetailAside-particularName) o clientTypeId=1.
+    // OJO: el diccionario i18n de todas las páginas contiene "Anuncio Particular";
+    // hay que mirar el bloque real, no el texto suelto.
+    const esParticularHtml = /re-FormContactDetailAside-particularName[^>]*>[\s\S]{0,200}?Anuncio\s+Particular/i.test(html);
+    const esParticular = esParticularHtml || listing.clientTypeId === 1 || listing.clientType === 'private' || listing.clientType === 'particular';
+    out.publicado_por = esParticular ? 'particular' : 'profesional';
 
     out.barrio = trimText(addr.neighborhood || addr.upperLevel || listing.relatedGeoInfo?.zoneSlug?.replace(/-/g, ' ') || '');
     out.zona = trimText(addr.district || out.barrio);
     out.municipio = trimText(addr.municipality || addr.city || addr.province || 'Barcelona') || 'Barcelona';
 
-    out.titulo = buildFotocasaTitle(listing);
+    out.titulo = buildFotocasaTitle(listing, { tipoInmueble: out.tipo_inmueble, operacion: out.tipo_operacion });
     out.direccion = buildFotocasaDireccion(listing) || out.titulo;
 
     let desc = normalizeDescription(pickDescription(listing.descriptions));
@@ -529,10 +596,26 @@ function parseFotocasa(html, url) {
       } catch (_) { /* ignore */ }
     }
     out.telefono = firstMatch(chunk, [/"phone"\s*:\s*"([^"]+)"/]);
+    if (out.telefono) out.telefono_via = 'html-json';
     out.contacto_nombre = firstMatch(chunk, [/"contactName"\s*:\s*"([^"]+)"/, /"clientName"\s*:\s*"([^"]+)"/]);
     out.barrio = firstMatch(chunk, [/"neighborhood"\s*:\s*"([^"]+)"/, /"upperLevel"\s*:\s*"([^"]+)"/]);
     out.zona = firstMatch(chunk, [/"district"\s*:\s*"([^"]+)"/]) || out.barrio;
     out.municipio = trimText(firstMatch(chunk, [/"municipality"\s*:\s*"([^"]+)"/, /"city"\s*:\s*"([^"]+)"/])) || out.municipio;
+    const clientTypeId = parseInt(firstMatch(chunk, [/"clientTypeId"\s*:\s*(\d+)/]), 10);
+    if (clientTypeId === 1) out.publicado_por = 'particular';
+    else if (Number.isFinite(clientTypeId) && clientTypeId > 0) out.publicado_por = 'profesional';
+  }
+
+  if (!out.tipo_inmueble) {
+    if (/local-comercial|\blocal\b/i.test(out.titulo)) out.tipo_inmueble = 'local';
+    else if (/\b(?:piso|ático|atico|dúplex|duplex|vivienda|chalet|casa)\b/i.test(out.titulo)) out.tipo_inmueble = 'piso';
+  }
+  if (!out.tipo_operacion) {
+    if (/\balquiler\b|\barrendamiento\b/i.test(out.titulo)) out.tipo_operacion = 'alquiler';
+    else if (/\bventa\b|\bcomprar\b/i.test(out.titulo)) out.tipo_operacion = 'venta';
+  }
+  if (!out.publicado_por && /re-FormContactDetailAside-particularName[^>]*>[\s\S]{0,200}?Anuncio\s+Particular/i.test(html)) {
+    out.publicado_por = 'particular';
   }
 
   if (!out.direccion && out.titulo) out.direccion = out.titulo;

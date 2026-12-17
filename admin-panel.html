@@ -2093,6 +2093,33 @@ select.adm-control{
               </select>
             </div>
             <div class="adm-field adm-form-col-full"><label>Título / Dirección</label><input type="text" id="part-titulo" placeholder="Piso en Carrer Example 4"/></div>
+            <div class="adm-field"><label>Operación</label>
+              <select id="part-operacion">
+                <option value="venta">Venta</option>
+                <option value="alquiler">Alquiler</option>
+              </select>
+            </div>
+            <div class="adm-field"><label>Tipo inmueble</label>
+              <select id="part-tipo-inmueble">
+                <option value="piso">Piso / Vivienda</option>
+                <option value="local">Local comercial</option>
+                <option value="casa">Casa / Chalet</option>
+                <option value="atico">Ático</option>
+                <option value="duplex">Dúplex</option>
+                <option value="estudio">Estudio</option>
+                <option value="oficina">Oficina</option>
+                <option value="nave">Nave</option>
+                <option value="garaje">Garaje</option>
+                <option value="terreno">Terreno</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div class="adm-field"><label>Publicado por</label>
+              <select id="part-publicado-por">
+                <option value="particular">Particular</option>
+                <option value="profesional">Profesional / Agencia</option>
+              </select>
+            </div>
             <div class="adm-field"><label>Precio (€)</label><input type="number" id="part-precio" min="0" step="1000"/></div>
             <div class="adm-field"><label>m²</label><input type="number" id="part-m2" min="0" step="1"/></div>
             <div class="adm-field"><label>Habitaciones</label><input type="number" id="part-hab" min="0"/></div>
@@ -2151,10 +2178,47 @@ select.adm-control{
         </div>
 
         <div id="part-particulares-wrap">
+        <div class="adm-subtabs" id="part-op-tabs" style="margin-bottom:.6rem;flex-wrap:wrap" aria-label="Filtrar por operación e inmueble">
+          <button type="button" class="adm-subtab active" id="part-op-tab-todos" onclick="setPartTipoTab('todos')">Todos <span id="part-op-tab-todos-n" class="adm-tab-badge" style="display:none"></span></button>
+          <button type="button" class="adm-subtab" id="part-op-tab-venta" onclick="setPartTipoTab('venta')">Venta <span id="part-op-tab-venta-n" class="adm-tab-badge" style="display:none"></span></button>
+          <button type="button" class="adm-subtab" id="part-op-tab-alquiler" onclick="setPartTipoTab('alquiler')">Alquiler <span id="part-op-tab-alquiler-n" class="adm-tab-badge" style="display:none"></span></button>
+          <button type="button" class="adm-subtab" id="part-op-tab-locales" onclick="setPartTipoTab('locales')">Locales <span id="part-op-tab-locales-n" class="adm-tab-badge" style="display:none"></span></button>
+        </div>
         <div class="adm-filter-bar" id="part-filter-bar">
           <div class="adm-field" style="min-width:140px">
             <label for="pf-telefono">Teléfono</label>
             <input type="tel" id="pf-telefono" inputmode="numeric" autocomplete="off" placeholder="612… o +34…"/>
+          </div>
+          <div class="adm-field" style="min-width:120px">
+            <label for="pf-operacion">Operación</label>
+            <select id="pf-operacion" onchange="renderParticulares()">
+              <option value="">Todas</option>
+              <option value="venta">Venta</option>
+              <option value="alquiler">Alquiler</option>
+            </select>
+          </div>
+          <div class="adm-field" style="min-width:130px">
+            <label for="pf-inmueble">Inmueble</label>
+            <select id="pf-inmueble" onchange="renderParticulares()">
+              <option value="">Todos</option>
+              <option value="piso">Piso</option>
+              <option value="local">Local</option>
+              <option value="casa">Casa / Chalet</option>
+              <option value="atico">Ático</option>
+              <option value="duplex">Dúplex</option>
+              <option value="estudio">Estudio</option>
+              <option value="oficina">Oficina</option>
+              <option value="nave">Nave</option>
+              <option value="garaje">Garaje</option>
+            </select>
+          </div>
+          <div class="adm-field" style="min-width:130px">
+            <label for="pf-publicado-por">Publicado por</label>
+            <select id="pf-publicado-por" onchange="renderParticulares()">
+              <option value="">Todos</option>
+              <option value="particular">Particular</option>
+              <option value="profesional">Profesional</option>
+            </select>
           </div>
           <div class="adm-field">
             <label for="pf-precio-min">Precio mín. (€)</label>
@@ -11623,6 +11687,73 @@ function updatePartDescartadosTabBadge(){
   else el.style.display = 'none';
 }
 
+const PART_TIPO_INMUEBLE_LABELS = {
+  piso:'Piso', atico:'Ático', duplex:'Dúplex', casa:'Casa', chalet:'Chalet', adosado:'Adosado',
+  estudio:'Estudio', local:'Local', oficina:'Oficina', nave:'Nave', garaje:'Garaje', terreno:'Terreno', otro:'Otro',
+};
+const PART_OPERACION_LABELS = { venta:'Venta', alquiler:'Alquiler' };
+const PART_PUBLICADO_POR_LABELS = { particular:'Particular', profesional:'Profesional' };
+
+function partTipoBadgesHtml(p){
+  const op = partOperacion(p);
+  const tipo = partTipoInmueble(p);
+  const por = String(p.publicado_por || 'particular').toLowerCase();
+  const bits = [];
+  if(op === 'alquiler') bits.push(`<span class="badge" style="border-color:var(--gold);color:var(--gold)">Alquiler</span>`);
+  if(tipo === 'local') bits.push(`<span class="badge">Local</span>`);
+  if(por === 'profesional') bits.push(`<span class="badge badge-warn" title="Anunciante profesional / agencia">Profesional</span>`);
+  return bits.join(' ');
+}
+
+function updatePartTipoTabBadges(){
+  const activos = (_partData || []).filter(p => p.estado !== 'descartado');
+  const counts = {
+    todos: activos.length,
+    venta: activos.filter(p => partOperacion(p) === 'venta').length,
+    alquiler: activos.filter(p => partOperacion(p) === 'alquiler').length,
+    locales: activos.filter(p => partTipoInmueble(p) === 'local').length,
+  };
+  Object.entries(counts).forEach(([k, n]) => {
+    const el = document.getElementById('part-op-tab-'+k+'-n');
+    if(!el) return;
+    if(n > 0){ el.style.display = 'inline-flex'; el.textContent = n > 99 ? '99+' : String(n); }
+    else el.style.display = 'none';
+  });
+}
+
+/** Tab rápido de inmueble/operación: 'todos' | 'venta' | 'alquiler' | 'locales'. */
+let _partTipoTab = 'todos';
+
+function setPartTipoTab(tab){
+  _partTipoTab = ['todos','venta','alquiler','locales'].includes(tab) ? tab : 'todos';
+  ['todos','venta','alquiler','locales'].forEach(k => {
+    document.getElementById('part-op-tab-'+k)?.classList.toggle('active', k === _partTipoTab);
+  });
+  // Sincroniza los selects de la barra para que no queden contradictorios.
+  const opSel = document.getElementById('pf-operacion');
+  const inmSel = document.getElementById('pf-inmueble');
+  if(_partTipoTab === 'venta'){ if(opSel) opSel.value = 'venta'; if(inmSel) inmSel.value = ''; }
+  else if(_partTipoTab === 'alquiler'){ if(opSel) opSel.value = 'alquiler'; if(inmSel) inmSel.value = ''; }
+  else if(_partTipoTab === 'locales'){ if(opSel) opSel.value = ''; if(inmSel) inmSel.value = 'local'; }
+  else { if(opSel) opSel.value = ''; if(inmSel) inmSel.value = ''; }
+  renderParticulares();
+}
+window.setPartTipoTab = setPartTipoTab;
+
+/** Infiere operación si la fila es antigua (sin tipo_operacion): venta por defecto. */
+function partOperacion(p){
+  const v = String(p?.tipo_operacion || '').toLowerCase();
+  if(v === 'alquiler' || v === 'venta') return v;
+  return 'venta';
+}
+
+/** Infiere tipo de inmueble si la fila es antigua (sin tipo_inmueble). */
+function partTipoInmueble(p){
+  const v = String(p?.tipo_inmueble || '').toLowerCase();
+  if(v) return v;
+  return inferTipoFromText(`${p?.titulo||''} ${p?.direccion||''} ${p?.url||''}`);
+}
+
 function filterParticularesList(list){
   let filtered = list;
   if(_partFilter === 'alarmas') filtered = filtered.filter(partNeedsAlarm);
@@ -11633,6 +11764,12 @@ function filterParticularesList(list){
   const f = getPartFilterValues();
   if(partBarFiltersActive(f)){
     filtered = filtered.filter(p => {
+      if(f.operacion && partOperacion(p) !== f.operacion) return false;
+      if(f.inmueble && partTipoInmueble(p) !== f.inmueble) return false;
+      if(f.publicadoPor){
+        const por = String(p.publicado_por || 'particular').toLowerCase();
+        if(por !== f.publicadoPor) return false;
+      }
       if(f.precioMin != null && (p.precio == null || Number(p.precio) < f.precioMin)) return false;
       if(f.precioMax != null && (p.precio == null || Number(p.precio) > f.precioMax)) return false;
       if(f.m2Min != null && (p.m2 == null || Number(p.m2) < f.m2Min)) return false;
@@ -11675,11 +11812,15 @@ function getPartFilterValues(){
     habitaciones: document.getElementById('pf-hab')?.value || '',
     ascensor: document.getElementById('pf-ascensor')?.value || '',
     zona: (document.getElementById('pf-zona')?.value || '').trim().toLowerCase(),
+    operacion: document.getElementById('pf-operacion')?.value || '',
+    inmueble: document.getElementById('pf-inmueble')?.value || '',
+    publicadoPor: document.getElementById('pf-publicado-por')?.value || '',
   };
 }
 
 function partBarFiltersActive(f){
-  return !!(f.telefono || f.precioMin || f.precioMax || f.m2Min || f.fuente || f.habitaciones || f.ascensor || f.zona);
+  return !!(f.telefono || f.precioMin || f.precioMax || f.m2Min || f.fuente || f.habitaciones || f.ascensor || f.zona
+    || f.operacion || f.inmueble || f.publicadoPor);
 }
 
 function updatePartZonaDatalist(){
@@ -11711,10 +11852,11 @@ function clearPartFilters(){
     const el = document.getElementById(id);
     if(el) el.value = '';
   });
-  ['pf-hab','pf-ascensor'].forEach(id => {
+  ['pf-hab','pf-ascensor','pf-operacion','pf-inmueble','pf-publicado-por'].forEach(id => {
     const el = document.getElementById(id);
     if(el) el.value = '';
   });
+  setPartTipoTab('todos');
   renderParticulares();
 }
 window.clearPartFilters = clearPartFilters;
@@ -11747,10 +11889,18 @@ async function loadParticulares(force){
   _partVisible = NH_GRID_PAGE;
   const grid = document.getElementById('part-grid');
   if(grid) grid.innerHTML = '<p class="text-muted" style="padding:1rem">Cargando…</p>';
-  const { data, error } = await window.nhSupabase
+  const partSelectBase = 'id,url,fuente,titulo,direccion,precio,m2,habitaciones,banos,zona,barrio,municipio,contacto_nombre,telefono,email,imagen_url,estado,ultimo_contacto_at,proxima_alarma_at,activo,created_at';
+  let { data, error } = await window.nhSupabase
     .from('particulares')
-    .select('id,url,fuente,titulo,direccion,precio,m2,habitaciones,banos,zona,barrio,municipio,contacto_nombre,telefono,email,imagen_url,estado,ultimo_contacto_at,proxima_alarma_at,activo,created_at')
+    .select(`${partSelectBase},tipo_operacion,tipo_inmueble,publicado_por`)
     .order('created_at', { ascending:false });
+  // Si la migración 081 aún no está aplicada, reintenta sin las columnas nuevas.
+  if(error && /tipo_operacion|tipo_inmueble|publicado_por|does not exist|column/i.test(error.message || '')){
+    ({ data, error } = await window.nhSupabase
+      .from('particulares')
+      .select(partSelectBase)
+      .order('created_at', { ascending:false }));
+  }
   if(error){
     console.error('loadParticulares:', error);
     nhToast('No se pudieron cargar particulares: '+error.message, 'error');
@@ -11758,6 +11908,7 @@ async function loadParticulares(force){
   } else {
     _partData = data || [];
   }
+  updatePartTipoTabBadges();
   updatePartAlarmUI();
   updatePartZonaDatalist();
   updatePartDescartadosTabBadge();
@@ -11889,6 +12040,9 @@ async function importParticularUrl(){
     document.getElementById('part-import-url').value = url;
     const d = json.data || {};
     if(d.fuente) document.getElementById('part-fuente').value = d.fuente;
+    if(d.tipo_operacion) document.getElementById('part-operacion').value = d.tipo_operacion;
+    if(d.tipo_inmueble) setPartTipoInmueble(d.tipo_inmueble);
+    if(d.publicado_por) document.getElementById('part-publicado-por').value = d.publicado_por;
     if(d.titulo) document.getElementById('part-titulo').value = d.titulo;
     if(d.precio) document.getElementById('part-precio').value = d.precio;
     if(d.m2) document.getElementById('part-m2').value = d.m2;
@@ -11911,6 +12065,16 @@ async function importParticularUrl(){
   }
 }
 
+function setPartTipoInmueble(valor){
+  const sel = document.getElementById('part-tipo-inmueble');
+  if(!sel) return;
+  const v = String(valor || '').toLowerCase();
+  if(!v) { sel.value = 'piso'; return; }
+  const norm = ({'vivienda':'piso','chalet':'casa','adosado':'casa','atico':'atico'}[v] || v);
+  if([...sel.options].some(o => o.value === norm)) sel.value = norm;
+  else if(norm !== sel.value) sel.value = 'otro';
+}
+
 function openPartForm(prefill={}){
   closePartDetail();
   document.getElementById('part-form-wrap').style.display = 'block';
@@ -11919,6 +12083,9 @@ function openPartForm(prefill={}){
   document.getElementById('part-url').value = prefill.url || '';
   document.getElementById('part-fuente').value = prefill.fuente || 'manual';
   document.getElementById('part-estado').value = prefill.estado || 'nuevo';
+  document.getElementById('part-operacion').value = prefill.tipo_operacion || 'venta';
+  setPartTipoInmueble(prefill.tipo_inmueble || 'piso');
+  document.getElementById('part-publicado-por').value = prefill.publicado_por || 'particular';
   document.getElementById('part-titulo').value = prefill.titulo || prefill.direccion || '';
   document.getElementById('part-precio').value = prefill.precio || '';
   document.getElementById('part-m2').value = prefill.m2 || '';
@@ -11969,6 +12136,9 @@ async function saveParticular(silent){
     url: document.getElementById('part-url').value.trim() || null,
     fuente: document.getElementById('part-fuente').value,
     estado: document.getElementById('part-estado').value,
+    tipo_operacion: document.getElementById('part-operacion')?.value || null,
+    tipo_inmueble: document.getElementById('part-tipo-inmueble')?.value || null,
+    publicado_por: document.getElementById('part-publicado-por')?.value || null,
     titulo: titulo || null,
     direccion: titulo || null,
     precio: parseFloat(document.getElementById('part-precio').value) || null,
@@ -12114,6 +12284,8 @@ async function openPartDetail(id){
   document.getElementById('part-detail-title').textContent = p.titulo || p.direccion || 'Particular';
   document.getElementById('part-detail-summary').innerHTML = `
     ${PART_FUENTES[p.fuente]||p.fuente} · ${PART_ESTADOS[p.estado]||p.estado}
+    · ${PART_OPERACION_LABELS[partOperacion(p)]||partOperacion(p)}
+    · ${PART_TIPO_INMUEBLE_LABELS[partTipoInmueble(p)]||partTipoInmueble(p)}
     ${p.precio ? ' · '+Number(p.precio).toLocaleString('es-ES')+' €' : ''}
     ${p.created_at ? '<br>'+admAltaWhenText(p.created_at, { label: 'Importado' }) : ''}
     <div style="margin-top:.35rem">${partSeguimientoHtml(p)}</div>
@@ -12142,6 +12314,9 @@ function buildPartCardDetailHtml(p){
   const contactFields = [
     ['Estado seguimiento', PART_ESTADOS[p.estado] || p.estado],
     ['Fuente', PART_FUENTES[p.fuente] || p.fuente],
+    ['Operación', PART_OPERACION_LABELS[partOperacion(p)] || partOperacion(p)],
+    ['Tipo inmueble', PART_TIPO_INMUEBLE_LABELS[partTipoInmueble(p)] || partTipoInmueble(p)],
+    ['Publicado por', PART_PUBLICADO_POR_LABELS[p.publicado_por] || 'Particular'],
     ['Contacto', p.contacto_nombre || '—'],
     ['Teléfono', p.telefono || '—'],
     ['Email', p.email || '—'],
@@ -12323,6 +12498,7 @@ function renderParticulares(){
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem;margin-bottom:.4rem">
           <div class="pub-ref">${PART_FUENTES[p.fuente]||p.fuente} ${typeof nhBotBadgeHtml==='function'?nhBotBadgeHtml(particularBotAgent(p),{mini:true}):''}</div>
           <div style="display:flex;gap:.35rem;flex-wrap:wrap">
+            ${partTipoBadgesHtml(p)}
             ${alarm ? '<span class="adm-alarm-badge">⏰ Alarma</span>' : ''}
             ${partMatches ? `<button type="button" class="adm-match-badge adm-match-badge-btn" title="Compradores compatibles (misma lógica que Alfredo/Captador)" onclick="event.stopPropagation();openPartCompatiblesModal('${p.id}')">🎯 ${partMatches}</button>` : ''}
             <span class="badge ${p.estado==='captado'?'badge-ok':p.estado==='descartado'?'badge-warn':''}">${PART_ESTADOS[p.estado]||p.estado}</span>

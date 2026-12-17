@@ -4,11 +4,23 @@
  *
  * Modos (POST JSON):
  *   { mode: "lista", url: "<listado fotocasa>", page: 1 }
- *     -> { ok: true, urls: [{ url, titulo, precio, zona, municipio }],
+ *     -> { ok: true,
+ *          urls: [{ url, titulo, precio, zona, municipio,
+ *                   tipo: "piso"|"local", operacion: "venta"|"alquiler",
+ *                   particular: true|false }],
  *          nextPage: null }  // el módulo /pl no pagina particulares
-
+ *     Admite también `html` (HTML del listado ya descargado por el captador).
+ *
  *   { mode: "ficha", url: "<detalle /d>" }
  *     -> { ok: true, data: { ...mismos campos que import-particular } }
+ *
+ * Listados admitidos (particulares = segmento `/particulares/` + sufijo `/pl`):
+ *   /es/comprar/viviendas/{municipio}/[particulares/]todas-las-zonas/{pl|l}[/N]
+ *   /es/comprar/locales/{municipio}/[particulares/]todas-las-zonas/{pl|l}[/N]
+ *   /es/alquiler/viviendas/{municipio}/[particulares/]todas-las-zonas/{pl|l}[/N]
+ *   /es/alquiler/locales/{municipio}/[particulares/]todas-las-zonas/{pl|l}[/N]
+ *   (también el alias `/es/comprar/viviendas/particulares/{municipio}/.../pl` que
+ *    usa el captador para viviendas de venta).
  *
  * Vive en api/_fotocasa-relay.js (el "_" evita contar como función Hobby) y
  * se expone como /api/notify?__action=fotocasa-relay (+ rewrite /api/fotocasa-relay).
@@ -38,7 +50,13 @@ const TIMEOUT_MS = 20_000;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX = 30;
-const DETAIL_PATH_RE = /\/comprar\/vivienda\/[^?#]*\/(\d{5,12})\/d\/?$/i;
+
+/** Tipos de detalle: vivienda (piso, atico, duplex…) y local comercial. */
+const DETAIL_TYPES = 'vivienda|local-comercial';
+const DETAIL_PATH_RE = new RegExp(`/es/(comprar|alquiler)/(${DETAIL_TYPES})/[^?#]*/(\\d{5,12})/d/?$`, 'i');
+
+/** Listado: comprar|alquiler + viviendas|locales + [particulares/]municipio + zona + pl|l. */
+const LIST_PATH_RE = /^\/es\/(comprar|alquiler)\/(viviendas|locales)\/(?:particulares\/)?[^/]+\/[^/]+\/(?:pl|l)(?:\/\d+)?\/?$/i;
 
 const cache = new Map();
 const rateBuckets = new Map();
@@ -99,9 +117,41 @@ function fotocasaHost(url) {
 export function isFotocasaListUrl(url) {
   if (!fotocasaHost(url)) return false;
   try {
-    return /\/comprar\/viviendas\//i.test(new URL(url).pathname);
+    return LIST_PATH_RE.test(new URL(url).pathname);
   } catch (_) {
     return false;
+  }
+}
+
+/**
+ * Algunos listados devuelven 404 en Fotocasa (p.ej. /locales/.../pl):
+ * se prueban variantes: cambiar pl<->l y/o añadir/quitar el segmento
+ * `/particulares/` (que es el que devuelve solo anuncios de particulares).
+ */
+export function fotocasaListFallbackUrls(url) {
+  try {
+    const u = new URL(String(url));
+    const candidates = [];
+    const add = (path) => {
+      const full = `${u.origin}${path}${u.search}`;
+      if (path !== u.pathname && !candidates.includes(full)) candidates.push(full);
+    };
+    const flip = (p) => (/\/(pl)(\/\d+)?\/?$/i.test(p)
+      ? p.replace(/\/(pl)(\/\d+)?\/?$/i, '/l$2')
+      : p.replace(/\/(l)(\/\d+)?\/?$/i, '/pl$2'));
+    const withPart = (p, on) => {
+      if (on && !/\/particulares\//i.test(p)) {
+        return p.replace(/^\/(es\/(?:comprar|alquiler)\/(?:viviendas|locales))(\/[^/]+\/[^/]+\/(?:pl|l)(?:\/\d+)?\/?)$/i, '/$1/particulares$2');
+      }
+      if (!on && /\/particulares\//i.test(p)) return p.replace(/\/particulares\//i, '/');
+      return p;
+    };
+    add(flip(u.pathname));
+    add(withPart(u.pathname, !/\/particulares\//i.test(u.pathname)));
+    add(flip(withPart(u.pathname, !/\/particulares\//i.test(u.pathname))));
+    return candidates;
+  } catch (_) {
+    return [];
   }
 }
 
@@ -146,7 +196,9 @@ function canonicalizeDetailUrl(href) {
     const u = new URL(abs);
     u.hash = '';
     u.search = '';
-    if (u.hostname.toLowerCase() === 'fotocasa.es') u.hostname = 'www.fotocasa.es';
+    const host = u.hostname.toLowerCase();
+    if (host !== 'fotocasa.es' && host !== 'www.fotocasa.es') return '';
+    if (host === 'fotocasa.es') u.hostname = 'www.fotocasa.es';
     const path = u.pathname.replace(/\/+$/, '');
     if (!DETAIL_PATH_RE.test(path)) return '';
     u.pathname = path;
@@ -159,6 +211,38 @@ function canonicalizeDetailUrl(href) {
 function listingIdFromUrl(url) {
   const m = String(url || '').match(/\/(\d{5,12})\/d\/?$/i);
   return m ? m[1] : '';
+}
+
+/** tipo: "local" | "piso" (vivienda); se deduce del path de detalle o del buildingType. */
+export function tipoFromDetailUrl(url) {
+  const m = String(url || '').match(/\/es\/(?:comprar|alquiler)\/([a-z-]+)\//i);
+  return m && /^local/i.test(m[1]) ? 'local' : 'piso';
+}
+
+function tipoFromBuilding(buildingType, subtype, url) {
+  const bt = String(buildingType || '').toLowerCase();
+  const st = String(subtype || '').toLowerCase();
+  if (/business|commercial|local|industrial|warehouse/.test(bt)) return 'local';
+  if (/flat|apartment|house|chalet|duplex|attic|penthouse|studio|garage/.test(bt)) return 'piso';
+  if (st) return 'piso';
+  return tipoFromDetailUrl(url);
+}
+
+function operacionFromUrl(url) {
+  const m = String(url || '').match(/\/es\/(comprar|alquiler)\//i);
+  return m && m[1].toLowerCase() === 'alquiler' ? 'alquiler' : 'venta';
+}
+
+/**
+ * ¿Anunciante particular? En las fichas, el aviso es el bloque visible
+ * `Anuncio Particular` (clase `re-FormContactDetailAside-particularName`).
+ * Ojo: el diccionario i18n de todas las páginas contiene la cadena
+ * `Anuncio Particular` / `ADVERTISER_PARTICULAR`, así que NO sirve buscar
+ * el texto suelto: hay que mirar el bloque real o el `clientTypeId`.
+ */
+export function isParticularFromHtml(html) {
+  const s = String(html || '');
+  return /re-FormContactDetailAside-particularName[^>]*>[\s\S]{0,200}?Anuncio\s+Particular/i.test(s);
 }
 
 function extractEmbeddedSearch(html) {
@@ -183,32 +267,42 @@ function listingFromEstate(item) {
   const addr = item.address || {};
   const precioRaw = item.rawPrice != null ? Number(item.rawPrice) : parseNumber(item.price);
   const precio = Number.isFinite(precioRaw) ? precioRaw : null;
+  const particular = item.clientTypeId === 1
+    || item.clientType === 'private'
+    || item.clientType === 'particular'
+    || String(item.clientType || '').toLowerCase() === 'particular';
   return {
     url,
     titulo: trimText(item.location || item.titleLocation || ''),
     precio,
     zona: trimText(addr.neighborhood || addr.upperLevel || addr.district || ''),
     municipio: trimText(addr.municipality || addr.city || addr.locality || ''),
+    tipo: tipoFromBuilding(item.buildingType, item.buildingSubtype, url),
+    operacion: operacionFromUrl(url),
+    particular,
   };
 }
 
 function listingsFromHrefs(html) {
   const out = [];
   const seen = new Set();
-  const re = /(?:https?:\/\/(?:www\.)?fotocasa\.es)?(\/es\/comprar\/vivienda\/[^"'?\s]+\/\d{5,12}\/d)/gi;
+  const re = new RegExp(`(?:https?:\\/\\/(?:www\\.)?fotocasa\\.es)?(\\/es\\/(?:comprar|alquiler)\\/(?:${DETAIL_TYPES})\\/[^"'?\\s]+\\/\\d{5,12}\\/d)`, 'gi');
   let m;
   while ((m = re.exec(String(html || '')))) {
     const url = canonicalizeDetailUrl(m[1]);
     const id = listingIdFromUrl(url);
     if (!url || !id || seen.has(id)) continue;
     seen.add(id);
-    const slug = url.match(/\/vivienda\/([^/]+)\//i)?.[1] || '';
+    const slug = url.match(/\/(?:vivienda|local-comercial)\/([^/]+)\//i)?.[1] || '';
     out.push({
       url,
       titulo: '',
       precio: null,
       zona: '',
       municipio: slug.replace(/-/g, ' '),
+      tipo: tipoFromDetailUrl(url),
+      operacion: operacionFromUrl(url),
+      particular: isParticularFromHtml(html),
     });
   }
   return out;
@@ -268,10 +362,17 @@ function errorForStatus(status) {
 async function handleLista(body) {
   const url = String(body.url || '').trim();
   if (!isFotocasaListUrl(url)) {
-    return { http: 400, body: { ok: false, error: 'url debe ser un listado https://www.fotocasa.es/es/comprar/viviendas/...' } };
+    return { http: 400, body: { ok: false, error: 'url debe ser un listado https://www.fotocasa.es/es/{comprar|alquiler}/{viviendas|locales}/.../todas-las-zonas/{pl|l}' } };
   }
   const page = Math.max(1, parseInt(body.page, 10) || 1);
   const fetchUrl = buildListUrl(url, page);
+
+  // HTML ya descargado por quien llama (evita otro fetch)
+  if (typeof body.html === 'string' && body.html.trim().length > 200) {
+    const parsed = parseFotocasaListingHtml(body.html, { page });
+    return { http: 200, body: { ok: true, urls: parsed.urls, nextPage: parsed.nextPage } };
+  }
+
   const cacheKey = `lista:${fetchUrl}`;
   const cached = cacheGet(cacheKey);
   if (cached) return cached;
@@ -279,6 +380,13 @@ async function handleLista(body) {
   let response;
   try {
     response = await fetchFotocasa(fetchUrl);
+    // Fotocasa devuelve 404 en /locales/.../pl: probar variantes /l (sin /particulares/).
+    if (response.status === 404) {
+      for (const alt of fotocasaListFallbackUrls(fetchUrl)) {
+        const r2 = await fetchFotocasa(alt);
+        if (r2.ok) { response = r2; break; }
+      }
+    }
   } catch (err) {
     const out = { http: 504, body: { ok: false, error: `fotocasa_timeout` } };
     if (/timeout|aborted|AbortError/i.test(String(err && err.name || err.message || err))) {
@@ -311,7 +419,7 @@ async function handleLista(body) {
 async function handleFicha(body) {
   const url = String(body.url || '').trim();
   if (!isFotocasaDetailUrl(url)) {
-    return { http: 400, body: { ok: false, error: 'url debe ser un detalle https://www.fotocasa.es/es/comprar/vivienda/.../ID/d' } };
+    return { http: 400, body: { ok: false, error: 'url debe ser un detalle https://www.fotocasa.es/es/{comprar|alquiler}/{vivienda|local-comercial}/.../ID/d' } };
   }
   const fetchUrl = canonicalizeDetailUrl(url) || url;
   const cacheKey = `ficha:${fetchUrl}`;

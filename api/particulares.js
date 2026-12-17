@@ -28,13 +28,21 @@ export default async function handler(req, res) {
   const mode = ['activos', 'alarmas', 'hoy'].includes(modeRaw) ? modeRaw : 'activos';
   const limitRaw = parseInt(req.query?.limit, 10);
   const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 80) : 30;
+  const tipoOperacion = String(req.query?.tipo_operacion || '').trim().toLowerCase();
+  const tipoInmueble = String(req.query?.tipo_inmueble || '').trim().toLowerCase();
+  const publicadoPor = String(req.query?.publicado_por || '').trim().toLowerCase();
 
   try {
-    const rows = await listParticulares({ mode, limit });
+    const rows = await listParticulares({ mode, limit, tipoOperacion, tipoInmueble, publicadoPor });
     return json(res, 200, {
       ok: true,
       mode,
       count: rows.length,
+      filtros: {
+        tipo_operacion: tipoOperacion || null,
+        tipo_inmueble: tipoInmueble || null,
+        publicado_por: publicadoPor || null,
+      },
       particulares: rows.map(publicParticular),
     });
   } catch (err) {
