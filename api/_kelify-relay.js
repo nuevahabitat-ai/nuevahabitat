@@ -749,6 +749,7 @@ export function parseFichaHtml(html, url) {
 
   const nombre = contactName(html) || base.contacto_nombre || '';
   const tipo = /\/alquiler\//i.test(url) ? 'alquiler' : 'venta';
+  const tipoInmueble = base.tipo_inmueble || (/\/alquiler\/[^/]*locales\/|\/venta\/[^/]*locales\/|\/local/i.test(url) ? 'local' : 'piso');
 
   return {
     url,
@@ -772,6 +773,9 @@ export function parseFichaHtml(html, url) {
     imagen_url: base.imagen_url || '',
     publicado: publicado || null,
     tipo,
+    tipo_operacion: tipo,
+    tipo_inmueble: tipoInmueble,
+    publicado_por: base.publicado_por || 'particular',
     paywall,
   };
 }

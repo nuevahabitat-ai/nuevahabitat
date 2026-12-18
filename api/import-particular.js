@@ -57,7 +57,24 @@ function emptyResult(fuente, url) {
     tipo_inmueble: '',
     /** "particular" | "profesional" | "agencia" */
     publicado_por: '',
+    /** Alias del contrato ficha: "piso" | "local" (mismo valor que tipo_inmueble) */
+    tipo: '',
+    /** Alias del contrato ficha: "venta" | "alquiler" (mismo valor que tipo_operacion) */
+    operacion: '',
+    /** Alias booleano (true si publicado_por === 'particular') */
+    particular: false,
   };
+}
+
+/** Rellena los alias tipo/operacion/particular del contrato de ficha. */
+function withContractAliases(out) {
+  if (!out || typeof out !== 'object') return out;
+  const por = String(out.publicado_por || '').toLowerCase();
+  if (!out.publicado_por && out.particular === true) out.publicado_por = 'particular';
+  if (!out.tipo) out.tipo = out.tipo_inmueble || '';
+  if (!out.operacion) out.operacion = out.tipo_operacion || '';
+  out.particular = out.particular === true || por === 'particular' || out.publicado_por === 'particular';
+  return out;
 }
 
 /** "venta" | "alquiler" a partir de la URL del anuncio/listado. */
@@ -551,7 +568,7 @@ function parseFotocasa(html, url) {
     // hay que mirar el bloque real, no el texto suelto.
     const esParticularHtml = /re-FormContactDetailAside-particularName[^>]*>[\s\S]{0,200}?Anuncio\s+Particular/i.test(html);
     const esParticular = esParticularHtml || listing.clientTypeId === 1 || listing.clientType === 'private' || listing.clientType === 'particular';
-    out.publicado_por = esParticular ? 'particular' : 'profesional';
+    out.publicado_por = esParticular ? 'particular' : 'agencia';
 
     out.barrio = trimText(addr.neighborhood || addr.upperLevel || listing.relatedGeoInfo?.zoneSlug?.replace(/-/g, ' ') || '');
     out.zona = trimText(addr.district || out.barrio);
@@ -574,7 +591,7 @@ function parseFotocasa(html, url) {
       || meta(html, 'og:image');
     out.imagen_url = img || '';
 
-    return out;
+    return withContractAliases(out);
   }
 
   // Fallback parcial con meta tags y regex cercano al ID
@@ -603,7 +620,7 @@ function parseFotocasa(html, url) {
     out.municipio = trimText(firstMatch(chunk, [/"municipality"\s*:\s*"([^"]+)"/, /"city"\s*:\s*"([^"]+)"/])) || out.municipio;
     const clientTypeId = parseInt(firstMatch(chunk, [/"clientTypeId"\s*:\s*(\d+)/]), 10);
     if (clientTypeId === 1) out.publicado_por = 'particular';
-    else if (Number.isFinite(clientTypeId) && clientTypeId > 0) out.publicado_por = 'profesional';
+    else if (Number.isFinite(clientTypeId) && clientTypeId > 0) out.publicado_por = 'agencia';
   }
 
   if (!out.tipo_inmueble) {
@@ -619,7 +636,7 @@ function parseFotocasa(html, url) {
   }
 
   if (!out.direccion && out.titulo) out.direccion = out.titulo;
-  return out;
+  return withContractAliases(out);
 }
 
 /**
@@ -797,7 +814,26 @@ function parseFromHtml(html, fuente, url) {
     out.zona = out.zona || out.barrio;
   }
 
-  return out;
+  // Metadatos de operación / inmueble / anunciante para fuentes que no tienen
+  // su propio parser (Kelify, Habitaclia, Idealista, Yaencontre): la URL es la
+  // fuente más fiable y si no, el título/descripción.
+  if (!out.tipo_operacion) out.tipo_operacion = tipoOperacionFromUrl(url);
+  if (!out.tipo_operacion) {
+    const txt = `${out.titulo} ${out.descripcion}`;
+    if (/\balquiler\b|\barrendamiento\b/i.test(txt)) out.tipo_operacion = 'alquiler';
+    else if (/\bventa\b|\bcomprar\b/i.test(txt)) out.tipo_operacion = 'venta';
+  }
+  if (!out.tipo_inmueble) out.tipo_inmueble = tipoInmuebleFromUrl(url);
+  if (!out.tipo_inmueble) {
+    const txt = `${out.titulo} ${out.descripcion}`;
+    if (/\blocal(?:\s+comercial)?\b|\bnave\b|\boficina\b/i.test(txt)) out.tipo_inmueble = 'local';
+    else if (/\b(?:piso|ático|atico|dúplex|duplex|estudio|loft|chalet|casa|adosado|apartamento|planta baja|vivienda)\b/i.test(txt)) out.tipo_inmueble = 'piso';
+  }
+  if (!out.publicado_por) {
+    out.publicado_por = fuente === 'kelify' || fuente === 'idealista' ? 'particular' : '';
+  }
+
+  return withContractAliases(out);
 }
 
 function countCompletitud(data) {

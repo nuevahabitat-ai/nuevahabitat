@@ -73,6 +73,9 @@ Migración: `supabase/migrations/021_particulares_seguimientos.sql`
 | `estado` | **`nuevo`** al crear | nuevo/contactado/… | Ver estados abajo |
 | `proxima_alarma_at` | +7 días | ✓ | Alarmas en pestaña panel |
 | `activo` | `true` | ✓ | |
+| `tipo_operacion` | **`venta` \| `alquiler`** (Kelify `/alquiler/...` → `alquiler`) | ✓ | Migración **081**; lo devuelve `import-particular` y `fotocasa-relay` |
+| `tipo_inmueble` | `piso` \| `local` (u otros: `atico`, `duplex`, `casa`, `chalet`, `estudio`, `oficina`, `nave`, `garaje`, `terreno`, `otro`) | ✓ | Migración **081**; default `piso` |
+| `publicado_por` | `particular` \| `agencia` (alias histórico `profesional` aceptado) | ✓ | Migración **084** amplía el CHECK a `agencia` |
 
 ### `particulares_seguimientos` (historial)
 
@@ -103,15 +106,19 @@ El panel debe seguir mostrando este historial; no borrar filas que vengan de bot
 ### `GET /api/particulares`
 
 - Auth: Bearer `NH_PANEL_API_KEY`
-- Query: `mode=activos|alarmas|hoy`, `limit=1-50`
+- Query: `mode=activos|alarmas|hoy`, `limit=1-50`, y filtros opcionales `tipo_operacion=venta|alquiler`, `tipo_inmueble=piso|local|…`, `publicado_por=particular|agencia` (acepta `profesional` como alias de `agencia`)
 - Alfredo: listados de seguimiento, alarmas del día
 - Implementación: `api/particulares.js` + `lib/server/particulares-api.js`
+- Respuesta: cada particular incluye `tipo_operacion`, `tipo_inmueble`, `publicado_por` (normalizado a `particular` | `agencia`)
 
 ### `POST /api/import-particular`
 
 - **Sin auth** (solo scrape; el admin rellena formulario después)
 - Body: `{ "url": "https://www.kelify.com/venta/..." }`
-- Respuesta: `{ ok, data: { titulo, precio, m2, habitaciones, banos, telefono, imagen_url, … } }`
+- Respuesta: `{ ok, data: { titulo, precio, m2, habitaciones, banos, telefono, imagen_url, tipo_operacion, tipo_inmueble, publicado_por, tipo, operacion, particular, telefono_via, … } }`
+  - `tipo_operacion` (`venta`|`alquiler`), `tipo_inmueble` (`piso`|`local`|…), `publicado_por` (`particular`|`agencia`), `telefono_via`
+  - Alias: `tipo` = `tipo_inmueble`, `operacion` = `tipo_operacion`, `particular` = boolean
+  - Kelify `/alquiler/pisos/…` ya devuelve `tipo_operacion: "alquiler"` y `tipo_inmueble: "piso"`
 - **José llama a esta API** desde el VPS para enriquecer datos antes de insertar en `particulares`
 - Mejoras al parser Kelify/Idealista/Fotocasa **benefician a José y al panel** a la vez
 

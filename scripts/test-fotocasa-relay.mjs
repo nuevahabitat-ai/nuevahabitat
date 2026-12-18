@@ -454,7 +454,9 @@ ${'x'.repeat(6000)}
 
   const localProHtml = detailHtml({ id: 190670268, clientTypeId: 3, particularBlock: false, phone: '+34606844470', buildingType: 'Business' });
   const p2 = parseFromHtml(localProHtml, 'fotocasa', 'https://www.fotocasa.es/es/alquiler/local-comercial/barcelona-capital/x/190670268/d');
-  ok(p2.publicado_por === 'profesional', 'publicado_por profesional si no hay aviso particular', p2.publicado_por);
+  ok(p2.publicado_por === 'agencia', 'publicado_por agencia si no hay aviso particular', p2.publicado_por);
+  ok(p2.particular === false, 'particular=false en agencia', p2.particular);
+  ok(p1.particular === true && p1.tipo === 'local' && p1.operacion === 'alquiler', 'alias contrato ficha (tipo/operacion/particular)', `${p1.tipo}/${p1.operacion}/${p1.particular}`);
   ok(p2.tipo_inmueble === 'local' && p2.tipo_operacion === 'alquiler', 'local alquiler', `${p2.tipo_inmueble}/${p2.tipo_operacion}`);
 
   const vivVentaHtml = detailHtml({ id: 191464614, clientTypeId: 1, particularBlock: true, phone: '+34600000000', buildingType: 'Flat' });
