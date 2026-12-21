@@ -1177,7 +1177,9 @@ async function handleAdminInferCompradorCriterios(req, res, body) {
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
   const dryRun = body?.dryRun === true || body?.dry_run === true;
   const margen = body?.margen != null ? Number(body.margen) : undefined;
-  const opts = { dryRun, margen };
+  const recalcPresupuesto =
+    body?.recalcPresupuesto === true || body?.recalc_presupuesto === true;
+  const opts = { dryRun, margen, recalcPresupuesto };
   try {
     if (body?.compradorId || body?.comprador_id) {
       const id = body.compradorId || body.comprador_id;

@@ -38,5 +38,8 @@ python scripts/run-infer-from-vps-env.py
 
 ## Reglas
 
-- **Máximo** = mayor precio de pisos señalados; **mínimo** = máximo − 50 000 € (`PRESUPUESTO_MARGEN_INFER`).
+- **Máximo (techo)** = precio del anuncio por el que escribió; si hay varios leads, el **menor** de esos precios (conservador). **Mínimo** = techo − 50 000 € (`PRESUPUESTO_MARGEN_INFER`).
+- No se usan precios de filas José/Kelify ni avisos «WhatsApp piso NH-…» en notas. Si el comprador declara «250k max» en mensaje, se aplica como techo.
+- Recalcular fichas infladas: `node scripts/sync-infer-compradores.mjs --recalc-presupuesto` (baja `presupuesto_max` cuando la inferencia corregida es menor).
+- Los cruces WA cualificados usan además **techo operativo** (~90 % del rango) en `js/comprador-matching.js`.
 - Compradores sin precio en interés/notas/inmueble vinculado quedan en `skipped` (vincular `idealista_id` en `inmuebles` mejora cobertura).

@@ -12,8 +12,8 @@ assert.deepEqual(aggregatePresupuestoFromPrecios([270000]), {
 });
 
 assert.deepEqual(aggregatePresupuestoFromPrecios([140000, 270000]), {
-  presupuesto_max: 270000,
-  presupuesto_min: 140000,
+  presupuesto_max: 140000,
+  presupuesto_min: 90000,
 });
 
 assert.deepEqual(extractIdealistaIdsFromText('113139927', 'Idealista 112923386 en texto'), [

@@ -68,9 +68,8 @@
       return p >= 40000;
     });
     if (!valid.length) return null;
-    var max = Math.max.apply(null, valid);
-    var min = valid.length > 1 ? Math.min.apply(null, valid) : Math.max(0, max - 50000);
-    return { presupuesto_max: max, presupuesto_min: min };
+    var techo = Math.min.apply(null, valid);
+    return { presupuesto_max: techo, presupuesto_min: Math.max(40000, techo - 50000) };
   }
 
   function applyPrecioToComprador(c, precio, precioMin) {

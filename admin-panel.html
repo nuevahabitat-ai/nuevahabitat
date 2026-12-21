@@ -10675,7 +10675,7 @@ function capturaMatchModeHint(mode) {
   const m = mode || _capturaMatchMode || 'cualificado';
   const hints = {
     cualificado:
-      'Cualificados: zona, rango min–máx. y habitaciones mín. Sin ficha completa no salen (p. ej. solo techo €).',
+      'Cualificados: zona, rango min–máx. y habitaciones mín. El cruce WA usa techo operativo (~90 % del rango): el máx. en ficha suele ser el anuncio más caro consultado en Idealista, no lo que el comprador declaró que puede pagar.',
     excelente:
       'Misma lista que encolaría Alfredo: etiqueta Excelente (≥85). Comercial automático con enlace al piso.',
     inversor:
@@ -10690,6 +10690,21 @@ async function setCapturaMatchMode(mode) {
   await refreshCapturaCompradoresModalBody();
 }
 window.setCapturaMatchMode = setCapturaMatchMode;
+
+function capturaCompPresupuestoLabel(c){
+  if(!c) return '';
+  const M = window.nhMatching;
+  const range = M?.effectivePresupuestoRange?.(c);
+  if(range){
+    const techo = M.presupuestoTechoOutreach?.(range);
+    const band = Number(range.min).toLocaleString('es-ES')+'–'+Number(range.max).toLocaleString('es-ES')+' €';
+    if(techo != null && techo < range.max){
+      return band+' · cruce ≤ '+Number(techo).toLocaleString('es-ES')+' €';
+    }
+    return band;
+  }
+  return c.presupuesto_max != null ? '≤ '+Number(c.presupuesto_max).toLocaleString('es-ES')+' €' : '';
+}
 
 function renderCapturaCompradoresList(matches, alreadySentIds, opts = {}){
   const sentSet = alreadySentIds instanceof Set ? alreadySentIds : new Set(alreadySentIds || []);
@@ -10748,7 +10763,7 @@ function renderCapturaCompradoresList(matches, alreadySentIds, opts = {}){
           <div class="comp-match-info" style="padding-left:0">
             <strong>${dashEsc(c.nombre || 'Comprador')}</strong>
             <span>${dashEsc([
-              c.presupuesto_max != null ? '≤ '+Number(c.presupuesto_max).toLocaleString('es-ES')+' €' : '',
+              capturaCompPresupuestoLabel(c),
               c.habitaciones_min ? 'min. '+c.habitaciones_min+' hab.' : '',
               c.zona_buscada || '',
               hasPhone ? c.telefono : 'Sin teléfono',
