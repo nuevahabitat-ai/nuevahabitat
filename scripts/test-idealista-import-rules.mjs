@@ -5,6 +5,10 @@ import assert from 'node:assert/strict';
 import XLSX from 'xlsx';
 import { aggregatePresupuestoFromPrecios } from '../lib/server/comprador-infer-criterios.js';
 import { clampPresupuestoPatch } from '../lib/server/comprador-presupuesto-guard.js';
+import {
+  presupuestoFromCuestionarioAlfredo,
+  presupuestoFromPrimerLeadIdealista,
+} from '../lib/server/comprador-presupuesto-prioridad.js';
 import { extractIdealistaIdsFromText, idealistaIdsOnInmueble } from '../lib/server/idealista-id.js';
 
 assert.deepEqual(aggregatePresupuestoFromPrecios([270000]), {
@@ -28,6 +32,23 @@ const lowered = clampPresupuestoPatch(
   { presupuesto_max: 320000, presupuesto_min: 270000 },
 );
 assert.equal(lowered.presupuesto_max, 300000);
+
+assert.deepEqual(
+  presupuestoFromCuestionarioAlfredo(
+    '[1/1/2026] WhatsApp comprador: «busco máximo 300.000 euros»',
+    [],
+  ),
+  { presupuesto_max: 300000, presupuesto_min: 250000, fuente: 'cuestionario_alfredo' },
+);
+
+assert.deepEqual(
+  presupuestoFromPrimerLeadIdealista(
+    '[Idealista import] · Idealista 111 · Piso Olesa · NH-1 · 275.000 € · 1/1/2026\n' +
+      '[Idealista import] · Idealista 222 · Otro · 395.000 € · 2/1/2026',
+    [],
+  ),
+  { presupuesto_max: 275000, presupuesto_min: 225000, fuente: 'idealista_primer_lead' },
+);
 
 assert.deepEqual(extractIdealistaIdsFromText('113139927', 'Idealista 112923386 en texto'), [
   '113139927',

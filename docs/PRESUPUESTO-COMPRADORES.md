@@ -1,6 +1,12 @@
 # Presupuesto máximo compradores
 
-Regla: **presupuesto_max** = precio del piso que consultaron (Idealista / NH), salvo que el cuestionario Alfredo indique otro rango mayor.
+Regla de **prioridad** (implementada en `comprador-presupuesto-prioridad.js` + inferencia):
+
+1. **Cuestionario Alfredo** — líneas `WhatsApp comprador: «…»`, `Ficha: …` o mensaje en `comprador_inmueble_interes` con presupuesto explícito (**manda sobre todo**).
+2. **Primer lead Idealista** — precio del **primer** anuncio importado (notas o interés), no el más caro que hayan abierto después.
+3. Sin (1) ni (2): **no** subir techo desde José/Kelify, avisos «WhatsApp piso NH-…» ni catálogo NH enlazado.
+
+Solo se puede **ampliar** techo por encima del lead Idealista si el cliente lo dice en (1).
 
 ## Automático
 
