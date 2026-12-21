@@ -20,7 +20,7 @@ window.nhMatching = {
   /** Misma regla que import Idealista: si falta mín., máx. − 50.000 € */
   PRESUPUESTO_MARGEN_EUR: 50000,
   /** Cruces WA: el máx. en ficha suele ser el anuncio más caro consultado (Idealista), no el techo real de hipoteca. */
-  PRESUPUESTO_TECHO_OUTREACH_RATIO: 0.9,
+  PRESUPUESTO_TECHO_OUTREACH_RATIO: 0.85,
 
   presupuestoTechoOutreach(range) {
     if (!range) return null;
@@ -227,7 +227,7 @@ window.nhMatching = {
     if (tier === 'inversor') return this.scoreCompradorInversor(comprador, inmueble);
     const requireQualified = tier === 'cualificado' || tier === 'excelente';
     const minScore =
-      tier === 'excelente' ? (opts.minScore ?? 85) : requireQualified ? (opts.minScore ?? 55) : (opts.minScore ?? 45);
+      tier === 'excelente' ? (opts.minScore ?? 88) : requireQualified ? (opts.minScore ?? 58) : (opts.minScore ?? 45);
     const reasons = [];
     if (!comprador || !inmueble) return { match: false, score: 0, reasons: ['Datos incompletos'] };
     if (comprador.activo === false) return { match: false, score: 0, reasons: ['Comprador inactivo'] };

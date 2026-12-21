@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import XLSX from 'xlsx';
 import { aggregatePresupuestoFromPrecios } from '../lib/server/comprador-infer-criterios.js';
+import { clampPresupuestoPatch } from '../lib/server/comprador-presupuesto-guard.js';
 import { extractIdealistaIdsFromText, idealistaIdsOnInmueble } from '../lib/server/idealista-id.js';
 
 assert.deepEqual(aggregatePresupuestoFromPrecios([270000]), {
@@ -15,6 +16,18 @@ assert.deepEqual(aggregatePresupuestoFromPrecios([140000, 270000]), {
   presupuesto_max: 140000,
   presupuesto_min: 90000,
 });
+
+const blocked = clampPresupuestoPatch(
+  { presupuesto_max: 250000, presupuesto_min: 200000, notas: '' },
+  { presupuesto_max: 395000, presupuesto_min: 345000 },
+);
+assert.equal(blocked.presupuesto_max, undefined);
+
+const lowered = clampPresupuestoPatch(
+  { presupuesto_max: 395000, presupuesto_min: 345000, notas: 'busco máximo 300.000 euros' },
+  { presupuesto_max: 320000, presupuesto_min: 270000 },
+);
+assert.equal(lowered.presupuesto_max, 300000);
 
 assert.deepEqual(extractIdealistaIdsFromText('113139927', 'Idealista 112923386 en texto'), [
   '113139927',

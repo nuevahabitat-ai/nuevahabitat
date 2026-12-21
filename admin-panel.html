@@ -4321,7 +4321,7 @@ let _matchAlerts = [];
 try { _matchAlerts = JSON.parse(sessionStorage.getItem('nh_match_alerts') || '[]'); } catch(e) { _matchAlerts = []; }
 let _activeMatchComprador = null;
 /** Modal compatibles: cualificado | inversor | excelente | amplio (solo diagnóstico) */
-let _capturaMatchMode = 'cualificado';
+let _capturaMatchMode = 'excelente';
 
 function matchCompradorInmueble(comprador, inmueble, extraOpts){
   if (!window.nhMatching) return false;
@@ -10675,9 +10675,9 @@ function capturaMatchModeHint(mode) {
   const m = mode || _capturaMatchMode || 'cualificado';
   const hints = {
     cualificado:
-      'Cualificados: zona, rango min–máx. y habitaciones mín. El cruce WA usa techo operativo (~90 % del rango): el máx. en ficha suele ser el anuncio más caro consultado en Idealista, no lo que el comprador declaró que puede pagar.',
+      'Cualificados: zona, rango min–máx. y habitaciones mín. Techo operativo ~85 % del rango (el máx. en ficha viene del lead Idealista, no de José/Kelify).',
     excelente:
-      'Misma lista que encolaría Alfredo: etiqueta Excelente (≥85). Comercial automático con enlace al piso.',
+      'Por defecto al avisar por WA: solo coincidencias fuertes (≥ 88), misma lógica que Alfredo. Amplía a Cualificados solo con revisión manual.',
     inversor:
       'Solo compradores con [inversor] o “inversión” en notas; zona + piso por debajo del techo (sin rango −50k).',
     amplio: 'Solo diagnóstico interno — no usar para WA masivo sin revisar ficha.',
@@ -10686,7 +10686,7 @@ function capturaMatchModeHint(mode) {
 }
 
 async function setCapturaMatchMode(mode) {
-  _capturaMatchMode = mode || 'cualificado';
+  _capturaMatchMode = mode || 'excelente';
   await refreshCapturaCompradoresModalBody();
 }
 window.setCapturaMatchMode = setCapturaMatchMode;
@@ -10921,12 +10921,12 @@ async function openCapturaWaForComprador(comprador){
 
 async function openInmuebleCompradoresModal(inmuebleId){
   if(!window.nhSupabase) return;
-  _capturaMatchMode = 'cualificado';
+  _capturaMatchMode = 'excelente';
   await ensureCompData();
   const inm = _pubData.find(x => x.id === inmuebleId);
   if(!inm){ nhToast('Inmueble no encontrado.', 'error'); return; }
-  const matches = getMatchesForInmueble(inm, null, 'cualificado');
-  if(!matches.length){
+  const matches = getMatchesForInmueble(inm, null, 'excelente');
+  if(!matches.length && !getMatchesForInmueble(inm, null, 'cualificado').length){
     nhToast('No hay compradores compatibles con este inmueble.', 'info');
     return;
   }
