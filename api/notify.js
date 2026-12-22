@@ -61,6 +61,7 @@ import { deleteVendedorPermanent } from '../lib/server/vendedores-delete-api.js'
 import { handleKelifyRelay } from './_kelify-relay.js';
 import { handleFotocasaRelay } from './_fotocasa-relay.js';
 import { handleYaencontreRelay } from './_yaencontre-relay.js';
+import { handleSeoCanonical } from '../lib/server/seo-canonical-handler.js';
 
 function normLeadEmail(e) {
   return String(e || '').trim().toLowerCase();
@@ -2416,6 +2417,9 @@ export default async function handler(req, res) {
   const action = req.query?.__action || req.query?.action;
   if (action === 'google-calendar-oauth' && req.method === 'GET') {
     return handleGoogleCalendarOAuth(req, res);
+  }
+  if (action === 'seo-canonical' && req.method === 'GET') {
+    return handleSeoCanonical(req, res);
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
