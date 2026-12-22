@@ -8,6 +8,8 @@ import { clampPresupuestoPatch } from '../lib/server/comprador-presupuesto-guard
 import {
   presupuestoFromCuestionarioAlfredo,
   presupuestoFromPrimerLeadIdealista,
+  resolvePresupuestoPrioritario,
+  interesRowsFromIdealistaImport,
 } from '../lib/server/comprador-presupuesto-prioridad.js';
 import { extractIdealistaIdsFromText, idealistaIdsOnInmueble } from '../lib/server/idealista-id.js';
 
@@ -48,6 +50,25 @@ assert.deepEqual(
     [],
   ),
   { presupuesto_max: 275000, presupuesto_min: 225000, fuente: 'idealista_primer_lead' },
+);
+
+assert.deepEqual(
+  resolvePresupuestoPrioritario(
+    {},
+    interesRowsFromIdealistaImport([
+      { precio_consultado: 395000, fecha_contacto: '2026-01-01', descripcion: 'Primero' },
+      { precio_consultado: 275000, fecha_contacto: '2026-01-02', descripcion: 'Segundo' },
+    ]),
+  ),
+  { presupuesto_max: 395000, presupuesto_min: 345000, fuente: 'idealista_primer_lead' },
+);
+
+assert.deepEqual(
+  resolvePresupuestoPrioritario(
+    { notas: '[1/1] WhatsApp comprador: busco máximo 320.000 euros' },
+    interesRowsFromIdealistaImport([{ precio_consultado: 395000, fecha_contacto: '2026-01-01' }]),
+  ),
+  { presupuesto_max: 320000, presupuesto_min: 270000, fuente: 'cuestionario_alfredo' },
 );
 
 assert.deepEqual(extractIdealistaIdsFromText('113139927', 'Idealista 112923386 en texto'), [

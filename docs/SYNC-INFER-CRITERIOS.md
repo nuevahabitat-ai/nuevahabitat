@@ -38,8 +38,10 @@ python scripts/run-infer-from-vps-env.py
 
 ## Reglas
 
-- **Máximo (techo)** = precio del anuncio por el que escribió; si hay varios leads, el **menor** de esos precios (conservador). **Mínimo** = techo − 50 000 € (`PRESUPUESTO_MARGEN_INFER`).
-- No se usan precios de filas José/Kelify ni avisos «WhatsApp piso NH-…» en notas. Si el comprador declara «250k max» en mensaje, se aplica como techo.
+- **Orden de techo** (`comprador-presupuesto-prioridad.js`): (1) última respuesta con presupuesto en **cuestionario Alfredo** / `WhatsApp comprador:` / `Ficha:` en notas o mensaje de interés; (2) si no hay, **primer lead Idealista** (cronológico en notas o `comprador_inmueble_interes`). **Mínimo** = techo − 50 000 € (`PRESUPUESTO_MARGEN_INFER`).
+- Import Idealista y `patchFromIdealistaInterests` usan esa prioridad (no el mínimo de todos los anuncios del Excel si el primero fue otro precio).
+- No se usan precios de filas José/Kelify ni avisos «WhatsApp piso NH-…» en notas.
+- Auditoría: `node scripts/audit-presupuesto-compradores.mjs`; corrección masiva: `--recalc-presupuesto` en `sync-infer-compradores.mjs`.
 - Recalcular fichas infladas: `node scripts/sync-infer-compradores.mjs --recalc-presupuesto` (baja `presupuesto_max` cuando la inferencia corregida es menor).
 - Los cruces cualificados/WA usan como **techo operativo** el **`presupuesto_max`** de ficha (import Idealista / inferencia). El modal de avisos arranca en **Excelente (≥ 88)**.
 - **Salvaguarda servidor** (`comprador-presupuesto-guard.js`): los PATCH automáticos **no pueden subir** `presupuesto_max` salvo alta nueva en import Idealista; respetan «máximo» declarado en notas.
