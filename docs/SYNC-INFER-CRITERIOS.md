@@ -39,6 +39,7 @@ python scripts/run-infer-from-vps-env.py
 ## Reglas
 
 - **Orden de techo** (`comprador-presupuesto-prioridad.js`): (1) última respuesta con presupuesto en **cuestionario Alfredo** / `WhatsApp comprador:` / `Ficha:` en notas o mensaje de interés; (2) si no hay, **primer lead Idealista** (cronológico en notas o `comprador_inmueble_interes`). **Mínimo** = techo − 50 000 € (`PRESUPUESTO_MARGEN_INFER`).
+- **Orden de zona** (`comprador-zona-prioridad.js`): misma prioridad (1) última zona declarada por el cliente — p. ej. «busco en la zona de Sant Andreu»; (2) **primer lead Idealista** (barrio del anuncio, sin dirección postal). La inferencia **no concatena** barrios de todos los pisos que haya mirado después. Recalcular fichas infladas: `--recalc-zona` en `sync-infer-compradores.mjs`.
 - Import Idealista y `patchFromIdealistaInterests` usan esa prioridad (no el mínimo de todos los anuncios del Excel si el primero fue otro precio).
 - No se usan precios de filas José/Kelify ni avisos «WhatsApp piso NH-…» en notas.
 - Auditoría: `node scripts/audit-presupuesto-compradores.mjs`; corrección masiva: `--recalc-presupuesto` en `sync-infer-compradores.mjs`.

@@ -43,6 +43,8 @@ if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
 const dryRun = process.argv.includes('--dry-run');
 const recalcPresupuesto =
   process.argv.includes('--recalc-presupuesto') || process.argv.includes('--recalcPresupuesto');
+const recalcZona =
+  process.argv.includes('--recalc-zona') || process.argv.includes('--recalcZona');
 const { inferAllCompradoresCriterios } = await import('../lib/server/comprador-infer-criterios.js');
-const stats = await inferAllCompradoresCriterios({ dryRun, recalcPresupuesto, limit: 500 });
+const stats = await inferAllCompradoresCriterios({ dryRun, recalcPresupuesto, recalcZona, limit: 500 });
 console.log(JSON.stringify(stats, null, 2));
