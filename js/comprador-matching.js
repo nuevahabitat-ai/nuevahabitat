@@ -19,15 +19,12 @@ window.nhMatching = {
 
   /** Misma regla que import Idealista: si falta mín., máx. − 50.000 € */
   PRESUPUESTO_MARGEN_EUR: 50000,
-  /** Cruces WA: el máx. en ficha suele ser el anuncio más caro consultado (Idealista), no el techo real de hipoteca. */
-  PRESUPUESTO_TECHO_OUTREACH_RATIO: 0.85,
-
+  /** Techo operativo en cruces = presupuesto_max importado / ficha (precio compraventa máximo). */
   presupuestoTechoOutreach(range) {
     if (!range) return null;
-    const { min, max } = range;
-    const span = max - min;
-    if (!Number.isFinite(span) || span <= 0) return Math.round(max * this.PRESUPUESTO_TECHO_OUTREACH_RATIO);
-    return Math.round(min + span * this.PRESUPUESTO_TECHO_OUTREACH_RATIO);
+    const max = Number(range.max);
+    if (!Number.isFinite(max) || max < 40000) return null;
+    return Math.round(max);
   },
 
   effectivePresupuestoRange(comprador) {
@@ -262,7 +259,7 @@ window.nhMatching = {
         return {
           match: false,
           score: 0,
-          reasons: ['Por encima del techo operativo (máx. ficha ≈ anuncio consultado, no declarado)'],
+          reasons: ['Por encima del precio compraventa máximo en ficha'],
         };
       }
       const ratio = techo != null && techo > 0 ? precio / techo : precio / range.max;
