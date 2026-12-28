@@ -1864,11 +1864,12 @@ select.adm-control{
                 <option value="tasador">Tasador</option>
                 <option value="inmobiliario">Inmobiliario</option>
                 <option value="inversor">Inversor</option>
+                <option value="financiero">Financiero</option>
               </select>
             </div>
             <div class="adm-field adm-form-col-full">
               <label>Nombre *</label>
-              <input type="text" id="col-nombre" placeholder="Gestoría López · Notaría García…"/>
+              <input type="text" id="col-nombre" placeholder="Gestoría López · Broker hipotecario García…"/>
             </div>
             <div class="adm-field"><label>Teléfono</label><input type="tel" id="col-tel" placeholder="+34 600 000 000"/></div>
             <div class="adm-field"><label>Email</label><input type="email" id="col-email" placeholder="contacto@ejemplo.com"/></div>
@@ -1895,6 +1896,7 @@ select.adm-control{
           <button class="adm-subtab" id="colab-tab-tasador" onclick="filterColaboradores('tasador')">Tasadores</button>
           <button class="adm-subtab" id="colab-tab-inmobiliario" onclick="filterColaboradores('inmobiliario')">Inmobiliarios</button>
           <button class="adm-subtab" id="colab-tab-inversor" onclick="filterColaboradores('inversor')">Inversores</button>
+          <button class="adm-subtab" id="colab-tab-financiero" onclick="filterColaboradores('financiero')">Financieros</button>
         </div>
 
         <div id="colab-grid" class="pub-grid"><p class="text-muted">Cargando…</p></div>
@@ -9818,8 +9820,8 @@ window.saveVendModalComprador = saveVendModalComprador;
 /* ═══════════════════════════════════════════════════════════════
    COLABORADORES
    ══════════════════════════════════════════════════════════════ */
-const COLAB_TIPOS = { gestor:'Gestoría', notaria:'Notaría', tasador:'Tasador', inmobiliario:'Inmobiliario', inversor:'Inversor' };
-const COLAB_FILTER_LABELS = { gestor:'gestores', notaria:'notarías', tasador:'tasadores', inmobiliario:'inmobiliarios', inversor:'inversores' };
+const COLAB_TIPOS = { gestor:'Gestoría', notaria:'Notaría', tasador:'Tasador', inmobiliario:'Inmobiliario', inversor:'Inversor', financiero:'Financiero' };
+const COLAB_FILTER_LABELS = { gestor:'gestores', notaria:'notarías', tasador:'tasadores', inmobiliario:'inmobiliarios', inversor:'inversores', financiero:'financieros' };
 let _colabData = [];
 let _colabFilter = 'todos';
 
@@ -9842,7 +9844,7 @@ async function loadColaboradores(){
 
 function filterColaboradores(f){
   _colabFilter = f;
-  ['todos','gestor','notaria','tasador','inmobiliario','inversor'].forEach(k=>{
+  ['todos','gestor','notaria','tasador','inmobiliario','inversor','financiero'].forEach(k=>{
     document.getElementById('colab-tab-'+k)?.classList.toggle('active', k===f);
   });
   renderColaboradores();
@@ -9967,8 +9969,8 @@ async function saveColaborador(){
     ({ error } = await window.nhSupabase.from('colaboradores').insert(payload));
   }
   if(error){
-    const msg = /colaboradores_tipo_check|inversor/.test(error.message)
-      ? 'Error: '+error.message+' — Ejecuta la migración 041 en Supabase (tipo inversor).'
+    const msg = /colaboradores_tipo_check|inversor|financiero/.test(error.message)
+      ? 'Error: '+error.message+' — Ejecuta la migración 085 en Supabase (tipo financiero) o la última de colaboradores.'
       : 'Error: '+error.message;
     document.getElementById('colab-form-err').textContent = msg;
     document.getElementById('colab-form-err').style.display='block';
