@@ -2204,6 +2204,7 @@ async function handleAdminLeadUpdate(req, res, body) {
   try {
     const result = await updateLeadServer(leadId, {
       estado: body.estado,
+      tipo: body.tipo,
       notas: body.notas,
       ultimo_contacto_at: body.ultimo_contacto_at,
       proxima_alarma_at: body.proxima_alarma_at,
