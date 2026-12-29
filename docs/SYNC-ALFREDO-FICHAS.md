@@ -19,6 +19,8 @@ node scripts/sync-alfredo-fichas.mjs --all
 
 ## API (panel autenticado)
 
+`POST /api/notify?__action=admin-alfredo-parse-comprador` — **un mensaje WA entrante** (Bearer `NH_PANEL_API_KEY`): body `{ comprador_id, text }`. Fuerza techo, min −50k y zona según respuesta. Ver `docs/PROMPT-DEEPSEEK-ALFREDO-FICHA-COMPRADOR-WA.md`.
+
 `POST /api/notify?__action=admin-enrich-alfredo-fichas`
 
 - Bearer sesión admin (JWT Supabase), igual que otros `admin-*`.
