@@ -25,7 +25,7 @@ function loadLandingsFromIndex() {
 const STATIC = [
   '', 'vender', 'comprar', 'inmuebles', 'hipotecas',
   'venta-digital', 'venta-digital-barcelona', 'venta-digital-madrid', 'venta-digital-valencia', 'venta-digital-sevilla',
-  'administracion-alquileres', 'alquiler-integral', 'patrimonial',
+  'administracion-alquileres', 'administracion-alquiler-temporada', 'alquiler-integral', 'patrimonial',
   'nosotros', 'blog', 'contacto', 'mapa-del-sitio',
   'privacidad', 'aviso-legal', 'cookies'
 ];
