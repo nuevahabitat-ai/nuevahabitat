@@ -10,6 +10,7 @@ import {
   barcelonaKeysCallout,
   genericNationalScopeCallout,
   barcelonaHubLinksCallout,
+  adminAlquilerGestoresSection,
 } from '../lib/alquiler-landings-scope.js';
 
 const ROOT = path.join(import.meta.dirname, '..');
@@ -129,6 +130,10 @@ function patchGeneric() {
 
 function buildZone(key, z) {
   let html = fs.readFileSync(GENERIC, 'utf8');
+  html = html.replace(
+    adminAlquilerGestoresSection({ scope: 'nacional' }),
+    adminAlquilerGestoresSection({ scope: 'barcelona' })
+  );
 
   const canonical = `https://www.nuevahabitat.com/${z.slug}`;
   html = html
