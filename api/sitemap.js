@@ -25,7 +25,12 @@ function loadLandingsFromIndex() {
 const STATIC = [
   '', 'vender', 'comprar', 'inmuebles', 'hipotecas',
   'venta-digital', 'venta-digital-barcelona', 'venta-digital-madrid', 'venta-digital-valencia', 'venta-digital-sevilla',
-  'administracion-alquileres', 'administracion-alquiler-temporada', 'alquiler-integral', 'patrimonial',
+  'administracion-alquileres', 'administracion-alquiler-temporada',
+  'administracion-alquiler-temporada-barcelona',
+  'administracion-alquiler-temporada-les-corts',
+  'administracion-alquiler-temporada-eixample',
+  'administracion-alquiler-temporada-l-hospitalet',
+  'alquiler-integral', 'patrimonial',
   'nosotros', 'blog', 'contacto', 'mapa-del-sitio',
   'privacidad', 'aviso-legal', 'cookies'
 ];
