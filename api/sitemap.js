@@ -23,8 +23,10 @@ function loadLandingsFromIndex() {
   }
 }
 const STATIC = [
-  '', 'vender', 'comprar', 'inmuebles', 'hipotecas',
+  '', 'vender', 'comprar', 'comprar-piso-barcelona', 'inmuebles', 'hipotecas',
   'venta-digital', 'venta-digital-barcelona', 'venta-digital-madrid', 'venta-digital-valencia', 'venta-digital-sevilla',
+  'venta-comercial-barcelona', 'venta-clasica-barcelona', 'venta-integral-barcelona',
+  'reparto-honorarios-50-50-venta-barcelona',
   'administracion-alquileres', 'administracion-alquiler-temporada',
   'administracion-alquiler-temporada-barcelona',
   'administracion-alquiler-temporada-les-corts',
@@ -32,7 +34,7 @@ const STATIC = [
   'administracion-alquiler-temporada-l-hospitalet',
   'alquiler-integral', 'patrimonial',
   'nosotros', 'blog', 'contacto', 'mapa-del-sitio',
-  'privacidad', 'aviso-legal', 'cookies'
+  'privacidad', 'aviso-legal', 'cookies',
 ];
 
 function loadStaticBlogSlugs() {

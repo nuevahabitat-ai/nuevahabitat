@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Ficha de inmueble · NuevaHabitat</title>
   <meta name="description" content="Ficha de inmueble NuevaHabitat Barcelona"/>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
+  <link rel="canonical" id="det-canonical" href="https://www.nuevahabitat.com/inmuebles"/>
+  <script>(function(){var id=new URLSearchParams(location.search).get('id');if(id){var el=document.getElementById('det-canonical');if(el)el.href='https://www.nuevahabitat.com/inmueble-detalle?id='+encodeURIComponent(id);}})();</script>
   <link rel="stylesheet" href="css/styles.css"/>
   <link rel="icon" type="image/png" href="imagenes/Logo/logosinfondo2.png"/>
   <style>
@@ -642,6 +645,15 @@ function setDetEstadoWatermark(estado){
 function renderProperty(p){
   /* ── Título / Meta ── */
   document.title = `${p.titulo||'Inmueble'} · NuevaHabitat`;
+  const canonUrl = `https://www.nuevahabitat.com/inmueble-detalle?id=${encodeURIComponent(p.id || '')}`;
+  let canonEl = document.getElementById('det-canonical') || document.querySelector('link[rel="canonical"]');
+  if (!canonEl) {
+    canonEl = document.createElement('link');
+    canonEl.rel = 'canonical';
+    canonEl.id = 'det-canonical';
+    document.head.appendChild(canonEl);
+  }
+  if (p.id) canonEl.href = canonUrl;
   const locEarly = [p.barrio, p.municipio].filter(Boolean).join(', ') || 'Barcelona';
   const precioEarly = parseFloat(p.precio)||0;
   let metaDesc = document.querySelector('meta[name="description"]');

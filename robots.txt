@@ -26,6 +26,28 @@ Disallow: /confirmar-cuenta
 
 Disallow: /confirmar-cuenta.html
 
+Disallow: /gracias
+
+Disallow: /gracias.html
+
+Disallow: /blog-articulo
+
+Disallow: /blog-articulo.html
+
+Disallow: /captar-comprador
+
+Disallow: /captar-comprador.html
+
+Disallow: /admin-import-idealista
+
+Disallow: /admin-import-idealista.html
+
+Disallow: /demo-panel-propietario-alquiler
+
+Disallow: /demo-panel-propietario-alquiler.html
+
+Disallow: /api/
+
 
 
 Sitemap: https://www.nuevahabitat.com/sitemap.xml
