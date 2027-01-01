@@ -984,12 +984,20 @@ select.adm-control{
               <div class="adm-field adm-form-col-full"><label>Nombre *</label><input type="text" id="lead-man-nombre" placeholder="Nombre del contacto"/></div>
               <div class="adm-field"><label>Teléfono *</label><input type="tel" id="lead-man-tel" placeholder="+34 600 000 000"/></div>
               <div class="adm-field"><label>Email</label><input type="email" id="lead-man-email" placeholder="email@ejemplo.com"/></div>
-              <div class="adm-field"><label>Tipo</label>
+              <div class="adm-field"><label>Perfil</label>
+                <select id="lead-man-perfil" onchange="syncLeadManTipoFromPerfil()">
+                  <option value="comprador">Comprador</option>
+                  <option value="vendedor">Vendedor</option>
+                  <option value="alquiler">Alquiler</option>
+                  <option value="otros">Otro / info</option>
+                </select>
+              </div>
+              <div class="adm-field"><label>Detalle</label>
                 <select id="lead-man-tipo">
-                  <option value="valoracion">Valoración / venta</option>
-                  <option value="venta">Venta</option>
                   <option value="compra">Compra</option>
                   <option value="hipoteca">Hipoteca</option>
+                  <option value="venta">Venta</option>
+                  <option value="valoracion">Valoración / venta</option>
                   <option value="alquiler_admin">Alquiler administración</option>
                   <option value="alquiler_integral">Alquiler integral</option>
                   <option value="info">Info / contacto</option>
@@ -1865,11 +1873,12 @@ select.adm-control{
                 <option value="tasador">Tasador</option>
                 <option value="inmobiliario">Inmobiliario</option>
                 <option value="inversor">Inversor</option>
+                <option value="financiero">Financiero</option>
               </select>
             </div>
             <div class="adm-field adm-form-col-full">
               <label>Nombre *</label>
-              <input type="text" id="col-nombre" placeholder="Gestoría López · Notaría García…"/>
+              <input type="text" id="col-nombre" placeholder="Gestoría López · Broker hipotecario García…"/>
             </div>
             <div class="adm-field"><label>Teléfono</label><input type="tel" id="col-tel" placeholder="+34 600 000 000"/></div>
             <div class="adm-field"><label>Email</label><input type="email" id="col-email" placeholder="contacto@ejemplo.com"/></div>
@@ -1896,6 +1905,7 @@ select.adm-control{
           <button class="adm-subtab" id="colab-tab-tasador" onclick="filterColaboradores('tasador')">Tasadores</button>
           <button class="adm-subtab" id="colab-tab-inmobiliario" onclick="filterColaboradores('inmobiliario')">Inmobiliarios</button>
           <button class="adm-subtab" id="colab-tab-inversor" onclick="filterColaboradores('inversor')">Inversores</button>
+          <button class="adm-subtab" id="colab-tab-financiero" onclick="filterColaboradores('financiero')">Financieros</button>
         </div>
 
         <div id="colab-grid" class="pub-grid"><p class="text-muted">Cargando…</p></div>
@@ -6683,10 +6693,63 @@ function leadCategoriaLabel(l) {
   return 'Lead · contacto web';
 }
 
+function leadPerfilShortLabel(l) {
+  const seg = leadSegment(l);
+  if (seg === 'comprador') return 'Comprador';
+  if (seg === 'vendedor') return 'Vendedor';
+  if (seg === 'alquiler_admin' || seg === 'alquiler_integral') return 'Alquiler';
+  return 'Otro';
+}
+
+function leadPerfilBadgeHtml(l, { mini } = {}) {
+  const seg = leadSegment(l);
+  const cls = seg === 'comprador' ? 'buy' : seg === 'vendedor' ? 'sell' : seg.startsWith('alquiler') ? 'sell' : '';
+  const st = mini ? 'font-size:.68rem;margin-right:.25rem' : 'font-size:.72rem';
+  return `<span class="lead-cat-badge ${cls}" style="${st}">${dashEsc(leadPerfilShortLabel(l))}</span>`;
+}
+
+const LEAD_PERFIL_TIPO_OPTIONS = [
+  { value: 'compra', label: 'Comprador', perfil: 'comprador' },
+  { value: 'hipoteca', label: 'Comprador · hipoteca', perfil: 'comprador' },
+  { value: 'venta', label: 'Vendedor', perfil: 'vendedor' },
+  { value: 'valoracion', label: 'Vendedor · valoración', perfil: 'vendedor' },
+  { value: 'info', label: 'Otro / info', perfil: 'otros' },
+];
+
+function leadTipoPerfilSelectOptions(selectedTipo) {
+  const cur = String(selectedTipo || 'info').toLowerCase();
+  return LEAD_PERFIL_TIPO_OPTIONS.map((o) =>
+    `<option value="${o.value}"${o.value === cur ? ' selected' : ''}>${dashEsc(o.label)}</option>`,
+  ).join('');
+}
+
+function leadPerfilFromTipo(tipo) {
+  const t = String(tipo || 'info').toLowerCase();
+  if (t === 'compra' || t === 'hipoteca') return 'comprador';
+  if (t === 'venta' || t === 'valoracion') return 'vendedor';
+  return 'otros';
+}
+
+function syncLeadManTipoFromPerfil() {
+  const perfil = document.getElementById('lead-man-perfil')?.value || 'comprador';
+  const tipoEl = document.getElementById('lead-man-tipo');
+  if (!tipoEl) return;
+  if (perfil === 'comprador') tipoEl.value = tipoEl.value === 'hipoteca' ? 'hipoteca' : 'compra';
+  else if (perfil === 'vendedor') tipoEl.value = tipoEl.value === 'valoracion' ? 'valoracion' : 'venta';
+  else if (perfil === 'alquiler') tipoEl.value = 'alquiler_admin';
+  else tipoEl.value = 'info';
+  tipoEl.querySelectorAll('option').forEach((opt) => {
+    const p = leadPerfilFromTipo(opt.value);
+    const alq = opt.value.startsWith('alquiler');
+    opt.hidden = perfil === 'alquiler' ? !alq : perfil === 'otros' ? opt.value !== 'info' : alq ? true : p !== perfil;
+  });
+}
+window.syncLeadManTipoFromPerfil = syncLeadManTipoFromPerfil;
+
 function leadCategoriaBadgeHtml(l) {
   const seg = leadSegment(l);
   const cls = seg === 'comprador' ? 'buy' : seg === 'vendedor' ? 'sell' : seg.startsWith('alquiler') ? 'sell' : '';
-  return `<span class="lead-cat-badge ${cls}">${dashEsc(leadCategoriaLabel(l))}</span>${procedenciaBadgeHtml(l.procedencia)}`;
+  return `${leadPerfilBadgeHtml(l)}<span class="lead-cat-badge ${cls}" style="font-size:.65rem;opacity:.9">${dashEsc(leadCategoriaLabel(l).replace(/^Lead /, ''))}</span>${procedenciaBadgeHtml(l.procedencia)}`;
 }
 
 function leadSeguimientoEntityId(l) {
@@ -6721,6 +6784,27 @@ async function saveLeadProcedencia(leadId, procedencia) {
   }
 }
 window.saveLeadProcedencia = saveLeadProcedencia;
+
+async function saveLeadTipoPerfil(leadId, tipo) {
+  if (!isRealLeadUuid(leadId)) {
+    nhToast('Solo leads en base de datos (no expedientes locales).', 'info');
+    return;
+  }
+  try {
+    const json = await adminLeadApi('admin-lead-update', { leadId, tipo });
+    const l = findLeadById(leadId);
+    if (l) l.tipo = json.row?.tipo || tipo;
+    nhToast('Perfil actualizado (comprador / vendedor).', 'success');
+    renderLeadsView();
+    const sel = document.getElementById('lead-perfil-tipo-select');
+    if (sel) sel.value = l?.tipo || tipo;
+    const kicker = document.getElementById('dash-modal-kicker');
+    if (kicker && l) kicker.textContent = leadCategoriaLabel(l);
+  } catch (err) {
+    nhToast('Error: ' + err.message, 'error', 6000);
+  }
+}
+window.saveLeadTipoPerfil = saveLeadTipoPerfil;
 
 function syncLeadRowProcedenciaFromProp(propId, procedencia) {
   _leadsData.forEach((row) => {
@@ -6861,6 +6945,7 @@ function openLeadForm() {
   const w = document.getElementById('lead-form-wrap');
   if (!w) return;
   w.style.display = 'block';
+  syncLeadManTipoFromPerfil();
   document.getElementById('lead-man-nombre')?.focus();
 }
 window.openLeadForm = openLeadForm;
@@ -6873,7 +6958,10 @@ function closeLeadForm() {
     if (el) el.value = '';
   });
   const tipo = document.getElementById('lead-man-tipo');
-  if (tipo) tipo.value = 'valoracion';
+  if (tipo) tipo.value = 'compra';
+  const perfil = document.getElementById('lead-man-perfil');
+  if (perfil) perfil.value = 'comprador';
+  syncLeadManTipoFromPerfil();
   const proc = document.getElementById('lead-man-procedencia');
   if (proc) proc.value = '';
   const inm = document.getElementById('lead-man-inmueble');
@@ -7120,7 +7208,6 @@ function buildLeadModalContent(l) {
     ${carHtml}
     <dl class="dash-dl">
       <dt>Categoría</dt><dd>${leadCategoriaBadgeHtml(l)}</dd>
-      <dt>Tipo técnico</dt><dd>${dashEsc(l.tipo || '–')}</dd>
       <dt>Estado</dt><dd>${dashEsc(leadEstadoLabel(leadDisplayEstado(l)))}</dd>
       <dt>Nombre</dt><dd>${dashEsc(l.nombre || '–')}</dd>
       <dt>Teléfono</dt><dd>${l.telefono ? `<a href="tel:${dashEsc(l.telefono)}" style="color:var(--gold)">${dashEsc(l.telefono)}</a>` : '–'}</dd>
@@ -7132,6 +7219,15 @@ function buildLeadModalContent(l) {
       ${l.procedencia ? `<dt>Procedencia</dt><dd>${dashEsc(procedenciaLabel(l.procedencia))}</dd>` : ''}
       ${l.zona ? `<dt>Inmueble / dirección</dt><dd>${dashEsc(l.zona)}</dd>` : ''}
     </dl>
+    <div class="dash-modal-block">
+      <strong>Comprador o vendedor</strong>
+      ${(leadSegment(l) === 'alquiler_admin' || leadSegment(l) === 'alquiler_integral')
+        ? `<p class="text-muted" style="font-size:.78rem;margin:.35rem 0 0">Lead de <strong>alquiler</strong> (${dashEsc(leadPerfilShortLabel(l))}). El perfil compra/venta no aplica; gestión en cartera alquiler.</p>`
+        : `<select id="lead-perfil-tipo-select" class="adm-control" style="margin-top:.35rem;max-width:360px;width:100%" onchange="saveLeadTipoPerfil('${l.id}', this.value)">
+        ${leadTipoPerfilSelectOptions(l.tipo)}
+      </select>
+      <p class="text-muted" style="font-size:.72rem;margin-top:.35rem">Clasifica el lead para filtros y seguimiento. Tipo guardado: <code style="font-size:.7rem">${dashEsc(l.tipo || 'info')}</code></p>`}
+    </div>
     <div class="dash-modal-block">
       <strong>Procedencia / plataforma</strong>
       <select id="lead-procedencia-select" class="adm-control" style="margin-top:.35rem;max-width:340px;width:100%" onchange="saveLeadProcedencia('${l.id}', this.value)">
@@ -7201,7 +7297,8 @@ function renderLeadsTable(list, full) {
     const fecha = leadFmtDateTime(l.created_at);
     const alarmCls = leadNeedsAlarm(l) ? ' vend-row-seguimiento' : '';
     return `<tr class="lead-row-click${alarmCls}" onclick="openLeadModal('${l.id}')" title="Ver ficha completa">
-      <td><strong>${dashEsc(l.nombre||'–')}</strong><br/>${leadCategoriaBadgeHtml(l)}</td>
+      <td><strong>${dashEsc(l.nombre||'–')}</strong><br/>${procedenciaBadgeHtml(l.procedencia)}</td>
+      <td style="white-space:nowrap">${leadPerfilBadgeHtml(l)}<div class="text-muted" style="font-size:.7rem;margin-top:.15rem">${dashEsc(l.tipo || '')}</div></td>
       <td>${dashEsc(l.email||'–')}<br/><a href="tel:${l.telefono||''}" style="font-size:.8rem" onclick="event.stopPropagation()">${dashEsc(l.telefono||'–')}</a></td>
       <td style="max-width:220px">${dashEsc((l.mensaje||'').slice(0, full ? 120 : 50))}</td>
       <td>${leadEstadoBadge(l.estado, l)}</td>
@@ -7214,7 +7311,7 @@ function renderLeadsTable(list, full) {
   }).join('');
   const headFull = full ? '<th>Seguimiento / Acciones</th>' : '';
   return `<div class="adm-table-wrap"><table class="adm-table"><thead><tr>
-    <th>Contacto</th><th>Email / Tel</th><th>Mensaje</th><th>Estado</th><th>Fecha y hora</th>${headFull}
+    <th>Contacto</th><th>Perfil</th><th>Email / Tel</th><th>Mensaje</th><th>Estado</th><th>Fecha y hora</th>${headFull}
   </thead><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -9819,8 +9916,8 @@ window.saveVendModalComprador = saveVendModalComprador;
 /* ═══════════════════════════════════════════════════════════════
    COLABORADORES
    ══════════════════════════════════════════════════════════════ */
-const COLAB_TIPOS = { gestor:'Gestoría', notaria:'Notaría', tasador:'Tasador', inmobiliario:'Inmobiliario', inversor:'Inversor' };
-const COLAB_FILTER_LABELS = { gestor:'gestores', notaria:'notarías', tasador:'tasadores', inmobiliario:'inmobiliarios', inversor:'inversores' };
+const COLAB_TIPOS = { gestor:'Gestoría', notaria:'Notaría', tasador:'Tasador', inmobiliario:'Inmobiliario', inversor:'Inversor', financiero:'Financiero' };
+const COLAB_FILTER_LABELS = { gestor:'gestores', notaria:'notarías', tasador:'tasadores', inmobiliario:'inmobiliarios', inversor:'inversores', financiero:'financieros' };
 let _colabData = [];
 let _colabFilter = 'todos';
 
@@ -9843,7 +9940,7 @@ async function loadColaboradores(){
 
 function filterColaboradores(f){
   _colabFilter = f;
-  ['todos','gestor','notaria','tasador','inmobiliario','inversor'].forEach(k=>{
+  ['todos','gestor','notaria','tasador','inmobiliario','inversor','financiero'].forEach(k=>{
     document.getElementById('colab-tab-'+k)?.classList.toggle('active', k===f);
   });
   renderColaboradores();
@@ -9968,8 +10065,8 @@ async function saveColaborador(){
     ({ error } = await window.nhSupabase.from('colaboradores').insert(payload));
   }
   if(error){
-    const msg = /colaboradores_tipo_check|inversor/.test(error.message)
-      ? 'Error: '+error.message+' — Ejecuta la migración 041 en Supabase (tipo inversor).'
+    const msg = /colaboradores_tipo_check|inversor|financiero/.test(error.message)
+      ? 'Error: '+error.message+' — Ejecuta la migración 085 en Supabase (tipo financiero) o la última de colaboradores.'
       : 'Error: '+error.message;
     document.getElementById('colab-form-err').textContent = msg;
     document.getElementById('colab-form-err').style.display='block';
@@ -10676,7 +10773,7 @@ function capturaMatchModeHint(mode) {
   const m = mode || _capturaMatchMode || 'cualificado';
   const hints = {
     cualificado:
-      'Cualificados: zona, rango min–máx. y habitaciones mín. Techo operativo ~85 % del rango (el máx. en ficha viene del lead Idealista, no de José/Kelify).',
+      'Cualificados: zona, rango min–máx. y habitaciones mín. Techo operativo = precio compraventa máximo en ficha (import Idealista / inferencia).',
     excelente:
       'Por defecto al avisar por WA: solo coincidencias fuertes (≥ 88), misma lógica que Alfredo. Amplía a Cualificados solo con revisión manual.',
     inversor:

@@ -61,6 +61,7 @@ import { deleteVendedorPermanent } from '../lib/server/vendedores-delete-api.js'
 import { handleKelifyRelay } from './_kelify-relay.js';
 import { handleFotocasaRelay } from './_fotocasa-relay.js';
 import { handleYaencontreRelay } from './_yaencontre-relay.js';
+import { handleSeoCanonical } from '../lib/server/seo-canonical-handler.js';
 
 function normLeadEmail(e) {
   return String(e || '').trim().toLowerCase();
@@ -1373,6 +1374,31 @@ async function handleAdminSyncCaptadorPipeline(req, res, body) {
   }
 }
 
+async function handleAdminAlfredoParseComprador(req, res, body) {
+  const api = verifyPanelApiKey(req);
+  if (!api.ok) {
+    const admin = await verifyPanelAdmin(req);
+    if (!admin) return res.status(401).json({ ok: false, error: 'No autorizado' });
+  }
+  const id = body?.comprador_id || body?.compradorId;
+  const text = body?.text || body?.mensaje || body?.texto;
+  if (!id) return res.status(400).json({ ok: false, error: 'comprador_id requerido' });
+  if (!text || !String(text).trim()) return res.status(400).json({ ok: false, error: 'text requerido' });
+  const dryRun = body?.dryRun === true || body?.dry_run === true;
+  try {
+    const { enrichCompradorFromAlfredoInbound } = await import('../lib/server/alfredo-ficha-enrich.js');
+    const result = await enrichCompradorFromAlfredoInbound(id, String(text), { dryRun });
+    if (!result.ok && result.error) {
+      const status = result.error?.includes('no encontrado') ? 404 : 500;
+      return res.status(status).json(result);
+    }
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('admin-alfredo-parse-comprador', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+}
+
 async function handleAdminEnrichAlfredoFichas(req, res, body) {
   const admin = await verifyPanelAdmin(req);
   if (!admin) return res.status(403).json({ ok: false, error: 'No autorizado' });
@@ -2203,6 +2229,7 @@ async function handleAdminLeadUpdate(req, res, body) {
   try {
     const result = await updateLeadServer(leadId, {
       estado: body.estado,
+      tipo: body.tipo,
       notas: body.notas,
       ultimo_contacto_at: body.ultimo_contacto_at,
       proxima_alarma_at: body.proxima_alarma_at,
@@ -2417,6 +2444,9 @@ export default async function handler(req, res) {
   if (action === 'google-calendar-oauth' && req.method === 'GET') {
     return handleGoogleCalendarOAuth(req, res);
   }
+  if (action === 'seo-canonical' && req.method === 'GET') {
+    return handleSeoCanonical(req, res);
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const body = req.body || {};
@@ -2468,6 +2498,7 @@ export default async function handler(req, res) {
   if (action === 'admin-bot-metrics') return handleAdminBotMetrics(req, res, body);
   if (action === 'admin-bot-estadisticas') return handleAdminBotEstadisticas(req, res, body);
   if (action === 'admin-sync-captador-pipeline') return handleAdminSyncCaptadorPipeline(req, res, body);
+  if (action === 'admin-alfredo-parse-comprador') return handleAdminAlfredoParseComprador(req, res, body);
   if (action === 'admin-enrich-alfredo-fichas') return handleAdminEnrichAlfredoFichas(req, res, body);
   if (action === 'admin-inmueble-idealista-sync') return handleAdminInmuebleIdealistaSync(req, res, body);
   if (action === 'admin-delete-inmueble') return handleAdminDeleteInmueble(req, res, body);
