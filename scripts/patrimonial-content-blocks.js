@@ -21,11 +21,11 @@ function patrimonialServicesNav() {
   return `<div class="nh-pat-alq-nav fade-up" style="margin-top:1.5rem">
       <a href="/administracion-alquileres">
         <strong>Administración de alquileres</strong>
-        <span>59 €/mes IVA incl. por unidad · contrato en curso · escalable en cartera</span>
+        <span>59 €/mes + IVA por unidad · contrato en curso · escalable en cartera</span>
       </a>
       <a href="/alquiler-integral">
         <strong>Alquiler integral</strong>
-        <span>599 € IVA incl. · pago único · de vacío a contrato LAU</span>
+        <span>599 € + IVA · pago único · de vacío a contrato LAU</span>
       </a>
     </div>`;
 }

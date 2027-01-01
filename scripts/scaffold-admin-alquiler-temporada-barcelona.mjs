@@ -79,7 +79,7 @@ const ZONES = {
     overline: "L'Hospitalet · Centre · Bellvitge",
     h1: "Administración temporada<br/>en L'Hospitalet.",
     heroLead:
-      "Alquiler de temporada en <strong>L'Hospitalet de Llobregat</strong>: operamos con equipo presencial desde <strong>Les Corts</strong>, visitas al piso y <strong>entrega de llaves coordinada</strong>. <strong>120 €/mes IVA incl.</strong> + <strong>60 €</strong> por alta, baja o contrato de habitación.",
+      "Alquiler de temporada en <strong>L'Hospitalet de Llobregat</strong>: operamos con equipo presencial desde <strong>Les Corts</strong>, visitas al piso y <strong>entrega de llaves coordinada</strong>. <strong>120 €/mes + IVA</strong> + <strong>60 €</strong> por alta, baja o contrato de habitación.",
     heroBg: 'imagenes/hospitalet1.jpg',
     metaTitle: "Administración alquiler temporada L'Hospitalet · 120 €/mes · NuevaHabitat",
     metaDesc:

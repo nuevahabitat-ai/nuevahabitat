@@ -198,7 +198,7 @@ const PLANS = {
       "Similar al servicio clásico de agencia: agente NH en visitas y negociación, con honorarios fijos de 3.500 € + IVA al vendedor (50 % + 50 %).",
     priceBannerStrong: "3.500 € + IVA",
     priceBannerText:
-      "<strong>4.235 € IVA incl.</strong> · <strong>50 % al contratar</strong> y <strong>50 % en escritura</strong>. Equipo Daniel o Sebastián en visitas y cierre. Barcelona y área metropolitana.",
+      "<strong>3.500 € + IVA</strong> vendedor y <strong>5.000 € + IVA</strong> comprador · <strong>50 % al contratar</strong> y <strong>50 % en escritura</strong> en cada parte. Equipo Daniel o Sebastián. Barcelona y área metropolitana.",
     badge: "Incluido · 3.500 € + IVA",
     capLabel: "Venta integral · Nueva Habitat",
     pagoBox:

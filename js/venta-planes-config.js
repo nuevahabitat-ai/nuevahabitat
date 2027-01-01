@@ -51,7 +51,7 @@
     p.half1 = half(p.totalIva, 1);
     p.half2 = half(p.totalIva, 2);
     p.baseLabel = `${p.baseEur.toLocaleString('es-ES')} € + IVA`;
-    p.totalLabel = `${p.totalIva.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} € IVA incl.`;
+    p.totalLabel = p.baseLabel;
   });
   window.NH_VENTA_PLANES = plans;
   window.NH_VENTA_PLAN_DEFAULT = 'clasico';

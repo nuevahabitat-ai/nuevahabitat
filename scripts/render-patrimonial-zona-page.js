@@ -29,7 +29,7 @@ function renderPatrimonialZonaPage(z) {
     },
     {
       q: '¿Cuánto cuesta por inmueble?',
-      a: 'Administración 59 €/mes IVA incl. por unidad con contrato vigente. Alquiler integral 599 € IVA incl. pago único por vacío. Venta con planes a precio fijo por activo.',
+      a: 'Administración 59 €/mes + IVA por unidad con contrato vigente. Alquiler integral 599 € + IVA pago único por vacío. Venta con planes a precio fijo por activo.',
     },
     {
       q: '¿Hay responsable de cuenta?',

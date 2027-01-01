@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const LABEL = '599 € IVA incluido · pago único';
+const LABEL = '599 € + IVA · pago único';
 
 const REPLACEMENTS = [
   [/499 € precio fijo/g, LABEL],

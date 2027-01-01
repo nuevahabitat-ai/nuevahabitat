@@ -26,6 +26,7 @@ import { notifyTransferenciaPendiente, notifyHonorariosPaid } from '../lib/serve
 import { mitadImporteEur } from '../lib/server/venta-planes.js';
 import { handlePanelPropietarioApi } from '../lib/server/panel-propietario-api.js';
 import {
+  ADMIN_ALQUILER_MENSUAL_EUR,
   ALQUILER_INTEGRAL_EUR,
   COMPRADOR_HONORARIOS_TOTAL_IVA_EUR,
   VENTA_HONORARIOS_TOTAL_IVA_EUR,
@@ -257,7 +258,7 @@ async function handleIntegralAlquilerCheckout(req, res) {
           unit_amount: amountCents,
           product_data: {
             name: 'Alquiler integral NuevaHabitat',
-            description: `${totalEur.toLocaleString('es-ES')} € IVA incl. · de anuncio a llaves`,
+            description: `${ALQUILER_INTEGRAL_EUR} € + IVA · de anuncio a llaves`,
           },
         },
       }],
@@ -474,7 +475,7 @@ async function handleAlquilerSubscribe(req, res) {
           recurring: { interval: 'month' },
           product_data: {
             name: 'Administración de alquiler NuevaHabitat',
-            description: `${totalEur.toLocaleString('es-ES')} €/mes IVA incluido · gestión sin contacto con el inquilino`,
+            description: `${ADMIN_ALQUILER_MENSUAL_EUR} €/mes + IVA · gestión sin contacto con el inquilino`,
           },
         },
       }];
@@ -687,7 +688,7 @@ export default async function handler(req, res) {
     let productLabel = tipo === 'vendedor'
       ? 'Honorarios NuevaHabitat — Venta de inmueble'
       : 'Honorarios NuevaHabitat — Acompañamiento compra';
-    let desc = `Pago seguro con tarjeta · ${totalEur.toLocaleString('es-ES')} € IVA incluido`;
+    let desc = 'Pago seguro con tarjeta · honorarios + IVA';
 
     if (tipo === 'vendedor') {
       if (row.honorarios_pagado && row.honorarios_pago_final_pagado) {
@@ -701,7 +702,7 @@ export default async function handler(req, res) {
         amountCents = mitadImporteCents(totalEur, 1);
         pagoFaseMeta = '1';
         productLabel = 'NuevaHabitat — 50 % al contratar (venta)';
-        desc = `Primer pago (50 %) · ${(amountCents / 100).toLocaleString('es-ES')} € IVA incluido`;
+        desc = 'Primer pago (50 %) · honorarios de venta + IVA';
       } else {
         if (!row.honorarios_pago_inicial_pagado) {
           return res.status(400).json({ ok: false, error: 'Debes completar el primer pago antes', code: 'NEEDS_PHASE_1' });
@@ -715,7 +716,7 @@ export default async function handler(req, res) {
         amountCents = mitadImporteCents(totalEur, 2);
         pagoFaseMeta = '2';
         productLabel = 'NuevaHabitat — 50 % en escritura (venta)';
-        desc = `Segundo pago (50 %) · ${(amountCents / 100).toLocaleString('es-ES')} € IVA incluido`;
+        desc = 'Segundo pago (50 %) · honorarios de venta + IVA';
       }
     } else if (row.honorarios_pagado) {
       return res.status(400).json({ ok: false, error: 'Los honorarios ya están pagados', code: 'ALREADY_PAID' });
