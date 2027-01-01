@@ -20,6 +20,39 @@
     return window.NH_LANDING_SLUGS || Object.keys(window.NH_LANDINGS || {});
   }
 
+  /** URLs prioritarias GSC «rastreada sin indexar» — aparecen primero en hubs */
+  var NH_GUIAS_GSC_PRIORITY = [
+    'vender-como-particular-barcelona',
+    'vender-piso-rapido-barcelona',
+    'nuevahabitat-vs-agencia-tradicional-barcelona',
+    'nuevahabitat-vs-fotocasa-particular',
+    'vender-por-tu-cuenta-vs-nuevahabitat-barcelona',
+    'inmobiliaria-precio-fijo-gracia-barcelona',
+    'venta-piso-economica-poblenou-barcelona',
+  ];
+  var NH_COMPRADOR_GSC_PRIORITY = [
+    'comprar-piso-barcelona',
+    'comprar-piso-les-corts-barcelona',
+    'comprar-piso-diagonal-mar-barcelona',
+    'comprar-piso-sant-marti-barcelona',
+    'comprar-piso-nou-barris-barcelona',
+    'comprar-piso-esplugues-barcelona',
+    'comprar-piso-sant-antoni-barcelona',
+  ];
+
+  function sortSlugsPriority(slugs, priorityList) {
+    var rank = {};
+    priorityList.forEach(function (s, i) {
+      rank[s] = i;
+    });
+    return slugs.slice().sort(function (a, b) {
+      var ia = rank[a] !== undefined ? rank[a] : 9999;
+      var ib = rank[b] !== undefined ? rank[b] : 9999;
+      if (ia !== ib) return ia - ib;
+      return a.localeCompare(b);
+    });
+  }
+
   function linkItem(href, label) {
     return '<li><a href="' + href + '">' + label + '</a></li>';
   }
@@ -166,6 +199,7 @@
     var slugs = (window.NH_LANDING_CLUSTERS && window.NH_LANDING_CLUSTERS.comprador && window.NH_LANDING_CLUSTERS.comprador.slugs) || landingOrder().filter(function (s) {
       return window.NH_LANDINGS[s] && window.NH_LANDINGS[s].cluster === 'comprador';
     });
+    slugs = sortSlugsPriority(slugs, NH_COMPRADOR_GSC_PRIORITY);
 
     var cards = slugs.map(function (slug) {
       var cfg = window.NH_LANDINGS[slug];
@@ -194,6 +228,7 @@
         if (cfg && (cfg.cluster === 'situacion' || cfg.cluster === 'intencion' || cfg.cluster === 'comparativa')) guiaSlugs.push(slug);
       });
     }
+    guiaSlugs = sortSlugsPriority(guiaSlugs, NH_GUIAS_GSC_PRIORITY);
 
     var cards = guiaSlugs.map(function (slug) {
       var cfg = window.NH_LANDINGS[slug];

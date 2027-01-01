@@ -37,3 +37,4 @@ Resumen de los **motivos habituales** en GSC y qué hace el sitio.
 
 - `node scripts/audit-seo-indexacion.mjs` — muestra URLs del sitemap y cabeceras HTTP.
 - Revalidar en GSC → Indexación → cada motivo → **Validar corrección** tras deploy.
+- Listado y prioridades **Rastreada: sin indexar** (38 URLs): [GSC-RASTREADA-SIN-INDEXAR.md](GSC-RASTREADA-SIN-INDEXAR.md). Hubs `/vender`, `/comprar` y `/mapa-del-sitio` enlazan primero esas URLs.
