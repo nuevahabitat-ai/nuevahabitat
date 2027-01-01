@@ -20,6 +20,13 @@ Resumen de los **motivos habituales** en GSC y qué hace el sitio.
 | **Duplicada: canónica distinta** | `blog-articulo` vs `/blog/slug`, `www` vs sin `www` | 301 blog + canónica en `<head>` desde path. |
 | **Error redirección / 404** | URL antigua o enlace roto | Revisar fila concreta en GSC → añadir 301 en `vercel.json` o corregir enlace. |
 
+### Ejemplos concretos (GSC, dic 2026)
+
+| Motivo | URL | Fix |
+|--------|-----|-----|
+| 404 | `/inmobiliaria-precio-fijo-cornella-de-llobregat-barcelona` | 301 → `/inmobiliaria-precio-fijo-cornella-barcelona` (slug renombrado) |
+| Error redirección | `/blog-articulo?slug=valoracion-gratis-barcelona` | Hoy: 301 → `/blog/valoracion-gratis-barcelona` (200). Validar corrección en GSC si el último rastreo es anterior al fix. |
+
 ## Comprobaciones tras deploy
 
 1. `https://www.nuevahabitat.com/sitemap.xml` incluye hubs de venta y landings `indexable: true`.

@@ -53,6 +53,16 @@
       "permanent": true
     },
     {
+      "source": "/inmobiliaria-precio-fijo-cornella-de-llobregat-barcelona",
+      "destination": "/inmobiliaria-precio-fijo-cornella-barcelona",
+      "permanent": true
+    },
+    {
+      "source": "/inmobiliaria-precio-fijo-esplugues-de-llobregat-barcelona",
+      "destination": "/inmobiliaria-precio-fijo-esplugues-barcelona",
+      "permanent": true
+    },
+    {
       "source": "/vender-piso-urgente-barcelona",
       "destination": "/vender-piso-rapido-barcelona",
       "permanent": true
