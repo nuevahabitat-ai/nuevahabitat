@@ -1326,7 +1326,8 @@ select.adm-control{
             <div class="adm-field">
               <label>Plan de venta</label>
               <select id="v-plan-venta" onchange="vendOnPlanChange()">
-                <option value="clasico">Clásica · 3.500 € + IVA</option>
+                <option value="clasico">Clásica · 6.000 € + IVA (vendedor)</option>
+                <option value="integral">Integral · 3.500 € + IVA v. + 5.000 € + IVA c.</option>
                 <option value="digital">Digital · 1.999 € + IVA</option>
                 <option value="digital_comercial_bcn">Digital + comercial · 2.500 € + IVA (Barcelona)</option>
               </select>
@@ -1375,7 +1376,7 @@ select.adm-control{
           <div class="vend-tab-pane" id="vend-pane-honorarios">
             <div class="wiz-section-label">¿Quién paga los honorarios?</div>
             <div class="vend-hon-pills" id="v-hon-pills">
-              <button type="button" class="vend-hon-pill vendedor" data-pago="vendedor" onclick="vendSetPagoPor('vendedor')">Solo vendedor · 3.500 € + IVA</button>
+              <button type="button" class="vend-hon-pill vendedor" data-pago="vendedor" onclick="vendSetPagoPor('vendedor')">Solo vendedor (clásica 6.000 € + IVA)</button>
               <button type="button" class="vend-hon-pill comprador" data-pago="comprador" onclick="vendSetPagoPor('comprador')">Solo comprador · 6.050 €</button>
               <button type="button" class="vend-hon-pill ambos" data-pago="ambos" onclick="vendSetPagoPor('ambos')">Ambos pagan</button>
               <button type="button" class="vend-hon-pill exento" data-pago="exento" onclick="vendSetPagoPor('exento')">Exento · 0 €</button>
@@ -1386,8 +1387,8 @@ select.adm-control{
             <div class="adm-form-grid">
               <div class="adm-field">
                 <label>Honorarios vendedor (€, IVA incl.)</label>
-                <input type="number" id="v-honorarios" min="0" step="1" value="4235" oninput="vendUpdateHonSummary('form')"/>
-                <small class="text-muted" style="font-size:.68rem">Estándar clásica: 3.500 € + IVA (importe interno con IVA: 4.235 €)</small>
+                <input type="number" id="v-honorarios" min="0" step="1" value="7260" oninput="vendUpdateHonSummary('form')"/>
+                <small class="text-muted" style="font-size:.68rem">Clásica: 6.000 € + IVA (7.260 €) · Integral vendedor: 3.500 € + IVA (4.235 €)</small>
               </div>
               <div class="adm-field">
                 <label>Honorarios comprador (€)</label>
@@ -9020,9 +9021,9 @@ async function toggleActivoComp(id, nuevoValor){
 /* ═══════════════════════════════════════════════════════════════
    VENDEDORES
    ══════════════════════════════════════════════════════════════ */
-const HONORARIOS_VENDEDOR_IVA = 4235;
-const VEND_PLAN_BASE = { clasico: 3500, digital: 1999, digital_comercial_bcn: 2500 };
-const VEND_PLAN_TOTAL_IVA = { clasico: 4235, digital: 2418.79, digital_comercial_bcn: 3025 };
+const HONORARIOS_VENDEDOR_IVA = 7260;
+const VEND_PLAN_BASE = { clasico: 6000, integral: 3500, digital: 1999, digital_comercial_bcn: 2500 };
+const VEND_PLAN_TOTAL_IVA = { clasico: 7260, integral: 4235, digital: 2418.79, digital_comercial_bcn: 3025 };
 function vendOnPlanChange(){
   const plan = document.getElementById('v-plan-venta')?.value || 'clasico';
   const hon = document.getElementById('v-honorarios');
@@ -9030,7 +9031,7 @@ function vendOnPlanChange(){
 }
 const HONORARIOS_COMPRADOR_IVA = 6050;
 const HONORARIOS_PAGO_LABELS = {
-  vendedor: 'Solo vendedor paga (3.500 € + IVA · 4.235 € IVA incl.)',
+  vendedor: 'Solo vendedor paga (clásica 6.000 € + IVA · 7.260 € IVA incl.)',
   comprador: 'Solo comprador paga (6.050 € IVA incl.)',
   ambos: 'Vendedor y comprador pagan cada uno sus honorarios',
   exento: 'Operación exenta — honorarios a 0 €',

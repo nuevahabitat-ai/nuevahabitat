@@ -9,11 +9,18 @@ const { renderComercialBarcelona } = require('./render-venta-comercial-barcelona
 
 const ROOT = path.join(__dirname, '..');
 const COMERCIAL_PATH = path.join(ROOT, 'venta-comercial-barcelona.html');
+const CLASICA_PATH = path.join(ROOT, 'venta-clasica-barcelona.html');
 const EH_SHELL_MARK = 'BEGIN iv2500-eh-shell';
+const CLASICA_SHELL_MARK = 'BEGIN nh-cinco-pasos:clasica';
 
 function main() {
-  fs.writeFileSync(path.join(ROOT, 'venta-clasica-barcelona.html'), renderClasicaBarcelona(), 'utf8');
-  console.log('Built venta-clasica-barcelona.html');
+  const existingClasica = fs.existsSync(CLASICA_PATH) ? fs.readFileSync(CLASICA_PATH, 'utf8') : '';
+  if (existingClasica.includes(CLASICA_SHELL_MARK)) {
+    console.log('Skip venta-clasica-barcelona.html (plantilla manual · clásica 6.000 € + IVA)');
+  } else {
+    fs.writeFileSync(CLASICA_PATH, renderClasicaBarcelona(), 'utf8');
+    console.log('Built venta-clasica-barcelona.html');
+  }
 
   const existingComercial = fs.existsSync(COMERCIAL_PATH)
     ? fs.readFileSync(COMERCIAL_PATH, 'utf8')

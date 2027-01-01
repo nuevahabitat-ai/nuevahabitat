@@ -12,11 +12,22 @@
   const plans = {
     clasico: {
       id: 'clasico',
+      baseEur: 6000,
+      totalIva: total(6000),
+      label: 'Venta clásica',
+      tagline: '6.000 € + IVA en vendedor · comprador 0 €',
+      scope: 'Barcelona y área metropolitana',
+      compradorBaseEur: 0,
+    },
+    integral: {
+      id: 'integral',
       baseEur: 3500,
       totalIva: total(3500),
-      label: 'Venta clásica',
-      tagline: 'Acompañamiento integral con equipo NH',
+      label: 'Venta integral',
+      tagline: '3.500 € + IVA vendedor · 5.000 € + IVA comprador',
       scope: 'Barcelona y área metropolitana',
+      compradorBaseEur: 5000,
+      compradorTotalIva: total(5000),
     },
     digital: {
       id: 'digital',

@@ -483,7 +483,8 @@
         <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Vender</button>
         <div class="nav-dropdown-menu" role="menu">
           <a href="/vender" role="menuitem">Información general</a>
-          <a href="/venta-clasica-barcelona" role="menuitem">Venta clásica · 3.500 € + IVA</a>
+          <a href="/venta-integral-barcelona" role="menuitem">Venta integral · 3.500 € + IVA vendedor</a>
+          <a href="/venta-clasica-barcelona" role="menuitem">Venta clásica · 6.000 € + IVA</a>
           <a href="/venta-digital-barcelona" role="menuitem">Venta 100 % digital · 1.999 € + IVA</a>
           <a href="/venta-comercial-barcelona" role="menuitem">Digital + comercial · 2.500 € + IVA</a>
           <a href="/#planes-venta" role="menuitem">Comparar los 3 planes</a>
@@ -510,9 +511,9 @@
   <div class="page-hero-overlay"></div>
   <div class="container">
     <div class="page-hero-content fade-up">
-      <span class="overline">Tres planes de venta · precio fijo + IVA</span>
-      <h1>Vende en Barcelona con digital, comercial o clásica</h1>
-      <p><strong>1.999 € + IVA</strong> (digital), <strong>2.500 € + IVA</strong> (digital + comercial en Barcelona) o <strong>3.500 € + IVA</strong> (clásica integral). Mismo panel, Idealista y pisos.com, compradores cualificados y 50&nbsp;% al contratar + 50&nbsp;% en escritura.</p>
+      <span class="overline">Planes de venta · precio fijo + IVA</span>
+      <h1>Vende en Barcelona: digital, integral o clásica</h1>
+      <p><strong>1.999 € + IVA</strong> (digital), <strong>2.500 € + IVA</strong> (comercial Barcelona), <strong>3.500 € + IVA</strong> vendedor + <strong>5.000 € + IVA</strong> comprador (integral) o <strong>6.000 € + IVA</strong> solo vendedor (clásica). Mismo panel, Idealista y pisos.com y compradores cualificados.</p>
       <div style="display:flex;gap:1rem;flex-wrap:wrap">
         <button onclick="openVenderModal('vender')" class="btn btn-gold btn-lg">Quiero vender</button>
         <button onclick="openVenderModal('valoracion')" class="btn btn-outline-light btn-lg">Valorar mi inmueble</button>
@@ -523,11 +524,13 @@
 
 <section class="lc-section" id="planes-venta" style="background:var(--negro);padding:2.25rem 0">
   <div class="container">
-    <p class="text-center" style="color:rgba(255,255,255,.65);font-size:.82rem;margin:0 0 1rem;text-transform:uppercase;letter-spacing:.1em">Tres formas de vender · mismo panel</p>
-    <div class="nh-svc-planes-nav">
-      <a href="/venta-digital-barcelona"><strong>100 % digital</strong><span>1.999 € + IVA · tú en visitas</span></a>
-      <a href="/venta-comercial-barcelona"><strong>Digital + comercial</strong><span>2.500 € + IVA · visitas NH · Barcelona</span></a>
-      <a href="/venta-clasica-barcelona"><strong>Venta clásica</strong><span>3.500 € + IVA · equipo NH integral</span></a>
+    <p class="text-center" style="color:rgba(255,255,255,.65);font-size:.82rem;margin:0 0 1rem;text-transform:uppercase;letter-spacing:.1em">Cinco formas de vender · mismo panel</p>
+    <div class="nh-svc-planes-nav nh-svc-planes-nav--5">
+      <a href="/venta-digital-barcelona"><strong>Digital</strong><span>1.999 € + IVA</span></a>
+      <a href="/venta-comercial-barcelona"><strong>+ Comercial</strong><span>2.500 € + IVA</span></a>
+      <a href="/venta-integral-barcelona"><strong>Integral</strong><span>3.500 € + 5.000 € + IVA</span></a>
+      <a href="/reparto-honorarios-50-50-venta-barcelona"><strong>Reparto 50/50</strong><span>3.000 € + 3.000 € + IVA</span></a>
+      <a href="/venta-clasica-barcelona"><strong>Clásica</strong><span>6.000 € + IVA vendedor</span></a>
     </div>
   </div>
 </section>
@@ -761,7 +764,7 @@
   <div class="container">
     <div class="text-center fade-up" style="max-width:760px;margin:0 auto 2rem">
       <span class="overline">Servicios de venta</span>
-      <h2 class="section-title">Elige uno de los tres planes</h2>
+      <h2 class="section-title">Integral, clásica y planes digitales</h2>
       <p style="color:var(--gris-texto);line-height:1.7;margin:0">Mismo panel digital, honorarios fijos + IVA y cobro 50&nbsp;% al contratar + 50&nbsp;% en escritura. Las guías por barrio y ciudad las publicamos en el <a href="/blog">blog</a>, no aquí.</p>
     </div>
     <div class="nh-planes-grid fade-up">
@@ -784,12 +787,21 @@
         </div>
       </article>
       <article class="nh-plan-card">
-        <div class="nh-plan-card-media"><img src="imagenes/interior4.jpg" alt="Venta clásica Barcelona" loading="lazy" width="640" height="400"/></div>
+        <div class="nh-plan-card-media"><img src="imagenes/interior4.jpg" alt="Venta integral Barcelona" loading="lazy" width="640" height="400"/></div>
         <div class="nh-plan-body">
-          <div class="nh-plan-tag">Integral · 3.500 € + IVA</div>
+          <div class="nh-plan-tag">Integral · 3.500 € + 5.000 € + IVA</div>
+          <h3 style="font-family:var(--font-serif);margin:.5rem 0">Venta integral</h3>
+          <p style="color:var(--gris-texto);font-size:.875rem;line-height:1.55">Equipo NH; honorarios repartidos vendedor y comprador.</p>
+          <a href="/venta-integral-barcelona" class="btn btn-outline nh-plan-cta" style="width:100%;justify-content:center;margin-top:1rem">Ver integral</a>
+        </div>
+      </article>
+      <article class="nh-plan-card">
+        <div class="nh-plan-card-media"><img src="imagenes/inmobiliario1.jpg" alt="Venta clásica Barcelona" loading="lazy" width="640" height="400"/></div>
+        <div class="nh-plan-body">
+          <div class="nh-plan-tag">Clásica · 6.000 € + IVA</div>
           <h3 style="font-family:var(--font-serif);margin:.5rem 0">Venta clásica</h3>
-          <p style="color:var(--gris-texto);font-size:.875rem;line-height:1.55">Agente NH en visitas, negociación y cierre completo.</p>
-          <a href="/venta-clasica-barcelona" class="btn btn-outline nh-plan-cta" style="width:100%;justify-content:center;margin-top:1rem">Ver venta clásica</a>
+          <p style="color:var(--gris-texto);font-size:.875rem;line-height:1.55">Todo en el vendedor; comprador 0 € honorarios NH.</p>
+          <a href="/venta-clasica-barcelona" class="btn btn-outline nh-plan-cta" style="width:100%;justify-content:center;margin-top:1rem">Ver clásica</a>
         </div>
       </article>
     </div>
@@ -808,7 +820,7 @@
     <div class="nh-svc-pillar-grid fade-up">
       <div class="nh-svc-pillar"><h3>Puedes enseñar el piso</h3><p>Elige <strong>digital (1.999 € + IVA)</strong>: máximo ahorro, tú en visitas con compradores filtrados.</p><a href="/venta-digital-barcelona" class="btn btn-outline" style="margin-top:.75rem">Ver digital</a></div>
       <div class="nh-svc-pillar"><h3>No quieres visitas en casa</h3><p>En Barcelona: <strong>digital + comercial (2.500 € + IVA)</strong>. Comercial NH en visitas, tú sigues el panel.</p><a href="/venta-comercial-barcelona" class="btn btn-outline" style="margin-top:.75rem">Ver comercial</a></div>
-      <div class="nh-svc-pillar"><h3>Quieres agente en todo el ciclo</h3><p><strong>Clásica (3.500 € + IVA)</strong>: visitas, estrategia de precio y negociación con Daniel o Sebastián.</p><a href="/venta-clasica-barcelona" class="btn btn-outline" style="margin-top:.75rem">Ver clásica</a></div>
+      <div class="nh-svc-pillar"><h3>Quieres agente en todo el ciclo</h3><p><strong>Integral (3.500 € + 5.000 € + IVA)</strong> o <strong>clásica (6.000 € + IVA vendedor)</strong>: visitas y negociación con Daniel o Sebastián.</p><a href="/venta-integral-barcelona" class="btn btn-outline" style="margin-top:.75rem">Ver integral</a> <a href="/venta-clasica-barcelona" class="btn btn-outline" style="margin-top:.75rem">Ver clásica</a></div>
     </div>
   </div>
 </section>
@@ -826,7 +838,8 @@
         <tbody>
           <tr><td><strong>100&nbsp;% digital</strong></td><td>1.999 € + IVA</td><td>Tú (cualificadas)</td><td>NuevaHabitat</td><td>España (digital)</td></tr>
           <tr><td><strong>Digital + comercial</strong></td><td>2.500 € + IVA</td><td>Comercial NH</td><td>NuevaHabitat</td><td>Barcelona ciudad</td></tr>
-          <tr><td><strong>Venta clásica</strong></td><td>3.500 € + IVA</td><td>Agente NH</td><td>Agente NH integral</td><td>BCN + área metropolitana</td></tr>
+          <tr><td><strong>Venta integral</strong></td><td>3.500 € + IVA v. · 5.000 € + IVA c.</td><td>Agente NH</td><td>Agente NH</td><td>BCN + área metropolitana</td></tr>
+          <tr><td><strong>Venta clásica</strong></td><td>6.000 € + IVA (vendedor)</td><td>Agente NH</td><td>Agente NH</td><td>BCN + área metropolitana</td></tr>
         </tbody>
       </table>
     </div>
@@ -1159,7 +1172,7 @@
     </div>
     <div class="faq-list">
       <!-- NH_VENDER_FAQ_LIST_START -->
-<div class="faq-item"><button class="faq-q" type="button">¿Cuánto cuesta vender con NuevaHabitat?<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></button><div class="faq-a"><p class="faq-a-inner">Tres planes fijos + IVA: <strong>1.999 €</strong> (digital), <strong>2.500 €</strong> (digital + comercial, Barcelona) y <strong>3.500 €</strong> (clásica integral). Sin comisión del 3–6&nbsp;% sobre el precio de venta.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button">¿Cuánto cuesta vender con NuevaHabitat?<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></button><div class="faq-a"><p class="faq-a-inner">Planes fijos + IVA: <strong>1.999 €</strong> (digital), <strong>2.500 €</strong> (comercial Barcelona), <strong>3.500 € + 5.000 €</strong> (integral) y <strong>6.000 €</strong> en vendedor (clásica). Sin comisión del 3–6&nbsp;% sobre el precio de venta.</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">¿Cuándo pago los honorarios?<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></button><div class="faq-a"><p class="faq-a-inner"><strong>50&nbsp;% al contratar</strong> (Stripe, activa el servicio) y <strong>50&nbsp;% en escritura</strong>. El segundo pago solo si cierras la venta.</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">¿Publicáis en Idealista y pisos.com?<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></button><div class="faq-a"><p class="faq-a-inner">Sí, en los tres planes. Además difundimos a nuestra cartera de compradores cualificados.</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">¿Qué plan elijo si no quiero hacer visitas?<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></button><div class="faq-a"><p class="faq-a-inner">En Barcelona: <a href="/venta-comercial-barcelona">digital + comercial</a>. Si quieres agente en negociación y visitas: <a href="/venta-clasica-barcelona">clásica</a>.</p></div></div>

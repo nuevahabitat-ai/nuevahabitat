@@ -50,7 +50,7 @@ function renderClasicaBarcelona() {
     },
     {
       q: '¿Cuánto cuesta y cuándo se paga?',
-      a: '<strong>3.500 € + IVA</strong> repartidos: 50&nbsp;% al contratar (Stripe) y 50&nbsp;% en escritura. Honorarios fijos, no porcentaje sobre el precio de venta.',
+      a: '<strong>6.000 € + IVA</strong> en la parte vendedora (honorarios de intermediación). El comprador no paga honorarios NuevaHabitat. Importe fijo, sin porcentaje sobre el precio de venta.',
     },
     {
       q: '¿Quién hace las visitas?',
@@ -89,7 +89,7 @@ function renderClasicaBarcelona() {
   const jsonLd = jsonLdServiceFaq({
     serviceName: 'Venta clásica Barcelona · NuevaHabitat',
     url: `${SITE}/venta-clasica-barcelona`,
-    price: 3500,
+    price: 6000,
     faqs: faqItems,
   });
 
@@ -98,8 +98,8 @@ function renderClasicaBarcelona() {
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Venta clásica Barcelona · 3.500 € + IVA · Acompañamiento integral · NuevaHabitat</title>
-  <meta name="description" content="Venta clásica con equipo NuevaHabitat: visitas, negociación, Idealista y pisos.com, panel vendedor y gestión hasta escritura. 3.500 € + IVA · 50 % al contratar y 50 % en escritura."/>
+  <title>Venta clásica Barcelona · 6.000 € + IVA · Intermediación premium · NuevaHabitat</title>
+  <meta name="description" content="Venta clásica NuevaHabitat: 6.000 € + IVA en vendedor, comprador sin honorarios. Equipo NH, Idealista y pisos.com hasta escritura."/>
   <link rel="canonical" href="${SITE}/venta-clasica-barcelona"/>
   <meta property="og:title" content="Venta clásica · NuevaHabitat"/>
   <meta property="og:image" content="${SITE}/imagenes/inmobiliario1.jpg"/>
@@ -120,10 +120,10 @@ function renderClasicaBarcelona() {
   <div class="nh-svc-hero-bg" style="background-image:url('imagenes/inmobiliario1.jpg')"></div>
   <div class="nh-svc-hero-overlay"></div>
   <div class="container nh-svc-hero-inner fade-up">
-    <div class="hero-badge">Acompañamiento integral · Barcelona y área metropolitana</div>
-    <h1>Venta clásica: equipo NH en visitas, negociación y cierre</h1>
-    <div class="nh-svc-price-chip"><strong>3.500 € + IVA</strong> · <span>50&nbsp;% contrato + 50&nbsp;% escritura</span></div>
-    <p>El servicio más completo: <strong>Daniel o Sebastián</strong> como gestores, reportaje profesional, Idealista y pisos.com, compradores de cartera, visitas presenciales del equipo, arras y escritura. Mismo panel digital que los otros planes.</p>
+    <div class="hero-badge">Intermediación premium · Barcelona y área metropolitana</div>
+    <h1>Venta clásica: 6.000 € + IVA en el vendedor</h1>
+    <div class="nh-svc-price-chip"><strong>6.000 € + IVA</strong> · <span>comprador 0 € honorarios NH</span></div>
+    <p>Intermediación máxima: <strong>Daniel o Sebastián</strong>, Idealista y pisos.com, visitas y negociación hasta escritura. Para repartir con el comprador (3.500 € + 5.000 € + IVA), usa la <a href="/venta-integral-barcelona">venta integral</a>.</p>
     <div class="nh-svc-hero-actions">
       <a href="/registro?tipo=vender&amp;plan=clasico" class="btn btn-gold">Contratar venta clásica</a>
       <a href="/vender#valorar" class="btn btn-outline-light">Valoración gratuita</a>
@@ -253,7 +253,7 @@ ${gestoresStrip()}
   <div class="container fade-up">
     <h2 class="section-title" style="color:#fff">Contrata la venta clásica</h2>
     <p style="color:rgba(255,255,255,.7);max-width:540px;margin:0 auto 1.25rem">Precio fijo, sin comisión del 3&nbsp;% sobre el precio de venta. Área metropolitana de Barcelona.</p>
-    <a href="/registro?tipo=vender&amp;plan=clasico" class="btn btn-gold">Contratar · 3.500 € + IVA</a>
+    <a href="/registro?tipo=vender&amp;plan=clasico" class="btn btn-gold">Contratar · 6.000 € + IVA</a>
     <p style="margin-top:1rem;font-size:.85rem"><a href="/vender" style="color:var(--oro-claro)">Comparar los 3 planes en Vender →</a></p>
   </div>
 </section>

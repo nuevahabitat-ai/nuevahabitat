@@ -37,7 +37,8 @@ function planesNavHtml(current) {
   <div class="container nh-svc-planes-nav">
     ${mk('digital', '/venta-digital-barcelona', '100 % digital', '1.999 € + IVA · tú en visitas')}
     ${mk('comercial', '/venta-comercial-barcelona', 'Digital + comercial', '2.500 € + IVA · visitas NH · Barcelona')}
-    ${mk('clasica', '/venta-clasica-barcelona', 'Venta clásica', '3.500 € + IVA · equipo NH integral')}
+    ${mk('integral', '/venta-integral-barcelona', 'Venta integral', '3.500 € + 5.000 € + IVA')}
+    ${mk('clasica', '/venta-clasica-barcelona', 'Venta clásica', '6.000 € + IVA vendedor')}
   </div>
 </section>`;
 }
@@ -122,7 +123,8 @@ function compareThreePlansTable(highlight = '') {
         <tbody>
           <tr${hi('digital')}><td><strong>100&nbsp;% digital</strong></td><td>1.999 € + IVA</td><td>Tú (cualificadas)</td><td>NuevaHabitat</td><td>España (digital)</td></tr>
           <tr${hi('comercial')}><td><strong>Digital + comercial</strong></td><td>2.500 € + IVA</td><td>Comercial NH</td><td>NuevaHabitat</td><td>Barcelona ciudad</td></tr>
-          <tr${hi('clasica')}><td><strong>Venta clásica</strong></td><td>3.500 € + IVA</td><td>Agente NH</td><td>Agente NH integral</td><td>BCN + área metropolitana</td></tr>
+          <tr${hi('integral')}><td><strong>Venta integral</strong></td><td>3.500 € + IVA v. · 5.000 € + IVA c.</td><td>Agente NH</td><td>Agente NH</td><td>BCN + área metropolitana</td></tr>
+          <tr${hi('clasica')}><td><strong>Venta clásica</strong></td><td>6.000 € + IVA (vendedor)</td><td>Agente NH</td><td>Agente NH</td><td>BCN + área metropolitana</td></tr>
         </tbody>
       </table>
     </div>
@@ -142,7 +144,7 @@ function planChooserSection() {
     <div class="nh-svc-pillar-grid fade-up">
       <div class="nh-svc-pillar"><h3>Puedes enseñar el piso</h3><p>Elige <strong>digital (1.999 € + IVA)</strong>: máximo ahorro, tú en visitas con compradores filtrados.</p><a href="/venta-digital-barcelona" class="btn btn-outline" style="margin-top:.75rem">Ver digital</a></div>
       <div class="nh-svc-pillar"><h3>No quieres visitas en casa</h3><p>En Barcelona: <strong>digital + comercial (2.500 € + IVA)</strong>. Comercial NH en visitas, tú sigues el panel.</p><a href="/venta-comercial-barcelona" class="btn btn-outline" style="margin-top:.75rem">Ver comercial</a></div>
-      <div class="nh-svc-pillar"><h3>Quieres agente en todo el ciclo</h3><p><strong>Clásica (3.500 € + IVA)</strong>: visitas, estrategia de precio y negociación con Daniel o Sebastián.</p><a href="/venta-clasica-barcelona" class="btn btn-outline" style="margin-top:.75rem">Ver clásica</a></div>
+      <div class="nh-svc-pillar"><h3>Quieres agente en todo el ciclo</h3><p><strong>Integral (3.500 € + 5.000 € + IVA)</strong> o <strong>clásica (6.000 € + IVA vendedor)</strong>.</p><a href="/venta-integral-barcelona" class="btn btn-outline" style="margin-top:.75rem">Ver integral</a></div>
     </div>
   </div>
 </section>`;
